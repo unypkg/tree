@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Generate index/packages.json from /uny/pkg/*/*/meta/{rdep,bdep,tchain}
+# Generate or incrementally update harvest/fruits.json from /uny/pkg/*/*/meta/{rdep,bdep,tchain}
 # and optional split fruit tarballs + .sha256 files in FRUITS_DIR.
 PKG_ROOT="${1:-/uny/pkg}"
-OUT_FILE="${2:-index/packages.json}"
+OUT_FILE="${2:-harvest/fruits.json}"
 FRUITS_DIR="${3:-}"
 FRUITS_REPO="${UNY_FRUITS_REPO:-unypkg/fruits}"
 
@@ -17,6 +17,13 @@ import sys
 
 pkg_root, out_file, fruits_dir, fruits_repo = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 packages = {}
+
+if os.path.isfile(out_file):
+    try:
+        with open(out_file, encoding="utf-8") as fh:
+            packages = json.load(fh).get("packages", {})
+    except Exception:
+        packages = {}
 
 def parse_sha256(path):
     sums = {}

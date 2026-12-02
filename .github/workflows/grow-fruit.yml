@@ -1,0 +1,88 @@
+name: Grow Fruit (Build Recipe)
+
+on:
+  workflow_dispatch:
+    inputs:
+      recipe:
+        description: "Recipe name under recipes/<pkg>/recipe.sh (e.g. php, zstd)"
+        type: string
+        required: true
+      unypkg_ref:
+        description: "Branch/ref of unypkg/unypkg to use"
+        type: string
+        default: "test"
+      publish_fruits:
+        description: "Publish split -dev/-doc/.tar.zst release to unypkg/fruits"
+        type: boolean
+        default: false
+      update_harvest:
+        description: "Update harvest/fruits.json in unypkg/tree after build"
+        type: boolean
+        default: false
+
+env:
+  UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
+  GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+  UNY_TEST_MODE: "yes"
+  UNY_TEST_REPO: "unypkg/base-test"
+  UNY_FRUITS_REPO: "unypkg/fruits"
+  UNY_UNYPKG_REF: ${{ inputs.unypkg_ref }}
+
+jobs:
+  grow-fruit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
+        uses: actions/checkout@v7
+        with:
+          repository: unypkg/unypkg
+          ref: ${{ env.UNY_UNYPKG_REF }}
+          token: ${{ secrets.UNY_AUTO_PAT }}
+          path: _unypkg
+
+      - name: Grow fruit (${{ inputs.recipe }})
+        run: |
+          recipe_path="recipes/${{ inputs.recipe }}/recipe.sh"
+          if [ ! -f "$recipe_path" ]; then
+            echo "Recipe not found: $recipe_path" >&2
+            exit 1
+          fi
+          mkdir -p "$PWD/artifacts"
+          chmod +x _unypkg/bin/unypkg-build
+          sudo env \
+            UNY_AUTO_PAT="$UNY_AUTO_PAT" \
+            GH_TOKEN="$GH_TOKEN" \
+            UNY_TEST_MODE="$UNY_TEST_MODE" \
+            UNY_TEST_REPO="$UNY_TEST_REPO" \
+            UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
+            UNY_PUBLISH_FRUITS="${{ inputs.publish_fruits && 'yes' || 'no' }}" \
+            UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
+            UNY_ARTIFACT_DIR="$PWD/artifacts" \
+            _unypkg/bin/unypkg-build "$recipe_path"
+
+      - name: Update harvest/fruits.json
+        if: ${{ inputs.update_harvest }}
+        run: |
+          pkg_name="${{ inputs.recipe }}"
+          tmp_pkg_root="$(mktemp -d)"
+          mkdir -p "${tmp_pkg_root}/${pkg_name}"
+          sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
+          sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
+          ./scripts/generate-index.sh "$tmp_pkg_root" harvest/fruits.json "$PWD/artifacts"
+          git config user.name "uny-auto"
+          git config user.email "uny-auto@unyqly.com"
+          git add harvest/fruits.json
+          if ! git diff --cached --quiet; then
+            git commit -m "harvest: update ${pkg_name} in fruits.json"
+            git push
+          fi
+
+      - name: Upload fruit build outputs
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: fruit-${{ inputs.recipe }}-outputs
+          path: artifacts/
+          if-no-files-found: ignore
