@@ -11,12 +11,8 @@ on:
         description: "Branch/ref of unypkg/unypkg to use"
         type: string
         default: "test"
-      publish_fruits:
-        description: "Publish split -dev/-doc/.tar.zst release to unypkg/fruits"
-        type: boolean
-        default: false
-      update_harvest:
-        description: "Update harvest/fruits.idx in unypkg/tree after build"
+      dry_run:
+        description: "Build and verify only (skip publishing to unypkg/fruits and updating harvest/fruits.idx)"
         type: boolean
         default: false
 
@@ -73,14 +69,14 @@ jobs:
               UNY_TEST_MODE="$UNY_TEST_MODE" \
               UNY_TEST_REPO="$UNY_TEST_REPO" \
               UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
-              UNY_PUBLISH_FRUITS="${{ inputs.publish_fruits && 'yes' || 'no' }}" \
+              UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
               UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
               UNY_ARTIFACT_DIR="$PWD/artifacts" \
               _unypkg/bin/unypkg-build "$bud_path"
           done
 
-      - name: Update harvest/fruits.idx
-        if: ${{ inputs.update_harvest }}
+      - name: Harvest fruits into harvest/fruits.idx
+        if: ${{ !inputs.dry_run }}
         run: |
           pkg_name="${{ inputs.bud }}"
           pkg_name="${pkg_name%%/*}"
