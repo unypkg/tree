@@ -16,6 +16,7 @@ if [[ -z "$bud_file" || ! -f "$bud_file" ]]; then
     echo "Usage: grow-fruit.sh <bud-script.sh>" >&2
     exit 1
 fi
+bud_abs="$(readlink -f "$bud_file")"
 
 export UNY_TEST_MODE="${UNY_TEST_MODE:-yes}"
 export UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/base-test}"
@@ -77,7 +78,7 @@ uny_build_date
 declare -a uny_bdeps=()
 declare -a UNY_BDEPS=()
 # shellcheck source=/dev/null
-source "$bud_file"
+source "$bud_abs"
 if [[ ${#uny_bdeps[@]} -eq 0 && ${#UNY_BDEPS[@]} -gt 0 ]]; then
     uny_bdeps=("${UNY_BDEPS[@]}")
 fi
@@ -115,7 +116,6 @@ else
 fi
 
 # Export bud directory inside chroot (so sibling helpers like bud.sh resolve) and run build
-bud_abs="$(readlink -f "$bud_file")"
 bud_dir="$(dirname "$bud_abs")"
 bud_base="$(basename "$bud_abs")"
 rm -rf /uny/build/active-bud
