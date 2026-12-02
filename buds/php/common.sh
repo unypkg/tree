@@ -3,8 +3,7 @@
 
 pkgname="php"
 pkggit="https://github.com/php/php-src.git refs/tags/php-*"
-smallver="${UNY_PHP_SERIES:-8.4}"
-tag_filter="php-${smallver}[0-9.]*$"
+tag_filter="php-${php_series}[0-9.]*$"
 gitdepth="--depth=1"
 
 uny_bdeps=(

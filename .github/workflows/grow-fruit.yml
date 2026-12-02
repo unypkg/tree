@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       bud:
-        description: "Bud name under buds/<pkg>/bud.sh (e.g. php, zstd)"
+        description: "Bud target under buds/ (e.g. zstd, php/8.4, or php for all series)"
         type: string
         required: true
       unypkg_ref:
@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
       update_harvest:
-        description: "Update harvest/fruits.json in unypkg/tree after build"
+        description: "Update harvest/fruits.idx in unypkg/tree after build"
         type: boolean
         default: false
 
@@ -44,38 +44,55 @@ jobs:
 
       - name: Grow fruit (${{ inputs.bud }})
         run: |
-          bud_path="buds/${{ inputs.bud }}/bud.sh"
-          if [ ! -f "$bud_path" ]; then
-            echo "Bud not found: $bud_path" >&2
+          target="${{ inputs.bud }}"
+          declare -a bud_files=()
+          if [ -f "buds/${target}/bud.sh" ]; then
+            bud_files+=("buds/${target}/bud.sh")
+          elif [ -f "buds/${target}.sh" ]; then
+            bud_files+=("buds/${target}.sh")
+          elif [ -d "buds/${target}" ]; then
+            for f in "buds/${target}"/*.sh; do
+              [ -f "$f" ] || continue
+              [ "$(basename "$f")" = "common.sh" ] && continue
+              bud_files+=("$f")
+            done
+          fi
+          if [ "${#bud_files[@]}" -eq 0 ]; then
+            echo "No bud found for target: $target" >&2
             exit 1
           fi
+
           mkdir -p "$PWD/artifacts"
           chmod +x _unypkg/bin/unypkg-build
-          sudo env \
-            UNY_AUTO_PAT="$UNY_AUTO_PAT" \
-            GH_TOKEN="$GH_TOKEN" \
-            UNY_TEST_MODE="$UNY_TEST_MODE" \
-            UNY_TEST_REPO="$UNY_TEST_REPO" \
-            UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
-            UNY_PUBLISH_FRUITS="${{ inputs.publish_fruits && 'yes' || 'no' }}" \
-            UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
-            UNY_ARTIFACT_DIR="$PWD/artifacts" \
-            _unypkg/bin/unypkg-build "$bud_path"
+          for bud_path in "${bud_files[@]}"; do
+            echo "Building bud: $bud_path"
+            sudo env \
+              UNY_AUTO_PAT="$UNY_AUTO_PAT" \
+              GH_TOKEN="$GH_TOKEN" \
+              UNY_TEST_MODE="$UNY_TEST_MODE" \
+              UNY_TEST_REPO="$UNY_TEST_REPO" \
+              UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
+              UNY_PUBLISH_FRUITS="${{ inputs.publish_fruits && 'yes' || 'no' }}" \
+              UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
+              UNY_ARTIFACT_DIR="$PWD/artifacts" \
+              _unypkg/bin/unypkg-build "$bud_path"
+          done
 
-      - name: Update harvest/fruits.json
+      - name: Update harvest/fruits.idx
         if: ${{ inputs.update_harvest }}
         run: |
           pkg_name="${{ inputs.bud }}"
+          pkg_name="${pkg_name%%/*}"
           tmp_pkg_root="$(mktemp -d)"
           mkdir -p "${tmp_pkg_root}/${pkg_name}"
           sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
           sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
-          ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.json "$PWD/artifacts"
+          ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.idx "$PWD/artifacts"
           git config user.name "uny-auto"
           git config user.email "uny-auto@unyqly.com"
-          git add harvest/fruits.json
+          git add harvest/fruits.idx
           if ! git diff --cached --quiet; then
-            git commit -m "harvest: update ${pkg_name} in fruits.json"
+            git commit -m "harvest: update ${pkg_name} in fruits.idx"
             git push
           fi
 
@@ -83,6 +100,6 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
-          name: fruit-${{ inputs.bud }}-outputs
+          name: fruit-outputs-${{ github.run_id }}
           path: artifacts/
           if-no-files-found: ignore
