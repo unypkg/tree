@@ -15,3 +15,12 @@ D:glibc/2.44-1 xz/5.8.4-1 zlib/1.4-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1 xz/5.8.4-1 zlib/1.4-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=c871a9164ed176cc7533f4d29455d94382068f2628cbddd9df57d3ec76968423 dev=977337249058807077c886a33ec6edc374fa127f08f6106c0af83269b1c9e10a doc=abd9892b4f905e8fcbf4a648d87044f73ee54201026fd1bcdc5df697982a6161
+
+P:zstd
+V:1.6.0-3
+U:https://github.com/unypkg/fruits/releases/download/zstd-1.6.0-3
+A:runtime dev doc
+D:glibc/2.44-1 xz/5.8.4-1 zlib/1.4-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 xz/5.8.4-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=7027daa35440690447e68e89f1d08c76a2ea8a5ffd3e77c902d71e160a2cd55e dev=89ac2faadae691e4aaaa31df242a3f30e52872814c15b5e0bc93dd8e812d8b5d doc=26b93404c1e5bcd0b642f31f0f8953f493671469710705303c5ea6f27cefd2cb
