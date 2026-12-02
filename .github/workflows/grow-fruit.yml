@@ -60,7 +60,7 @@ jobs:
           fi
 
           mkdir -p "$PWD/artifacts"
-          chmod +x _unypkg/bin/unypkg-build
+          chmod +x tend/grow-fruit.sh
           for bud_path in "${bud_files[@]}"; do
             echo "Building bud: $bud_path"
             sudo env \
@@ -70,9 +70,10 @@ jobs:
               UNY_TEST_REPO="$UNY_TEST_REPO" \
               UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
               UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
+              UNY_UNYPKG_DIR="$PWD/_unypkg" \
               UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
               UNY_ARTIFACT_DIR="$PWD/artifacts" \
-              _unypkg/bin/unypkg-build "$bud_path"
+              ./tend/grow-fruit.sh "$bud_path"
           done
 
       - name: Harvest fruits into harvest/fruits.idx
