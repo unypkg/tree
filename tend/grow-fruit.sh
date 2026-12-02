@@ -57,7 +57,8 @@ if [[ ! -d /uny/pkg/glibc ]]; then
 fi
 
 # Optionally refresh /uny/pkg/unypkg from a checked-out unypkg directory
-mkdir -p /uny/pkg/unypkg /uny/git/unypkg /uny/build
+mkdir -p /uny/pkg/unypkg /uny/git/unypkg /uny/build /uny/tmp
+chmod 1777 /uny/tmp
 if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
     cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
 fi
@@ -129,7 +130,7 @@ export UNY_BUD_BASE="$bud_base"
 EOF
 
 unyc <<'UNYEOF'
-set -vx
+set -evx
 source /uny/git/unypkg/fn
 source /uny/build/active-env.sh
 # shellcheck source=/dev/null
