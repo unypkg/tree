@@ -27,8 +27,12 @@ env:
 jobs:
   grow-fruit:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.UNY_AUTO_PAT }}
 
       - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
         uses: actions/checkout@v7
