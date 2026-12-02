@@ -1,107 +1,107 @@
 name: Grow Fruit
 
 on:
-  workflow_dispatch:
-    inputs:
-      bud:
-        description: "Bud target under buds/ (e.g. zstd, php/8.4, or php for all series)"
-        type: string
-        required: true
-      unypkg_ref:
-        description: "Branch/ref of unypkg/unypkg to use"
-        type: string
-        default: "test"
-      dry_run:
-        description: "Build and verify only (skip publishing to unypkg/fruits and updating harvest/fruits.idx)"
-        type: boolean
-        default: false
+    workflow_dispatch:
+        inputs:
+            bud:
+                description: "Bud target under buds/ (e.g. zstd, php/8.4, or php for all series)"
+                type: string
+                required: true
+            unypkg_ref:
+                description: "Branch/ref of unypkg/unypkg to use"
+                type: string
+                default: "test"
+            dry_run:
+                description: "Build and verify only (skip publishing to unypkg/fruits and updating harvest/fruits.idx)"
+                type: boolean
+                default: false
 
 env:
-  UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
-  GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
-  UNY_TEST_MODE: "yes"
-  UNY_TEST_REPO: "unypkg/base-test"
-  UNY_FRUITS_REPO: "unypkg/fruits"
-  UNY_UNYPKG_REF: ${{ inputs.unypkg_ref }}
+    UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
+    GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+    UNY_TEST_MODE: "yes"
+    UNY_TEST_REPO: "unypkg/base-test"
+    UNY_FRUITS_REPO: "unypkg/fruits"
+    UNY_UNYPKG_REF: ${{ inputs.unypkg_ref }}
 
 jobs:
-  grow-fruit:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          token: ${{ secrets.UNY_AUTO_PAT }}
+    grow-fruit:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
 
-      - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
-        uses: actions/checkout@v7
-        with:
-          repository: unypkg/unypkg
-          ref: ${{ env.UNY_UNYPKG_REF }}
-          token: ${{ secrets.UNY_AUTO_PAT }}
-          path: _unypkg
+            - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
+              uses: actions/checkout@v7
+              with:
+                  repository: unypkg/unypkg
+                  ref: ${{ env.UNY_UNYPKG_REF }}
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+                  path: _unypkg
 
-      - name: Grow fruit (${{ inputs.bud }})
-        run: |
-          target="${{ inputs.bud }}"
-          declare -a bud_files=()
-          if [ -f "buds/${target}.sh" ]; then
-            bud_files+=("buds/${target}.sh")
-          elif [ -d "buds/${target}" ]; then
-            for f in "buds/${target}"/*.sh; do
-              [ -f "$f" ] || continue
-              [ "$(basename "$f")" = "bud.sh" ] && continue
-              bud_files+=("$f")
-            done
-            if [ "${#bud_files[@]}" -eq 0 ] && [ -f "buds/${target}/bud.sh" ]; then
-              bud_files+=("buds/${target}/bud.sh")
-            fi
-          fi
-          if [ "${#bud_files[@]}" -eq 0 ]; then
-            echo "No bud found for target: $target" >&2
-            exit 1
-          fi
+            - name: Grow fruit (${{ inputs.bud }})
+              run: |
+                  target="${{ inputs.bud }}"
+                  declare -a bud_files=()
+                  if [ -f "buds/${target}.sh" ]; then
+                    bud_files+=("buds/${target}.sh")
+                  elif [ -d "buds/${target}" ]; then
+                    for f in "buds/${target}"/*.sh; do
+                      [ -f "$f" ] || continue
+                      [ "$(basename "$f")" = "bud.sh" ] && continue
+                      bud_files+=("$f")
+                    done
+                    if [ "${#bud_files[@]}" -eq 0 ] && [ -f "buds/${target}/bud.sh" ]; then
+                      bud_files+=("buds/${target}/bud.sh")
+                    fi
+                  fi
+                  if [ "${#bud_files[@]}" -eq 0 ]; then
+                    echo "No bud found for target: $target" >&2
+                    exit 1
+                  fi
 
-          mkdir -p "$PWD/artifacts"
-          chmod +x tend/grow-fruit.sh
-          for bud_path in "${bud_files[@]}"; do
-            echo "Building bud: $bud_path"
-            sudo env \
-              UNY_AUTO_PAT="$UNY_AUTO_PAT" \
-              GH_TOKEN="$GH_TOKEN" \
-              UNY_TEST_MODE="$UNY_TEST_MODE" \
-              UNY_TEST_REPO="$UNY_TEST_REPO" \
-              UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
-              UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
-              UNY_UNYPKG_DIR="$PWD/_unypkg" \
-              UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
-              UNY_ARTIFACT_DIR="$PWD/artifacts" \
-              ./tend/grow-fruit.sh "$bud_path"
-          done
+                  mkdir -p "$PWD/artifacts"
+                  chmod +x tend/grow-fruit.sh
+                  for bud_path in "${bud_files[@]}"; do
+                    echo "Building bud: $bud_path"
+                    sudo env \
+                      UNY_AUTO_PAT="$UNY_AUTO_PAT" \
+                      GH_TOKEN="$GH_TOKEN" \
+                      UNY_TEST_MODE="$UNY_TEST_MODE" \
+                      UNY_TEST_REPO="$UNY_TEST_REPO" \
+                      UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
+                      UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
+                      UNY_UNYPKG_DIR="$PWD/_unypkg" \
+                      UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
+                      UNY_ARTIFACT_DIR="$PWD/artifacts" \
+                      ./tend/grow-fruit.sh "$bud_path"
+                  done
 
-      - name: Harvest fruits into harvest/fruits.idx
-        if: ${{ !inputs.dry_run }}
-        run: |
-          pkg_name="${{ inputs.bud }}"
-          pkg_name="${pkg_name%%/*}"
-          tmp_pkg_root="$(mktemp -d)"
-          mkdir -p "${tmp_pkg_root}/${pkg_name}"
-          sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
-          sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
-          ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.idx "$PWD/artifacts"
-          git config user.name "uny-auto"
-          git config user.email "uny-auto@unyqly.com"
-          git add harvest/fruits.idx
-          if ! git diff --cached --quiet; then
-            git commit -m "harvest: update ${pkg_name} in fruits.idx"
-            git push
-          fi
+            - name: Harvest fruits into harvest/fruits.idx
+              if: ${{ !inputs.dry_run }}
+              run: |
+                  pkg_name="${{ inputs.bud }}"
+                  pkg_name="${pkg_name%%/*}"
+                  tmp_pkg_root="$(mktemp -d)"
+                  mkdir -p "${tmp_pkg_root}/${pkg_name}"
+                  sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
+                  sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
+                  ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.idx "$PWD/artifacts"
+                  git config user.name "uny-auto"
+                  git config user.email "uny-auto@unyqly.com"
+                  git add harvest/fruits.idx
+                  if ! git diff --cached --quiet; then
+                    git commit -m "harvest: update ${pkg_name} in fruits.idx"
+                    git push
+                  fi
 
-      - name: Upload fruit build outputs
-        if: ${{ always() }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: fruit-outputs-${{ github.run_id }}
-          path: artifacts/
-          if-no-files-found: ignore
+            - name: Upload fruit build outputs
+              if: ${{ always() }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: fruit-outputs-${{ github.run_id }}
+                  path: artifacts/
+                  if-no-files-found: ignore

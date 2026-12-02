@@ -1,19 +1,19 @@
 name: Validate unypkg tree
 
 on:
-  push:
-  pull_request:
-  workflow_dispatch:
+    push:
+    pull_request:
+    workflow_dispatch:
 
 jobs:
-  validate:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
+    validate:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
 
-      - name: Lint buds and tend scripts
-        run: |
-          shopt -s globstar nullglob
-          bash -n buds/**/*.sh tend/*.sh
-          shellcheck -S warning buds/**/*.sh tend/*.sh
-          python3 -m py_compile tend/*.py
+            - name: Lint buds and tend scripts
+              run: |
+                  shopt -s globstar nullglob
+                  bash -n buds/**/*.sh tend/*.sh
+                  shellcheck -S warning buds/**/*.sh tend/*.sh
+                  python3 -m py_compile tend/*.py
