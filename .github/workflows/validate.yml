@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Lint recipes and scripts
+      - name: Lint buds and tend scripts
         run: |
           shopt -s globstar nullglob
-          bash -n recipes/**/*.sh scripts/*.sh
-          shellcheck -S warning recipes/**/*.sh scripts/*.sh
+          bash -n buds/**/*.sh tend/*.sh
+          shellcheck -S warning buds/**/*.sh tend/*.sh

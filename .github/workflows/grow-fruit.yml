@@ -1,10 +1,10 @@
-name: Grow Fruit (Build Recipe)
+name: Grow Fruit
 
 on:
   workflow_dispatch:
     inputs:
-      recipe:
-        description: "Recipe name under recipes/<pkg>/recipe.sh (e.g. php, zstd)"
+      bud:
+        description: "Bud name under buds/<pkg>/bud.sh (e.g. php, zstd)"
         type: string
         required: true
       unypkg_ref:
@@ -42,11 +42,11 @@ jobs:
           token: ${{ secrets.UNY_AUTO_PAT }}
           path: _unypkg
 
-      - name: Grow fruit (${{ inputs.recipe }})
+      - name: Grow fruit (${{ inputs.bud }})
         run: |
-          recipe_path="recipes/${{ inputs.recipe }}/recipe.sh"
-          if [ ! -f "$recipe_path" ]; then
-            echo "Recipe not found: $recipe_path" >&2
+          bud_path="buds/${{ inputs.bud }}/bud.sh"
+          if [ ! -f "$bud_path" ]; then
+            echo "Bud not found: $bud_path" >&2
             exit 1
           fi
           mkdir -p "$PWD/artifacts"
@@ -60,17 +60,17 @@ jobs:
             UNY_PUBLISH_FRUITS="${{ inputs.publish_fruits && 'yes' || 'no' }}" \
             UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
             UNY_ARTIFACT_DIR="$PWD/artifacts" \
-            _unypkg/bin/unypkg-build "$recipe_path"
+            _unypkg/bin/unypkg-build "$bud_path"
 
       - name: Update harvest/fruits.json
         if: ${{ inputs.update_harvest }}
         run: |
-          pkg_name="${{ inputs.recipe }}"
+          pkg_name="${{ inputs.bud }}"
           tmp_pkg_root="$(mktemp -d)"
           mkdir -p "${tmp_pkg_root}/${pkg_name}"
           sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
           sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
-          ./scripts/generate-index.sh "$tmp_pkg_root" harvest/fruits.json "$PWD/artifacts"
+          ./tend/harvest.sh "$tmp_pkg_root" harvest/fruits.json "$PWD/artifacts"
           git config user.name "uny-auto"
           git config user.email "uny-auto@unyqly.com"
           git add harvest/fruits.json
@@ -83,6 +83,6 @@ jobs:
         if: ${{ always() }}
         uses: actions/upload-artifact@v7
         with:
-          name: fruit-${{ inputs.recipe }}-outputs
+          name: fruit-${{ inputs.bud }}-outputs
           path: artifacts/
           if-no-files-found: ignore
