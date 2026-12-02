@@ -106,8 +106,9 @@ def collect_packages(
                         kinds.append(kind)
                         if fname in sums:
                             hashes.append(f"{kind}={sums[fname]}")
-                if kinds:
-                    stanza["A"] = " ".join(kinds)
+                if not kinds:
+                    continue
+                stanza["A"] = " ".join(kinds)
                 if hashes:
                     stanza["H"] = " ".join(hashes)
 

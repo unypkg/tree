@@ -17,6 +17,7 @@ if [[ -z "$bud_file" || ! -f "$bud_file" ]]; then
     exit 1
 fi
 bud_abs="$(readlink -f "$bud_file")"
+tree_root="$(pwd)"
 
 export UNY_TEST_MODE="${UNY_TEST_MODE:-yes}"
 export UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/base-test}"
@@ -116,6 +117,33 @@ else
     archiving_source
 fi
 
+# Determine next package revision (-1, -2, ...) from harvest/fruits.idx and existing releases
+fruits_repo="${UNY_FRUITS_REPO:-unypkg/fruits}"
+if [[ -z "${UNY_PKG_REV:-}" && -n "${latest_ver:-}" ]]; then
+    max_rev=0
+    idx_file="${tree_root}/harvest/fruits.idx"
+    if [[ -f "$idx_file" ]]; then
+        while IFS= read -r rev; do
+            [[ "$rev" =~ ^[0-9]+$ && "$rev" -gt "$max_rev" ]] && max_rev="$rev"
+        done < <(awk -v p="$pkgname" -v v="${latest_ver}-" '
+            $0 == "" { cur_p=""; next }
+            /^P:/ { cur_p=substr($0, 3) }
+            /^V:/ && cur_p == p {
+                ver = substr($0, 3)
+                if (index(ver, v) == 1) print substr(ver, length(v) + 1)
+            }
+        ' "$idx_file")
+    fi
+    if command -v gh >/dev/null 2>&1; then
+        while IFS= read -r tag; do
+            rev="${tag#"${pkgname}-${latest_ver}-"}"
+            [[ "$rev" =~ ^[0-9]+$ && "$rev" -gt "$max_rev" ]] && max_rev="$rev"
+        done < <(gh -R "$fruits_repo" release list --limit 100 --json tagName -q '.[].tagName' 2>/dev/null | grep -E "^${pkgname}-${latest_ver}-[0-9]+$" || true)
+    fi
+    UNY_PKG_REV="$((max_rev + 1))"
+    export UNY_PKG_REV
+fi
+
 # Export bud directory inside chroot (so sibling helpers like bud.sh resolve) and run build
 bud_dir="$(dirname "$bud_abs")"
 bud_base="$(basename "$bud_abs")"
@@ -127,6 +155,7 @@ export pkgname="$pkgname"
 export UNY_BDEPS_STR="${uny_bdeps[*]:-}"
 export UNY_RUN_TESTS="${UNY_RUN_TESTS:-no}"
 export UNY_BUD_BASE="$bud_base"
+export UNY_PKG_REV="${UNY_PKG_REV:-}"
 EOF
 
 unyc <<'UNYEOF'
