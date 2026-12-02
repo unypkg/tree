@@ -56,7 +56,7 @@ if [[ ! -d /uny/pkg/glibc ]]; then
 fi
 
 # Optionally refresh /uny/pkg/unypkg from a checked-out unypkg directory
-mkdir -p /uny/pkg/unypkg /uny/git/unypkg /uny/uny/build
+mkdir -p /uny/pkg/unypkg /uny/git/unypkg /uny/build
 if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
     cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
 fi
@@ -118,10 +118,10 @@ fi
 bud_abs="$(readlink -f "$bud_file")"
 bud_dir="$(dirname "$bud_abs")"
 bud_base="$(basename "$bud_abs")"
-rm -rf /uny/uny/build/active-bud
-mkdir -p /uny/uny/build/active-bud
-cp -a "$bud_dir"/. /uny/uny/build/active-bud/
-cat >/uny/uny/build/active-env.sh <<EOF
+rm -rf /uny/build/active-bud
+mkdir -p /uny/build/active-bud
+cp -a "$bud_dir"/. /uny/build/active-bud/
+cat >/uny/build/active-env.sh <<EOF
 export pkgname="$pkgname"
 export UNY_BDEPS_STR="${uny_bdeps[*]:-}"
 export UNY_RUN_TESTS="${UNY_RUN_TESTS:-no}"
@@ -170,7 +170,7 @@ if [[ -n "$pkg_built_dir" ]]; then
         tar --zstd -cpf "${fruits_out_dir}/${pkgname}-${pkg_built_ver}.tar.zst" -C "$pkg_built_dir" .
         (cd "$fruits_out_dir" && sha256sum "${pkgname}-${pkg_built_ver}.tar.zst" >"${pkgname}-${pkg_built_ver}.sha256")
     fi
-    cp -a /uny/uny/build/logs/"${pkgname}"-*.log "$fruits_out_dir/" 2>/dev/null || true
+    cp -a /uny/build/logs/"${pkgname}"-*.log "$fruits_out_dir/" 2>/dev/null || true
 
     if [[ "${UNY_PUBLISH_FRUITS:-no}" == "yes" && -n "${GH_TOKEN:-}" ]]; then
         fruits_repo="${UNY_FRUITS_REPO:-unypkg/fruits}"
