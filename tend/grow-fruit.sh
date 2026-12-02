@@ -44,8 +44,8 @@ if [[ ! -d /uny/pkg/glibc ]]; then
             exit 1
         fi
         echo "Bootstrapping /uny from $UNY_TEST_REPO ($base_tag)..."
-        gh release download "$base_tag" -R "$UNY_TEST_REPO" -p "unypkg-base-test-*.tar.*" -D /tmp/uny-base-dl
-        base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f | head -n 1)"
+        gh release download "$base_tag" -R "$UNY_TEST_REPO" -p "unypkg-base-test-[0-9]*.tar.*" -D /tmp/uny-base-dl
+        base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-base-dl
     else
