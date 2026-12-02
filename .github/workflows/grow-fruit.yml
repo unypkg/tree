@@ -46,16 +46,17 @@ jobs:
         run: |
           target="${{ inputs.bud }}"
           declare -a bud_files=()
-          if [ -f "buds/${target}/bud.sh" ]; then
-            bud_files+=("buds/${target}/bud.sh")
-          elif [ -f "buds/${target}.sh" ]; then
+          if [ -f "buds/${target}.sh" ]; then
             bud_files+=("buds/${target}.sh")
           elif [ -d "buds/${target}" ]; then
             for f in "buds/${target}"/*.sh; do
               [ -f "$f" ] || continue
-              [ "$(basename "$f")" = "common.sh" ] && continue
+              [ "$(basename "$f")" = "bud.sh" ] && continue
               bud_files+=("$f")
             done
+            if [ "${#bud_files[@]}" -eq 0 ] && [ -f "buds/${target}/bud.sh" ]; then
+              bud_files+=("buds/${target}/bud.sh")
+            fi
           fi
           if [ "${#bud_files[@]}" -eq 0 ]; then
             echo "No bud found for target: $target" >&2
