@@ -58,7 +58,7 @@ if [[ ! -d /uny/pkg/glibc ]]; then
 fi
 
 # Optionally refresh /uny/pkg/unypkg from a checked-out unypkg directory
-mkdir -p /uny/pkg/unypkg /uny/git/unypkg /uny/build /uny/tmp
+mkdir -p /uny/pkg/unypkg /uny/git/unypkg /uny/git/tree/tend /uny/build /uny/tmp
 chmod 1777 /uny/tmp
 if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
     cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
@@ -67,12 +67,13 @@ chmod +x /uny/pkg/unypkg/bin/unyp /uny/pkg/unypkg/bin/unyc
 ln -sf /uny/pkg/unypkg/bin/unyp /bin/unyp
 ln -sf /uny/pkg/unypkg/bin/unyc /bin/unyc
 ln -sf /uny/pkg/unypkg/fn /uny/git/unypkg/fn
+cp -a "${tree_root}/tend/pollinate.sh" /uny/git/tree/tend/pollinate.sh
 for dir in pkg git etc build ver; do
     ln -sfn "/$dir" "/uny/uny/$dir"
 done
 ln -sfn /nux /uny/uny/nux
 
-source /uny/pkg/unypkg/fn
+source /uny/git/tree/tend/pollinate.sh
 uny_auto_github_conf
 uny_build_date
 
@@ -160,7 +161,7 @@ EOF
 
 unyc <<'UNYEOF'
 set -evx
-source /uny/git/unypkg/fn
+source /uny/git/tree/tend/pollinate.sh
 source /uny/build/active-env.sh
 # shellcheck source=/dev/null
 source "/uny/build/active-bud/${UNY_BUD_BASE}"
