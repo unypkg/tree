@@ -3,14 +3,14 @@ set -euo pipefail
 
 # Generate or incrementally update harvest/fruits.json from /uny/pkg/*/*/meta/{rdep,bdep,tchain}
 # and optional split fruit tarballs + .sha256 files in FRUITS_DIR.
-PKG_ROOT="${1:-/uny/pkg}"
-OUT_FILE="${2:-harvest/fruits.json}"
-FRUITS_DIR="${3:-}"
-FRUITS_REPO="${UNY_FRUITS_REPO:-unypkg/fruits}"
+pkg_root="${1:-/uny/pkg}"
+out_file="${2:-harvest/fruits.json}"
+fruits_dir="${3:-}"
+fruits_repo="${UNY_FRUITS_REPO:-unypkg/fruits}"
 
-mkdir -p "$(dirname "$OUT_FILE")"
+mkdir -p "$(dirname "$out_file")"
 
-python3 - "$PKG_ROOT" "$OUT_FILE" "$FRUITS_DIR" "$FRUITS_REPO" <<'PYEOF'
+python3 - "$pkg_root" "$out_file" "$fruits_dir" "$fruits_repo" <<'PYEOF'
 import json
 import os
 import sys

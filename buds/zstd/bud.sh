@@ -6,7 +6,7 @@ pkggit="https://github.com/facebook/zstd.git refs/tags/v[0-9.]*"
 tag_filter="v[0-9]+(\.[0-9]+)+$"
 gitdepth="--depth=1"
 
-UNY_BDEPS=("glibc" "linux-api-headers" "zlib" "xz")
+uny_bdeps=("glibc" "linux-api-headers" "zlib" "xz")
 
 pkg_build() {
     make prefix=/uny/pkg/"$pkgname"/"$pkgver" -j"$(nproc)"
