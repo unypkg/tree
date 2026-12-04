@@ -25,6 +25,7 @@ pkg_fetch() {
     cd "$pkg_git_repo_dir" || exit
     rm -rf gpdl pcl
     rm -rf freetype jpeg libpng zlib
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b \
         "$(git ls-remote --refs --tags --sort="v:refname" https://github.com/DanBloomberg/leptonica.git refs/tags/* |
             grep -E "/[0-9.]+$" | tail --lines=1 | sed "s|.*refs/[^/]*/||")" https://github.com/DanBloomberg/leptonica.git

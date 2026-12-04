@@ -18,7 +18,7 @@ pkg_build() {
     make -j"$(nproc)" check
     ranlib libinjection.a
     make -j"$(nproc)" install
-    cp -a libinjection.so /uny/pkg/$pkgname/$pkgver/lib
+    cp -a libinjection.so "/uny/pkg/$pkgname/$pkgver/lib"
 
     ####################################################
 }

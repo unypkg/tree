@@ -96,8 +96,8 @@ pkg_build() {
     service_file="dist/admin/misc/lshttpd.service.in"
     sed "s|KillMode=none|KillMode=mixed|" -i "$service_file"
     sed "s|PIDFile=/var/run/openlitespeed.pid|PIDFile=/run/openlitespeed/openlitespeed.pid|" -i "$service_file"
-    sed -e '/\[Service\]/a\' -e 'RuntimeDirectoryMode=777' -i "$service_file"
-    sed -e '/\[Service\]/a\' -e 'RuntimeDirectory=openlitespeed' -i "$service_file"
+    sed '/\[Service\]/a RuntimeDirectoryMode=777' -i "$service_file"
+    sed '/\[Service\]/a RuntimeDirectory=openlitespeed' -i "$service_file"
 
     commentout ls_llmq.c src/lsr/CMakeLists.txt
     commentout ls_llxq.c src/lsr/CMakeLists.txt
@@ -172,6 +172,7 @@ OPENLSWS_EXAMPLEPORT=8088
 OPENLSWS_PASSWORD=123456
 END
 
+    # shellcheck source=/dev/null
     source dist/ols.conf
 
     mv dist/install.sh dist/_in.sh
@@ -182,6 +183,7 @@ END
         done
     }
 
+    # shellcheck disable=SC2329
     function cpdir {
         for arg; do
             cp -R "$arg/"* "$SERVERROOT/$arg/"

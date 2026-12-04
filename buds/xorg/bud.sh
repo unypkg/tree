@@ -28,6 +28,7 @@ pkg_fetch() {
     cd xorg/util || exit
     git_repo="https://gitlab.freedesktop.org/xorg/util/macros.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "util-macros-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
     cd /uny/sources || exit
 
@@ -35,11 +36,13 @@ pkg_fetch() {
     cd xorg/proto || exit
     git_repo="https://gitlab.freedesktop.org/xorg/proto/xorgproto.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "xorgproto-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
 
     # xcbproto
     git_repo="https://gitlab.freedesktop.org/xorg/proto/xcbproto.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "xcb-proto-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
     cd /uny/sources || exit
 
@@ -47,26 +50,31 @@ pkg_fetch() {
     cd xorg/lib || exit
     git_repo="https://gitlab.freedesktop.org/xorg/lib/libxdmcp.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "libXdmcp-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
 
     # libxau
     git_repo="https://gitlab.freedesktop.org/xorg/lib/libxau.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "libXau-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
 
     # libxcb
     git_repo="https://gitlab.freedesktop.org/xorg/lib/libxcb.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "libxcb-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
 
     # libxtrans
     git_repo="https://gitlab.freedesktop.org/xorg/lib/libxtrans.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "xtrans-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
 
     # libx11
     git_repo="https://gitlab.freedesktop.org/xorg/lib/libx11.git"
     git_tag="$(git ls-remote --refs --tags --sort="v:refname" "$git_repo" | grep -E "libX11-[0-9.]+$" | tail -n1 | sed "s|.*/||")"
+    # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
     cd /uny/sources || exit
     archiving_source
@@ -81,22 +89,26 @@ pkg_build() {
     #get_include_paths
 
     export XORG_PREFIX=/uny/pkg/"$pkgname"/"$pkgver"
-    export XORG_CONFIG="--prefix=$XORG_PREFIX --sysconfdir=/etc/uny \
-        --localstatedir=/var/uny --disable-static"
+    local -a xorg_config=(
+        --prefix="$XORG_PREFIX"
+        --sysconfdir=/etc/uny
+        --localstatedir=/var/uny
+        --disable-static
+    )
 
     cd util/macros || exit
     autoreconf -v --install || exit 1
-    ./configure $XORG_CONFIG
+    ./configure "${xorg_config[@]}"
     make install
     get_pkgconfig_paths
     cd ../.. || exit
 
     cd proto/xorgproto || exit
     autoreconf -v --install || exit 1
-    ./configure $XORG_CONFIG
+    ./configure "${xorg_config[@]}"
     mkdir build
     cd build || exit
-    meson setup --prefix=$XORG_PREFIX ..
+    meson setup --prefix="$XORG_PREFIX" ..
     ninja
     ninja install
     get_pkgconfig_paths
@@ -104,7 +116,7 @@ pkg_build() {
 
     cd lib/libxdmcp || exit
     autoreconf -v --install || exit 1
-    ./configure $XORG_CONFIG
+    ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
     get_pkgconfig_paths
@@ -112,14 +124,14 @@ pkg_build() {
 
     cd proto/xcbproto || exit
     autoreconf -v --install || exit 1
-    PYTHON=python3 ./configure $XORG_CONFIG
+    PYTHON=python3 ./configure "${xorg_config[@]}"
     make install
     get_pkgconfig_paths
     cd ../.. || exit
 
     cd lib/libxau || exit
     autoreconf -v --install || exit 1
-    ./configure $XORG_CONFIG
+    ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
     get_pkgconfig_paths
@@ -127,7 +139,7 @@ pkg_build() {
 
     cd lib/libxcb || exit
     autoreconf -v --install || exit 1
-    ./configure $XORG_CONFIG \
+    ./configure "${xorg_config[@]}" \
         --without-doxygen
     LC_ALL=en_US.UTF-8 make -j"$(nproc)"
     make -j"$(nproc)" install
@@ -136,7 +148,7 @@ pkg_build() {
 
     cd lib/libxtrans || exit
     autoreconf -v --install || exit 1
-    ./configure $XORG_CONFIG
+    ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
     get_pkgconfig_paths
@@ -144,7 +156,7 @@ pkg_build() {
 
     cd lib/libx11 || exit
     autoreconf -v --install || exit 1
-    ./configure $XORG_CONFIG
+    ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
     get_pkgconfig_paths

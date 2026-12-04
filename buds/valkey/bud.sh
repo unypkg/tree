@@ -40,7 +40,7 @@ pkg_build() {
 
     cp -a utils /uny/pkg/"$pkgname"/"$pkgver"
     sed "s|/usr/local|/uny/pkg/$pkgname/$pkgver|g" -i /uny/pkg/"$pkgname"/"$pkgver"/utils/systemd-valkey_server.service
-    sed -e '/^\[Service\]/a\' -e 'RuntimeDirectory=valkey' -i /uny/pkg/"$pkgname"/"$pkgver"/utils/systemd-valkey_server.service
+    sed '/^\[Service\]/a RuntimeDirectory=valkey' -i /uny/pkg/"$pkgname"/"$pkgver"/utils/systemd-valkey_server.service
     sed "s|/usr/local|/uny/pkg/$pkgname/$pkgver|g" -i /uny/pkg/"$pkgname"/"$pkgver"/utils/systemd-valkey_multiple_servers@.service
 
     mkdir /uny/pkg/"$pkgname"/"$pkgver"/etc
