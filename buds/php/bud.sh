@@ -53,6 +53,10 @@ pkg_build() {
     local small_pkgver
     small_pkgver="$(echo "$pkgver" | cut -d. -f1,2)"
 
+    if [[ -f "${imagick_dir[0]}/bin/MagickWand-config" ]]; then
+        sed -i "s|/uny/pkg/pkgconf/[^/\"']*/bin/pkg-config|$(command -v pkg-config)|g" "${imagick_dir[0]}/bin/MagickWand-config"
+    fi
+
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-config-file-path=/uny/etc/php/"$small_pkgver" \
