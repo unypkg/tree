@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2034,SC2154
+
+pkgname="mariadb"
+pkggit="https://github.com/MariaDB/server.git"
+gitdepth="--depth=1"
+
+uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "libxml2" "pcre2" "libevent" "openssl" "curl" "boost" "fmt" "procps" "liburing" "lz4" "jemalloc" "ncurses" "systemd" "git")
+
+pkg_fetch() {
+    latest_stable_ver_start="$(wget -O- -q https://downloads.mariadb.org/rest-api/mariadb/ |
+        jq -r '[.major_releases[] | select(.release_status=="Stable") | select(.release_support_type=="Long Term Support")][0].release_id')"
+
+    refs="refs/tags/mariadb-$latest_stable_ver_start.*"
+
+    ### Get version info from git remote
+    # shellcheck disable=SC2086
+    latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep "$refs" | tail --lines=1)"
+    latest_ver="$(echo "$latest_head" | grep -o "mariadb-[0-9.].*" | sed "s|mariadb-||")"
+    latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
+
+    version_details
+
+    # Release package no matter what:
+    echo "newer" >release-"$pkgname"
+
+    git_clone_source_repo
+
+    #cd "$pkg_git_repo_dir" || exit
+    #cd /uny/sources || exit
+
+    keep_git_dir=yes
+    archiving_source
+}
+
+pkg_build() {
+    unset LD_RUN_PATH
+
+    mkdir build
+    cd build || exit
+
+    ncurses_path=(/uny/pkg/ncurses/*)
+    libxml2_path=(/uny/pkg/libxml2/*)
+    pcre2_path=(/uny/pkg/pcre2/*)
+    liburing_path=(/uny/pkg/liburing/*)
+
+    export CFLAGS="-I${ncurses_path[0]}/include/ncursesw -I${pcre2_path[0]}/include" #-I${liburing_path[0]}/include
+    export CXXFLAGS="${CFLAGS}"
+
+    cmake -D CMAKE_BUILD_TYPE=Release \
+        -D BUILD_CONFIG=mysql_release \
+        -D WITH_LIBFMT=system \
+        -W no-dev \
+        -D WITH_PCRE=system \
+        -D PCRE_LIBRARY_DIRS="${pcre2_path[0]}"/lib \
+        -D PCRE_INCLUDE_DIRS="${pcre2_path[0]}"/include \
+        -D CMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" \
+        -D CURSES_INCLUDE_PATH="${ncurses_path[0]}"/include/ncursesw \
+        -D LIBXML2_INCLUDE_DIR="${libxml2_path[0]}"/include \
+        -D WITH_URING=ON \
+        -D URING_LIBRARIES="${liburing_path[0]}"/lib/liburing.so \
+        -D URING_INCLUDE_DIRS="${liburing_path[0]}"/include \
+        -D GRN_LOG_PATH=/var/log/groonga.log \
+        -D MYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock \
+        -D MYSQL_DATADIR=/var/lib/mysql \
+        -D INSTALL_SYSCONFDIR=/etc/uny/mariadb \
+        -D DEFAULT_CHARSET=utf8mb4 \
+        -D CONC_DEFAULT_CHARSET=utf8mb4 \
+        -D DEFAULT_COLLATION=utf8mb4_unicode_ci \
+        -D ENABLED_LOCAL_INFILE=ON \
+        -D PLUGIN_EXAMPLE=NO \
+        -D PLUGIN_FEDERATED=NO \
+        -D PLUGIN_FEEDBACK=NO \
+        -D WITH_EMBEDDED_SERVER=ON \
+        -D WITH_EXTRA_CHARSETS=complex \
+        -D WITH_JEMALLOC=ON \
+        -D WITH_LIBWRAP=OFF \
+        -D WITH_READLINE=ON \
+        -D WITH_SSL=system \
+        -D WITH_UNIT_TESTS=OFF \
+        -D CONC_WITH_UNIT_TESTS=OFF \
+        -D WITH_ZLIB=system \
+        -D SKIP_TESTS=ON \
+        -D TOKUDB_OK=0 \
+        -D WITH_COMMENT="unypkg" \
+        -D INSTALL_MYSQLTESTDIR="" \
+        -D INSTALL_SQLBENCHDIR="" \
+        -D PLUGIN_AUTH_PAM=NO \
+        -D PLUGIN_AWS_KEY_MANAGEMENT=NO \
+        -D WITH_SYSTEMD=yes \
+        ..
+
+    #    -D WITHOUT_CLIENTLIBS=YES \
+
+    make -j"$(nproc)"
+    make -j"$(nproc)" install
+
+    mkdir -pv /uny/pkg/"$pkgname"/"$pkgver"/etc
+    cp -a /etc/uny/mariadb/* /uny/pkg/"$pkgname"/"$pkgver"/etc
+    sed "s|/etc/my.cnf.d|/etc/uny/mariadb/my.cnf.d|" -i /uny/pkg/"$pkgname"/"$pkgver"/etc/my.cnf
+
+    sed "s|# OOMScoreAdjust=.*|OOMScoreAdjust=-900|" -i /uny/pkg/"$pkgname"/"$pkgver"/support-files/systemd/mariadb.service
+    sed "s|Restart=on-abort|Restart=on-abnormal|" -i /uny/pkg/"$pkgname"/"$pkgver"/support-files/systemd/mariadb.service
+
+    ####################################################
+}

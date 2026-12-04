@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2034,SC2154
+
+pkgname="cyrus-sasl"
+pkggit="https://github.com/cyrusimap/cyrus-sasl refs/tags/*"
+tag_filter="cyrus-sasl-[0-9.]+$"
+gitdepth="--depth=1"
+
+uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "lmdb")
+
+pkg_build() {
+    unset LD_RUN_PATH
+
+    sed '/saslint/a #include <time.h>' -i lib/saslutil.c &&
+        sed '/plugin_common/a #include <time.h>' -i plugins/cram.c
+
+    ./autogen.sh
+
+    ./configure \
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+        --sysconfdir=/etc/uny \
+        --enable-auth-sasldb \
+        --with-dblib=lmdb \
+        --with-dbpath=/var/lib/sasl/sasldb2 \
+        --with-sphinx-build=no \
+        --with-saslauthd=/var/run/saslauthd
+
+    make -j1
+
+    make -j1 install
+
+    ####################################################
+}

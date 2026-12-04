@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# shellcheck disable=SC2034,SC2154
+
+pkgname="systemd"
+pkggit="https://github.com/systemd/systemd.git refs/tags/*"
+tag_filter="v[0-9.]+$"
+gitdepth="--depth=1"
+
+uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "curl" "pcre2" "gperf" "ninja" "cmake" "util-linux" "libbpf" "openssl" "libidn2" "libarchive")
+
+pkg_build() {
+    unset LD_RUN_PATH
+
+    sed -i -e 's/GROUP="render"/GROUP="video"/' \
+        -e 's/GROUP="sgx", //' rules.d/50-udev-default.rules.in
+
+    mkdir build
+    cd build || exit
+
+    meson setup .. \
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+        --buildtype=release \
+        -Ddefault-dnssec=no \
+        -Dfirstboot=false \
+        -Dinstall-tests=false \
+        -Dldconfig=false \
+        -Dman=auto \
+        -Dsysusers=false \
+        -Drpmmacrosdir=no \
+        -Dhomed=disabled \
+        -Duserdb=false \
+        -Dmode=release \
+        -Dpamconfdir=/etc/pam.d \
+        -Ddev-kvm-mode=0660 \
+        -Dnobody-group=nogroup \
+        -Dsysupdate=disabled \
+        -Dukify=disabled
+
+    #    -Dpam=enabled \
+
+    ninja
+    ninja install
+
+    ####################################################
+}
