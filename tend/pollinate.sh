@@ -242,13 +242,31 @@ function uny_stage_build_deps {
     rm -rf "$build_root"
     mkdir -p "$build_deps/include" "$build_deps/lib" "$build_deps/lib/pkgconfig" "$build_deps/share/pkgconfig"
 
+    local -A direct_deps=()
+    local dep
+    for dep in "${deps[@]}"; do
+        direct_deps["$dep"]=1
+    done
+
     local -a bin_dirs=()
     local -a staged_bdeps=()
-    local dep dep_dir
-    for dep in "${deps[@]}"; do
+    local -a stage_queue=("${deps[@]}")
+    local -A seen_deps=()
+    local dep_dir rdep_file rdep_line rdep_name
+    while [[ ${#stage_queue[@]} -gt 0 ]]; do
+        dep="${stage_queue[0]}"
+        stage_queue=("${stage_queue[@]:1}")
+        [[ -n "$dep" && -z "${seen_deps[$dep]:-}" ]] || continue
+        seen_deps["$dep"]=1
+
         dep_dir="$(uny_latest_pkg_dir "$dep" 2>/dev/null || true)"
         [[ -n "$dep_dir" && -d "$dep_dir" ]] || continue
-        staged_bdeps+=("unypkg/${dep}/$(basename "$dep_dir")")
+        if [[ -n "${direct_deps[$dep]:-}" ]]; then
+            staged_bdeps+=("unypkg/${dep}/$(basename "$dep_dir")")
+            if [[ -d "$dep_dir/bin" ]]; then
+                bin_dirs+=("$dep_dir/bin")
+            fi
+        fi
 
         uny_link_dir_entries "$dep_dir/include" "$build_deps/include"
         if [[ -d "$dep_dir/lib" ]]; then
@@ -262,8 +280,21 @@ function uny_stage_build_deps {
         fi
         uny_link_dir_entries "$dep_dir/lib/pkgconfig" "$build_deps/lib/pkgconfig"
         uny_link_dir_entries "$dep_dir/share/pkgconfig" "$build_deps/share/pkgconfig"
-        if [[ -d "$dep_dir/bin" ]]; then
-            bin_dirs+=("$dep_dir/bin")
+
+        rdep_file=""
+        if [[ -s "$dep_dir/meta/rdep" ]]; then
+            rdep_file="$dep_dir/meta/rdep"
+        elif [[ -s "$dep_dir/.uny/rdep" ]]; then
+            rdep_file="$dep_dir/.uny/rdep"
+        fi
+        if [[ -n "$rdep_file" ]]; then
+            while IFS= read -r rdep_line || [[ -n "$rdep_line" ]]; do
+                rdep_line="${rdep_line#unypkg/}"
+                rdep_name="${rdep_line%%/*}"
+                if [[ -n "$rdep_name" && "$rdep_name" != "$name" && -z "${seen_deps[$rdep_name]:-}" ]]; then
+                    stage_queue+=("$rdep_name")
+                fi
+            done <"$rdep_file"
         fi
     done
 
