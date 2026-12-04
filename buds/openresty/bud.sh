@@ -5,7 +5,7 @@ pkgname="openresty"
 pkggit="https://github.com/openresty/openresty.git refs/tags/v*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths_temp" "pcre2" "openssl" "dos2unix")
+uny_bdeps=("glibc" "linux-api-headers" "pcre2" "openssl" "dos2unix")
 
 pkg_fetch() {
 

@@ -5,7 +5,7 @@ pkgname="freetype"
 pkggit="https://gitlab.freedesktop.org/freetype/freetype.git refs/tags/VER-*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libpng")
+uny_bdeps=("glibc" "linux-api-headers" "libpng")
 
 pkg_fetch() {
 

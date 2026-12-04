@@ -5,7 +5,7 @@ pkgname="ghostscript"
 pkggit="https://git.ghostscript.com/ghostpdl.git refs/tags/*"
 gitdepth=""
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "fontconfig" "freetype" "libjpeg-turbo" "libpng" "libtiff" "libwebp")
+uny_bdeps=("glibc" "linux-api-headers" "fontconfig" "freetype" "libjpeg-turbo" "libpng" "libtiff" "libwebp")
 
 pkg_fetch() {
 

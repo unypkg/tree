@@ -5,7 +5,7 @@ pkgname="mariadb"
 pkggit="https://github.com/MariaDB/server.git"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "libxml2" "pcre2" "libevent" "openssl" "curl" "boost" "fmt" "procps" "liburing" "lz4" "jemalloc" "ncurses" "systemd" "git")
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "libxml2" "pcre2" "libevent" "openssl" "curl" "boost" "fmt" "procps" "liburing" "lz4" "jemalloc" "ncurses" "systemd" "git")
 
 pkg_fetch() {
     latest_stable_ver_start="$(wget -O- -q https://downloads.mariadb.org/rest-api/mariadb/ |

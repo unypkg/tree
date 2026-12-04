@@ -5,7 +5,7 @@ pkgname="udns"
 pkggit="https://github.com/ortclib/udns.git refs/tags/udns*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

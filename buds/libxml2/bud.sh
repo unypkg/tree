@@ -6,7 +6,7 @@ pkggit="https://github.com/GNOME/libxml2.git refs/tags/v*"
 tag_filter="v[0-9.]*$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "expat" "openssl")
+uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl")
 
 pkg_build() {
     # Link libtool m4 files

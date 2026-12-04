@@ -5,7 +5,7 @@ pkgname="libgd"
 pkggit="https://github.com/libgd/libgd.git refs/tags/gd-*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "libpng" "libjpeg-turbo" "libtiff" "libwebp" "freetype")
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "libpng" "libjpeg-turbo" "libtiff" "libwebp" "freetype")
 
 pkg_fetch() {
 

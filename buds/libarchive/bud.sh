@@ -5,7 +5,7 @@ pkgname="libarchive"
 pkggit="https://github.com/libarchive/libarchive.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libxml2" "pcre2")
+uny_bdeps=("glibc" "linux-api-headers" "libxml2" "pcre2")
 
 pkg_fetch() {
 

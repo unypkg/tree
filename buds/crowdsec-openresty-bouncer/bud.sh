@@ -5,7 +5,7 @@ pkgname="crowdsec-openresty-bouncer"
 pkggit="https://github.com/crowdsecurity/cs-openresty-bouncer.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

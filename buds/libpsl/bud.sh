@@ -5,7 +5,7 @@ pkgname="libpsl"
 pkggit="https://github.com/rockdaboot/libpsl.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "libidn2" "libunistring")
+uny_bdeps=("glibc" "linux-api-headers" "python" "libidn2" "libunistring")
 
 pkg_fetch() {
 

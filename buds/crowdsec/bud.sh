@@ -5,7 +5,7 @@ pkgname="crowdsec"
 pkggit="https://github.com/crowdsecurity/crowdsec.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "go" "re2" "abseil-cpp" "git" "sqlite")
+uny_bdeps=("glibc" "linux-api-headers" "go" "re2" "abseil-cpp" "git" "sqlite")
 
 pkg_fetch() {
 

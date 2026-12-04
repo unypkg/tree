@@ -5,7 +5,7 @@ pkgname="re2c"
 pkggit="https://github.com/skvadrik/re2c.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "expat" "openssl")
+uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl")
 
 pkg_fetch() {
 

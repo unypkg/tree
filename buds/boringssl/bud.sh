@@ -5,7 +5,7 @@ pkgname="boringssl"
 pkggit="https://boringssl.googlesource.com/boringssl refs/heads/master"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "ninja")
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "ninja")
 
 pkg_fetch() {
 

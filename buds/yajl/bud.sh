@@ -5,7 +5,7 @@ pkgname="yajl"
 pkggit="https://github.com/lloyd/yajl.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "ruby" "cmake")
+uny_bdeps=("glibc" "linux-api-headers" "ruby" "cmake")
 
 pkg_fetch() {
 

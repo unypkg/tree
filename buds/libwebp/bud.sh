@@ -6,7 +6,7 @@ pkggit="https://chromium.googlesource.com/webm/libwebp refs/tags/*"
 tag_filter="v[0-9.]*$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libpng" "libjpeg-turbo" "libtiff")
+uny_bdeps=("glibc" "linux-api-headers" "libpng" "libjpeg-turbo" "libtiff")
 
 pkg_build() {
     unset LD_RUN_PATH

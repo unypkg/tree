@@ -3,7 +3,7 @@
 
 pkgname="xorg"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "libxml2" "libxslt" "ninja")
+uny_bdeps=("glibc" "linux-api-headers" "python" "libxml2" "libxslt" "ninja")
 
 pkg_fetch() {
     #pkggit="https://github.com/xorg/xorg.git refs/tags/*"

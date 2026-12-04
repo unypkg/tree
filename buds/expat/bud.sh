@@ -5,7 +5,7 @@ pkgname="expat"
 pkggit="https://github.com/libexpat/libexpat.git refs/tags/R_[0-9.]*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

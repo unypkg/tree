@@ -5,7 +5,7 @@ pkgname="curl"
 pkggit="https://github.com/curl/curl.git"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libpsl" "libidn2" "libunistring" "nghttp2" "openssl")
+uny_bdeps=("glibc" "linux-api-headers" "libpsl" "libidn2" "libunistring" "nghttp2" "openssl")
 
 pkg_fetch() {
 

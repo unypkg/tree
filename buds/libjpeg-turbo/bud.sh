@@ -5,7 +5,7 @@ pkgname="libjpeg-turbo"
 pkggit="https://github.com/libjpeg-turbo/libjpeg-turbo.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "yasm")
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "yasm")
 
 pkg_fetch() {
 

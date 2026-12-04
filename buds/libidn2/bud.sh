@@ -5,7 +5,7 @@ pkgname="libidn2"
 pkggit="https://gitlab.com/libidn/libidn2.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libunistring" "gperf")
+uny_bdeps=("glibc" "linux-api-headers" "libunistring" "gperf")
 
 pkg_fetch() {
 

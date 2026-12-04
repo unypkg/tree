@@ -5,7 +5,7 @@ pkgname="python"
 pkggit="https://github.com/python/cpython.git refs/tags/v[0-9.]*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "openssl" "libffi" "expat")
+uny_bdeps=("glibc" "linux-api-headers" "openssl" "libffi" "expat")
 
 pkg_fetch() {
 

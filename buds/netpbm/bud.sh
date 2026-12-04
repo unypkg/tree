@@ -3,7 +3,7 @@
 
 pkgname="netpbm"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libjpeg-turbo" "libtiff" "libpng" "libxml2" "xorg")
+uny_bdeps=("glibc" "linux-api-headers" "libjpeg-turbo" "libtiff" "libpng" "libxml2" "xorg")
 
 pkg_fetch() {
     #pkggit="https://github.com/netpbm/netpbm.git refs/tags/*"

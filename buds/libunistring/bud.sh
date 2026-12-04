@@ -5,7 +5,7 @@ pkgname="libunistring"
 pkggit="https://git.savannah.gnu.org/git/libunistring.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "gperf")
+uny_bdeps=("glibc" "linux-api-headers" "gperf")
 
 pkg_fetch() {
 

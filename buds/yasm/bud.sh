@@ -5,7 +5,7 @@ pkgname="yasm"
 pkggit="https://github.com/yasm/yasm.git refs/tags/v*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python")
+uny_bdeps=("glibc" "linux-api-headers" "python")
 
 pkg_fetch() {
 

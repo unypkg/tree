@@ -5,7 +5,7 @@ pkgname="valkey"
 pkggit="https://github.com/valkey-io/valkey.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "openssl" "systemd")
+uny_bdeps=("glibc" "linux-api-headers" "openssl" "systemd")
 
 pkg_fetch() {
 

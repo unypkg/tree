@@ -6,7 +6,7 @@ pkggit="https://github.com/systemd/systemd.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "curl" "pcre2" "gperf" "ninja" "cmake" "util-linux" "libbpf" "openssl" "libidn2" "libarchive")
+uny_bdeps=("glibc" "linux-api-headers" "python" "curl" "pcre2" "gperf" "ninja" "cmake" "util-linux" "libbpf" "openssl" "libidn2" "libarchive")
 
 pkg_build() {
     unset LD_RUN_PATH

@@ -6,7 +6,7 @@ pkggit="https://git.netfilter.org/libnftnl refs/tags/*"
 tag_filter="libnftnl-[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libmnl")
+uny_bdeps=("glibc" "linux-api-headers" "libmnl")
 
 pkg_build() {
     unset LD_RUN_PATH

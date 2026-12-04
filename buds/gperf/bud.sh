@@ -5,7 +5,7 @@ pkgname="gperf"
 pkggit="https://git.savannah.gnu.org/git/gperf.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

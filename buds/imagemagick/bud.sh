@@ -5,7 +5,7 @@ pkgname="imagemagick"
 pkggit="https://github.com/imagemagick/imagemagick.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "curl" "libpng" "libjpeg-turbo" "libtiff" "libwebp" "freetype" "libxml2")
+uny_bdeps=("glibc" "linux-api-headers" "curl" "libpng" "libjpeg-turbo" "libtiff" "libwebp" "freetype" "libxml2")
 
 pkg_fetch() {
 

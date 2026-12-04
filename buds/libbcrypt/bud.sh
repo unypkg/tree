@@ -5,7 +5,7 @@ pkgname="libbcrypt"
 pkggit="https://github.com/litespeedtech/libbcrypt.git refs/heads/master"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

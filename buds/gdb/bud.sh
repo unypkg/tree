@@ -5,7 +5,7 @@ pkgname="gdb"
 pkggit="https://sourceware.org/git/binutils-gdb.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "expat" "openssl")
+uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl")
 
 pkg_fetch() {
 

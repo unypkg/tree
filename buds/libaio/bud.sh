@@ -6,7 +6,7 @@ pkggit="https://pagure.io/libaio.git refs/tags/libaio-*"
 tag_filter="libaio-[0-9.-]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_build() {
     unset LD_RUN_PATH

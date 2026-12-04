@@ -5,7 +5,7 @@ pkgname="rclone"
 pkggit="https://github.com/rclone/rclone.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "go")
+uny_bdeps=("glibc" "linux-api-headers" "go")
 
 pkg_fetch() {
 

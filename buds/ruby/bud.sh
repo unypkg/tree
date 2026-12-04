@@ -6,7 +6,7 @@ pkggit="https://github.com/ruby/ruby.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "libyaml" "openssl" "libffi")
+uny_bdeps=("glibc" "linux-api-headers" "libyaml" "openssl" "libffi")
 
 pkg_build() {
     unset LD_RUN_PATH

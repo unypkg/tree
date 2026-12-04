@@ -5,7 +5,7 @@ pkgname="libpng"
 pkggit="https://git.code.sf.net/p/libpng/code refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

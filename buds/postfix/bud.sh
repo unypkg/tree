@@ -6,7 +6,7 @@ pkggit="https://github.com/vdukhovni/postfix.git refs/tags/*"
 tag_filter="v[0-9]+\.[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "lmdb" "libnsl" "cyrus-sasl" "icu" "openssl" "pcre2")
+uny_bdeps=("glibc" "linux-api-headers" "lmdb" "libnsl" "cyrus-sasl" "icu" "openssl" "pcre2")
 
 pkg_build() {
     #unset LD_RUN_PATH

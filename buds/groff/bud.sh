@@ -5,7 +5,7 @@ pkgname="groff"
 pkggit="https://git.savannah.gnu.org/git/groff.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "netpbm")
+uny_bdeps=("glibc" "linux-api-headers" "netpbm")
 
 pkg_fetch() {
 

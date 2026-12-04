@@ -5,7 +5,7 @@ pkgname="ip2location"
 pkggit="https://github.com/chrislim2888/IP2Location-C-Library.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

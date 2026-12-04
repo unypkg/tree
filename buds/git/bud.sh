@@ -6,7 +6,7 @@ pkggit="https://git.kernel.org/pub/scm/git/git.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "python" "expat" "openssl" "curl" "pcre2")
+uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl" "curl" "pcre2")
 
 pkg_build() {
     #unset LD_RUN_PATH

@@ -5,7 +5,7 @@ pkgname="openldap"
 pkggit="https://git.openldap.org/openldap/openldap.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "groff")
+uny_bdeps=("glibc" "linux-api-headers" "groff")
 
 pkg_fetch() {
 

@@ -5,7 +5,7 @@ pkgname="abseil-cpp"
 pkggit="https://github.com/abseil/abseil-cpp.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake")
+uny_bdeps=("glibc" "linux-api-headers" "cmake")
 
 pkg_fetch() {
 

@@ -5,7 +5,7 @@ pkgname="argon2"
 pkggit="https://github.com/P-H-C/phc-winner-argon2.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

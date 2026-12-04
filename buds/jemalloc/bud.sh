@@ -5,7 +5,7 @@ pkgname="jemalloc"
 pkggit="https://github.com/jemalloc/jemalloc.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 

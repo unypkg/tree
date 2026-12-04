@@ -5,7 +5,7 @@ pkgname="libevent"
 pkggit="https://github.com/libevent/libevent.git refs/tags/release-*-stable"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "openssl")
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "openssl")
 
 pkg_fetch() {
 

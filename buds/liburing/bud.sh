@@ -6,7 +6,7 @@ pkggit="https://github.com/axboe/liburing.git refs/tags/*"
 tag_filter="liburing-[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_build() {
     unset LD_RUN_PATH

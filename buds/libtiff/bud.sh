@@ -6,7 +6,7 @@ pkggit="https://gitlab.com/libtiff/libtiff.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "ninja" "libjpeg-turbo")
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "ninja" "libjpeg-turbo")
 
 pkg_build() {
     unset LD_RUN_PATH

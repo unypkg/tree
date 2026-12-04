@@ -6,7 +6,7 @@ pkggit="https://github.com/boostorg/boost.git refs/tags/*"
 tag_filter="boost-[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "icu" "python")
+uny_bdeps=("glibc" "linux-api-headers" "icu" "python")
 
 pkg_build() {
     unset LD_RUN_PATH

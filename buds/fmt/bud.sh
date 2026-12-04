@@ -5,7 +5,7 @@ pkgname="fmt"
 pkggit="https://github.com/fmtlib/fmt.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake" "ninja" "python")
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "ninja" "python")
 
 pkg_fetch() {
 

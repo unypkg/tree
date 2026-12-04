@@ -5,7 +5,7 @@ pkgname="crowdsec-firewall-bouncer"
 pkggit="https://github.com/crowdsecurity/cs-firewall-bouncer.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "go" "git")
+uny_bdeps=("glibc" "linux-api-headers" "go" "git")
 
 pkg_fetch() {
 

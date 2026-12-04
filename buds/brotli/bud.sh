@@ -6,7 +6,7 @@ pkggit="https://github.com/google/brotli.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths" "cmake")
+uny_bdeps=("glibc" "linux-api-headers" "cmake")
 
 pkg_build() {
     unset LD_RUN_PATH

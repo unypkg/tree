@@ -5,7 +5,7 @@ pkgname="dos2unix"
 pkggit="https://git.code.sf.net/p/dos2unix/dos2unix refs/tags/dos2unix-*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "get_include_paths_temp")
+uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_fetch() {
 
