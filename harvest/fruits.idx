@@ -7,6 +7,14 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=14150c6f5f5c74cb8dfdb480adea36379871adcd547221ba5b68245fcc0ed059
 
+P:rclone
+V:1.76.0-1
+U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.0-1
+A:runtime
+B:glibc/2.44-1 go/1.27.4-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=26d8abff36912e8362c2632fb21543ff71e7ceca9511d117184adea8c283c174
+
 P:zstd
 V:1.6.0-1
 U:https://github.com/unypkg/fruits/releases/download/zstd-1.6.0-1
