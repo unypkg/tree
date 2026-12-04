@@ -32,7 +32,7 @@ pkg_fetch() {
 pkg_build() {
     cd /sources || exit
     mkdir -pv /uny/pkg/"$pkgname"
-    mv go-"$pkgver" /uny/pkg/"$pkgname"/"$pkgver" 
+    mv go-"${pkgver%-*}" /uny/pkg/"$pkgname"/"$pkgver"
 
     ####################################################
 }
