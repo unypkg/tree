@@ -34,7 +34,9 @@ pkg_prepare_source() {
 }
 
 pkg_build() {
-    export CPPFLAGS="-Dphp_strtolower=zend_str_tolower"
+    if [[ "${php_series%%.*}" -ge 8 ]]; then
+        export CPPFLAGS="-Dphp_strtolower=zend_str_tolower"
+    fi
     echo "=== DEBUG BISON ==="
     command -v bison || true
     ls -la "$(command -v bison)" || true
