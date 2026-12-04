@@ -8,7 +8,7 @@ gitdepth="--depth=1"
 
 uny_bdeps=(
     "glibc" "linux-api-headers" "gcc" "pkgconf" "autoconf" "bison"
-    "zlib" "bzip2" "gmp" "readline" "gettext"
+    "zlib" "bzip2" "gmp" "ncurses" "readline" "gettext"
     "openssl" "re2c" "icu" "curl" "libpng" "libwebp" "libjpeg-turbo"
     "freetype" "libgd" "imagemagick" "pcre2" "libxml2" "libxslt"
     "libexif" "libzip" "oniguruma" "argon2" "sqlite"
@@ -35,6 +35,11 @@ pkg_prepare_source() {
 
 pkg_build() {
     export CPPFLAGS="-Dphp_strtolower=zend_str_tolower"
+    echo "=== DEBUG BISON ==="
+    command -v bison || true
+    ls -la "$(command -v bison)" || true
+    bison --version || true
+    echo "=== END DEBUG BISON ==="
 
     ./buildconf --force
 

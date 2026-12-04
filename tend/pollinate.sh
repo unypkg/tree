@@ -387,8 +387,16 @@ function uny_finalize_pkg {
     done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -print0)
 
     local -A rdep_pkgs=()
-    local resolved dep_pkg_ver
-    for soname in "${!needed_sonames[@]}"; do
+    local -A seen_sonames=()
+    local -A trans_dep_dirs=()
+    local -a soname_queue=("${!needed_sonames[@]}")
+    local resolved dep_pkg_ver trans_soname trans_dir
+    while [[ ${#soname_queue[@]} -gt 0 ]]; do
+        soname="${soname_queue[0]}"
+        soname_queue=("${soname_queue[@]:1}")
+        [[ -n "$soname" && -z "${seen_sonames[$soname]:-}" ]] || continue
+        seen_sonames["$soname"]=1
+
         [[ "$soname" == ld-linux* ]] && continue
         if [[ -e "$pkgdir/lib/$soname" || -L "$pkgdir/lib/$soname" ]]; then
             continue
@@ -397,6 +405,14 @@ function uny_finalize_pkg {
         resolved=""
         if [[ -e "$build_deps/lib/$soname" || -L "$build_deps/lib/$soname" ]]; then
             resolved="$(readlink -f "$build_deps/lib/$soname" 2>/dev/null || true)"
+        fi
+        if [[ -z "$resolved" || ! -e "$resolved" ]]; then
+            for trans_dir in "${!trans_dep_dirs[@]}"; do
+                if [[ -e "$trans_dir/$soname" || -L "$trans_dir/$soname" ]]; then
+                    resolved="$(readlink -f "$trans_dir/$soname" 2>/dev/null || true)"
+                    [[ -n "$resolved" && -e "$resolved" ]] && break
+                fi
+            done
         fi
         if [[ -z "$resolved" || ! -e "$resolved" ]]; then
             local candidate
@@ -420,6 +436,16 @@ function uny_finalize_pkg {
                 if [[ "$dep_pkg_ver" != "$name/$ver_rev" ]]; then
                     rdep_pkgs["unypkg/$dep_pkg_ver"]=1
                 fi
+                if [[ -d "/uny/pkg/$dep_pkg_ver/dep" ]]; then
+                    trans_dep_dirs["/uny/pkg/$dep_pkg_ver/dep"]=1
+                fi
+            fi
+            if command -v readelf >/dev/null 2>&1; then
+                while IFS= read -r trans_soname; do
+                    if [[ -n "$trans_soname" && -z "${seen_sonames[$trans_soname]:-}" ]]; then
+                        soname_queue+=("$trans_soname")
+                    fi
+                done < <(readelf -d "$resolved" 2>/dev/null | sed -n 's/.*(NEEDED).*Shared library: \[\(.*\)\].*/\1/p')
             fi
         fi
     done
