@@ -20,7 +20,7 @@ bud_abs="$(readlink -f "$bud_file")"
 tree_root="$(pwd)"
 
 export UNY_TEST_MODE="${UNY_TEST_MODE:-yes}"
-export UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/base}"
+export UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/root}"
 export UNY_ARCHIVE_FORMAT="${UNY_ARCHIVE_FORMAT:-zst}"
 export UNY_UNYPKG_REF="${UNY_UNYPKG_REF:-test}"
 
@@ -51,9 +51,12 @@ if [[ ! -d /uny/pkg/glibc ]]; then
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-base-dl
     else
-        base_url="$(curl -Ls -o /dev/null -w "%{url_effective}" https://github.com/unypkg/base/releases/latest)"
-        base_ver="${base_url##*/}"
-        wget -q "https://github.com/unypkg/base/releases/download/${base_ver}/unypkg-base-${base_ver}.tar.xz" -O- | tar xJ -C /uny
+        base_tag="$(gh release view -R unypkg/root --json tagName -q '.tagName')"
+        echo "Bootstrapping /uny from unypkg/root ($base_tag)..."
+        gh release download "$base_tag" -R unypkg/root -p "unypkg-*.tar.*" -D /tmp/uny-base-dl
+        base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
+        tar --auto-compress -xf "$base_archive" -C /uny
+        rm -rf /tmp/uny-base-dl
     fi
 fi
 

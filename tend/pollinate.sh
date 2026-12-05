@@ -2,7 +2,7 @@
 # shellcheck disable=SC1091,SC2154,SC2086
 
 # Build, source-fetch, dependency-staging, ELF-finalization, and fruit-splitting library.
-# Sourced by tend/grow-fruit.sh and unypkg/base build scripts.
+# Sourced by tend/grow-fruit.sh and unypkg/root build scripts.
 
 if ! declare -F uny_latest_pkg_dir >/dev/null 2>&1; then
     if [[ -f /uny/git/unypkg/fn ]]; then
