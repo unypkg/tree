@@ -5,10 +5,10 @@
 # Sourced by tend/grow-fruit.sh and unypkg/root build scripts.
 
 if ! declare -F uny_latest_pkg_dir >/dev/null 2>&1; then
-    if [[ -f /uny/git/unypkg/fn ]]; then
-        source /uny/git/unypkg/fn
-    elif [[ -f /uny/pkg/unypkg/fn ]]; then
-        source /uny/pkg/unypkg/fn
+    if [[ -f /uny/git/unypkg/lib/core.sh ]]; then
+        source /uny/git/unypkg/lib/core.sh
+    elif [[ -f /uny/pkg/unypkg/lib/core.sh ]]; then
+        source /uny/pkg/unypkg/lib/core.sh
     fi
 fi
 

@@ -61,7 +61,7 @@ if [[ ! -d /uny/pkg/glibc ]]; then
 fi
 
 # Optionally refresh /uny/pkg/unypkg from a checked-out unypkg directory
-mkdir -p /uny/pkg/unypkg /uny/git/unypkg /uny/git/tree/tend /uny/build /uny/tmp
+mkdir -p /uny/pkg/unypkg /uny/git/unypkg/lib /uny/git/tree/tend /uny/build /uny/tmp
 chmod 1777 /uny/tmp
 if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
     cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
@@ -69,7 +69,7 @@ fi
 chmod +x /uny/pkg/unypkg/bin/unyp /uny/pkg/unypkg/bin/unyc
 ln -sf /uny/pkg/unypkg/bin/unyp /bin/unyp
 ln -sf /uny/pkg/unypkg/bin/unyc /bin/unyc
-ln -sf /uny/pkg/unypkg/fn /uny/git/unypkg/fn
+ln -sf /uny/pkg/unypkg/lib/core.sh /uny/git/unypkg/lib/core.sh
 cp -a "${tree_root}/tend/pollinate.sh" /uny/git/tree/tend/pollinate.sh
 for dir in pkg git etc build ver; do
     ln -sfn "/$dir" "/uny/uny/$dir"
@@ -182,7 +182,7 @@ UNYEOF
 # Verify built package inside chroot (symlinks + ldd)
 unyc <<UNYVERIFY
 set -e
-source /uny/git/unypkg/fn
+source /uny/git/unypkg/lib/core.sh
 for elf in /uny/pkg/"$pkgname"/*/{bin,lib}/*; do
     uny_is_elf "\$elf" || continue
     missing="\$(ldd "\$elf" 2>/dev/null | grep 'not found' || true)"
