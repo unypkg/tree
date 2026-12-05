@@ -20,7 +20,7 @@ bud_abs="$(readlink -f "$bud_file")"
 tree_root="$(pwd)"
 
 export UNY_TEST_MODE="${UNY_TEST_MODE:-yes}"
-export UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/base-test}"
+export UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/base}"
 export UNY_ARCHIVE_FORMAT="${UNY_ARCHIVE_FORMAT:-zst}"
 export UNY_UNYPKG_REF="${UNY_UNYPKG_REF:-test}"
 
