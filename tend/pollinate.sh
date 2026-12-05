@@ -725,6 +725,22 @@ function uny_pack_split_fruits {
         produced+=("${name}-doc-${ver_rev}.tar.zst")
     fi
 
+    local base_ver="${ver_rev%-*}"
+    local src_archive=""
+    if [[ -f "/uny/sources/${name}-${base_ver}.tar.zst" ]]; then
+        cp -a "/uny/sources/${name}-${base_ver}.tar.zst" "$out_dir/${name}-src-${ver_rev}.tar.zst"
+        produced+=("${name}-src-${ver_rev}.tar.zst")
+    else
+        src_archive="$(find /uny/sources -maxdepth 1 -type f -name "${name}-${base_ver}.tar.*" | head -n 1)"
+        if [[ -n "$src_archive" && -f "$src_archive" ]]; then
+            local src_unpack="$work_dir/src_unpack"
+            mkdir -p "$src_unpack"
+            tar --auto-compress -xf "$src_archive" -C "$src_unpack"
+            tar --zstd -cpf "$out_dir/${name}-src-${ver_rev}.tar.zst" -C "$src_unpack" .
+            produced+=("${name}-src-${ver_rev}.tar.zst")
+        fi
+    fi
+
     (
         cd "$out_dir" || exit 1
         sha256sum "${produced[@]}" >"${name}-${ver_rev}.sha256"

@@ -100,6 +100,7 @@ def collect_packages(
                     ("runtime", f"{pkg}-{ver}.tar.zst"),
                     ("dev", f"{pkg}-dev-{ver}.tar.zst"),
                     ("doc", f"{pkg}-doc-{ver}.tar.zst"),
+                    ("src", f"{pkg}-src-{ver}.tar.zst"),
                 ):
                     fpath = os.path.join(fruits_dir, fname)
                     if os.path.isfile(fpath):
