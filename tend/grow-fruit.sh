@@ -40,13 +40,13 @@ if [[ ! -d /uny/pkg/glibc ]]; then
     fi
     mkdir -p /uny
     if [[ "$UNY_TEST_MODE" == "yes" ]]; then
-        base_tag="$(gh release list -R "$UNY_TEST_REPO" --limit 50 --json tagName -q '[.[] | select(.tagName | startswith("base-test-"))][0].tagName')"
+        base_tag="$(gh release list -R "$UNY_TEST_REPO" --limit 50 --json tagName -q '[.[] | select(.tagName | startswith("timber-test-") or startswith("sapling-test-") or startswith("base-test-"))][0].tagName')"
         if [[ -z "$base_tag" || "$base_tag" == "null" ]]; then
-            echo "ERROR: No base-test-* release found in $UNY_TEST_REPO." >&2
+            echo "ERROR: No timber-test-*, sapling-test-*, or base-test-* release found in $UNY_TEST_REPO." >&2
             exit 1
         fi
         echo "Bootstrapping /uny from $UNY_TEST_REPO ($base_tag)..."
-        gh release download "$base_tag" -R "$UNY_TEST_REPO" -p "unypkg-base-test-[0-9]*.tar.*" -D /tmp/uny-base-dl
+        gh release download "$base_tag" -R "$UNY_TEST_REPO" -p "unypkg-*.tar.*" -D /tmp/uny-base-dl
         base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-base-dl

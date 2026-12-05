@@ -173,7 +173,7 @@ function repo_clone_version_archive {
 }
 
 #############################################################################################################################
-### Stage 1 Chroot Build Functions
+### Seedling Chroot Build Functions
 
 function unpack_cd {
     cd "$UNY"/sources/ || exit 1
