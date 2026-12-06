@@ -282,6 +282,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=956d138ada293fd903239993dd864aeb61b9ebcfe74f1dc891892910a3da2dc0 dev=9ca30dcc19d383a93a79b509cdb100465dfaf36cd686cd66d28323fb14a6cb32 doc=8f2c257ad50711565d892ed8705d2b9021c0ea4d8073c490f36dfe1579e8bea3 src=1ad159e382bb41d8da94855b37a1fac3a4b3452edc96e24544b7b7a02f5b1e22
 
+P:libpsl
+V:0.23.3-1
+U:https://github.com/unypkg/fruits/releases/download/libpsl-0.23.3-1
+A:runtime dev doc src
+D:glibc/2.44-1 libidn2/2.3.8-1 libunistring/1.5-1
+B:glibc/2.44-1 libidn2/2.3.8-1 libunistring/1.5-1 linux-api-headers/7.3.7-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=fb5c42961b18fba998b078cebf7354dcb9ab037ec3e59e84cd3eff7fb5266077 dev=8c0262230cdd511baf1483f3f5e92690f852020740bb20b2fbe89e2e22f98d1d doc=251a1ec02abacb36926bccc318f315ba3a18a287e89c7b1c00cc5de2ccc36c2a src=e079dc91835cca51b92d919a0dadd0dd2309620a0356184aabbea5dc14019ca1
+
 P:libtirpc
 V:1.3.8-1
 U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-1
