@@ -5,7 +5,7 @@ pkgname="icu"
 pkggit="https://github.com/unicode-org/icu.git refs/tags/release-*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers")
+uny_bdeps=("glibc" "linux-api-headers" "python")
 
 pkg_fetch() {
 
