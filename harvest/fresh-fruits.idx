@@ -380,6 +380,15 @@ B:glibc/2.44-1 libidn2/2.3.8-1 libunistring/1.5-1 linux-api-headers/7.3.7-1 pyth
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=fb5c42961b18fba998b078cebf7354dcb9ab037ec3e59e84cd3eff7fb5266077 dev=8c0262230cdd511baf1483f3f5e92690f852020740bb20b2fbe89e2e22f98d1d doc=251a1ec02abacb36926bccc318f315ba3a18a287e89c7b1c00cc5de2ccc36c2a src=e079dc91835cca51b92d919a0dadd0dd2309620a0356184aabbea5dc14019ca1
 
+P:libtiff
+V:4.7.2-1
+U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-1
+A:runtime dev src
+D:gcc/16.2.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:cmake/4.5.1-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=4f1327ef4e25e9cfe74d7af4f343ac8e9c924d54fd75beeea2552e1424ea8ed3 dev=9ce22529e6583b8c222dd82beacbfb4cd024ca8a82601cc54a3e5678e43a0524 src=4dae2079c692f155423eb476e1316128ece7e89f6e9e2036b3976f4d030f4df2
+
 P:libtirpc
 V:1.3.8-1
 U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-1
