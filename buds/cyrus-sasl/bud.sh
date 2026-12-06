@@ -12,7 +12,8 @@ pkg_build() {
     unset LD_RUN_PATH
 
     sed '/saslint/a #include <time.h>' -i lib/saslutil.c &&
-        sed '/plugin_common/a #include <time.h>' -i plugins/cram.c
+        sed '/plugin_common/a #include <time.h>' -i plugins/cram.c &&
+        sed '/plugin_common/a #include <time.h>' -i plugins/digestmd5.c
 
     ./autogen.sh
 
