@@ -1,0 +1,243 @@
+name: Grow Tree (DAG)
+run-name: Grow Tree (${{ inputs.mode }}, tier ${{ inputs.tier }}, batch ${{ inputs.batch }})
+
+on:
+    workflow_dispatch:
+        inputs:
+            mode:
+                description: "Build scope: missing (unharvested), full (all buds), or downstream (pkgs + dependents)"
+                type: choice
+                options:
+                    - missing
+                    - full
+                    - downstream
+                default: missing
+            pkgs:
+                description: "Comma/space-separated seed packages (for downstream mode)"
+                type: string
+                default: ""
+            exclude:
+                description: "Comma/space-separated packages to skip"
+                type: string
+                default: ""
+            tier:
+                description: "Starting DAG tier index"
+                type: string
+                default: "0"
+            batch:
+                description: "Starting batch index within the tier"
+                type: string
+                default: "0"
+            batch_size:
+                description: "Max buds per workflow run (1..200, keeps runs under GitHub's 256-job limit)"
+                type: string
+                default: "100"
+            unypkg_ref:
+                description: "Branch/ref of unypkg/unypkg to use"
+                type: string
+                default: "test"
+            dry_run:
+                description: "Grow and verify only (skip publishing to unypkg/fruits and updating harvest/fruits.idx)"
+                type: boolean
+                default: false
+            auto_chain:
+                description: "Automatically dispatch the next batch/tier when this batch succeeds"
+                type: boolean
+                default: true
+
+env:
+    UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
+    GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+    UNY_TEST_MODE: "yes"
+    UNY_TEST_REPO: "unypkg/root"
+    UNY_FRUITS_REPO: "unypkg/fruits"
+    UNY_UNYPKG_REF: ${{ inputs.unypkg_ref }}
+
+jobs:
+    plan:
+        name: Plan Tier (${{ inputs.mode }}, t=${{ inputs.tier }}, b=${{ inputs.batch }})
+        runs-on: ubuntu-latest
+        outputs:
+            buds: ${{ steps.plan.outputs.buds }}
+            effective_tier: ${{ steps.plan.outputs.effective_tier }}
+            effective_batch: ${{ steps.plan.outputs.effective_batch }}
+            has_next: ${{ steps.plan.outputs.has_next }}
+            next_tier: ${{ steps.plan.outputs.next_tier }}
+            next_batch: ${{ steps.plan.outputs.next_batch }}
+            summary: ${{ steps.plan.outputs.summary }}
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+
+            - name: Compute DAG batch
+              id: plan
+              run: |
+                  python3 tend/plan-tree.py \
+                    --mode "${{ inputs.mode }}" \
+                    --pkgs "${{ inputs.pkgs }}" \
+                    --exclude "${{ inputs.exclude }}" \
+                    --tier "${{ inputs.tier }}" \
+                    --batch "${{ inputs.batch }}" \
+                    --batch-size "${{ inputs.batch_size }}" \
+                    --github-output "$GITHUB_OUTPUT"
+
+            - name: Write plan summary
+              run: |
+                  echo "### DAG Plan: \`${{ steps.plan.outputs.summary }}\`" >> "$GITHUB_STEP_SUMMARY"
+                  echo '```json' >> "$GITHUB_STEP_SUMMARY"
+                  echo '${{ steps.plan.outputs.buds }}' >> "$GITHUB_STEP_SUMMARY"
+                  echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+    grow:
+        name: Grow (${{ matrix.bud }})
+        needs: plan
+        if: needs.plan.outputs.buds != '[]'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        strategy:
+            fail-fast: false
+            max-parallel: 20
+            matrix:
+                bud: ${{ fromJson(needs.plan.outputs.buds) }}
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+
+            - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
+              uses: actions/checkout@v7
+              with:
+                  repository: unypkg/unypkg
+                  ref: ${{ env.UNY_UNYPKG_REF }}
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+                  path: _unypkg
+
+            - name: Grow fruit (${{ matrix.bud }})
+              run: |
+                  target="${{ matrix.bud }}"
+                  declare -a bud_files=()
+                  if [ -f "buds/${target}.sh" ]; then
+                    bud_files+=("buds/${target}.sh")
+                  elif [ -d "buds/${target}" ]; then
+                    for f in "buds/${target}"/*.sh; do
+                      [ -f "$f" ] || continue
+                      [ "$(basename "$f")" = "bud.sh" ] && continue
+                      bud_files+=("$f")
+                    done
+                    if [ "${#bud_files[@]}" -eq 0 ] && [ -f "buds/${target}/bud.sh" ]; then
+                      bud_files+=("buds/${target}/bud.sh")
+                    fi
+                  fi
+                  if [ "${#bud_files[@]}" -eq 0 ]; then
+                    echo "No bud found for target: $target" >&2
+                    exit 1
+                  fi
+
+                  mkdir -p "$PWD/artifacts"
+                  chmod +x tend/grow-fruit.sh
+                  for bud_path in "${bud_files[@]}"; do
+                    echo "Growing bud: $bud_path"
+                    sudo env \
+                      UNY_AUTO_PAT="$UNY_AUTO_PAT" \
+                      GH_TOKEN="$GH_TOKEN" \
+                      UNY_TEST_MODE="$UNY_TEST_MODE" \
+                      UNY_TEST_REPO="$UNY_TEST_REPO" \
+                      UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
+                      UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
+                      UNY_UNYPKG_DIR="$PWD/_unypkg" \
+                      UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
+                      UNY_ARTIFACT_DIR="$PWD/artifacts" \
+                      ./tend/grow-fruit.sh "$bud_path"
+                  done
+
+                  pkg_name="${target%%/*}"
+                  tmp_pkg_root="$(mktemp -d)"
+                  mkdir -p "${tmp_pkg_root}/${pkg_name}"
+                  sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
+                  sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
+                  ./tend/harvest.py "$tmp_pkg_root" "$PWD/stanza.idx" "$PWD/artifacts"
+
+                  for pdir in "/uny/pkg/${pkg_name}"/*; do
+                    [ -d "$pdir" ] || continue
+                    echo "### Grown \`${pkg_name}/$(basename "$pdir")\`" >> "$GITHUB_STEP_SUMMARY"
+                  done
+
+            - name: Upload harvest stanza
+              if: ${{ !inputs.dry_run }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: stanza-${{ matrix.bud }}
+                  path: stanza.idx
+                  if-no-files-found: ignore
+
+    harvest-and-next:
+        name: Harvest & Chain Next
+        needs: [plan, grow]
+        if: always() && (needs.plan.outputs.buds != '[]' || needs.plan.outputs.has_next == 'true')
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            actions: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+
+            - name: Download tier stanza fragments
+              if: ${{ !inputs.dry_run && needs.plan.outputs.buds != '[]' }}
+              uses: actions/download-artifact@v7
+              with:
+                  pattern: stanza-*
+                  path: _stanzas
+
+            - name: Merge stanzas into harvest/fruits.idx
+              if: ${{ !inputs.dry_run && needs.plan.outputs.buds != '[]' }}
+              run: |
+                  mapfile -t stanzas < <(find _stanzas -type f -name "stanza.idx" | sort)
+                  if [ "${#stanzas[@]}" -eq 0 ]; then
+                    echo "No stanza fragments downloaded; skipping fruits.idx update."
+                    exit 0
+                  fi
+                  git config user.name "uny-auto"
+                  git config user.email "uny-auto@unyqly.com"
+                  pushed=0
+                  for attempt in 1 2 3 4 5; do
+                    git pull --rebase || true
+                    ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/fruits.idx --fresh-out harvest/fresh-fruits.idx --stored-out harvest/stored-fruits.idx
+                    git add harvest/fruits.idx harvest/fresh-fruits.idx harvest/stored-fruits.idx
+                    if git diff --cached --quiet; then
+                      pushed=1
+                      break
+                    fi
+                    git commit -m "harvest: update tier ${{ needs.plan.outputs.effective_tier }} batch ${{ needs.plan.outputs.effective_batch }} in fruits.idx"
+                    if git push; then
+                      pushed=1
+                      break
+                    fi
+                    git reset --hard HEAD~1
+                    sleep $((attempt * 2))
+                  done
+                  [ "$pushed" -eq 1 ] || exit 1
+
+            - name: Dispatch next tier/batch
+              if: ${{ inputs.auto_chain && needs.plan.outputs.has_next == 'true' && (needs.grow.result == 'success' || needs.grow.result == 'skipped') }}
+              run: |
+                  gh workflow run grow-tree.yml \
+                    -f mode="${{ inputs.mode }}" \
+                    -f pkgs="${{ inputs.pkgs }}" \
+                    -f exclude="${{ inputs.exclude }}" \
+                    -f tier="${{ needs.plan.outputs.next_tier }}" \
+                    -f batch="${{ needs.plan.outputs.next_batch }}" \
+                    -f batch_size="${{ inputs.batch_size }}" \
+                    -f unypkg_ref="${{ inputs.unypkg_ref }}" \
+                    -f dry_run="${{ inputs.dry_run }}" \
+                    -f auto_chain="${{ inputs.auto_chain }}"
+                  echo "Dispatched next batch: tier=${{ needs.plan.outputs.next_tier }} batch=${{ needs.plan.outputs.next_batch }}" >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Note halted chain on failure
+              if: ${{ needs.grow.result == 'failure' }}
+              run: |
+                  echo "### Chain paused due to grow failure(s) in tier ${{ needs.plan.outputs.effective_tier }} batch ${{ needs.plan.outputs.effective_batch }}" >> "$GITHUB_STEP_SUMMARY"
+                  echo "Successful fruits from this batch were still harvested. Fix failed buds and resume with \`tier=${{ needs.plan.outputs.effective_tier }}\`." >> "$GITHUB_STEP_SUMMARY"

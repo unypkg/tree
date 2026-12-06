@@ -101,8 +101,8 @@ jobs:
                   pushed=0
                   for attempt in 1 2 3 4 5; do
                     git pull --rebase || true
-                    ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.idx "$PWD/artifacts"
-                    git add harvest/fruits.idx
+                    ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.idx "$PWD/artifacts" --fresh-out harvest/fresh-fruits.idx --stored-out harvest/stored-fruits.idx
+                    git add harvest/fruits.idx harvest/fresh-fruits.idx harvest/stored-fruits.idx
                     if git diff --cached --quiet; then
                       pushed=1
                       break

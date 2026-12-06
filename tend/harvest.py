@@ -135,23 +135,104 @@ def write_idx(path: str, packages: dict[str, dict[str, dict[str, str]]]) -> None
                         fh.write(f"{key}:{val}\n")
 
 
+def merge_idx_files(
+    existing: dict[str, dict[str, dict[str, str]]],
+    idx_paths: list[str],
+) -> dict[str, dict[str, dict[str, str]]]:
+    """Merge stanzas from one or more .idx files into existing."""
+    packages = {p: dict(vers) for p, vers in existing.items()}
+    for path in idx_paths:
+        if not os.path.isfile(path):
+            continue
+        incoming = load_existing_idx(path)
+        for pkg, vers in incoming.items():
+            packages.setdefault(pkg, {}).update(vers)
+    return packages
+
+
+def get_bud_series(buds_dir: str, pkg: str) -> list[str]:
+    """Return explicit active series prefixes (e.g. ['7.4', '8.4']) from buds/<pkg>/*.sh."""
+    pkg_dir = os.path.join(buds_dir, pkg)
+    if not os.path.isdir(pkg_dir):
+        return []
+    series: list[str] = []
+    for fname in sorted(os.listdir(pkg_dir)):
+        if fname.endswith(".sh") and fname != "bud.sh":
+            series.append(fname[:-3])
+    return series
+
+
+def build_fresh_packages(
+    packages: dict[str, dict[str, dict[str, str]]],
+    buds_dir: str = "buds",
+) -> dict[str, dict[str, dict[str, str]]]:
+    """Keep only the latest version/revision per package (or per active bud series)."""
+    fresh: dict[str, dict[str, dict[str, str]]] = {}
+    for pkg, vers in packages.items():
+        if not vers:
+            continue
+        series = get_bud_series(buds_dir, pkg)
+        selected: dict[str, dict[str, str]] = {}
+        if series:
+            for s in series:
+                matches = [
+                    v for v in vers
+                    if v == s or v.startswith(f"{s}.") or v.startswith(f"{s}-")
+                ]
+                if matches:
+                    best = max(matches, key=version_key)
+                    selected[best] = vers[best]
+        if not selected:
+            best = max(vers.keys(), key=version_key)
+            selected[best] = vers[best]
+        fresh[pkg] = selected
+    return fresh
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update harvest/fruits.idx from built packages.")
     parser.add_argument("pkg_root", nargs="?", default="/uny/pkg")
     parser.add_argument("out_file", nargs="?", default="harvest/fruits.idx")
     parser.add_argument("fruits_dir", nargs="?", default="")
     parser.add_argument("--fruits-repo", default=os.environ.get("UNY_FRUITS_REPO", "unypkg/fruits"))
+    parser.add_argument("--buds-dir", default="buds", help="Path to buds directory for active series detection")
+    parser.add_argument(
+        "--merge",
+        nargs="+",
+        default=[],
+        help="Merge one or more .idx fragment files into out_file instead of scanning pkg_root",
+    )
+    parser.add_argument("--out", default="", help="Override output .idx file path")
+    parser.add_argument("--fresh-out", default="", help="Optional path to write fresh-fruits.idx (latest per package/series)")
+    parser.add_argument("--stored-out", default="", help="Optional path to write stored-fruits.idx (complete archive)")
     args = parser.parse_args()
 
-    out_dir = os.path.dirname(args.out_file)
+    out_file = args.out or args.out_file
+    out_dir = os.path.dirname(out_file)
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
 
-    existing = load_existing_idx(args.out_file)
-    packages = collect_packages(args.pkg_root, existing, args.fruits_dir, args.fruits_repo)
-    write_idx(args.out_file, packages)
+    existing = load_existing_idx(out_file)
+    if args.merge:
+        packages = merge_idx_files(existing, args.merge)
+    else:
+        packages = collect_packages(args.pkg_root, existing, args.fruits_dir, args.fruits_repo)
+    write_idx(out_file, packages)
 
-    print(f"Wrote {len(packages)} packages to {args.out_file}")
+    if args.stored_out:
+        stored_dir = os.path.dirname(args.stored_out)
+        if stored_dir:
+            os.makedirs(stored_dir, exist_ok=True)
+        write_idx(args.stored_out, packages)
+
+    if args.fresh_out:
+        fresh_dir = os.path.dirname(args.fresh_out)
+        if fresh_dir:
+            os.makedirs(fresh_dir, exist_ok=True)
+        fresh = build_fresh_packages(packages, args.buds_dir)
+        write_idx(args.fresh_out, fresh)
+
+    print(f"Wrote {len(packages)} packages to {out_file}")
 
 
 if __name__ == "__main__":
