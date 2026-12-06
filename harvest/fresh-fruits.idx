@@ -541,13 +541,13 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 H:runtime=114de87856aa4b517f7cd6211ee60913a7c06f985c750684abd99b3c0ebeab34 dev=11cf93b3876fd1a73454c5b7beaa6fd21035982e86abfcbfb3f8cd7c64e74518 src=d9a7538995036141cefbb9f72ae4e776a091ec25c4a51b703ac352d10c8db117
 
 P:openresty
-V:1.31.9.1-1
-U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.9.1-1
+V:1.31.9.1-2
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.9.1-2
 A:runtime src
 D:gcc/16.2.0-1 glibc/2.44-1 openssl/4.1.1-1 pcre2/10.49-1 zlib/1.4-1
 B:dos2unix/7.5.7-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pcre2/10.49-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-H:runtime=941ac6cb74616b067eec2a4ad54d42a511916973bdaeb29fa3dbd68c0b44cad4 src=71d868db914b5292ae090c431dcada6339d56da15fd9eb1002b6519f50165839
+H:runtime=3a7a4bcb080824df244cf8ce1d82c97c335cd60645c36ff21bfc0cab4d141ad0 src=8110c15305d87c75a2d85521c3e80af974dcc4a57b290f8d05362021cd342e4e
 
 P:openssl
 V:4.1.1-1
