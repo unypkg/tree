@@ -225,6 +225,7 @@ function uny_stage_build_deps {
 
     local -a deps=("$@")
     if [[ ${#deps[@]} -eq 0 ]]; then
+        [[ -d /uny/pkg/linux-api-headers ]] && deps+=("linux-api-headers")
         [[ -d /uny/pkg/glibc ]] && deps+=("glibc")
         [[ -d /uny/pkg/gcc ]] && deps+=("gcc")
     elif [[ "${deps[0]}" == "@all" ]]; then
