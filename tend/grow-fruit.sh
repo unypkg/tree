@@ -61,8 +61,11 @@ if [[ ! -d /uny/pkg/glibc ]]; then
 fi
 
 # Optionally refresh /uny/pkg/unypkg from a checked-out unypkg directory
-mkdir -p /uny/pkg/unypkg /uny/git/unypkg/lib /uny/git/tree/tend /uny/build /uny/tmp
+mkdir -p /uny/pkg/unypkg /uny/git/unypkg/lib /uny/git/tree/tend /uny/build /uny/tmp /uny/etc/ssl/certs
 chmod 1777 /uny/tmp
+if [[ -f /etc/ssl/certs/ca-certificates.crt && ! -f /uny/etc/ssl/certs/ca-certificates.crt ]]; then
+    cp -L /etc/ssl/certs/ca-certificates.crt /uny/etc/ssl/certs/ca-certificates.crt
+fi
 if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
     cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
 fi

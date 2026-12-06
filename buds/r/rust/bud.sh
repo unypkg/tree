@@ -26,6 +26,14 @@ pkg_build() {
     unset LD_RUN_PATH
     export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
     export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
+    if [[ ! -e /lib64/ld-linux-x86-64.so.2 ]]; then
+        local ld_so
+        ld_so="$(echo /uny/pkg/glibc/*/lib/ld-linux-x86-64.so.2 | awk '{print $1}')"
+        if [[ -e "$ld_so" ]]; then
+            mkdir -p /lib64
+            ln -sfn "$ld_so" /lib64/ld-linux-x86-64.so.2
+        fi
+    fi
 
     local targets_toml='"x86_64-unknown-linux-gnu"'
     if [[ -n "${UNY_RUST_TARGETS:-}" ]]; then
