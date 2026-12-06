@@ -38,6 +38,7 @@ pkg_build() {
         --with-openssl                          \
         --with-libidn2                          \
         --enable-threaded-resolver              \
+        --with-ca-bundle=/etc/ssl/certs/ca-certificates.crt \
         --with-ca-path=/etc/ssl/certs
 
     make -j"$(nproc)"

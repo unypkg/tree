@@ -24,6 +24,8 @@ pkg_fetch() {
 
 pkg_build() {
     unset LD_RUN_PATH
+    export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
+    export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
 
     local targets_toml='"x86_64-unknown-linux-gnu"'
     if [[ -n "${UNY_RUST_TARGETS:-}" ]]; then
