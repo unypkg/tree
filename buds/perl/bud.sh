@@ -14,7 +14,7 @@ pkg_fetch() {
     versubnum_even="$(for i in $versubnums; do if [[ $((i % 2)) -eq 0 ]]; then echo "$i"; fi; done)"
     versubnum_even_latest="$(echo "$versubnum_even" | tail -n 1)"
     # shellcheck disable=SC2086
-    latest_head="$(git ls-remote --refs --tags --sort="v:refname" https://github.com/Perl/perl5.git refs/tags/v[0-9]."$versubnum_even_latest".* | grep -E "v[0-9]+\.[0-9]+\.[0-9]+$" | tail -n 1)"
+    latest_head="$(git ls-remote --refs --tags --sort="v:refname" https://github.com/Perl/perl5.git | grep -E "refs/tags/v[0-9]+\.${versubnum_even_latest}\.[0-9]+$" | tail -n 1)"
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=3 | sed "s|v||")"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details

@@ -7,11 +7,11 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "gcc" "m4")
 
 pkg_fetch() {
-    pkggit="https://https.git.savannah.gnu.org/git/libtool.git refs/tags/v${libtool_stable_ver}*"
     libtool_stable_ver="$(
     curl -L https://ftp.gnu.org/gnu/libtool/ | tac | tac | grep -oE "libtool-.*.tar.xz\"" |
     sed -e "s|.tar.xz\"||" -e "s|libtool-||" | sort --version-sort | tail -n 1
     )"
+    pkggit="https://https.git.savannah.gnu.org/git/libtool.git refs/tags/v${libtool_stable_ver}*"
     # shellcheck disable=SC2086
     # shellcheck disable=SC2086
     latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "v[0-9]([.0-9]+)+$" | tail -n 1)"
