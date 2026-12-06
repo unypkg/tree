@@ -409,6 +409,13 @@ function uny_finalize_pkg {
     set +vx
 
     uny_consolidate_sbin "$pkgdir"
+    if [[ -d "$pkgdir/lib64" && ! -L "$pkgdir/lib64" ]]; then
+        mkdir -p "$pkgdir/lib"
+        cp -a "$pkgdir/lib64"/. "$pkgdir/lib"/
+        rm -rf "$pkgdir/lib64"
+    elif [[ -L "$pkgdir/lib64" ]]; then
+        rm -f "$pkgdir/lib64"
+    fi
     mkdir -p "$pkgdir/dep" "$pkgdir/meta"
 
     local -A needed_sonames=()

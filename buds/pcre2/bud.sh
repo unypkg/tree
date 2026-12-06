@@ -5,7 +5,7 @@ pkgname="pcre2"
 pkggit="https://github.com/PCRE2Project/pcre2.git refs/tags/pcre2-*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "zlib")
+uny_bdeps=("glibc" "linux-api-headers" "zlib" "bzip2")
 
 pkg_fetch() {
 

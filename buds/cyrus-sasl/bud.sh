@@ -16,6 +16,7 @@ pkg_build() {
 
     ./autogen.sh
 
+    export CFLAGS="${CFLAGS:-} -std=gnu17"
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --sysconfdir=/etc/uny \
