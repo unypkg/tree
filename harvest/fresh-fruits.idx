@@ -433,6 +433,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=83a85a6c9486c3f90a4155c337a3cd85831d74d9f43590d92ecaaf1146e39d99 dev=dda56f719408fb4aa7c7f3d8a4e67bdac81f16f7296a5015dd645d691fab8611 doc=f70cb3af37f3a4c2e2c0066cf6f2f1c342684dee1232967e163023bebf9ad9e4 src=da0dc816e632f0d696dc2f39d06a452796d949dd1ac430918f44b343c026c660
 
+P:ninja
+V:1.13.2-1
+U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-1
+A:runtime src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.2-1 re2c/4.6-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=5a865e11064d61254a0a3465635fff7c18029fa9b69fb05c1d805428b20bf3eb src=790e47926a9ab15a1084b2c07bebc7928b6ea5ff9e769a8688f431038cf40cd8
+
 P:oniguruma
 V:6.9.10-1
 U:https://github.com/unypkg/fruits/releases/download/oniguruma-6.9.10-1
