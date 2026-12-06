@@ -317,13 +317,13 @@ function uny_stage_build_deps {
     export C_INCLUDE_PATH="$build_deps/include"
     local cxx_inc_dir=""
     local cxx_arch_dir=""
-    local d
+    local d sub
     for d in "$build_deps/include/c++"/*; do
         if [[ -d "$d" ]]; then
             cxx_inc_dir="$d"
-            for d in "$cxx_inc_dir"/*-linux-gnu*; do
-                if [[ -d "$d" ]]; then
-                    cxx_arch_dir="$d"
+            for sub in "$cxx_inc_dir"/*-linux-gnu*; do
+                if [[ -d "$sub" ]]; then
+                    cxx_arch_dir="$sub"
                     break
                 fi
             done
@@ -412,7 +412,7 @@ function uny_finalize_pkg {
     if [[ -d "$pkgdir/lib64" && ! -L "$pkgdir/lib64" ]]; then
         mkdir -p "$pkgdir/lib"
         cp -a "$pkgdir/lib64"/. "$pkgdir/lib"/
-        rm -rf "$pkgdir/lib64"
+        rm -rf "${pkgdir:?}/lib64"
     elif [[ -L "$pkgdir/lib64" ]]; then
         rm -f "$pkgdir/lib64"
     fi
