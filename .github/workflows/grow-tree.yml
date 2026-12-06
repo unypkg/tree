@@ -1,5 +1,5 @@
-name: Grow Tree (DAG)
-run-name: Grow Tree (${{ inputs.mode }}, tier ${{ inputs.tier }}, batch ${{ inputs.batch }})
+name: Growing all Fruit on the Tree
+run-name: Growing all Fruit on the Tree (${{ inputs.mode }}, tier ${{ inputs.tier }}, batch ${{ inputs.batch }})
 
 on:
     workflow_dispatch:
