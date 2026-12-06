@@ -228,6 +228,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=02920ba6ff3cc4ff3adb91080ef53dd706e44e1015610fb4a4b93a7e43850275 dev=5bcd992fe8d944084ca753e6c91fce2d2d665da2997bd76e35d6c7c5b0b0b983 doc=fab3c5d4f9ed059424fbf4273688465929b3c1045ba5f285db3c68d06c0a3e05 src=140feb2ed3822f67073621a0941238f62dd43f9b655bfb250705a1a210d56ed1
 
+P:libidn2
+V:2.3.8-1
+U:https://github.com/unypkg/fruits/releases/download/libidn2-2.3.8-1
+A:runtime dev doc src
+D:glibc/2.44-1 libunistring/1.5-1
+B:glibc/2.44-1 gperf/3.3-1 libunistring/1.5-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=be71aa68572c231974a5d43db49aef4bf7bbf5e2a89d32fea753f92cbe070a6a dev=c0b36671bfabf001a5bf0bdf2fd2fd4a86f555d9dca1fbd567b5c57dd70ef842 doc=cd9f964723be903a7d00dd127bc61acea485572ffa05a4dd56048a4a0260948a src=c8ada531d0fbae2fb28bce290720dee774a756a59dca7c2ca41b41aa3f4ee308
+
 P:libmaxminddb
 V:1.14.1-1
 U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-1
