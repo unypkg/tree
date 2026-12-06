@@ -17,8 +17,6 @@ pkg_fetch() {
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     wget https://ftp.gnu.org/gnu/automake/automake-"$latest_ver".tar.xz
     version_details
-    find "$UNY/sources" -maxdepth 1 -mindepth 1 -type d ! -name unygit -exec rm -rf {} +
-    echo "Source collection complete in $UNY/sources"
     echo "newer" >"release-$pkgname"
 }
 
