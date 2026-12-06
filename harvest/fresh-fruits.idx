@@ -94,13 +94,13 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 H:runtime=ac3782b4f3e7dc98f53f3bf6a9f7cdc25804630cd4ad33f1df833a937954404c src=2572d7968ee396f61716d4df6a76873e5cbc802e586ac2fc0201aaedb6525479
 
 P:curl
-V:8.23.0-1
-U:https://github.com/unypkg/fruits/releases/download/curl-8.23.0-1
+V:8.23.0-2
+U:https://github.com/unypkg/fruits/releases/download/curl-8.23.0-2
 A:runtime dev doc src
 D:glibc/2.44-1 libidn2/2.3.8-1 libpsl/0.23.3-1 libunistring/1.5-1 nghttp2/1.71.0-1 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
 B:glibc/2.44-1 libidn2/2.3.8-1 libpsl/0.23.3-1 libunistring/1.5-1 linux-api-headers/7.3.7-1 nghttp2/1.71.0-1 openssl/4.1.1-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-H:runtime=01dcc52a6f5749a7241a00d6b99c7a1042a991903df32f7eebba4a2717a536c4 dev=17dcc0db99585649c3cb22d67b25330f64d4558502da68c48233091d0c1ef26d doc=01056561cba8979d3f11bb537db964ba38c1fd2ab61bf8db79997c3798df4818 src=c2f6f384d8e78a5f3ee1925ef8320e03140baf55bbccab438c35c25d0e45a40a
+H:runtime=f0007a60ebf1290c6fbcb8877ca9917111807f0d33d7c282b7ef08cfebc0bcc3 dev=4cde5b335b373975fa4cb4c1fbb1dcaad657938fb988a266747736d16467fecd doc=5862544cd6f1c1f3df968ffc780aa9c5f2425cca45fb0ddb78677d9b54cc7736 src=74fe840eaaae0460c76e787a11434a84fc4201e15a54397d1596ee74cf89bc91
 
 P:cyrus-sasl
 V:2.1.28-1
