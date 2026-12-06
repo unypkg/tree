@@ -361,6 +361,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 zlib/1.4-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=af4011a39917537ca2517beb9c333e0e0f3ddfd45c3322dbd58a3a192e05514d dev=421820efd580a74d5e7c56fa81e1d0bcea37dc19eb8a30161788c9e5baad4d6a doc=4c3bb5def3370d751de0f12973f093f8156758bdc56735c930560f5e853989b2 src=262e70a67948ff9e31785ec2f5e71f1e882b57882537cd35de6142877642812d
 
+P:pcre2
+V:10.49-1
+U:https://github.com/unypkg/fruits/releases/download/pcre2-10.49-1
+A:runtime dev doc src
+D:bzip2/1.0.8-1 glibc/2.44-1 ncurses/6.6-1 readline/8.3-1 zlib/1.4-1
+B:bzip2/1.0.8-1 glibc/2.44-1 linux-api-headers/7.3.7-1 readline/8.3-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=a80f74f041d81ea227a619c4d08b21322c4512684ed89e67a0dbbab7a6e42b92 dev=0051427dae43ed1c5ded4f48cb2e436c0ea11d87e3d58a316b481f9a2f3c0f94 doc=588b4c7d1518a680e96b8f831d0e39610758b7deea9148895dae566a4979816d src=f055a2c7f7e8d0c5b49406c81efd83f2588d63ad52f1555245ef5f62bc386be9
+
 P:perl
 V:5.44.0-1
 U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-1
