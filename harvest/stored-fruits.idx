@@ -638,6 +638,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=76e2898cd1816587b3ff6b8ed65b20632d04666b8325aba03f382c1012f33585 src=7e315fa4c9d43680c60c345cf38cd4570ea1326192eb33f405e47ade0444b269
 
+P:rsync
+V:3.5.2-2
+U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.2-2
+A:runtime src
+D:glibc/2.44-1 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=81361ff6a7cf57daf477f1a32d320d3cf07e705f6966a1c90ab36a2f962f3fd4 src=d926b75a5a534f3443cc4f66a2a2a1d36fb444c5feaee7e4b8846f39ed0671e7
+
 P:rust
 V:1.100.1-1
 U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-1
