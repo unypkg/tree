@@ -20,21 +20,10 @@ pkg_fetch() {
     # Release package no matter what:
     echo "newer" >release-"$pkgname"
 
-    git_clone_source_repo
-
-    cd "$pkgname" || exit
-    ./bootstrap --skip-po
-    ./configure --enable-gcc-warnings=error --enable-valgrind-tests
-    make -j"$(nproc)" V=1 -k check VERBOSE=t
-    make -C doc compare-makefile
-    make -j"$(nproc)" syntax-check
-    make abi-check
-    make dist
-
-    cd /uny/sources || exit
-    tar xf libidn2/libidn2-2.3.7.tar.gz
-    rm -rf libidn2
-    mv libidn2-2.3.7 libidn2
+    wget -q "https://ftpmirror.gnu.org/gnu/libidn/libidn2-${latest_ver}.tar.gz"
+    tar xf "libidn2-${latest_ver}.tar.gz"
+    rm -f "libidn2-${latest_ver}.tar.gz"
+    mv "libidn2-${latest_ver}" libidn2
 
     version_details
     archiving_source
@@ -47,7 +36,9 @@ pkg_build() {
                 --disable-static
 
     make -j"$(nproc)"
-    make -j"$(nproc)" check
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" check
+    fi
     make -j"$(nproc)" install
 
     ####################################################

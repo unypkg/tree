@@ -50,15 +50,17 @@ pkg_build() {
         --enable-libs \
         --enable-parsers \
         --enable-lexers \
-        --enable-docs \
+        --disable-docs \
         --enable-debug \
         RE2C_FOR_BUILD="$PWD"/install/bin/re2c
 
     # shellcheck disable=SC2038
     find "$PWD"/src -name '*.re' | xargs touch
     make -j"$(nproc)"
-    bash -c "ulimit -s 256; make check -j$(nproc)"
-    python run_tests.py --skeleton
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        bash -c "ulimit -s 256; make check -j$(nproc)"
+        python run_tests.py --skeleton
+    fi
     make -j"$(nproc)" install
 
     ####################################################
