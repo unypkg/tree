@@ -147,6 +147,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=4a7abdbeda91e13595e965102aa4ab2e14cb295b8b01d14e09ea80c144b2a639 dev=a4a6f4978562ad2ef9bc004c57400828413c07f09163cf238631a2ba46668153 doc=a1f8875f6b39eee083f34cbdff75de221de51b9766d19e8375bb4f2309f3876e src=f03f5430f1bd77ea59985ebdf1fcc3f3cfb42efe8e61a5c9f31e294cad7b7d06
 
+P:libffi
+V:3.8.3-1
+U:https://github.com/unypkg/fruits/releases/download/libffi-3.8.3-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=02920ba6ff3cc4ff3adb91080ef53dd706e44e1015610fb4a4b93a7e43850275 dev=5bcd992fe8d944084ca753e6c91fce2d2d665da2997bd76e35d6c7c5b0b0b983 doc=fab3c5d4f9ed059424fbf4273688465929b3c1045ba5f285db3c68d06c0a3e05 src=140feb2ed3822f67073621a0941238f62dd43f9b655bfb250705a1a210d56ed1
+
 P:libmaxminddb
 V:1.14.1-1
 U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-1
@@ -332,6 +341,15 @@ D:glibc/2.44-1 ncurses/6.6-1
 B:gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 perl/5.44.0-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=5014201eec5571a373196717f2470f61163ef40cb64b68a14641328d4a4b3ed5 dev=54525de0757a5a58081ea533d2155e947fd286412e90663b3b92cb765bde2e05 doc=08d06a81fc89ecfe4fc398202cd77468848c7db4521592c83a632d29321a581f src=ef2f6367e05febf88a151797727dbcf6394e249cb8279db050f85f97e38f4fa3
+
+P:xz
+V:5.8.5-1
+U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=2e15dcca8b56381e0b5d3666fec81c26e6e985518cee5d08fcd859007bca8440 dev=7c4574a2916d6370aa53fef4796bcdf264acc19471de484b77670ca3a711291c doc=e1108079a19f584d23f407a76caca28056356e4dec90c8e208a1b811cb8b4c28 src=67ec31346453db60df8b1de8673ce118c36a608812c67d7fcc06cb7c36371d7f
 
 P:zip
 V:3.0-1
