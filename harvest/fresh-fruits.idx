@@ -317,6 +317,15 @@ B:glibc/2.44-1 gperf/3.3-1 libunistring/1.5-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=be71aa68572c231974a5d43db49aef4bf7bbf5e2a89d32fea753f92cbe070a6a dev=c0b36671bfabf001a5bf0bdf2fd2fd4a86f555d9dca1fbd567b5c57dd70ef842 doc=cd9f964723be903a7d00dd127bc61acea485572ffa05a4dd56048a4a0260948a src=c8ada531d0fbae2fb28bce290720dee774a756a59dca7c2ca41b41aa3f4ee308
 
+P:libjpeg-turbo
+V:3.2.1-1
+U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 yasm/1.3.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=2e361470fc19c3c638c264992ba03d3b9a29443284d2c4102c904e65f8d48a1b dev=d6fc4a2998b82e016d9b12674efaad1746ac158a3e89623de19b4ae0ecbe72df doc=1a503d8f23162b61c27340c4c861620900660a2a6940c7fceddfbed868f75a28 src=d007ca4ae97c299289b2fa1012a971f6110daf1381c166f99e75860c0151d714
+
 P:libmaxminddb
 V:1.14.1-1
 U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-1
