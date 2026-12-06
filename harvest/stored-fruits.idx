@@ -317,6 +317,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=02920ba6ff3cc4ff3adb91080ef53dd706e44e1015610fb4a4b93a7e43850275 dev=5bcd992fe8d944084ca753e6c91fce2d2d665da2997bd76e35d6c7c5b0b0b983 doc=fab3c5d4f9ed059424fbf4273688465929b3c1045ba5f285db3c68d06c0a3e05 src=140feb2ed3822f67073621a0941238f62dd43f9b655bfb250705a1a210d56ed1
 
+P:libgd
+V:2.3.3-1
+U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-1
+A:runtime dev doc src
+D:freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 libwebp/1.6.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:cmake/4.5.1-1 freetype/2.15.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 libwebp/1.6.0-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=4c80373909cbb2b82fb2550b87e4d709f6d3f9a5672381b352531bee54f48308 dev=9ea11271b9cc17562a1766b7d2cb3cd7e8da5d589b6767dc203abbd064627f68 doc=d5c6ba59de49c3876832051ef69213e44af19da704757c045083cdfa079ae8bd src=63acd2b82691b080fef6e27dcba18f082bd08694647cb52c92a39b369c99f3b1
+
 P:libidn2
 V:2.3.8-1
 U:https://github.com/unypkg/fruits/releases/download/libidn2-2.3.8-1
