@@ -219,6 +219,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=26f2a1e330d9300e245345efd340acc5f46d638e3d6cae4cfcd57e70b3ecfb2c dev=5efbfe79f3e8decc96829fbe7c9923ffe8f9fe288cafc154e5b8028815b22c65 doc=e4f7f7f66fd5ce8c75614de35dcc9c39f4d3b4ce0ad7d14718097e2d16684de5 src=09e6eecfa41e4d561113b903f05cc6ef7135b74a072889874426c58bde0fbaa3
 
+P:imagemagick
+V:7.1.2.37-1
+U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.37-1
+A:runtime dev doc src
+D:freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 libtool/2.6.2-1 libwebp/1.6.0-1 libxml2/2.15.4-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:curl/8.23.0-2 freetype/2.15.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 libtool/2.6.2-1 libwebp/1.6.0-1 libxml2/2.15.4-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=2321542383a97c36185655628dbc433105a7bf050c93e5e7ae6af10f78a0e3d3 dev=be33c30a1d4fdfafc3b08ed14dd049bd2c747ede7c9484cfcb045dea483293d5 doc=2a67f7c8d969f022035686ee473bbaf645d1cb67ae4853723fed18976465f00e src=024837071684cd1a981b1bd4d9ad6906be895b4ca6fd8b23ebbfa2bf3f64a639
+
 P:ip2location
 V:8.7.0-1
 U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.0-1
