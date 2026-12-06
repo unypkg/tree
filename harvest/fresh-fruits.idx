@@ -210,6 +210,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=bced2e231943869b1dcd1b8d1615d93b013cd02993a3de7a058c101d042fed94 dev=aa3736462689e0998fae4f811cf2b9909640b0ac20242c737cc77f7f8260a33e src=8ebd388c591e71f428b179ce1bb94b699ea2791602a5a222b7d5d232c9a39e74
 
+P:libnftnl
+V:1.3.2-1
+U:https://github.com/unypkg/fruits/releases/download/libnftnl-1.3.2-1
+A:runtime dev src
+D:glibc/2.44-1 libmnl/1.0.5-1
+B:glibc/2.44-1 libmnl/1.0.5-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=f7807d084a847d672d84e276141f61d53c6e287ce0348ef2135fba0e166a2928 dev=2c384fd3152a8644e027804c59e345612b1e4d5e7334858a10ae99a91bdd91ad src=efb0cf1fa56213ad7369817504f3e57cf4ac6d7b7b289d63cff93ad7894904c5
+
 P:libnsl
 V:2.0.1-1
 U:https://github.com/unypkg/fruits/releases/download/libnsl-2.0.1-1
@@ -245,6 +254,15 @@ D:glibc/2.44-1
 B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=c7abee434369ad6dd04eec0035884228f3b15f72952e050eacf79269d9e16b40 dev=5506ea73d75db40da822034e09d6853410eb9225ca06771d6f7493a037ae874d doc=0fb982a3a4daca0cb62a66f1d17982577b8d28a2f4628f78ebf9a5e8713e0a58 src=87b6aa544b451153ff6b5f991eec671ec3b087236fe4090c2d9c2b4c688ee9e2
+
+P:libunistring
+V:1.5-1
+U:https://github.com/unypkg/fruits/releases/download/libunistring-1.5-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 gperf/3.3-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=39f06f836269ff79f80d2bbc0f2b4519556e7d80bf98a0b3a5485ddedb1054e3 dev=32022f72dba13c06a6c5767efd18f83efb91bd31c2b2925d45d22c898ac0cd71 doc=64b5c4dc4665f8b126e66951f03253e823556bdc28b3b73d39961563d5d0b27c src=a9d4733c2948b4bcc48daed52b32a551f00c970bc76b3c80e68000669ba3b559
 
 P:liburing
 V:2.15-1
@@ -306,6 +324,15 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=f6b26863df69adb96e5a07e1dcf83a5e55ec2b69fb5ed864fed98884a6c2962d doc=cff9d4944ffc528b5068c1cc252e0ad3767ef6c152a646f29d07c7f866cd452c src=be44b24b03e0f177eb6e3b1d0c53bbf894b1c368bbfd89c76bf8551979c0750d
+
+P:mpfr
+V:emptycommit-12104-1
+U:https://github.com/unypkg/fruits/releases/download/mpfr-emptycommit-12104-1
+A:runtime dev doc src
+D:glibc/2.44-1 gmp/6.3.0-1
+B:glibc/2.44-1 gmp/6.3.0-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=ed68b52648905ad01610df02483f11cf60911e38bfc2c6695c781eab021136f6 dev=7d241c8fd7fb440b16e63817405bb974508481f34f85504b59d1b4c1410d5d51 doc=2761616bb858babd145bfd4daac90e88b8157a06f7b2a5db1d008306e4af156a src=792910ed786deac4c71a27f1f9600742cff0a074f34feef4654d8573b7bd7a2c
 
 P:nghttp2
 V:1.71.0-1
@@ -377,6 +404,15 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=c04597d19f12d5e3c7514808fb7652a0ef3dae8341a3dd701f4b6a1946e7159b doc=aec71ebd55f8d0fef43aec5c89c3f64bdf650eab75aaa393240111aa5d1169d4 src=dca05953cb510f10529a3f9a7fdeacfc541719c38059d8fc3c10a982a57b8a05
+
+P:tcl
+V:9.1.0-1
+U:https://github.com/unypkg/fruits/releases/download/tcl-9.1.0-1
+A:runtime dev doc src
+D:glibc/2.44-1 zlib/1.4-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=f5d72e77706169e428fd2e2aaf94762957cc751f33734436bf1796bcedaa6394 dev=6b8b9f28edabb63adb3dd2efc5bc314d35b0fa8e1f667726f4de3eb4b34215f8 doc=4fc51cdb6dafde959c39fde8b96d63d37bf09efe078571c1fa9251f43b306b81 src=1436003af077010ff73c0a9bfd7a403c52db7b85382cbeee3adf68963df7a1bd
 
 P:texinfo
 V:7.3-1
