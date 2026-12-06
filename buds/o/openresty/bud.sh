@@ -103,3 +103,24 @@ EOF
 
     ####################################################
 }
+
+pkg_post_install() {
+    cd "$UNY_PKG_DIR" || exit 1
+    mkdir -pv /etc/uny/openresty/{sites-enabled,sites-available,conf.d} /var/www /var/log/openresty
+    if [[ ! -s /etc/uny/openresty/nginx.conf && -d nginx/conf ]]; then
+        cp -a nginx/conf/* /etc/uny/openresty/
+    fi
+    touch /var/log/openresty/error.log
+
+    if [[ -f systemd/openresty.service ]]; then
+        mkdir -p /etc/systemd/system
+        local svc="/etc/systemd/system/uny-openresty.service"
+        cp -a systemd/openresty.service "$svc"
+        sed -e '/\[Install\]/a\' -e 'Alias=openresty.service or.service' -i "$svc"
+        if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+            systemctl daemon-reload || true
+            systemctl enable uny-openresty || true
+            systemctl start uny-openresty || true
+        fi
+    fi
+}

@@ -102,3 +102,48 @@ pkg_build() {
 
     ####################################################
 }
+
+pkg_post_install() {
+    cd "$UNY_PKG_DIR" || exit 1
+    getent group mysql >/dev/null || groupadd -r mysql
+    getent passwd mysql >/dev/null || useradd -c "MySQL Server" -d /var/lib/mysql -g mysql -s /bin/false -r mysql
+
+    if [[ -f support-files/systemd/mariadb.service ]]; then
+        mkdir -p /etc/systemd/system
+        cp -a support-files/systemd/mariadb.service /etc/systemd/system/uny-mariadb.service
+        # shellcheck disable=SC1003
+        sed -e '/\[Install\]/a\' -e 'Alias=mariadb.service mysqld.service mysql.service mdb.service' -i /etc/systemd/system/uny-mariadb.service
+        sed -e '/ExecStart=/a\' -e 'RuntimeDirectory=mysqld' -i /etc/systemd/system/uny-mariadb.service
+        if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+            systemctl daemon-reload || true
+        fi
+    fi
+
+    install -v -dm 755 -o mysql -g mysql /etc/uny/mariadb /etc/uny/mariadb/my.cnf.d
+    [[ -f etc/my.cnf ]] && cp -a etc/my.cnf /etc/uny/mariadb
+
+    if [[ ! -s /etc/uny/mariadb/my.cnf.d/00-base.cnf ]]; then
+        cat >/etc/uny/mariadb/my.cnf.d/00-base.cnf <<"EOF"
+[client]
+port            = 3306
+socket          = /run/mysqld/mysqld.sock
+
+[mysqld]
+port            = 3306
+socket          = /run/mysqld/mysqld.sock
+datadir         = /var/lib/mysql
+EOF
+    fi
+
+    if [[ ! -d /var/lib/mysql/mysql && -x scripts/mariadb-install-db ]]; then
+        install -v -dm 755 -o mysql -g mysql /var/lib/mysql
+        scripts/mariadb-install-db --basedir="$UNY_PKG_DIR" --datadir=/var/lib/mysql --user=mysql
+    fi
+
+    [[ -d /run/mysqld ]] || install -v -m755 -o mysql -g mysql -d /run/mysqld
+
+    if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+        systemctl enable uny-mariadb || true
+        systemctl start uny-mariadb || true
+    fi
+}

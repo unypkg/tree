@@ -26,3 +26,26 @@ pkg_build() {
 
     ####################################################
 }
+
+pkg_post_install() {
+    getent group rsyncd >/dev/null || groupadd -r rsyncd
+    getent passwd rsyncd >/dev/null || useradd -c "rsyncd Daemon User" -d /var/rsync -g rsyncd -s /bin/false -r rsyncd
+
+    mkdir -pv /etc/uny/rsync
+    if [[ ! -f /etc/uny/rsync/rsyncd.conf ]]; then
+        cat >/etc/uny/rsync/rsyncd.conf <<"EOF"
+motd file = /var/rsync/welcome
+use chroot = yes
+
+[localhost]
+    path = /var/rsync
+    comment = Default rsync module
+    read only = yes
+    list = yes
+    uid = rsyncd
+    gid = rsyncd
+EOF
+    fi
+
+    [[ -d /var/rsync ]] || install -v -dm 755 -o rsyncd -g rsyncd /var/rsync
+}

@@ -225,3 +225,62 @@ END
 
     ####################################################
 }
+
+pkg_post_install() {
+    cd "$UNY_PKG_DIR" || exit 1
+    getent group unyweb >/dev/null || groupadd unyweb
+    local unyweb_gid
+    unyweb_gid="$(getent group unyweb | cut -d: -f3)"
+    getent passwd unyweb >/dev/null || useradd -g "$unyweb_gid" -d /uny/home/unyweb -r -s /sbin/nologin unyweb
+    usermod -a -G unyweb unyweb || true
+    getent passwd lsadm >/dev/null || useradd -M -r -s /sbin/nologin lsadm
+
+    rm -rf /tmp/lshttpd
+
+    if [[ ! -d /etc/uny/openlitespeed ]]; then
+        mkdir -pv /etc/uny/openlitespeed/admin
+        [[ -d conf ]] && cp -av conf /etc/uny/openlitespeed
+        [[ -d admin/conf ]] && cp -av admin/conf /etc/uny/openlitespeed/admin
+    fi
+
+    if [[ ! -L conf && -d conf ]]; then
+        rm -rf conf_bak admin/conf_bak
+        mv conf conf_bak
+        mv admin/conf admin/conf_bak
+        ln -sfvn /etc/uny/openlitespeed/conf conf
+        ln -sfvn /etc/uny/openlitespeed/admin/conf admin/conf
+    fi
+
+    mkdir -pv /var/log/openlitespeed/{admin,logs} /var/log/openlitespeed/admin/logs /var/www
+    if [[ ! -L logs ]]; then
+        ln -sfvn /var/log/openlitespeed/logs logs
+        ln -sfvn /var/log/openlitespeed/admin/logs admin/logs
+    fi
+
+    chgrp unyweb admin/tmp admin/cgid cgid || true
+    chmod g+x admin/tmp admin/cgid cgid || true
+    chown root:root autoupdate tmp cachedata gdata Example || true
+    chown root:unyweb logs admin/logs || true
+    chown unyweb:unyweb tmp/ocspcache cachedata autoupdate tmp || true
+    chmod 755 autoupdate tmp cachedata gdata Example || true
+    chmod 750 logs admin/logs admin/conf || true
+    chown -R root:root admin lsrecaptcha fcgi-bin add-ons Example bin || true
+    chown -R lsadm:lsadm conf share/autoindex admin/conf admin/tmp || true
+    chmod -R 644 admin/cgid/secret || true
+    chmod -R 555 admin lsrecaptcha fcgi-bin bin || true
+    chmod -R 755 admin/tmp admin/conf admin/cgid cgid Example || true
+    chmod -R 644 add-ons share/autoindex docs || true
+    chmod -R 600 conf || true
+
+    if [[ -f admin/misc/lshttpd.service ]]; then
+        mkdir -p /etc/systemd/system
+        cp -a admin/misc/lshttpd.service /etc/systemd/system/uny-openlitespeed.service
+        sed "s|.*Alias=.*||g" -i /etc/systemd/system/uny-openlitespeed.service
+        sed -e '/\[Install\]/a\' -e 'Alias=ols.service openlitespeed.service litespeed.service httpd.service apache2.service' -i /etc/systemd/system/uny-openlitespeed.service
+        if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+            systemctl daemon-reload || true
+            systemctl enable uny-openlitespeed || true
+            systemctl restart uny-openlitespeed || true
+        fi
+    fi
+}

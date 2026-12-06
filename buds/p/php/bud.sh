@@ -109,3 +109,42 @@ pkg_build() {
         cp -an /uny/etc/php/"$small_pkgver"/. /uny/pkg/"$pkgname"/"$pkgver"/etc/
     fi
 }
+
+pkg_post_install() {
+    cd "$UNY_PKG_DIR" || exit 1
+    local small_pkgver
+    small_pkgver="$(basename "$UNY_PKG_DIR" | cut -d. -f1,2)"
+
+    mkdir -pv /uny/etc/php/"$small_pkgver"/php-fpm.d /etc/uny/php
+    ln -sfv /uny/etc/php/"$small_pkgver" /etc/uny/php
+
+    if [[ ! -f /uny/etc/php/"$small_pkgver"/php.ini && -f etc/php.ini-production ]]; then
+        cp -a etc/php.ini-production /uny/etc/php/"$small_pkgver"/php.ini
+    fi
+    if [[ ! -f /uny/etc/php/"$small_pkgver"/php-fpm.conf && -f etc/php-fpm.conf.default ]]; then
+        cp -a etc/php-fpm.conf.default /uny/etc/php/"$small_pkgver"/php-fpm.conf
+    fi
+
+    local conf_files=(/uny/etc/php/"$small_pkgver"/php-fpm.d/*.conf)
+    if [[ ! -f "${conf_files[0]}" && -f etc/php-fpm.d/www.conf.default ]]; then
+        cp -a etc/php-fpm.d/www.conf.default /uny/etc/php/"$small_pkgver"/php-fpm.d/www.conf
+    fi
+
+    getent group unyweb >/dev/null || groupadd --system unyweb
+    if ! getent passwd unyphp >/dev/null; then
+        useradd --system --gid unyweb --shell /bin/false --no-create-home --comment "PHP-FPM service user" unyphp || true
+    elif ! id -nG unyphp | grep -qw unyweb; then
+        usermod -g unyweb unyphp
+    fi
+    chown -R unyphp:unyweb /uny/etc/php/"$small_pkgver"
+
+    if [[ -f etc/php-fpm.service ]]; then
+        mkdir -p /etc/systemd/system
+        cp -a etc/php-fpm.service /etc/systemd/system/uny-php"$small_pkgver"-fpm.service
+        sed -e '/\[Install\]/a\' -e 'Alias=php'"$small_pkgver"'-fpm.service' -i /etc/systemd/system/uny-php"$small_pkgver"-fpm.service
+        sed -e '/\[Install\]/a\' -e 'Alias=php'"${small_pkgver//./}"'.service' -i /etc/systemd/system/uny-php"$small_pkgver"-fpm.service
+        if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
+            systemctl daemon-reload || true
+        fi
+    fi
+}
