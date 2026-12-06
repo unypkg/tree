@@ -27,19 +27,14 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    #unset LD_RUN_PATH
-
-    LDFLAGS="$(for libdir in /uny/pkg/*/*/lib; do echo -n "-L$libdir "; done) $LDFLAGS"
-    export LDFLAGS
-
-    [[ ! -L /usr/lib ]] && ln -vs /uny/pkg/glibc/2.39/lib /usr/lib
+    unset LD_RUN_PATH
 
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --sysconfdir=/etc/uny \
         --enable-hdri \
         --with-modules \
-        --with-perl \
+        --without-perl \
         --disable-static
 
     make -j"$(nproc)"
