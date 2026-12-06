@@ -352,6 +352,15 @@ B:glibc/2.44-1 gmp/6.3.0-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=ed68b52648905ad01610df02483f11cf60911e38bfc2c6695c781eab021136f6 dev=7d241c8fd7fb440b16e63817405bb974508481f34f85504b59d1b4c1410d5d51 doc=2761616bb858babd145bfd4daac90e88b8157a06f7b2a5db1d008306e4af156a src=792910ed786deac4c71a27f1f9600742cff0a074f34feef4654d8573b7bd7a2c
 
+P:nftables
+V:1.1.7-1
+U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-1
+A:runtime dev doc src
+D:glibc/2.44-1 gmp/6.3.0-1 libmnl/1.0.5-1 libnftnl/1.3.2-1 ncurses/6.6-1 readline/8.3-1
+B:glibc/2.44-1 gmp/6.3.0-1 libmnl/1.0.5-1 libnftnl/1.3.2-1 linux-api-headers/7.3.7-1 readline/8.3-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=acc9758584b4d0934ef2e81ee9a1b86cd28b4f4d87a694874a84395336112c1d dev=c3481c68c55ee7e1999ccbcaeb5dfd927fba43d1d605a4e84261a8397fbf4532 doc=ad4fdd3d352c660c3827020ebb45f24494db6bfb216ff154e02d88426dd37c0e src=08735576ca00e0f4db6d190beab5d9980f92d62e516f81c9c6cbc93c2353504d
+
 P:nghttp2
 V:1.71.0-1
 U:https://github.com/unypkg/fruits/releases/download/nghttp2-1.71.0-1
@@ -415,6 +424,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=10a7294ecbbec564a45b88ce7fc4c5a8152092ccf6cdee01be578b63febe6262 dev=410889511b6b753e3c1d1fb9b7e667b4088d0b508820396972fb59d84389ea89 doc=bde5b9d35598f62ad0e7a308dff155b98b248da48406e9803ed5617470a9e1b6 src=aad25bd4185c3b7f7c84d4e0884e5325d16e26f644c4adeb6587db6e40c3420a
 
+P:python
+V:3.15.2-1
+U:https://github.com/unypkg/fruits/releases/download/python-3.15.2-1
+A:runtime dev doc src
+D:bzip2/1.0.8-1 expat/2.11.0-1 glibc/2.44-1 libffi/3.8.3-1 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 sqlite/3.54.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:bzip2/1.0.8-1 expat/2.11.0-1 glibc/2.44-1 libffi/3.8.3-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 sqlite/3.54.1-1 xz/5.8.5-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=79e396bf83ff715d321dc6314cde99b3fc57175b852226c35af81a574fdf83f6 dev=e6fcad74c557aca4abbe12afbfe9f1b9759647da65217ae54b3cb0d04d34513c doc=bf290fa605c1f035eeb5dba9b8dc710faa34f6e85f28832c6ff2814f8d817bc3 src=cb84670e867c06d215fc97c17703887010a5f2729e4f3247a0e539f092204d01
+
 P:rclone
 V:1.76.0-1
 U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.0-1
@@ -422,6 +440,15 @@ A:runtime
 B:glibc/2.44-1 go/1.27.4-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=26d8abff36912e8362c2632fb21543ff71e7ceca9511d117184adea8c283c174
+
+P:rsync
+V:3.5.2-1
+U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.2-1
+A:runtime src
+D:glibc/2.44-1 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=76e2898cd1816587b3ff6b8ed65b20632d04666b8325aba03f382c1012f33585 src=7e315fa4c9d43680c60c345cf38cd4570ea1326192eb33f405e47ade0444b269
 
 P:sqlite
 V:3.54.1-1
