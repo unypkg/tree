@@ -272,6 +272,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=edddd331ff5aadffc41fad86b12af4d8cf0c057014e0e23994ee7c43d33ea8e4 dev=51b5f34fa23452bc6d79eac7c1858e56f28d00e7d2e17329baa0cf696568d25c src=e7742fb17912bd9f3793bca94562fade7d4fde260ce51096664f6a5c3aaf5d69
 
+P:libbpf
+V:1.8.0-1
+U:https://github.com/unypkg/fruits/releases/download/libbpf-1.8.0-1
+A:runtime src
+D:bzip2/1.0.8-1 elfutils/0.197-1 glibc/2.44-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:elfutils/0.197-1 glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=306201a962d54877294a35f23ee913ae4aea74206d0715df83ea4b17484ba4ac src=ec7c8d2076cd3a0a78a2fa712800c0e40eee38e8cd24b96b6778df79580b0692
+
 P:libevent
 V:2.2.2-alpha-1
 U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2-alpha-1
