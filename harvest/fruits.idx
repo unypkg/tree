@@ -1,3 +1,11 @@
+P:autoconf
+V:2.73-1
+U:https://github.com/unypkg/fruits/releases/download/autoconf-2.73-1
+A:runtime doc src
+B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2 perl/5.44.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=b789f7a5f61837e606110568f214d51603f3447c5548f90f42b9197b79630fd1 doc=79bdc025b36ef8720e3a06fee8da2ece9114d6284a04899af76879fb40cd9e9d src=f09b8b4b76145b7bbfb1df10ab5158b7238a9ad89ce2c967659371a8f62445b1
+
 P:bc
 V:7.1.0-1
 U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-1
