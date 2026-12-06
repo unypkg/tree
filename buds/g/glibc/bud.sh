@@ -17,7 +17,6 @@ pkg_fetch() {
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=4)"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details
-    echo "newer" >"release-$pkgname"
     git_clone_source_repo
     archiving_source
     newesttimedatafile="$(curl -s https://data.iana.org/time-zones/releases/ | grep -Eo "\"tzdata[0-9]+[a-z]+.tar.gz\"" | sed 's|"||g' | sort --version-sort | tail -n 1)"

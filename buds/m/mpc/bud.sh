@@ -15,7 +15,6 @@ pkg_fetch() {
     rm -f mpc-*.tar.zst
     wget https://ftp.gnu.org/gnu/mpc/mpc-"$latest_ver".tar.xz
     version_details
-    echo "newer" >"release-$pkgname"
 }
 
 pkg_build() {

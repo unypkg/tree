@@ -105,20 +105,7 @@ cd /uny/sources
 if declare -F pkg_fetch >/dev/null 2>&1; then
     pkg_fetch
 else
-    gitdepth="${gitdepth---depth=1}"
-    tag_filter="${tag_filter:-v[0-9.]+$}"
-    # shellcheck disable=SC2086
-    latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "$tag_filter" | tail --lines=1)"
-    latest_ver="$(echo "$latest_head" | sed -e 's|.*/||' -e 's|^v||' -e "s|^${pkgname}-||")"
-    latest_commit_id="$(echo "$latest_head" | cut -f1)"
-    export latest_commit_id
-    version_details
-    echo "newer" >"release-$pkgname"
-    git_clone_source_repo
-    if declare -F pkg_prepare_source >/dev/null 2>&1; then
-        pkg_prepare_source
-    fi
-    archiving_source
+    uny_fetch_git
 fi
 
 # Determine next package revision (-1, -2, ...) from harvest/fruits.idx and existing releases

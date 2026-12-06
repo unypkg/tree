@@ -16,8 +16,6 @@ pkg_fetch() {
 
     version_details
 
-    # Release package no matter what:
-    echo "newer" >release-"$pkgname"
 
     wget https://sourceforge.net/projects/infozip/files/UnZip%206.x%20%28latest%29/UnZip%206.0/unzip60.tar.gz
     tar xf unzip60.tar.gz

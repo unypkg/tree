@@ -122,24 +122,24 @@ function git_clone_source_repo {
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$pkg_head" "$pkg_git_repo"
 }
 
-function check_if_newer_version {
-    if [[ "${UNY_TEST_MODE:-no}" == "yes" || "${UNY_CHECK_NEWER:-yes}" == "no" ]]; then
-        echo "newer" >release-"$pkgname"
-        return 0
+function uny_fetch_git {
+    gitdepth="${gitdepth---depth=1}"
+    tag_filter="${tag_filter:-v[0-9.]+$}"
+    # shellcheck disable=SC2086
+    latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "$tag_filter" | tail --lines=1)"
+    latest_ver="$(echo "$latest_head" | sed -e 's|.*/||' -e 's|^v||' -e "s|^${pkgname}-||")"
+    latest_commit_id="$(echo "$latest_head" | cut -f1)"
+    export latest_commit_id
+    version_details
+    git_clone_source_repo
+    if declare -F pkg_prepare_source >/dev/null 2>&1; then
+        pkg_prepare_source
     fi
-    curl -LsO https://github.com/unypkg/"$pkgname"/releases/latest/download/vdet || true
-    if [[ -f vdet ]]; then
-        old_commit_id="$(sed '2q;d' vdet)"
-        uny_build_date_seconds_old="$(sed '4q;d' vdet)"
-    else
-        old_commit_id=""
-        uny_build_date_seconds_old=0
-    fi
-    [[ -z "${latest_commit_id:-}" ]] && latest_commit_id="$latest_ver"
+    archiving_source
+}
 
-    if [[ "$latest_commit_id" != "$old_commit_id" && "$uny_build_date_seconds_now" -gt "${uny_build_date_seconds_old:-0}" ]]; then
-        echo "newer" >release-"$pkgname"
-    fi
+function check_if_newer_version {
+    return 0
 }
 
 function version_details {
@@ -534,6 +534,19 @@ function uny_finalize_pkg {
     if [[ ${#rdep_pkgs[@]} -gt 0 ]]; then
         printf '%s\n' "${!rdep_pkgs[@]}" | sort -u >"$pkgdir/meta/rdep"
     fi
+
+    local hook_fn hook_file
+    for hook_fn in pre_install post_install; do
+        hook_file="$pkgdir/meta/${hook_fn//_/-}.sh"
+        if declare -F "pkg_${hook_fn}" >/dev/null 2>&1; then
+            {
+                printf '#!/usr/bin/env bash\nset -euo pipefail\n'
+                declare -f "pkg_${hook_fn}"
+                printf 'pkg_%s\n' "$hook_fn"
+            } >"$hook_file"
+            chmod +x "$hook_file"
+        fi
+    done
 
     if [[ -f "/uny/build/$name/bdep.tmp" ]]; then
         cp -f "/uny/build/$name/bdep.tmp" "$pkgdir/meta/bdep"

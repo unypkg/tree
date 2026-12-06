@@ -14,7 +14,6 @@ pkg_fetch() {
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=3)"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details
-    echo "newer" >"release-$pkgname"
     git_clone_source_repo
     archiving_source
 }

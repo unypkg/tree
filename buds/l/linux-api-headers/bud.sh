@@ -17,7 +17,6 @@ pkg_fetch() {
     # shellcheck disable=SC2086
     latest_ver="$(git ls-remote --refs --tags --sort="v:refname" $pkg_git_repo | grep -Ev "\-rc[0-9]" | grep -oE "[0-9]*(([0-9]+\.)*[0-9]+)" | tail -n 1)"
     version_details
-    echo "newer" >"release-$pkgname"
     archiving_source
     rm -rf "${pkgname}-${latest_ver}"
 }

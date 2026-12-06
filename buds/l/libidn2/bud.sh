@@ -17,8 +17,6 @@ pkg_fetch() {
 
     version_details
 
-    # Release package no matter what:
-    echo "newer" >release-"$pkgname"
 
     wget -q "https://ftpmirror.gnu.org/gnu/libidn/libidn2-${latest_ver}.tar.gz"
     tar xf "libidn2-${latest_ver}.tar.gz"

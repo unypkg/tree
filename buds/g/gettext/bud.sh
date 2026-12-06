@@ -15,7 +15,6 @@ pkg_fetch() {
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     wget https://ftp.gnu.org/gnu/gettext/gettext-"$latest_ver".tar.xz
     version_details
-    echo "newer" >"release-$pkgname"
 }
 
 pkg_build() {

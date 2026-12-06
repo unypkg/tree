@@ -12,7 +12,6 @@ pkg_fetch() {
     latest_commit_id="$latest_ver"
     wget https://ftp.gnu.org/gnu/gmp/"$latest_pkg"
     version_details
-    echo "newer" >"release-$pkgname"
 }
 
 pkg_build() {

@@ -17,8 +17,6 @@ pkg_fetch() {
 
     version_details
 
-    # Release package no matter what:
-    echo "newer" >release-"$pkgname"
 
     wget -O- https://go.dev/dl/go"$latest_ver".linux-amd64.tar.gz | tar xfz -
 

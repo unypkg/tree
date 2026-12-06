@@ -17,8 +17,6 @@ pkg_fetch() {
 
     version_details
 
-    # Release package no matter what:
-    echo "newer" >release-"$pkgname"
 
     git_clone_source_repo
     mv -v openldap/libraries/liblmdb/* openldap/

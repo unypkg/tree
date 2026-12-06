@@ -16,8 +16,6 @@ pkg_fetch() {
 
     version_details
 
-    # Release package no matter what:
-    echo "newer" >release-"$pkgname"
 
     wget https://sourceforge.net/projects/infozip/files/Zip%203.x%20%28latest%29/3.0/zip30.tar.gz
     tar xf zip30.tar.gz

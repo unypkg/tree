@@ -23,7 +23,6 @@ pkg_fetch() {
     git -C "$pkg_git_repo_dir" checkout "$latest_commit_id"
     rm -r "$pkg_git_repo_dir"/{contrib,djunpack.bat,gdb,gdb*,libbacktrace,libdecnumber,multilib.am,readline,sim}
     version_details
-    echo "newer" >"release-$pkgname"
     archiving_source
     rm -rf "${pkgname}-${latest_ver}"
 }

@@ -18,8 +18,6 @@ pkg_fetch() {
     ### Check if the build should be continued
     version_details
 
-    # Release package no matter what:
-    echo "newer" >release-"$pkgname"
 
     git_clone_source_repo
     archiving_source

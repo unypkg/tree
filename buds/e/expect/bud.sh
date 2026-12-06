@@ -22,7 +22,6 @@ pkg_fetch() {
     fi
     rm -rf expect-"$expectver"
     version_details
-    echo "newer" >"release-$pkgname"
 }
 
 pkg_build() {

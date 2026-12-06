@@ -26,7 +26,6 @@ pkg_fetch() {
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     pkggit="https://gcc.gnu.org/git/gcc.git refs/tags/releases/gcc-${latest_ver}"
     version_details
-    echo "newer" >"release-$pkgname"
     git_clone_source_repo
     archiving_source
 }
