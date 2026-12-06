@@ -43,32 +43,41 @@ def parse_bud_bdeps(path: str) -> list[str]:
     return deps
 
 
+def _load_bud_entry(buds: dict[str, list[str]], entry: str, full: str) -> None:
+    """Load a single bud directory or .sh file into buds."""
+    if os.path.isdir(full):
+        bud_sh = os.path.join(full, "bud.sh")
+        if os.path.isfile(bud_sh):
+            buds[entry] = parse_bud_bdeps(bud_sh)
+            return
+        # Series-only directory without bud.sh: union bdeps across *.sh
+        merged: list[str] = []
+        seen: set[str] = set()
+        for fname in sorted(os.listdir(full)):
+            if fname.endswith(".sh"):
+                for dep in parse_bud_bdeps(os.path.join(full, fname)):
+                    if dep not in seen:
+                        seen.add(dep)
+                        merged.append(dep)
+        if merged or any(f.endswith(".sh") for f in os.listdir(full)):
+            buds[entry] = merged
+    elif entry.endswith(".sh"):
+        buds[entry.removesuffix(".sh")] = parse_bud_bdeps(full)
+
+
 def load_buds(buds_dir: str) -> dict[str, list[str]]:
-    """Load {pkg: [bdep, ...]} for all buds under buds_dir."""
+    """Load {pkg: [bdep, ...]} for all buds under buds_dir (supports 1-char buckets)."""
     buds: dict[str, list[str]] = {}
     if not os.path.isdir(buds_dir):
         return buds
 
     for entry in sorted(os.listdir(buds_dir)):
         full = os.path.join(buds_dir, entry)
-        if os.path.isdir(full):
-            bud_sh = os.path.join(full, "bud.sh")
-            if os.path.isfile(bud_sh):
-                buds[entry] = parse_bud_bdeps(bud_sh)
-                continue
-            # Series-only directory without bud.sh: union bdeps across *.sh
-            merged: list[str] = []
-            seen: set[str] = set()
-            for fname in sorted(os.listdir(full)):
-                if fname.endswith(".sh"):
-                    for dep in parse_bud_bdeps(os.path.join(full, fname)):
-                        if dep not in seen:
-                            seen.add(dep)
-                            merged.append(dep)
-            if merged or any(f.endswith(".sh") for f in os.listdir(full)):
-                buds[entry] = merged
-        elif entry.endswith(".sh"):
-            buds[entry.removesuffix(".sh")] = parse_bud_bdeps(full)
+        if len(entry) == 1 and os.path.isdir(full):
+            for sub in sorted(os.listdir(full)):
+                _load_bud_entry(buds, sub, os.path.join(full, sub))
+        else:
+            _load_bud_entry(buds, entry, full)
     return buds
 
 

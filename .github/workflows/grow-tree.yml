@@ -117,17 +117,23 @@ jobs:
             - name: Grow fruit (${{ matrix.bud }})
               run: |
                   target="${{ matrix.bud }}"
+                  bucket="${target:0:1}"
+                  bucket="${bucket,,}"
+                  bud_base="buds/${bucket}/${target}"
+                  if [ ! -e "${bud_base}" ] && [ ! -f "${bud_base}.sh" ]; then
+                    bud_base="buds/${target}"
+                  fi
                   declare -a bud_files=()
-                  if [ -f "buds/${target}.sh" ]; then
-                    bud_files+=("buds/${target}.sh")
-                  elif [ -d "buds/${target}" ]; then
-                    for f in "buds/${target}"/*.sh; do
+                  if [ -f "${bud_base}.sh" ]; then
+                    bud_files+=("${bud_base}.sh")
+                  elif [ -d "${bud_base}" ]; then
+                    for f in "${bud_base}"/*.sh; do
                       [ -f "$f" ] || continue
                       [ "$(basename "$f")" = "bud.sh" ] && continue
                       bud_files+=("$f")
                     done
-                    if [ "${#bud_files[@]}" -eq 0 ] && [ -f "buds/${target}/bud.sh" ]; then
-                      bud_files+=("buds/${target}/bud.sh")
+                    if [ "${#bud_files[@]}" -eq 0 ] && [ -f "${bud_base}/bud.sh" ]; then
+                      bud_files+=("${bud_base}/bud.sh")
                     fi
                   fi
                   if [ "${#bud_files[@]}" -eq 0 ]; then

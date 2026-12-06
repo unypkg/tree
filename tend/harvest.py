@@ -151,8 +151,10 @@ def merge_idx_files(
 
 
 def get_bud_series(buds_dir: str, pkg: str) -> list[str]:
-    """Return explicit active series prefixes (e.g. ['7.4', '8.4']) from buds/<pkg>/*.sh."""
-    pkg_dir = os.path.join(buds_dir, pkg)
+    """Return explicit active series prefixes (e.g. ['7.4', '8.4']) from buds/<bucket>/<pkg>/*.sh."""
+    pkg_dir = os.path.join(buds_dir, pkg[0].lower(), pkg) if pkg else ""
+    if not pkg_dir or not os.path.isdir(pkg_dir):
+        pkg_dir = os.path.join(buds_dir, pkg)
     if not os.path.isdir(pkg_dir):
         return []
     series: list[str] = []

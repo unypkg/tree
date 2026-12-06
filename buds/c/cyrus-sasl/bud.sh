@@ -6,7 +6,7 @@ pkggit="https://github.com/cyrusimap/cyrus-sasl refs/tags/*"
 tag_filter="cyrus-sasl-[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "lmdb")
+uny_bdeps=("glibc" "linux-api-headers" "lmdb" "libxcrypt")
 
 pkg_build() {
     unset LD_RUN_PATH
