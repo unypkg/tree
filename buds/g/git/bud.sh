@@ -18,9 +18,9 @@ pkg_build() {
         --with-gitconfig=/etc/uny/gitconfig \
         --with-python=python3
 
-    make -j"$(nproc)"
+    make -j"$(nproc)" NO_RUST=1
 
-    make -j"$(nproc)" install
+    make -j"$(nproc)" NO_RUST=1 install
 
     ln /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-remote-https /uny/pkg/"$pkgname"/"$pkgver"/bin/git-remote-https
     ln /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-imap-send /uny/pkg/"$pkgname"/"$pkgver"/bin/git-imap-send

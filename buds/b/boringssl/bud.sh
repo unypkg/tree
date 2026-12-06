@@ -3,7 +3,7 @@
 
 pkgname="boringssl"
 pkggit="https://boringssl.googlesource.com/boringssl refs/heads/master"
-gitdepth="--depth=1"
+gitdepth=""
 
 uny_bdeps=("glibc" "linux-api-headers" "cmake" "ninja")
 
