@@ -6,6 +6,14 @@ B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2 perl/5.44.0-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=b789f7a5f61837e606110568f214d51603f3447c5548f90f42b9197b79630fd1 doc=79bdc025b36ef8720e3a06fee8da2ece9114d6284a04899af76879fb40cd9e9d src=f09b8b4b76145b7bbfb1df10ab5158b7238a9ad89ce2c967659371a8f62445b1
 
+P:automake
+V:1.20-1
+U:https://github.com/unypkg/fruits/releases/download/automake-1.20-1
+A:runtime dev doc src
+B:autoconf/2.73-1 gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2 perl/5.44.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=d1fc5367c564368bf2264d7767ab69050cf4ee08d98f94c35487294c8cf2bb67 dev=626906db076a59ab6e6ada7dc2e226c9b1f856db2e60f1303da10b507526471c doc=581b9c17cac4fc79439c4522495170873c625214c5332e2559836209b068ca71 src=09cf7f460cec90a134b306ca2e5cdc1ce39a5ad7ee8d3b98d2331dbe2cfc5935
+
 P:bc
 V:7.1.0-1
 U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-1
