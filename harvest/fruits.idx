@@ -34,6 +34,15 @@ B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=8372c7b7d28f0543de18c2b9330c57e199e2383cd09705421c5a78e360a87c5a doc=960171a3477e4b3a742fa80899427235cd3cd15a514c59b5bc9cc835ff42fb3e src=1b412daf9af43e45ddc4d0d3a5355cec01e7a57c7de65676f83e863401394d2c
 
+P:m4
+V:1.4.21-2
+U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-2
+A:runtime doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=f6b26863df69adb96e5a07e1dcf83a5e55ec2b69fb5ed864fed98884a6c2962d doc=cff9d4944ffc528b5068c1cc252e0ad3767ef6c152a646f29d07c7f866cd452c src=be44b24b03e0f177eb6e3b1d0c53bbf894b1c368bbfd89c76bf8551979c0750d
+
 P:rclone
 V:1.76.0-1
 U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.0-1
