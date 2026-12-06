@@ -25,8 +25,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     tcldir=(/uny/pkg/tcl/*)
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \

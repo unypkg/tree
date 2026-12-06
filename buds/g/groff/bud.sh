@@ -27,8 +27,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     PAGE=A4 ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 

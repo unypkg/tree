@@ -29,8 +29,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     cat Makefile | sed "s|prefix.*=.*/usr|prefix=|g" -i Makefile
 
     make -j"$(nproc)"

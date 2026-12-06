@@ -27,8 +27,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     webp_include_dir=(/uny/pkg/libwebp/*/include/webp)
 
     cmake \

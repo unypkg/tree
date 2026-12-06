@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "cmake")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     mkdir build
     cd build || exit
 

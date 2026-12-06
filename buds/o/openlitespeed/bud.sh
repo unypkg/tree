@@ -47,8 +47,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     mkdir -p /sources/third-party/lib
     #cp /uny/pkg/brotli/*/lib/*.a /sources/third-party/lib/
     find /uny/pkg/brotli/*/lib/ -name "*.a" -exec bash -c 'subs="$(basename $1)"; cp "$1" "/sources/third-party/lib/${subs%.a}-static.a"' _ {} \;

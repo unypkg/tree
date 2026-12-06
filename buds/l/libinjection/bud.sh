@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "python")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     cd src || exit
     sed "s|PREFIX=.*|PREFIX=/uny/pkg/$pkgname/$pkgver|" -i Makefile
 

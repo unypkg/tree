@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "icu" "python")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./bootstrap.sh --prefix=/uny/pkg/"$pkgname"/"$pkgver" --with-python=python3
     ./b2 stage -j"$(nproc)" threading=multi link=shared
 

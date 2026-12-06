@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "openssl")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --sysconfdir=/etc/uny/rsync \

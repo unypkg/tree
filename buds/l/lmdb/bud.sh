@@ -29,8 +29,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     XCFLAGS=-fPIC make -j"$(nproc)"
     make -j"$(nproc)" test
     make prefix=/uny/pkg/"$pkgname"/"$pkgver" install

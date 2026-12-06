@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "python" "re2c")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     python3 configure.py --bootstrap
 
     #./ninja ninja_test

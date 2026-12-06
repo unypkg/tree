@@ -26,8 +26,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./autogen.sh
 
     #sed -i '/test_mkfds/s/^/#/' tests/helpers/Makemodule.am

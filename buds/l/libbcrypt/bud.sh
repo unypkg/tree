@@ -27,8 +27,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     make -j"$(nproc)"
 
     mkdir -p /uny/pkg/"$pkgname"/"$pkgver"/{lib,include}

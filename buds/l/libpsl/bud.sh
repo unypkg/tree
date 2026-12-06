@@ -36,8 +36,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     autoreconf --install --force --symlink
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver"

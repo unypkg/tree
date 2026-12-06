@@ -27,8 +27,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./bootstrap
 
     ./configure \

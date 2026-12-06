@@ -23,7 +23,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
     export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
     export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
     if [[ ! -e /lib64/ld-linux-x86-64.so.2 ]]; then

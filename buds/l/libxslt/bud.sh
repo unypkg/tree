@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "libxml2")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./autogen.sh --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --disable-static                       \
         --docdir=/usr/share/doc/libxslt

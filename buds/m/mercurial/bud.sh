@@ -7,8 +7,6 @@ tag_filter="v[0-9.]+$"
 uny_bdeps=("glibc" "linux-api-headers" "openssl" "libffi" "python")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     make build
 
     sed -i '138,142d' Makefile

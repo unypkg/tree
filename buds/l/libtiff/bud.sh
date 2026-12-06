@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "cmake" "ninja" "libjpeg-turbo")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./autogen.sh
 
     mkdir -p libtiff-build

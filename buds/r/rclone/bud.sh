@@ -30,7 +30,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    #unset LD_RUN_PATH
     export CGO_ENABLED=0
 
     go build

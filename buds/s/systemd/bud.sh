@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "python" "curl" "pcre2" "gperf" "ninja" "cmake" "util-linux" "libbpf" "openssl" "libidn2" "libarchive")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     sed -i -e 's/GROUP="render"/GROUP="video"/' \
         -e 's/GROUP="sgx", //' rules.d/50-udev-default.rules.in
 

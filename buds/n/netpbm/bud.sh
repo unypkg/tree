@@ -33,8 +33,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     tee config.mk <<'EOF'
 DEFAULT_TARGET = nonmerge
 BUILD_FIASCO = Y

@@ -28,8 +28,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
         expect -c "spawn ls" || exit 1
     fi

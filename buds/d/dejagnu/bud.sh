@@ -19,8 +19,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     mkdir -v build
     cd build || exit
 

@@ -18,8 +18,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     sed -i "/math.h/a #include <malloc.h>" src/flexdef.h
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \

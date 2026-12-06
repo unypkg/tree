@@ -21,8 +21,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     sed -e 's/+01,234,567/+1,234,567 /' \
         -e 's/13.10Pd/13Pd/' \
         -i tests/tsprintf.c

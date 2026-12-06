@@ -30,8 +30,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     sed -i 's/gperf\.pdf//g' doc/Makefile.in
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \

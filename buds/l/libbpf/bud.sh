@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "elfutils")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     cd src || exit
 
     DESTDIR=/uny/pkg/"$pkgname"/"$pkgver" make -j"$(nproc)" install 

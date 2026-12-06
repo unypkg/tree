@@ -27,8 +27,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     cmake \
         -DBUILD_TESTING=OFF \
         -DABSL_PROPAGATE_CXX_STD=ON \

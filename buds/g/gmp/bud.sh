@@ -15,8 +15,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     cp -v configfsf.guess config.guess
     cp -v configfsf.sub config.sub
     sed -i '/long long t1;/,+1s/()/(...)/' configure

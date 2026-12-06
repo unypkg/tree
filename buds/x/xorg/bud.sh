@@ -79,8 +79,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     #pkgname="xorg"
     #pkgver=2.39
     #get_env_var_values

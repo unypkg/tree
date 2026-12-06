@@ -9,8 +9,6 @@ gitdepth=""
 uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     sed -i '/install.*libaio.a/s/^/#/' src/Makefile
 
     #./configure \

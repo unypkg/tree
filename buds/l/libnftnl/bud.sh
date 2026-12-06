@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "libmnl")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     sh autogen.sh
 
     ./configure \

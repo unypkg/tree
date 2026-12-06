@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "expat" "curl" "libarchive" "libuv" "libxml2")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./bootstrap --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --parallel="$(nproc)" \
         --system-curl \

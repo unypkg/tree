@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "zlib")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./config --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
              --openssldir=/etc/ssl \
              --libdir=lib \

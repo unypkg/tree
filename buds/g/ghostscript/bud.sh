@@ -32,8 +32,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./autogen.sh \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --disable-compile-inits \

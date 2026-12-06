@@ -30,8 +30,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    #unset LD_RUN_PATH
-
     make BUILD_VERSION=v"$pkgver" release
 
     tar xzvf "$pkgname".tgz

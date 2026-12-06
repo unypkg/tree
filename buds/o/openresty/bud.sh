@@ -41,8 +41,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    #unset LD_RUN_PATH
-
     #pcre2_path=(/uny/pkg/pcre2/*/)
     #    --with-cc-opt="-I${pcre2_path[0]}include" \
     #    --with-ld-opt="-L${pcre2_path[0]}lib" \

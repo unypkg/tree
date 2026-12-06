@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 

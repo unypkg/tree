@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     make BUILD_STATIC=no PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -j"$(nproc)"
     make -j1 check
     make BUILD_STATIC=no PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -j"$(nproc)" install

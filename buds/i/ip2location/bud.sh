@@ -27,8 +27,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     autoreconf -i -v --force
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver"

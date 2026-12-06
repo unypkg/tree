@@ -349,7 +349,6 @@ function uny_stage_build_deps {
     export LD_LIBRARY_PATH="$build_deps/lib"
     # shellcheck disable=SC2016
     local origin_rpath='$ORIGIN/../dep:$ORIGIN/../lib:$ORIGIN'
-    export LD_RUN_PATH="$origin_rpath"
 
     local glibc_ld
     glibc_ld="$(uny_glibc_ld 2>/dev/null || true)"

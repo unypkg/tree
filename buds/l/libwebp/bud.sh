@@ -9,8 +9,6 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "libpng" "libjpeg-turbo" "libtiff")
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./autogen.sh
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \

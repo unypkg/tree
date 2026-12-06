@@ -28,7 +28,6 @@ pkg_build() {
     openssl_dir=(/uny/pkg/openssl/*)
     #libffi_include_dir=(/uny/pkg/libffi/*/lib/pkgconfig)
 
-    #unset LD_RUN_PATH
     #PKG_CONFIG_PATH="${libffi_include_dir[0]}"
 
     ./configure \

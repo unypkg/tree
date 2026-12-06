@@ -30,8 +30,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    #unset LD_RUN_PATH
-
     make DEFAULT_CONFIGDIR=/etc/uny/crowdsec BUILD_VERSION=v"$pkgver" build #BUILD_STATIC=1
     #make BUILD_VERSION=v"$pkgver" -j"$(nproc)" test
 

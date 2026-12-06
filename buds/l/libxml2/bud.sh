@@ -13,8 +13,6 @@ pkg_build() {
     automake_aclocal_dir=(/uny/pkg/automake/*/share/aclocal/)
     echo "/uny/pkg/*/*/share/aclocal" >"${automake_aclocal_dir[0]}"dirlist
 
-    unset LD_RUN_PATH
-
     ./autogen.sh --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --sysconfdir=/etc \
         --enable-static \

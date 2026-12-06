@@ -28,8 +28,6 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    unset LD_RUN_PATH
-
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
                 --disable-static
 
