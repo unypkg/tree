@@ -52,6 +52,15 @@ B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=8372c7b7d28f0543de18c2b9330c57e199e2383cd09705421c5a78e360a87c5a doc=960171a3477e4b3a742fa80899427235cd3cd15a514c59b5bc9cc835ff42fb3e src=1b412daf9af43e45ddc4d0d3a5355cec01e7a57c7de65676f83e863401394d2c
 
+P:libtool
+V:2.6.2-1
+U:https://github.com/unypkg/fruits/releases/download/libtool-2.6.2-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=c7abee434369ad6dd04eec0035884228f3b15f72952e050eacf79269d9e16b40 dev=5506ea73d75db40da822034e09d6853410eb9225ca06771d6f7493a037ae874d doc=0fb982a3a4daca0cb62a66f1d17982577b8d28a2f4628f78ebf9a5e8713e0a58 src=87b6aa544b451153ff6b5f991eec671ec3b087236fe4090c2d9c2b4c688ee9e2
+
 P:m4
 V:1.4.21-2
 U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-2
