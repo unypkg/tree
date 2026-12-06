@@ -1,3 +1,12 @@
+P:bc
+V:7.1.0-1
+U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-1
+A:runtime doc src
+D:glibc/2.44-1 ncurses/6.6-1 readline/8.3-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 readline/8.3-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=ac2d9aae5c1da5ebb082c8f28aa578cccaa1f80cce2ae81db847685fc73e4972 doc=793787939e0e4ae9b9756ef1fb0dc70facca4ed53038e17e614992855b440492 src=023a8b1d3de1f3c71e076af6eaa4409d260452a56bbdc1e06c4480d333e54dba
+
 P:gettext
 V:1.0-1
 U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-1
