@@ -709,6 +709,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=2e15dcca8b56381e0b5d3666fec81c26e6e985518cee5d08fcd859007bca8440 dev=7c4574a2916d6370aa53fef4796bcdf264acc19471de484b77670ca3a711291c doc=e1108079a19f584d23f407a76caca28056356e4dec90c8e208a1b811cb8b4c28 src=67ec31346453db60df8b1de8673ce118c36a608812c67d7fcc06cb7c36371d7f
 
+P:yasm
+V:1.3.0-1
+U:https://github.com/unypkg/fruits/releases/download/yasm-1.3.0-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=f7467c1b53df409ba6b3899f64acd786d889cefee6a7f70ea94937b34f54ac91 dev=c44ac4e447eb082ebfc9eecd862327cd34b7c0db33741f5ee8a851a37cc713f9 doc=2c0d6c63d26ebda8b9a350c367fbbde013786cd7a22e1ad3f21ada6f3109f427 src=ae2dec5bb68e7422c34674a47cff8f3254adcb4fb77c64c01ef534fc5c407732
+
 P:yq
 V:4.54.3-1
 U:https://github.com/unypkg/fruits/releases/download/yq-4.54.3-1
