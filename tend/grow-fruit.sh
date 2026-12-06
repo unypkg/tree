@@ -100,6 +100,32 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
     if [[ ${#missing_deps[@]} -gt 0 ]]; then
         unyp install "${missing_deps[@]}"
     fi
+
+    # Ensure transitive runtime deps also have -dev headers/.pc files for pkg-config Requires.private
+    declare -a rdep_queue=("${uny_bdeps[@]}")
+    declare -A seen_rdeps=()
+    declare -a missing_dev_rdeps=()
+    while [[ ${#rdep_queue[@]} -gt 0 ]]; do
+        cur_dep="${rdep_queue[0]}"
+        rdep_queue=("${rdep_queue[@]:1}")
+        [[ -n "$cur_dep" && -z "${seen_rdeps[$cur_dep]:-}" ]] || continue
+        seen_rdeps["$cur_dep"]=1
+        for rdep_file in "/uny/pkg/${cur_dep}/"*/meta/rdep; do
+            [[ -s "$rdep_file" ]] || continue
+            while IFS= read -r rline || [[ -n "$rline" ]]; do
+                rline="${rline#unypkg/}"
+                rpkg="${rline%%/*}"
+                [[ -n "$rpkg" && -z "${seen_rdeps[$rpkg]:-}" ]] || continue
+                rdep_queue+=("$rpkg")
+                if ! compgen -G "/uny/pkg/${rpkg}/*/include" >/dev/null && ! compgen -G "/uny/pkg/${rpkg}/*/lib/pkgconfig" >/dev/null; then
+                    missing_dev_rdeps+=("${rpkg}/latest/dev")
+                fi
+            done <"$rdep_file"
+        done
+    done
+    if [[ ${#missing_dev_rdeps[@]} -gt 0 ]]; then
+        unyp install "${missing_dev_rdeps[@]}"
+    fi
 fi
 
 mkdir -pv /uny/sources
