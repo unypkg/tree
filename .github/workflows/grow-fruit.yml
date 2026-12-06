@@ -89,22 +89,26 @@ jobs:
                   mkdir -p "${tmp_pkg_root}/${pkg_name}"
                   sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
                   sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
-                  ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.idx "$PWD/artifacts"
                   git config user.name "uny-auto"
                   git config user.email "uny-auto@unyqly.com"
-                  git add harvest/fruits.idx
-                  if ! git diff --cached --quiet; then
+                  pushed=0
+                  for attempt in 1 2 3 4 5; do
+                    git pull --rebase || true
+                    ./tend/harvest.py "$tmp_pkg_root" harvest/fruits.idx "$PWD/artifacts"
+                    git add harvest/fruits.idx
+                    if git diff --cached --quiet; then
+                      pushed=1
+                      break
+                    fi
                     git commit -m "harvest: update ${pkg_name} in fruits.idx"
-                    pushed=0
-                    for attempt in 1 2 3 4 5; do
-                      if git pull --rebase && git push; then
-                        pushed=1
-                        break
-                      fi
-                      sleep $((attempt * 2))
-                    done
-                    [ "$pushed" -eq 1 ] || exit 1
-                  fi
+                    if git push; then
+                      pushed=1
+                      break
+                    fi
+                    git reset --hard HEAD~1
+                    sleep $((attempt * 2))
+                  done
+                  [ "$pushed" -eq 1 ] || exit 1
 
             - name: Upload fruit grow outputs
               if: ${{ always() }}
