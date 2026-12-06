@@ -31,7 +31,7 @@ pkg_build() {
     make -j"$(nproc)"
     make install
 
-    ln -sv pkgconf /uny/pkg/"$pkgname"/"$pkgver"/bin/pkg-config
+    ln -sfv pkgconf /uny/pkg/"$pkgname"/"$pkgver"/bin/pkg-config
     ln -sv pkgconf.1 /uny/pkg/"$pkgname"/"$pkgver"/share/man/man1/pkg-config.1
 
     ####################################################
