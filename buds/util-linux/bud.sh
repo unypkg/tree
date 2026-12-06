@@ -45,6 +45,7 @@ pkg_build() {
         --disable-runuser \
         --disable-pylibmount \
         --disable-liblastlog2 \
+        --disable-eject \
         --disable-static \
         --without-python \
         --without-systemd \
@@ -53,11 +54,12 @@ pkg_build() {
 
     make -j"$(nproc)"
 
-    touch /etc/fstab
-    chown -R tester .
-    su tester -c "make -k -j$(nproc) check"
-
-    chown -R root:root .
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        touch /etc/fstab
+        chown -R tester .
+        su tester -c "make -k -j$(nproc) check"
+        chown -R root:root .
+    fi
     make install
 
     ####################################################

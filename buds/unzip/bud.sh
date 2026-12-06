@@ -36,7 +36,7 @@ pkg_fetch() {
 pkg_build() {
     unset LD_RUN_PATH
 
-    make -j"$(nproc)" -f unix/Makefile generic
+    make -j"$(nproc)" -f unix/Makefile generic LOCAL_UNZIP="-std=gnu17"
 
     make -j"$(nproc)" prefix=/uny/pkg/"$pkgname"/"$pkgver" -f unix/Makefile install
 

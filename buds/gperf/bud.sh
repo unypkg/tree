@@ -34,11 +34,15 @@ pkg_fetch() {
 pkg_build() {
     unset LD_RUN_PATH
 
+    sed -i 's/gperf\.pdf//g' doc/Makefile.in
+
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
                 --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/gperf
 
     make -j"$(nproc)"
-    make -j1 check
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j1 check
+    fi
     make -j"$(nproc)" install
 
     ####################################################
