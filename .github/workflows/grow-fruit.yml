@@ -11,16 +11,16 @@ on:
             unypkg_ref:
                 description: "Branch/ref of unypkg/unypkg to use"
                 type: string
-                default: "test"
+                default: "release"
             dry_run:
-                description: "Grow and verify only (skip publishing to unypkg/fruits and updating harvest/fruits.idx)"
+                description: "Grow and verify only (skip publishing to unypkg/fruits and updating harvest indices)"
                 type: boolean
                 default: false
 
 env:
     UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
     GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
-    UNY_TEST_MODE: "yes"
+    UNY_TEST_MODE: "no"
     UNY_TEST_REPO: "unypkg/root"
     UNY_FRUITS_REPO: "unypkg/fruits"
     UNY_UNYPKG_REF: ${{ inputs.unypkg_ref }}
@@ -45,58 +45,12 @@ jobs:
                   path: _unypkg
 
             - name: Grow fruit (${{ inputs.bud }})
+              env:
+                  UNY_PUBLISH_FRUITS: ${{ !inputs.dry_run && 'yes' || 'no' }}
+                  UNY_UNYPKG_DIR: ${{ github.workspace }}/_unypkg
               run: |
-                  target="${{ inputs.bud }}"
-                  bucket="${target:0:1}"
-                  bucket="${bucket,,}"
-                  bud_base="buds/${bucket}/${target}"
-                  if [ ! -e "${bud_base}" ] && [ ! -f "${bud_base}.sh" ]; then
-                    bud_base="buds/${target}"
-                  fi
-                  declare -a bud_files=()
-                  if [ -f "${bud_base}.sh" ]; then
-                    bud_files+=("${bud_base}.sh")
-                  elif [ -d "${bud_base}" ]; then
-                    for f in "${bud_base}"/*.sh; do
-                      [ -f "$f" ] || continue
-                      [ "$(basename "$f")" = "bud.sh" ] && continue
-                      bud_files+=("$f")
-                    done
-                    if [ "${#bud_files[@]}" -eq 0 ] && [ -f "${bud_base}/bud.sh" ]; then
-                      bud_files+=("${bud_base}/bud.sh")
-                    fi
-                  fi
-                  if [ "${#bud_files[@]}" -eq 0 ]; then
-                    echo "No bud found for target: $target" >&2
-                    exit 1
-                  fi
-
-                  mkdir -p "$PWD/artifacts"
-                  sudo mkdir -p /uny/cache
-                  for idx_f in fresh-fruits.idx stored-fruits.idx fruits.idx; do
-                    [ -f "harvest/${idx_f}" ] && sudo cp -f "harvest/${idx_f}" "/uny/cache/${idx_f}"
-                  done
-                  chmod +x tend/grow-fruit.sh
-                  for bud_path in "${bud_files[@]}"; do
-                    echo "Growing bud: $bud_path"
-                    sudo env \
-                      UNY_AUTO_PAT="$UNY_AUTO_PAT" \
-                      GH_TOKEN="$GH_TOKEN" \
-                      UNY_TEST_MODE="$UNY_TEST_MODE" \
-                      UNY_TEST_REPO="$UNY_TEST_REPO" \
-                      UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
-                      UNY_INDEX_TTL="0" \
-                      UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
-                      UNY_UNYPKG_DIR="$PWD/_unypkg" \
-                      UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
-                      UNY_ARTIFACT_DIR="$PWD/artifacts" \
-                      ./tend/grow-fruit.sh "$bud_path"
-                  done
-                  pkg_name="${target%%/*}"
-                  for pdir in "/uny/pkg/${pkg_name}"/*; do
-                    [ -d "$pdir" ] || continue
-                    echo "### Grown \`${pkg_name}/$(basename "$pdir")\`" >> "$GITHUB_STEP_SUMMARY"
-                  done
+                  chmod +x tend/ci-grow-bud.sh
+                  ./tend/ci-grow-bud.sh "${{ inputs.bud }}"
 
             - name: Harvest Fruit into harvest/fresh-fruits.idx and stored-fruits.idx
               if: ${{ !inputs.dry_run }}

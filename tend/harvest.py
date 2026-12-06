@@ -184,6 +184,9 @@ def build_fresh_packages(
                 if matches:
                     best = max(matches, key=version_key)
                     selected[best] = vers[best]
+            if os.path.isfile(os.path.join(buds_dir, pkg[0].lower(), pkg, "bud.sh")) or os.path.isfile(os.path.join(buds_dir, pkg, "bud.sh")):
+                best = max(vers.keys(), key=version_key)
+                selected[best] = vers[best]
         if not selected:
             best = max(vers.keys(), key=version_key)
             selected[best] = vers[best]
