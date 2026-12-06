@@ -1,3 +1,12 @@
+P:gettext
+V:1.0-1
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-1
+A:runtime dev doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=7e756c147871a2c80f6d972751bc478fd95dd42da9476e0250eeea3e7882e87a dev=5c009a5960ba2c403b49819d3b6252057b7b252c23b850744b24df6fb408fddb doc=ed9c6bea1c891e6f238886528261746323f8cefdc14a4067b5fcd5b92936c79c src=248402089e48ea7ba750f0a14590aacd13de37e84a974144d5b1869f1f730628
+
 P:go
 V:1.27.4-1
 U:https://github.com/unypkg/fruits/releases/download/go-1.27.4-1
