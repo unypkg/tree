@@ -81,6 +81,11 @@ jobs:
                       UNY_ARTIFACT_DIR="$PWD/artifacts" \
                       ./tend/grow-fruit.sh "$bud_path"
                   done
+                  pkg_name="${target%%/*}"
+                  for pdir in "/uny/pkg/${pkg_name}"/*; do
+                    [ -d "$pdir" ] || continue
+                    echo "### Grown \`${pkg_name}/$(basename "$pdir")\`" >> "$GITHUB_STEP_SUMMARY"
+                  done
 
             - name: Harvest fruits into harvest/fruits.idx
               if: ${{ !inputs.dry_run }}
