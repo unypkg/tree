@@ -276,15 +276,17 @@ function uny_stage_build_deps {
         fi
 
         uny_link_dir_entries "$dep_dir/include" "$build_deps/include"
-        if [[ -d "$dep_dir/lib" ]]; then
-            for item in "$dep_dir/lib"/*; do
-                [[ -e "$item" || -L "$item" ]] || continue
-                local b
-                b="$(basename "$item")"
-                [[ "$b" == "pkgconfig" ]] && continue
-                ln -sfn "$item" "$build_deps/lib/$b"
-            done
-        fi
+        for libdir_name in lib lib64; do
+            if [[ -d "$dep_dir/$libdir_name" ]]; then
+                for item in "$dep_dir/$libdir_name"/*; do
+                    [[ -e "$item" || -L "$item" ]] || continue
+                    local b
+                    b="$(basename "$item")"
+                    [[ "$b" == "pkgconfig" ]] && continue
+                    ln -sfn "$item" "$build_deps/lib/$b"
+                done
+            fi
+        done
         uny_link_dir_entries "$dep_dir/lib/pkgconfig" "$build_deps/lib/pkgconfig"
         uny_link_dir_entries "$dep_dir/share/pkgconfig" "$build_deps/share/pkgconfig"
 

@@ -35,8 +35,8 @@ fi
 
 # Bootstrap /uny base rootfs on fresh runner if not already present
 if [[ ! -d /uny/pkg/glibc ]]; then
-    if ! command -v gh >/dev/null 2>&1 || ! command -v zstd >/dev/null 2>&1; then
-        apt-get update && apt-get install -y gh git zstd wget curl xz-utils tar
+    if ! command -v gh >/dev/null 2>&1 || ! command -v zstd >/dev/null 2>&1 || ! command -v autopoint >/dev/null 2>&1 || ! command -v libtoolize >/dev/null 2>&1; then
+        apt-get update && apt-get install -y gh git zstd wget curl xz-utils tar autoconf automake libtool gettext
     fi
     mkdir -p /uny
     if [[ "$UNY_TEST_MODE" == "yes" ]]; then
@@ -105,7 +105,7 @@ cd /uny/sources
 if declare -F pkg_fetch >/dev/null 2>&1; then
     pkg_fetch
 else
-    gitdepth="${gitdepth:---depth=1}"
+    gitdepth="${gitdepth---depth=1}"
     tag_filter="${tag_filter:-v[0-9.]+$}"
     # shellcheck disable=SC2086
     latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "$tag_filter" | tail --lines=1)"
