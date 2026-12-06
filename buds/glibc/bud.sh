@@ -13,7 +13,7 @@ pkg_fetch() {
         pkggit="https://sourceware.org/git/glibc.git refs/heads/release/*/master"
     fi
     # shellcheck disable=SC2086
-    latest_head="$(git ls-remote --refs --heads --sort="v:refname" $pkggit | tail --lines=1)"
+    latest_head="$(git ls-remote --refs --heads --sort="v:refname" $pkggit | grep -E 'refs/heads/release/[0-9]+(\.[0-9]+)*/master$' | tail --lines=1)"
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=4)"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details
