@@ -7,6 +7,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 readline/8.3-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=ac2d9aae5c1da5ebb082c8f28aa578cccaa1f80cce2ae81db847685fc73e4972 doc=793787939e0e4ae9b9756ef1fb0dc70facca4ed53038e17e614992855b440492 src=023a8b1d3de1f3c71e076af6eaa4409d260452a56bbdc1e06c4480d333e54dba
 
+P:flex
+V:2.7.16-1
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.16-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=81d26089d72959bbb884d5c790b4b30d2959912b793f8d79111f159f23fd29dc dev=013b93152d516e7f455544609869e24118fa2b68bdbe69e7ed7a11d82e74bc79 doc=c6a9c98040e8dd0ccf34ba1d122ba7682331bf2cd8d8f00a234f4b524679928f src=046719f6bb83844db933d824a338455e4eeeb717c90a5ed62a5eb97684b9bc04
+
 P:gettext
 V:1.0-1
 U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-1
