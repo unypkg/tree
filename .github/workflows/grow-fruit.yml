@@ -72,6 +72,10 @@ jobs:
                   fi
 
                   mkdir -p "$PWD/artifacts"
+                  sudo mkdir -p /uny/cache
+                  for idx_f in fresh-fruits.idx stored-fruits.idx fruits.idx; do
+                    [ -f "harvest/${idx_f}" ] && sudo cp -f "harvest/${idx_f}" "/uny/cache/${idx_f}"
+                  done
                   chmod +x tend/grow-fruit.sh
                   for bud_path in "${bud_files[@]}"; do
                     echo "Growing bud: $bud_path"
@@ -81,6 +85,7 @@ jobs:
                       UNY_TEST_MODE="$UNY_TEST_MODE" \
                       UNY_TEST_REPO="$UNY_TEST_REPO" \
                       UNY_FRUITS_REPO="$UNY_FRUITS_REPO" \
+                      UNY_INDEX_TTL="0" \
                       UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
                       UNY_UNYPKG_DIR="$PWD/_unypkg" \
                       UNY_UNYPKG_REF="$UNY_UNYPKG_REF" \
