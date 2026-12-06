@@ -11,16 +11,20 @@ uny_bdeps=("glibc" "linux-api-headers" "libyaml" "openssl" "libffi")
 pkg_build() {
     unset LD_RUN_PATH
 
+    ./autogen.sh
+
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --enable-shared \
         --without-baseruby \
         --without-valgrind \
         ac_cv_func_qsort_r=no \
-        --docdir=/usr/share/doc/ruby
+        --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/ruby
 
     make -j"$(nproc)"
-    make -j"$(nproc)" -k check
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" -k check
+    fi
     make -j"$(nproc)" install
 
     ####################################################

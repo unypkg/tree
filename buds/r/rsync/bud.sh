@@ -17,6 +17,7 @@ pkg_build() {
         --disable-lz4 \
         --disable-xxhash \
         --without-included-zlib \
+        --disable-idn \
         --disable-md2man
 
     make -j"$(nproc)"
