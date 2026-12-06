@@ -315,7 +315,30 @@ function uny_stage_build_deps {
     unset CPATH
     export build_deps
     export C_INCLUDE_PATH="$build_deps/include"
-    export CPLUS_INCLUDE_PATH="$build_deps/include"
+    local cxx_inc_dir=""
+    local cxx_arch_dir=""
+    local d
+    for d in "$build_deps/include/c++"/*; do
+        if [[ -d "$d" ]]; then
+            cxx_inc_dir="$d"
+            for d in "$cxx_inc_dir"/*-linux-gnu*; do
+                if [[ -d "$d" ]]; then
+                    cxx_arch_dir="$d"
+                    break
+                fi
+            done
+            break
+        fi
+    done
+    if [[ -n "$cxx_inc_dir" ]]; then
+        if [[ -n "$cxx_arch_dir" ]]; then
+            export CPLUS_INCLUDE_PATH="${cxx_inc_dir}:${cxx_arch_dir}:${build_deps}/include"
+        else
+            export CPLUS_INCLUDE_PATH="${cxx_inc_dir}:${build_deps}/include"
+        fi
+    else
+        export CPLUS_INCLUDE_PATH="$build_deps/include"
+    fi
     export LIBRARY_PATH="$build_deps/lib"
     export CMAKE_PREFIX_PATH="$build_deps"
     export PKG_CONFIG_PATH="$build_deps/share/pkgconfig:$build_deps/lib/pkgconfig"
