@@ -6,7 +6,7 @@ pkggit="https://github.com/openssl/openssl.git refs/tags/openssl-*"
 tag_filter="openssl-[0-9.]*$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers")
+uny_bdeps=("glibc" "linux-api-headers" "zlib")
 
 pkg_build() {
     unset LD_RUN_PATH
