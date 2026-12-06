@@ -121,6 +121,15 @@ B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=8372c7b7d28f0543de18c2b9330c57e199e2383cd09705421c5a78e360a87c5a doc=960171a3477e4b3a742fa80899427235cd3cd15a514c59b5bc9cc835ff42fb3e src=1b412daf9af43e45ddc4d0d3a5355cec01e7a57c7de65676f83e863401394d2c
 
+P:libaio
+V:0.3.113-1
+U:https://github.com/unypkg/fruits/releases/download/libaio-0.3.113-1
+A:runtime dev src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=c3d1f3c1e0875c8b31ec43966255a7153b5a34a6687668c51361f68e966cf8ec dev=9eb697afaa6bb6207916d0d11098136f8415a2aea1e1b1178878d05fbeaa5f11 src=8f89ea5c74578357f635530726ad26a9cdf9536c8960d101d505290e376ad903
+
 P:libbcrypt
 V:55ff6434-1
 U:https://github.com/unypkg/fruits/releases/download/libbcrypt-55ff6434-1
