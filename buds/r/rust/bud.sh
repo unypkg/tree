@@ -63,6 +63,7 @@ channel = "stable"
 rpath = true
 EOF
 
+    [[ -f .gitmodules ]] || : >.gitmodules
     python3 ./x.py install --config bootstrap.toml -j"$(nproc)"
 
     local pkg_root="/uny/pkg/${pkgname}/${pkgver}"
