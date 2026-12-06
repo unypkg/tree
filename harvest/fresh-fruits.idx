@@ -41,6 +41,15 @@ B:gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2 
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=a7176f654605a88a735c876e5fa2b271ebb03fef006a65306aba93a150d6be7d dev=9a20a870d9799de700c63773fbf3aa12bd68642460203237363dbc818678f56c doc=88ba57bd3cd7ef6d96314da8fa04f0eba957acd1e3cfbc9d5e33b3df45b42768 src=d14344f0f2e51e5832a3c5865146cbea532bc6019f206321e68dad76197a6cf1
 
+P:boost
+V:1.92.0-1
+U:https://github.com/unypkg/fruits/releases/download/boost-1.92.0-1
+A:runtime dev src
+D:bzip2/1.0.8-1 gcc/16.2.0-1 glibc/2.44-1 icu/77.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:glibc/2.44-1 icu/77.1-1 linux-api-headers/7.3.7-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=5578635fd5fd02459d64f9d2101a53b6395ab105a00e9c92efba01648a090c12 dev=e7e822b285b03ab2e3f74aa3b68ff9c61f3c771bd82fdd7d8139025d2c257c5b src=c124507e7fa245faf24ccb70f4909df6064c917131ce82090bb5489bb6391116
+
 P:bzip2
 V:1.0.8-1
 U:https://github.com/unypkg/fruits/releases/download/bzip2-1.0.8-1
@@ -184,6 +193,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=c3d1f3c1e0875c8b31ec43966255a7153b5a34a6687668c51361f68e966cf8ec dev=9eb697afaa6bb6207916d0d11098136f8415a2aea1e1b1178878d05fbeaa5f11 src=8f89ea5c74578357f635530726ad26a9cdf9536c8960d101d505290e376ad903
 
+P:libarchive
+V:3.8.11-1
+U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-1
+A:runtime dev doc src
+D:bzip2/1.0.8-1 glibc/2.44-1 libxml2/2.15.4-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:glibc/2.44-1 libxml2/2.15.4-1 linux-api-headers/7.3.7-1 pcre2/10.49-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=6013604e22cfac5e86f55fce657690f00029727fe7ecaf29bb4e0a260f91365e dev=ffc82faecec02ea3f4de5c3e1f4110eea1d0ebb4e9ac7aba5453eb7d8c007ae5 doc=17ae3ed3b2e3da5d7f45eb1316b68097cf8b821eb6b36b5d1642e78c8467b715 src=f3dbfb1cf5147c8dffb3c3d9d8e67ac4f9de031c645b0edbec920f7642198c64
+
 P:libbcrypt
 V:55ff6434-1
 U:https://github.com/unypkg/fruits/releases/download/libbcrypt-55ff6434-1
@@ -307,6 +325,15 @@ D:glibc/2.44-1 ncurses/6.6-1 readline/8.3-1
 B:expat/2.11.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=1d9b0f0ac304caa368f90708dd198a49c30bc3395402940ff2f1dc40ab0e073b dev=5f363ee35fe5cf2c60916e7277d42c847792e9c63b9620b842d05c0692006e63 src=18a71cb46169196ba9b7f044b160c1140e30842a63f7e0f399037d609b1bb3c6
+
+P:libxslt
+V:1.1.45-1
+U:https://github.com/unypkg/fruits/releases/download/libxslt-1.1.45-1
+A:runtime dev doc src
+D:glibc/2.44-1 libxml2/2.15.4-1
+B:expat/2.11.0-1 glibc/2.44-1 libxml2/2.15.4-1 linux-api-headers/7.3.7-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=b04682887d94c607b9594c4eba15c85cc2481f01eede3cceed977f0946c43184 dev=b253a9f70b2ee36f9717f50cf7e69b86a19efa916da527693f7cec0fd393313e doc=8ecf2324d1260bb559b859561d1ee1000fccaf59c1d58137266ac34f7ab7569f src=fd45264ea45f7ae3536acdef4d60ebf5788393a866699bb824d7e69e07451bda
 
 P:libyaml
 V:0.2.7-1
