@@ -120,6 +120,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=44253ec9b03e2dbd0736e8fe0654ac789b5ff550f990e6e544654ea34cb889c0 doc=cb7f9a91864c6274c5c1ba0506fd583501a206cb64cff3670549c3d66807295f src=8906d10bfcfc3804755f5875e23187882e713a291e9a31ca6d156b3db7023704
 
+P:elfutils
+V:0.197-1
+U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-1
+A:runtime dev doc src
+D:bzip2/1.0.8-1 gcc/16.2.0-1 glibc/2.44-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:curl/8.23.0-1 glibc/2.44-1 libarchive/3.8.11-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=c117d35648ad4d6424664183b39f650c8508d2624b8c94e965d2031527c59e3b dev=cf21059e09135adc31490a8d13d238a5926982f16e17973baed2a6a778160473 doc=00d565ebba23ae0b71d8486060e191c00e59265b8e2f60127a981f19f5f05f40 src=b4d73cba48f99c50b46dfade1833a4027aa45791a3f616238727e51853db7046
+
 P:expat
 V:2.11.0-1
 U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-1
@@ -164,6 +173,15 @@ D:gcc/16.2.0-1 glibc/2.44-1
 B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=7e756c147871a2c80f6d972751bc478fd95dd42da9476e0250eeea3e7882e87a dev=5c009a5960ba2c403b49819d3b6252057b7b252c23b850744b24df6fb408fddb doc=ed9c6bea1c891e6f238886528261746323f8cefdc14a4067b5fcd5b92936c79c src=248402089e48ea7ba750f0a14590aacd13de37e84a974144d5b1869f1f730628
+
+P:git
+V:2.56.1-1
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-1
+A:runtime src
+D:curl/8.23.0-1 expat/2.11.0-1 glibc/2.44-1 libidn2/2.3.8-1 libpsl/0.23.3-1 libunistring/1.5-1 nghttp2/1.71.0-1 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
+B:curl/8.23.0-1 expat/2.11.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pcre2/10.49-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=b056f4bf3d826b346c7d4e8175d6009520d5743f7a67e074da88de03addeb265 src=803acee6dc0ffac2ef516397d0f7ecde7ec1ba1158f67b2363d8b87e67e881a7
 
 P:gmp
 V:6.3.0-1
