@@ -59,6 +59,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=7569f7580c8c6cb119cbeb4d2d16180b13255a47294e1fd681fc1435ec5d42e0 dev=852004c162d74405b66590fac4280fc28c8c93292e7ffaa3e0b6e5e2e943828c doc=184da005d954834e01bef9df4d7eb59583ce3039c6df2d79fa63a1c3a8096c21 src=e434a6161906d4422ceb30ea085e30106089f698aa2d8480df365d905732d65b
 
+P:cmake
+V:4.5.1-1
+U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-1
+A:runtime dev src
+D:bzip2/1.0.8-1 curl/8.23.0-1 expat/2.11.0-1 gcc/16.2.0-1 glibc/2.44-1 libarchive/3.8.11-1 libidn2/2.3.8-1 libpsl/0.23.3-1 libunistring/1.5-1 libuv/1.53.0-1 libxml2/2.15.4-1 nghttp2/1.71.0-1 openssl/4.1.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:curl/8.23.0-1 expat/2.11.0-1 glibc/2.44-1 libarchive/3.8.11-1 libuv/1.53.0-1 libxml2/2.15.4-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=0c9c7307580f1174696c67f3d758b09a3fae32abfa7331cea15105a799e67c36 dev=14557d54077561e316ea86236a3b61a426760ab55b5ee97846545cf85237292b src=ef70f6ce54a20362c67e1614dcfd0ca1ae9ffb1ec82b8407332a889ac1a19bb1
+
 P:crowdsec-openresty-bouncer
 V:1.2.5-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-openresty-bouncer-1.2.5-1
