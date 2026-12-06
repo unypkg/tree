@@ -334,6 +334,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=f6b26863df69adb96e5a07e1dcf83a5e55ec2b69fb5ed864fed98884a6c2962d doc=cff9d4944ffc528b5068c1cc252e0ad3767ef6c152a646f29d07c7f866cd452c src=be44b24b03e0f177eb6e3b1d0c53bbf894b1c368bbfd89c76bf8551979c0750d
 
+P:mpc
+V:1.4.1-1
+U:https://github.com/unypkg/fruits/releases/download/mpc-1.4.1-1
+A:runtime dev doc src
+D:glibc/2.44-1 gmp/6.3.0-1 mpfr/4.2.2-1
+B:glibc/2.44-1 gmp/6.3.0-1 linux-api-headers/7.3.7-1 mpfr/4.2.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=d2d533f1d79da2198c856630b0817fdb6d0ca23f1bccb91217281429cc833e09 dev=de17aff221dae9d1aa53faae3571f39b04bac20f4ee1a502b7455b500f44f48d doc=c4ec957cf367950e10de6d4c3200bbc5c51c60399c537e208ea16db2db4c3cb9 src=0f0674c0c04ac8f66c4f0956801d250d32d1a34d70a07c2665767acfbe2cbcd0
+
 P:mpfr
 V:emptycommit-12104-1
 U:https://github.com/unypkg/fruits/releases/download/mpfr-emptycommit-12104-1
@@ -360,6 +369,15 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=114de87856aa4b517f7cd6211ee60913a7c06f985c750684abd99b3c0ebeab34 dev=11cf93b3876fd1a73454c5b7beaa6fd21035982e86abfcbfb3f8cd7c64e74518 src=d9a7538995036141cefbb9f72ae4e776a091ec25c4a51b703ac352d10c8db117
+
+P:openresty
+V:1.31.9.1-1
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.9.1-1
+A:runtime src
+D:gcc/16.2.0-1 glibc/2.44-1 openssl/4.1.1-1 pcre2/10.49-1 zlib/1.4-1
+B:dos2unix/7.5.7-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pcre2/10.49-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=941ac6cb74616b067eec2a4ad54d42a511916973bdaeb29fa3dbd68c0b44cad4 src=71d868db914b5292ae090c431dcada6339d56da15fd9eb1002b6519f50165839
 
 P:openssl
 V:4.1.1-1
