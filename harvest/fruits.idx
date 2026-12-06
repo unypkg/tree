@@ -70,6 +70,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=f6b26863df69adb96e5a07e1dcf83a5e55ec2b69fb5ed864fed98884a6c2962d doc=cff9d4944ffc528b5068c1cc252e0ad3767ef6c152a646f29d07c7f866cd452c src=be44b24b03e0f177eb6e3b1d0c53bbf894b1c368bbfd89c76bf8551979c0750d
 
+P:perl
+V:5.44.0-1
+U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-1
+A:runtime doc src
+D:bzip2/1.0.8-1 glibc/2.44-1 libxcrypt/4.5.2-1 zlib/1.4-1
+B:bzip2/1.0.8-1 gcc/16.2.0-1 glibc/2.44-1 less/714-1 libxcrypt/4.5.2-1 linux-api-headers/7.3.7-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=8234ba2b5f80a09cc9146d392ffdbf93b2d814a449e0554cc652699d79f76246 doc=14402e042e152944040c4a4f7ea499be8667f06db4fd2e7222ecc4248c943afc src=bc6a7be5d9421bae674d30fb8e8fa222cfa5ce99edb95f38eba38117231baf62
+
 P:rclone
 V:1.76.0-1
 U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.0-1
