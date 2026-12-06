@@ -58,6 +58,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=ac3782b4f3e7dc98f53f3bf6a9f7cdc25804630cd4ad33f1df833a937954404c src=2572d7968ee396f61716d4df6a76873e5cbc802e586ac2fc0201aaedb6525479
 
+P:dos2unix
+V:7.5.7-1
+U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-1
+A:runtime doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=44253ec9b03e2dbd0736e8fe0654ac789b5ff550f990e6e544654ea34cb889c0 doc=cb7f9a91864c6274c5c1ba0506fd583501a206cb64cff3670549c3d66807295f src=8906d10bfcfc3804755f5875e23187882e713a291e9a31ca6d156b3db7023704
+
 P:expat
 V:2.11.0-1
 U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-1
@@ -84,6 +93,15 @@ D:gcc/16.2.0-1 glibc/2.44-1
 B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=7e756c147871a2c80f6d972751bc478fd95dd42da9476e0250eeea3e7882e87a dev=5c009a5960ba2c403b49819d3b6252057b7b252c23b850744b24df6fb408fddb doc=ed9c6bea1c891e6f238886528261746323f8cefdc14a4067b5fcd5b92936c79c src=248402089e48ea7ba750f0a14590aacd13de37e84a974144d5b1869f1f730628
+
+P:gmp
+V:6.3.0-1
+U:https://github.com/unypkg/fruits/releases/download/gmp-6.3.0-1
+A:runtime dev doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=99fd690987f9f72a9c3371e279cf57a5946361067d962e18994f40eb705ac393 dev=5039ae5c4268261f4c0b620f039d14cbe1d3c1d1e631d25f9c89b82c514edb77 doc=a01288a41565ab24f65a8af191cbf2d595cc50faf5a64c8caeba2ae0112e48a9 src=158fee77a29355558abd5c40df9fb26c140b7795f9553d9fec42c4f03cddc500
 
 P:go
 V:1.27.4-1
