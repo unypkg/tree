@@ -183,14 +183,18 @@ UNYEOF
 unyc <<UNYVERIFY
 set -e
 source /uny/git/unypkg/lib/core.sh
+echo "Verifying built ELF binaries for $pkgname..."
+checked_elfs=0
 for elf in /uny/pkg/"$pkgname"/*/{bin,lib}/*; do
     uny_is_elf "\$elf" || continue
+    checked_elfs=\$((checked_elfs + 1))
     missing="\$(ldd "\$elf" 2>/dev/null | grep 'not found' || true)"
     if [[ -n "\$missing" ]]; then
         echo "MISSING LIB in \$elf: \$missing" >&2
         exit 1
     fi
 done
+echo "ELF verification passed for $pkgname (checked \$checked_elfs binaries)."
 UNYVERIFY
 
 pkg_built_dir="$(find /uny/pkg/"$pkgname" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
