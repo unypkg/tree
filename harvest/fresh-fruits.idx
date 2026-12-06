@@ -629,6 +629,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=76e2898cd1816587b3ff6b8ed65b20632d04666b8325aba03f382c1012f33585 src=7e315fa4c9d43680c60c345cf38cd4570ea1326192eb33f405e47ade0444b269
 
+P:rust
+V:1.100.1-1
+U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-1
+A:runtime doc src
+D:gcc/16.2.0-1 glibc/2.44-1 openssl/4.1.1-1 zlib/1.4-1
+B:cmake/4.5.1-1 curl/8.23.0-2 glibc/2.44-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1 openssl/4.1.1-1 python/3.15.2-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=354ff2fedb11e302a274df1e231c130e1e45d22c98fb6b4184fd11867ef654d0 doc=544d0f5be04cb154ea99173af44919cd26645fd1df7585b37ca7af599f06b664 src=1e36d6148daa37d7519342d4b478b73573ea09de8017bb02593b63d6f7c5a70e
+
 P:snappy
 V:1.3.1-1
 U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-1
