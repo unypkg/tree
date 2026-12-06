@@ -35,8 +35,8 @@ fi
 
 # Bootstrap /uny base rootfs on fresh runner if not already present
 if [[ ! -d /uny/pkg/glibc ]]; then
-    if ! command -v gh >/dev/null 2>&1 || ! command -v zstd >/dev/null 2>&1 || ! command -v autopoint >/dev/null 2>&1 || ! command -v libtoolize >/dev/null 2>&1; then
-        apt-get update && apt-get install -y gh git zstd wget curl xz-utils tar autoconf automake libtool gettext
+    if ! command -v gh >/dev/null 2>&1 || ! command -v zstd >/dev/null 2>&1 || ! command -v autopoint >/dev/null 2>&1 || ! command -v libtoolize >/dev/null 2>&1 || ! command -v po4a >/dev/null 2>&1; then
+        apt-get update && apt-get install -y gh git zstd wget curl xz-utils tar autoconf automake libtool libltdl-dev gettext autopoint po4a
     fi
     mkdir -p /uny
     if [[ "$UNY_TEST_MODE" == "yes" ]]; then
