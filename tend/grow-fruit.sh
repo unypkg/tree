@@ -51,7 +51,7 @@ if [[ ! -d /uny/pkg/glibc ]]; then
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-base-dl
     else
-        base_tag="$(gh release view -R unypkg/root --json tagName -q '.tagName')"
+        base_tag="$(gh release list -R unypkg/root --limit 50 --json tagName,isPrerelease -q '[.[] | select((.isPrerelease | not) and (.tagName | startswith("trunk-") or startswith("sapling-")))][0].tagName')"
         echo "Bootstrapping /uny from unypkg/root ($base_tag)..."
         gh release download "$base_tag" -R unypkg/root -p "unypkg-*.tar.*" -D /tmp/uny-base-dl
         base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
