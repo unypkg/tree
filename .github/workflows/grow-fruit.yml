@@ -1,4 +1,5 @@
 name: Grow Fruit
+run-name: Grow Fruit (${{ inputs.bud }})
 
 on:
     workflow_dispatch:
@@ -26,6 +27,7 @@ env:
 
 jobs:
     grow-fruit:
+        name: Grow Fruit (${{ inputs.bud }})
         runs-on: ubuntu-latest
         permissions:
             contents: write
