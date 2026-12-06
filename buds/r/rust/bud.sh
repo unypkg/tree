@@ -45,11 +45,11 @@ pkg_build() {
     fi
 
     cat >bootstrap.toml <<EOF
-change-id = 1
+change-id = "ignore"
 
 [build]
 extended = true
-tools = ["cargo", "clippy", "rustfmt", "rust-analyzer", "src"]
+tools = ["cargo", "clippy", "rustfmt", "rust-analyzer"]
 target = [${targets_toml}]
 docs = false
 
