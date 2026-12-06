@@ -433,6 +433,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=5d172bb788a24c1acc79dd3af29d076abfb2603d70b26c8b3567719247c47ef0 dev=c0616fcdef2e3e9ed1bab7b216c5df3c255e1758d05fd4c2baec1d5c40dd4524 src=5b189cdaa8410c381799a6258afe852b54863d7fa16e20fca64efc0c9bd3ee21
 
+P:libwebp
+V:1.6.0-1
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-1
+A:runtime dev doc src
+D:glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=8be42a49a13d8231a6c38ff62af9a49c6ca9a4aa53d48a03d8674a2474ec2ef7 dev=150c670028c59a96217efe99db732f23fd7c3b48ab760638dbc958ff0eea2ed1 doc=a37959549055c41a6047ef76889a84bc87e2328154a88a445501f45d7ac9004f src=d11375422994977345c66dd351928e1e5201bccff04c1856bbe7867b1bccac34
+
 P:libxml2
 V:2.15.4-1
 U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-1
