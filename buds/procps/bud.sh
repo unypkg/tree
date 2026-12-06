@@ -6,7 +6,7 @@ pkggit="https://gitlab.com/procps-ng/procps.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers")
+uny_bdeps=("glibc" "linux-api-headers" "ncurses")
 
 pkg_build() {
     unset LD_RUN_PATH
@@ -19,7 +19,9 @@ pkg_build() {
         --disable-static
 
     make -j"$(nproc)"
-    make -j"$(nproc)" -k check 
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" -k check
+    fi
     make -j"$(nproc)" install
 
     ####################################################

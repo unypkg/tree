@@ -2,7 +2,7 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname="postgresql"
-pkggit="https://github.com/postgresql/postgresql.git refs/tags/*"
+pkggit="https://github.com/postgres/postgres.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 

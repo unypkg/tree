@@ -24,7 +24,7 @@ pkg_fetch() {
     rm -f unzip60.tar.gz
     mv unzip60 unzip
 
-    cd "$pkg_git_repo_dir" || exit
+    cd /uny/sources/unzip || exit
     wget https://www.linuxfromscratch.org/patches/blfs/12.2/unzip-6.0-consolidated_fixes-1.patch
     wget https://www.linuxfromscratch.org/patches/blfs/12.2/unzip-6.0-gcc14-1.patch
     patch -Np1 -i unzip-6.0-consolidated_fixes-1.patch
