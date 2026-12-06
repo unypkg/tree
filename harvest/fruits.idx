@@ -139,6 +139,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=b55b478e44639a66c778968486bb1baeb6b61d68df33c3e885d611114c643b40 doc=9ef886b01e0a0d84099cf9dffb699c28ddc92de0e86f340cf64c880f8e3270a0 src=51fe1df8d73e61af60ee9b9b0d303e7f26d2cc4978c8e04001a1fa9c9c348a4f
 
+P:icu
+V:77.1-1
+U:https://github.com/unypkg/fruits/releases/download/icu-77.1-1
+A:runtime dev doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=26f2a1e330d9300e245345efd340acc5f46d638e3d6cae4cfcd57e70b3ecfb2c dev=5efbfe79f3e8decc96829fbe7c9923ffe8f9fe288cafc154e5b8028815b22c65 doc=e4f7f7f66fd5ce8c75614de35dcc9c39f4d3b4ce0ad7d14718097e2d16684de5 src=09e6eecfa41e4d561113b903f05cc6ef7135b74a072889874426c58bde0fbaa3
+
 P:ip2location
 V:8.7.0-1
 U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.0-1
@@ -289,6 +298,15 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=5d172bb788a24c1acc79dd3af29d076abfb2603d70b26c8b3567719247c47ef0 dev=c0616fcdef2e3e9ed1bab7b216c5df3c255e1758d05fd4c2baec1d5c40dd4524 src=5b189cdaa8410c381799a6258afe852b54863d7fa16e20fca64efc0c9bd3ee21
+
+P:libxml2
+V:2.15.4-1
+U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-1
+A:runtime dev src
+D:glibc/2.44-1 ncurses/6.6-1 readline/8.3-1
+B:expat/2.11.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=1d9b0f0ac304caa368f90708dd198a49c30bc3395402940ff2f1dc40ab0e073b dev=5f363ee35fe5cf2c60916e7277d42c847792e9c63b9620b842d05c0692006e63 src=18a71cb46169196ba9b7f044b160c1140e30842a63f7e0f399037d609b1bb3c6
 
 P:libyaml
 V:0.2.7-1
