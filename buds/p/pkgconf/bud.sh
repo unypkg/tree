@@ -32,7 +32,7 @@ pkg_build() {
     make install
 
     ln -sfv pkgconf /uny/pkg/"$pkgname"/"$pkgver"/bin/pkg-config
-    ln -sv pkgconf.1 /uny/pkg/"$pkgname"/"$pkgver"/share/man/man1/pkg-config.1
+    ln -sfv pkgconf.1 /uny/pkg/"$pkgname"/"$pkgver"/share/man/man1/pkg-config.1
 
     ####################################################
 }

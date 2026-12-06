@@ -51,6 +51,7 @@ pkg_build() {
                  -name \*.1       -o  \
                  -name \*.3       -o  \
                  -name CMakeLists.txt \) -delete &&
+    mkdir -p /uny/pkg/"$pkgname"/"$pkgver"/share/doc
     cp -v -R docs -T /uny/pkg/"$pkgname"/"$pkgver"/share/doc/curl
 
     ####################################################
