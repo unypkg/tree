@@ -112,6 +112,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=14150c6f5f5c74cb8dfdb480adea36379871adcd547221ba5b68245fcc0ed059
 
+P:gperf
+V:3.3-1
+U:https://github.com/unypkg/fruits/releases/download/gperf-3.3-1
+A:runtime doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=b55b478e44639a66c778968486bb1baeb6b61d68df33c3e885d611114c643b40 doc=9ef886b01e0a0d84099cf9dffb699c28ddc92de0e86f340cf64c880f8e3270a0 src=51fe1df8d73e61af60ee9b9b0d303e7f26d2cc4978c8e04001a1fa9c9c348a4f
+
 P:ip2location
 V:8.7.0-1
 U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.0-1
@@ -359,6 +368,24 @@ D:glibc/2.44-1 ncurses/6.6-1
 B:gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 perl/5.44.0-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=5014201eec5571a373196717f2470f61163ef40cb64b68a14641328d4a4b3ed5 dev=54525de0757a5a58081ea533d2155e947fd286412e90663b3b92cb765bde2e05 doc=08d06a81fc89ecfe4fc398202cd77468848c7db4521592c83a632d29321a581f src=ef2f6367e05febf88a151797727dbcf6394e249cb8279db050f85f97e38f4fa3
+
+P:unzip
+V:6.0-1
+U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-1
+A:runtime src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=a88d3a25cd5bef9802d1a7847e1214ac532d48bde4c03295580c53933dd36481 src=2400679251cf2c697f8d3b95fbb9e9521f0a07aaf9d5897d0024c162811b2b23
+
+P:util-linux
+V:2.42.4-1
+U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-1
+A:runtime dev doc src
+D:glibc/2.44-1 zlib/1.4-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=1f49a83f427d8b2819e5d6d452b161761d059b51e12fb015a6417763c2c1efd7 dev=2c1ad096aa31fe4f6aeded0ffde3d23b8cd5b651dcff969755683c6b1eb1c763 doc=cd0d8e7d9c50cb0ae63485f3fd574f30872f3614a98f61d5cfd0f6005108517f src=ab2c16be2df066441eb518ac889417fefc29173f9c718264e679ed13f5a0d921
 
 P:xz
 V:5.8.5-1
