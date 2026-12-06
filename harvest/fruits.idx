@@ -1,3 +1,11 @@
+P:abseil-cpp
+V:20260817.0-1
+U:https://github.com/unypkg/fruits/releases/download/abseil-cpp-20260817.0-1
+A:runtime dev src
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=f61745bad0ad35e19e9b5ece1460bc8f16123daccb6bedc09e257501d48eff0e dev=ddce93151d3880fff642f049626bac412b2eca6d59d4f6327665f61cba5b6349 src=80866413398a3a78331a47596a76d53b3cbacaac238f510860efc3e062534138
+
 P:argon2
 V:20190702-1
 U:https://github.com/unypkg/fruits/releases/download/argon2-20190702-1
@@ -49,6 +57,15 @@ D:bzip2/1.0.8-1 gcc/16.2.0-1 glibc/2.44-1 icu/77.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/
 B:glibc/2.44-1 icu/77.1-1 linux-api-headers/7.3.7-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=5578635fd5fd02459d64f9d2101a53b6395ab105a00e9c92efba01648a090c12 dev=e7e822b285b03ab2e3f74aa3b68ff9c61f3c771bd82fdd7d8139025d2c257c5b src=c124507e7fa245faf24ccb70f4909df6064c917131ce82090bb5489bb6391116
+
+P:brotli
+V:1.2.1-1
+U:https://github.com/unypkg/fruits/releases/download/brotli-1.2.1-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=0a4caa90d242e9e1780fad7fb873e281392f8d809e727ca35062fa9cee2ac3f5 dev=e2d92e994a899ca3d20d525a1087dcaca5b2077a303d7a1c5da45ad302a420ec doc=6577d72ac6c632eb84f8d932bafe7bacf8df6206e60244a47a024c2e1b9d67f0 src=34f7abc934d8ff24b017a4ce93a7c71a673831658f0341381709246cc06158d1
 
 P:bzip2
 V:1.0.8-1
@@ -120,6 +137,15 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=81d26089d72959bbb884d5c790b4b30d2959912b793f8d79111f159f23fd29dc dev=013b93152d516e7f455544609869e24118fa2b68bdbe69e7ed7a11d82e74bc79 doc=c6a9c98040e8dd0ccf34ba1d122ba7682331bf2cd8d8f00a234f4b524679928f src=046719f6bb83844db933d824a338455e4eeeb717c90a5ed62a5eb97684b9bc04
+
+P:fmt
+V:12.2.1-1
+U:https://github.com/unypkg/fruits/releases/download/fmt-12.2.1-1
+A:runtime dev src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1 python/3.15.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=ca41d54d17e7a936e28a2d97c17ee3914d6c60dcb24ba13ce8aff7f3ac4cf2f0 dev=e515a2f5e43b258edbce42006bfc799eee9891cbb975fc53fa09e3ded0de645e src=9af85e1ae63b2c1d32220a0f3100c3b68bd0503924c9424f85634df5af18f672
 
 P:freetype
 V:2.15.0-1
@@ -227,6 +253,15 @@ A:runtime dev src
 B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=edddd331ff5aadffc41fad86b12af4d8cf0c057014e0e23994ee7c43d33ea8e4 dev=51b5f34fa23452bc6d79eac7c1858e56f28d00e7d2e17329baa0cf696568d25c src=e7742fb17912bd9f3793bca94562fade7d4fde260ce51096664f6a5c3aaf5d69
+
+P:libevent
+V:2.2.2-alpha-1
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2-alpha-1
+A:runtime dev src
+D:glibc/2.44-1 openssl/4.1.1-1
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=b1cc8c256cc0f5c657ff5f8d868a6f5f8d8e39014e66240980d224fae6f086bf dev=da8ce9977158a2c0c994f2e52897bf24bfa824a6caa632e6651f080085c76e1a src=c1be55c04c27ea9adf0f03b64daa421f767425d361382c5d9f57e30c63d78654
 
 P:libexif
 V:0.6.26-1
@@ -379,6 +414,15 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=1108e51239a0f64270a3c9a085a25f9237ba6e46871903b881d9f1f5f4df8fff dev=71c5cfae3a1b486093f6b929a07ad52a952aa09bbaad841a1ad316c2cfca91f7 src=f2fc776b44452a89232dc50b441c27cf68aac02b0d79f152982dcb9c0ddad28f
+
+P:libzip
+V:1.12.1-1
+U:https://github.com/unypkg/fruits/releases/download/libzip-1.12.1-1
+A:runtime dev doc src
+D:bzip2/1.0.8-1 glibc/2.44-1 openssl/4.1.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=383ddf1ffdc881196ed63ffe87c481d914892720eba00beed53f895565cb8452 dev=5930ce24977112b0a2bbcee0326f8d22a9f1415122118d829f46e42bc19b95f7 doc=d56447ab7e0192968169f1c45ac50604cffea11815d1803fa87ac1e22d23ae57 src=bf585df21fa1eb421bedfc5265d8266e8375588c4d327d54b42375dedfa29688
 
 P:linux-api-headers
 V:7.3.8-1
@@ -557,6 +601,14 @@ D:glibc/2.44-1 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=76e2898cd1816587b3ff6b8ed65b20632d04666b8325aba03f382c1012f33585 src=7e315fa4c9d43680c60c345cf38cd4570ea1326192eb33f405e47ade0444b269
+
+P:snappy
+V:1.3.1-1
+U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-1
+A:runtime dev doc src
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=6e778a6db1c5fa8a691b5449533fdad209f5659ae4dc74e0b321819caf78dde0 dev=1293856697661de577f98b429948f79c1a2ffb17aa14dc3ca5593a34dc5d5660 doc=2f2f0f0c561f45a047ab765c12363fc4df8a381b6d8a789de0f0501bbe97d398 src=6712eb8b9c5692713e034ca2e1d4c341817157500201d4abb826e530e74ec2af
 
 P:sqlite
 V:3.54.1-1
