@@ -280,6 +280,15 @@ B:bzip2/1.0.8-1 gcc/16.2.0-1 glibc/2.44-1 less/714-1 libxcrypt/4.5.2-1 linux-api
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=8234ba2b5f80a09cc9146d392ffdbf93b2d814a449e0554cc652699d79f76246 doc=14402e042e152944040c4a4f7ea499be8667f06db4fd2e7222ecc4248c943afc src=bc6a7be5d9421bae674d30fb8e8fa222cfa5ce99edb95f38eba38117231baf62
 
+P:procps
+V:4.0.7-1
+U:https://github.com/unypkg/fruits/releases/download/procps-4.0.7-1
+A:runtime dev doc src
+D:glibc/2.44-1 ncurses/6.6-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=10a7294ecbbec564a45b88ce7fc4c5a8152092ccf6cdee01be578b63febe6262 dev=410889511b6b753e3c1d1fb9b7e667b4088d0b508820396972fb59d84389ea89 doc=bde5b9d35598f62ad0e7a308dff155b98b248da48406e9803ed5617470a9e1b6 src=aad25bd4185c3b7f7c84d4e0884e5325d16e26f644c4adeb6587db6e40c3420a
+
 P:rclone
 V:1.76.0-1
 U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.0-1
@@ -296,6 +305,15 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=a717f82d5efff21568e69631909234ad2d02961f61d2acdfc64d1a97cebae0b2 dev=efdf72db0932787fcdb7ff0aa4282f83d24225a0ca2d16841c365cf5c0c719e9 doc=9ec68f18245368e26ede68feaa14bfc693fe29e0b1d5a63f0cc5552ab7bb3995 src=d3693e8225716cc6a02c4448be5458db7022199deeaebbde2241d14d68369186
+
+P:strace
+V:7.3-1
+U:https://github.com/unypkg/fruits/releases/download/strace-7.3-1
+A:runtime doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=c04597d19f12d5e3c7514808fb7652a0ef3dae8341a3dd701f4b6a1946e7159b doc=aec71ebd55f8d0fef43aec5c89c3f64bdf650eab75aaa393240111aa5d1169d4 src=dca05953cb510f10529a3f9a7fdeacfc541719c38059d8fc3c10a982a57b8a05
 
 P:texinfo
 V:7.3-1
