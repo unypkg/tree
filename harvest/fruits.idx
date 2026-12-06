@@ -86,6 +86,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=f6b26863df69adb96e5a07e1dcf83a5e55ec2b69fb5ed864fed98884a6c2962d doc=cff9d4944ffc528b5068c1cc252e0ad3767ef6c152a646f29d07c7f866cd452c src=be44b24b03e0f177eb6e3b1d0c53bbf894b1c368bbfd89c76bf8551979c0750d
 
+P:openssl
+V:4.1.1-1
+U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-1
+A:runtime dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=af4011a39917537ca2517beb9c333e0e0f3ddfd45c3322dbd58a3a192e05514d dev=421820efd580a74d5e7c56fa81e1d0bcea37dc19eb8a30161788c9e5baad4d6a doc=4c3bb5def3370d751de0f12973f093f8156758bdc56735c930560f5e853989b2 src=262e70a67948ff9e31785ec2f5e71f1e882b57882537cd35de6142877642812d
+
 P:perl
 V:5.44.0-1
 U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-1
