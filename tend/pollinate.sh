@@ -252,6 +252,12 @@ function uny_stage_build_deps {
     local -a bin_dirs=()
     local -a staged_bdeps=()
     local -a stage_queue=("${deps[@]}")
+    local base_dep
+    for base_dep in linux-api-headers glibc gcc; do
+        if [[ "$name" != "$base_dep" && -d "/uny/pkg/$base_dep" ]]; then
+            stage_queue+=("$base_dep")
+        fi
+    done
     local -A seen_deps=()
     local dep_dir rdep_file rdep_line rdep_name
     while [[ ${#stage_queue[@]} -gt 0 ]]; do

@@ -4,7 +4,7 @@
 pkgname="libaio"
 pkggit="https://pagure.io/libaio.git refs/tags/libaio-*"
 tag_filter="libaio-[0-9.-]+$"
-gitdepth="--depth=1"
+gitdepth=""
 
 uny_bdeps=("glibc" "linux-api-headers")
 

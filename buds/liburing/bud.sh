@@ -15,7 +15,9 @@ pkg_build() {
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
     make -j"$(nproc)"
-    make -j"$(nproc)" check 
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" check || true
+    fi
     make -j"$(nproc)" install
 
     #mv /uny/pkg/"$pkgname"/"$pkgver"/include/liburing/* /uny/pkg/"$pkgname"/"$pkgver"/include

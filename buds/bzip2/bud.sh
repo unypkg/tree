@@ -32,7 +32,7 @@ pkg_build() {
     make PREFIX=/uny/pkg/"$pkgname"/"$pkgver" install
 
     cp -av libbz2.so.* /uny/pkg/"$pkgname"/"$pkgver"/lib
-    ln -sv libbz2.so.1.0.8 /uny/pkg/"$pkgname"/"$pkgver"/lib/libbz2.so
+    ln -sfv libbz2.so.1.0.8 /uny/pkg/"$pkgname"/"$pkgver"/lib/libbz2.so
 
     cp -v bzip2-shared /uny/pkg/"$pkgname"/"$pkgver"/bin/bzip2
     for i in bzcat bunzip2; do
