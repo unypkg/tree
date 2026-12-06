@@ -58,6 +58,15 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=ac3782b4f3e7dc98f53f3bf6a9f7cdc25804630cd4ad33f1df833a937954404c src=2572d7968ee396f61716d4df6a76873e5cbc802e586ac2fc0201aaedb6525479
 
+P:cyrus-sasl
+V:2.1.28-1
+U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-1
+A:runtime dev doc src
+D:glibc/2.44-1 libxcrypt/4.5.2-1 lmdb/1.0.4-1
+B:glibc/2.44-1 libxcrypt/4.5.2-1 linux-api-headers/7.3.7-1 lmdb/1.0.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+H:runtime=9b80ac7c7a91fb1afd8b27304c9f17f4ef8aaffb9d034377dc9bac047c5ae718 dev=9a1fa5e0aa60617bd1d6afdc92915d16f3fbc84769e42106ea812d098eedfabe doc=330bb405a8c064558fae6ae6dbe06bd941c5aa6417452c5b4efae51af316f32f src=ecf2ecd8e314c2297be93ace03a8e8be88cf80d9d9eb2b2d89ada5efdab5002c
+
 P:dos2unix
 V:7.5.7-1
 U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-1
