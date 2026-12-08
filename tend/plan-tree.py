@@ -13,7 +13,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 if SCRIPT_DIR not in sys.path:
     sys.path.insert(0, SCRIPT_DIR)
 
-from branches import build_graph, collect_cone, load_buds, load_idx_versions, topo_tiers  # noqa: E402
+from branches import build_graph, collect_cone, load_buds, load_idx_rdep_downstream, load_idx_versions, topo_tiers  # noqa: E402
 
 
 def parse_pkg_list(raw: str) -> list[str]:
@@ -76,6 +76,12 @@ def main() -> int:
     parser.add_argument("--tier", type=int, default=0, help="Starting tier index")
     parser.add_argument("--batch", type=int, default=0, help="Starting batch index within tier")
     parser.add_argument("--batch-size", type=int, default=100, help="Max buds per workflow run (1..200)")
+    parser.add_argument(
+        "--cone-by",
+        choices=["rdep", "bdep"],
+        default="rdep",
+        help="Dependency edges for downstream mode: rdep (runtime/linked D:, default) or bdep (all build deps)",
+    )
     parser.add_argument("--github-output", default="", help="Path to GITHUB_OUTPUT file")
     args = parser.parse_args()
 
@@ -101,7 +107,8 @@ def main() -> int:
                 return 2
             if "/" in raw_seed:
                 seed_overrides.setdefault(seed_pkg, []).append(raw_seed)
-            sub_nodes, _ = collect_cone(seed_pkg, upstream, downstream, "downstream")
+            cone_edges = load_idx_rdep_downstream(args.idx) if args.cone_by == "rdep" else downstream
+            sub_nodes, _ = collect_cone(seed_pkg, upstream, cone_edges, "downstream")
             target_nodes.update(p for p in sub_nodes if p in buds)
 
     raw_tiers = topo_tiers(nodes, upstream, buds_only=set(buds.keys()))

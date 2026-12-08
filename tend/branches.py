@@ -106,6 +106,27 @@ def load_idx_versions(idx_path: str) -> dict[str, list[str]]:
     return versions
 
 
+def load_idx_rdep_downstream(idx_path: str) -> dict[str, list[str]]:
+    """Return {dep_pkg: [dependent_pkg, ...]} from D: (meta/rdep) fields in fresh-fruits.idx."""
+    rdep_down: dict[str, set[str]] = defaultdict(set)
+    if not idx_path or not os.path.isfile(idx_path):
+        return {}
+    cur_p = ""
+    with open(idx_path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.rstrip("\n")
+            if not line:
+                cur_p = ""
+            elif line.startswith("P:"):
+                cur_p = line[2:].strip()
+            elif line.startswith("D:") and cur_p:
+                for tok in line[2:].split():
+                    dep = tok.removeprefix("unypkg/").split("/", 1)[0]
+                    if dep and dep != cur_p:
+                        rdep_down[dep].add(cur_p)
+    return {k: sorted(v) for k, v in rdep_down.items()}
+
+
 def build_graph(
     buds: dict[str, list[str]], include_external: bool = True
 ) -> tuple[set[str], dict[str, list[str]], dict[str, list[str]]]:
