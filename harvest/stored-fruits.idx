@@ -234,6 +234,16 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=81d26089d72959bbb884d5c790b4b30d2959912b793f8d79111f159f23fd29dc dev=013b93152d516e7f455544609869e24118fa2b68bdbe69e7ed7a11d82e74bc79 doc=c6a9c98040e8dd0ccf34ba1d122ba7682331bf2cd8d8f00a234f4b524679928f src=046719f6bb83844db933d824a338455e4eeeb717c90a5ed62a5eb97684b9bc04
 
+P:flex
+V:2.7.17-1
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.17-1
+A:run dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:6feca4a0d5af4e59c29dba9e99957058b1ebc1db
+H:run=6d8d15a55d4de66f0c70cc3ce6b80a4d993931ee392bf2ee3a6039deb69c922b dev=c28a4322bae22fede79d8282820187f38deb0dfb0a991dcb3ff64800fb27b86f doc=67ab4886f7a170663da7592ccb584a9a0bcf2b339d850734ae25f44a92867f89 src=023e3f9095b3cacfe3e0684eb5bc0c5ec1a86bc3be0e43ebb9fc24fe2106ba45
+
 P:fmt
 V:12.2.1-1
 U:https://github.com/unypkg/fruits/releases/download/fmt-12.2.1-1
@@ -1108,6 +1118,16 @@ D:bzip2/1.0.8-1 expat/2.11.0-1 glibc/2.44-1 libffi/3.8.3-1 ncurses/6.6-1 openssl
 B:bzip2/1.0.8-1 expat/2.11.0-1 glibc/2.44-1 libffi/3.8.3-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 sqlite/3.54.1-1 xz/5.8.5-1 zlib/1.4-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=79e396bf83ff715d321dc6314cde99b3fc57175b852226c35af81a574fdf83f6 dev=e6fcad74c557aca4abbe12afbfe9f1b9759647da65217ae54b3cb0d04d34513c doc=bf290fa605c1f035eeb5dba9b8dc710faa34f6e85f28832c6ff2814f8d817bc3 src=cb84670e867c06d215fc97c17703887010a5f2729e4f3247a0e539f092204d01
+
+P:python
+V:3.15.3-1
+U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-1
+A:run dev doc src
+D:bzip2/1.0.8-1 expat/2.11.0-2 glibc/2.44-1 libffi/3.8.3-2 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:bzip2/1.0.8-1 expat/2.11.0-2 glibc/2.44-1 libffi/3.8.3-2 linux-api-headers/7.3.7-1 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:fc794b278040b2d6dc305aa53c4e02c6981017f0
+H:run=e870e506dd105e4e1f55b7dba875d684adad964345bb83bc7a5306c1e92b682e dev=742e7c55017830a764f8f2d65e6c9473c12809bfa832d663a862fee162034004 doc=4364c985016137f272fa7591a0c2eb0170bf9961f67fd7f8c7b92f197bfa92b3 src=bbebd25062a513f122648a5ba22e802aabb943d89c4009f41d3ce714f51abb73
 
 P:rclone
 V:1.76.0-1
