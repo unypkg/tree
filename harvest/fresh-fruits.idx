@@ -854,6 +854,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:80e7533bc96c65e7918d5ba09bb46c2d2d9e7c77
 H:run=7296e8a2cd978e83783994ba930d0f382a40a095eac8386ba14aa91df8b3f641 dev=48bb295c94d34efe6cdce638a6a8cc1011a94fe23f5b5303c3b515958abfacba doc=0f9023f1719c9e115c42b5c47f3097923fb3ef4fe49c91d997fd30830ecc3bf7 src=02332b901055caee3c0f71273c98a0753162a3a160d50c8dbb123e8fad9e1643
 
+P:yajl
+V:2.1.0-1
+U:https://github.com/unypkg/fruits/releases/download/yajl-2.1.0-1
+A:run dev src
+D:glibc/2.44-1
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:a0ecdde0c042b9256170f2f8890dd9451a4240aa
+H:run=a1ee4e5d7e04deb9d65176cf1b50f48df6a82f97d78a50ad3b3571292e58dc52 dev=e3c86004d1db02fa2953d8fff5ef066afcff08189250d49f3a77c3ad84bbc398 src=7afdb56b3b61786676f78155b71456bddaeef4e1d41dfd6049cb502b19f87f9a
+
 P:yasm
 V:1.3.0-1
 U:https://github.com/unypkg/fruits/releases/download/yasm-1.3.0-1
