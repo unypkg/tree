@@ -276,6 +276,40 @@ def render_dot(
     return "\n".join(lines)
 
 
+def render_mermaid_tiers(
+    tiers: list[list[str]],
+    idx_versions: dict[str, list[str]],
+) -> str:
+    """Render a left-to-right GitHub-Actions-style Mermaid pipeline grouped by topological tier."""
+    lines = [
+        "flowchart LR",
+        "    classDef harvested fill:#d1fae5,stroke:#059669,color:#065f46;",
+        "    classDef pending fill:#fef3c7,stroke:#d97706,color:#92400e;",
+    ]
+    nonempty_ids: list[str] = []
+    for idx, tier in enumerate(tiers):
+        if not tier:
+            continue
+        sg_id = f"T{idx}"
+        nonempty_ids.append(sg_id)
+        lines.append(f'    subgraph {sg_id}["Tier {idx} ({len(tier)})"]')
+        lines.append("        direction TB")
+        for pkg in tier:
+            nid = re.sub(r"[^a-zA-Z0-9_]", "_", pkg)
+            if pkg in idx_versions:
+                label = f"{pkg}<br/>{idx_versions[pkg][-1]}"
+                cls = "harvested"
+            else:
+                label = pkg
+                cls = "pending"
+            lines.append(f'        {nid}["{label}"]:::{cls}')
+        lines.append("    end")
+
+    for prev_id, next_id in zip(nonempty_ids, nonempty_ids[1:]):
+        lines.append(f"    {prev_id} --> {next_id}")
+    return "\n".join(lines)
+
+
 def render_json(
     nodes: set[str],
     edges: list[tuple[str, str]],
@@ -333,13 +367,14 @@ def main() -> int:
     nodes, upstream, downstream = build_graph(buds, include_external=not args.buds_only)
 
     if args.format == "mermaid":
-        if not args.pkg:
-            print("ERROR: --format mermaid is only supported for single buds (--pkg <name>).", file=sys.stderr)
-            return 2
-        if args.pkg not in nodes:
-            print(f"ERROR: Unknown package: {args.pkg}", file=sys.stderr)
-            return 2
-        out = render_mermaid(args.pkg, buds, upstream, downstream, idx_versions, args.direction)
+        if args.pkg:
+            if args.pkg not in nodes:
+                print(f"ERROR: Unknown package: {args.pkg}", file=sys.stderr)
+                return 2
+            out = render_mermaid(args.pkg, buds, upstream, downstream, idx_versions, args.direction)
+        else:
+            tiers = topo_tiers(nodes, upstream, buds_only=None if not args.buds_only else set(buds.keys()))
+            out = render_mermaid_tiers(tiers, idx_versions)
     elif args.format == "downstream":
         if not args.pkg:
             print("ERROR: --format downstream requires --pkg <name>.", file=sys.stderr)

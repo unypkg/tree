@@ -29,16 +29,23 @@ jobs:
               with:
                   token: ${{ secrets.UNY_AUTO_PAT }}
 
-            - name: Render full tree DAG SVG
+            - name: Render left-to-right tree DAG markdown
               run: |
-                  sudo apt-get update && sudo apt-get install -y graphviz
                   mkdir -p docs
-                  python3 tend/branches.py --format dot | dot -Tsvg -o docs/tree.svg
+                  {
+                    echo "# unypkg/tree Build DAG"
+                    echo ""
+                    echo "Left-to-right topological build tiers (green = harvested in \`fresh-fruits.idx\`, amber = pending)."
+                    echo ""
+                    echo '```mermaid'
+                    python3 tend/branches.py --format mermaid --buds-only
+                    echo '```'
+                  } > docs/tree.md
                   git config user.name "uny-auto"
                   git config user.email "uny-auto@unyqly.com"
-                  git add docs/tree.svg
+                  git add docs/tree.md
                   if ! git diff --cached --quiet; then
-                    git commit -m "docs(dag): update tree.svg"
+                    git commit -m "docs(dag): update docs/tree.md"
                     git pull --rebase || true
                     git push
                   fi

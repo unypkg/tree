@@ -18,7 +18,7 @@
 - **Grow Fruit** (`grow-fruit.yml`): Runs a three-stage `fetch` → parallel `grow` → `harvest` pipeline for any single bud or multi-series directory.
 - **Growing all Fruit on the Tree** (`grow-tree.yml`): Builds missing, full, or downstream package cones tier by tier across the dependency DAG.
 - **Watch Upstream Versions** (`watch-upstream.yml`): Runs every 6 hours to detect new upstream versions or commit changes and trigger downstream rebuilds.
-- **Validate** (`validate.yml`): Lints all shell and Python scripts across `buds/` and `tend/`, and renders the full dependency graph to [docs/tree.svg](docs/tree.svg).
+- **Validate** (`validate.yml`): Lints all shell and Python scripts across `buds/` and `tend/`, and renders the left-to-right dependency graph to [docs/tree.md](docs/tree.md).
 
 ## Ecosystem
 
