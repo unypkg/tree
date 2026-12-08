@@ -137,11 +137,12 @@ else
     uny_fetch_git
 fi
 
-# Determine next package revision (-1, -2, ...) from harvest/fruits.idx and existing releases
+# Determine next package revision (-1, -2, ...) from harvest/stored-fruits.idx and existing releases
 fruits_repo="${UNY_FRUITS_REPO:-unypkg/fruits}"
 if [[ -z "${UNY_PKG_REV:-}" && -n "${latest_ver:-}" ]]; then
     max_rev=0
-    idx_file="${tree_root}/harvest/fruits.idx"
+    idx_file="${tree_root}/harvest/stored-fruits.idx"
+    [[ -f "$idx_file" ]] || idx_file="${tree_root}/harvest/fresh-fruits.idx"
     if [[ -f "$idx_file" ]]; then
         while IFS= read -r rev; do
             [[ "$rev" =~ ^[0-9]+$ && "$rev" -gt "$max_rev" ]] && max_rev="$rev"

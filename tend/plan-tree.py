@@ -61,7 +61,7 @@ def find_next_nonempty(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Plan batched DAG tiers for grow-tree.yml.")
     parser.add_argument("--buds-dir", default="buds", help="Path to buds directory (default: buds)")
-    parser.add_argument("--idx", default="harvest/fruits.idx", help="Path to fruits.idx")
+    parser.add_argument("--idx", default="harvest/fresh-fruits.idx", help="Path to fresh-fruits.idx")
     parser.add_argument(
         "--mode",
         choices=["missing", "full", "downstream"],

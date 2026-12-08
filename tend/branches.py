@@ -306,7 +306,7 @@ def render_json(
 def main() -> int:
     parser = argparse.ArgumentParser(description="Analyze and visualize the unypkg bud DAG.")
     parser.add_argument("--buds-dir", default="buds", help="Path to buds directory (default: buds)")
-    parser.add_argument("--idx", default="harvest/fruits.idx", help="Path to fruits.idx")
+    parser.add_argument("--idx", default="harvest/fresh-fruits.idx", help="Path to fresh-fruits.idx")
     parser.add_argument(
         "--format",
         choices=["dot", "mermaid", "json", "tsort", "tiers", "downstream"],

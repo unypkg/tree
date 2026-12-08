@@ -5,7 +5,7 @@ pkgname="openlitespeed"
 pkggit="https://github.com/litespeedtech/openlitespeed.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "curl" "cmake" "libaio" "go" "pcre" "expat" "libxml2" "brotli" "boringssl" "re2c" "libevent" "libbcrypt" "libinjection" "ip2location" "libmaxminddb" "udns" "lmdb" "yajl")
+uny_bdeps=("glibc" "linux-api-headers" "curl" "cmake" "libaio" "go" "pcre2" "expat" "libxml2" "brotli" "boringssl" "re2c" "libevent" "libbcrypt" "libinjection" "ip2location" "libmaxminddb" "udns" "lmdb" "yajl")
 
 pkg_fetch() {
 

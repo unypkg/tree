@@ -3,7 +3,7 @@
 
 pkgname="dovecot"
 pkggit="https://github.com/dovecot/core.git refs/tags/*"
-tag_filter="v[0-9.]+$"
+tag_filter="refs/tags/[0-9]+\.[0-9]+(\.[0-9]+)*$"
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers")

@@ -5,7 +5,7 @@ pkgname="re2"
 pkggit="https://github.com/google/re2.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "abseil-cpp" "cmake" "pcre" "python")
+uny_bdeps=("glibc" "linux-api-headers" "abseil-cpp" "cmake" "pcre2" "python")
 
 pkg_fetch() {
 
