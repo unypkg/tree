@@ -87,21 +87,36 @@ def main() -> int:
     nodes, upstream, downstream = build_graph(buds, include_external=True)
 
     target_nodes: set[str] | None = None
+    seed_overrides: dict[str, list[str]] = {}
     if args.mode == "downstream":
         seeds = parse_pkg_list(args.pkgs)
         if not seeds:
             print("ERROR: --mode downstream requires non-empty --pkgs.", file=sys.stderr)
             return 2
         target_nodes = set()
-        for seed in seeds:
-            if seed not in nodes:
-                print(f"ERROR: Unknown package in --pkgs: {seed}", file=sys.stderr)
+        for raw_seed in seeds:
+            seed_pkg = raw_seed.split("/", 1)[0]
+            if seed_pkg not in nodes:
+                print(f"ERROR: Unknown package in --pkgs: {raw_seed}", file=sys.stderr)
                 return 2
-            sub_nodes, _ = collect_cone(seed, upstream, downstream, "downstream")
+            if "/" in raw_seed:
+                seed_overrides.setdefault(seed_pkg, []).append(raw_seed)
+            sub_nodes, _ = collect_cone(seed_pkg, upstream, downstream, "downstream")
             target_nodes.update(p for p in sub_nodes if p in buds)
 
     raw_tiers = topo_tiers(nodes, upstream, buds_only=set(buds.keys()))
     tiers = filter_tiers(raw_tiers, args.mode, idx_versions, exclude, target_nodes)
+    if seed_overrides:
+        expanded_tiers: list[list[str]] = []
+        for tier in tiers:
+            new_tier: list[str] = []
+            for p in tier:
+                if p in seed_overrides:
+                    new_tier.extend(seed_overrides[p])
+                else:
+                    new_tier.append(p)
+            expanded_tiers.append(new_tier)
+        tiers = expanded_tiers
     eff_tier, eff_batch, batch_buds = find_next_nonempty(tiers, args.tier, args.batch, batch_size)
 
     if eff_tier == -1:

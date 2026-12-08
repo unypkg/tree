@@ -140,11 +140,13 @@ def check_bud(
     old_commit = best_stanza.get("C", "")
 
     if old_commit and up_commit and up_commit != old_commit:
-        return pkg, f"commit {old_commit[:10]} -> {up_commit[:10]} ({up_ver or base_ver})"
+        target = f"{pkg}/{bname[:-3]}" if series_list else pkg
+        return target, f"commit {old_commit[:10]} -> {up_commit[:10]} ({up_ver or base_ver})"
     if up_ver and up_ver != base_ver and version_key(up_ver) > version_key(base_ver):
         # Ignore rolling date-less hash versions when commit already matches or is unavailable
         if not (old_commit and up_commit and up_commit == old_commit):
-            return pkg, f"version {base_ver} -> {up_ver}"
+            target = f"{pkg}/{bname[:-3]}" if series_list else pkg
+            return target, f"version {base_ver} -> {up_ver}"
     return None
 
 

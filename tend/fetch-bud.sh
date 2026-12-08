@@ -32,6 +32,12 @@ elif [[ -d "$bud_base" ]]; then
         [[ "$(basename "$f")" == "bud.sh" ]] && continue
         bud_files+=("$f")
     done
+elif [[ "$target" == */* ]]; then
+    # Support <pkg>/<series_prefix> when no <series_prefix>.sh exists (falls back to bud.sh)
+    pkg_only="${target%%/*}"
+    pb="buds/${pkg_only:0:1}/${pkg_only}"
+    pb="${pb,,}"
+    [[ -f "${pb}/bud.sh" ]] && bud_files+=("${pb}/bud.sh")
 fi
 
 if [[ "${#bud_files[@]}" -eq 0 ]]; then
