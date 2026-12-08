@@ -115,18 +115,21 @@ jobs:
                   path: _unypkg
 
             - name: Grow fruit (${{ matrix.bud }})
+              id: grow
               env:
                   UNY_PUBLISH_FRUITS: ${{ !inputs.dry_run && 'yes' || 'no' }}
                   UNY_UNYPKG_DIR: ${{ github.workspace }}/_unypkg
               run: |
+                  bud="${{ matrix.bud }}"
+                  echo "stanza_name=${bud//\//-}" >> "$GITHUB_OUTPUT"
                   chmod +x tend/ci-grow-bud.sh
-                  ./tend/ci-grow-bud.sh "${{ matrix.bud }}"
+                  ./tend/ci-grow-bud.sh "$bud"
 
             - name: Upload harvest stanza
               if: ${{ !inputs.dry_run }}
               uses: actions/upload-artifact@v7
               with:
-                  name: stanza-${{ replace(matrix.bud, '/', '-') }}
+                  name: stanza-${{ steps.grow.outputs.stanza_name }}
                   path: stanza.idx
                   if-no-files-found: ignore
 
