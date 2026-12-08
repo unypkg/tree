@@ -261,7 +261,7 @@
 <title>python</title>
 <path fill="#d1fae5" stroke="#059669" d="M571,-4414.74C571,-4414.74 539.25,-4414.74 539.25,-4414.74 533.25,-4414.74 527.25,-4408.74 527.25,-4402.74 527.25,-4402.74 527.25,-4390.74 527.25,-4390.74 527.25,-4384.74 533.25,-4378.74 539.25,-4378.74 539.25,-4378.74 571,-4378.74 571,-4378.74 577,-4378.74 583,-4384.74 583,-4390.74 583,-4390.74 583,-4402.74 583,-4402.74 583,-4408.74 577,-4414.74 571,-4414.74"/>
 <text xml:space="preserve" text-anchor="middle" x="555.12" y="-4399.99" font-family="sans-serif" font-size="10.00">python</text>
-<text xml:space="preserve" text-anchor="middle" x="555.12" y="-4387.24" font-family="sans-serif" font-size="10.00">3.15.2&#45;1</text>
+<text xml:space="preserve" text-anchor="middle" x="555.12" y="-4387.24" font-family="sans-serif" font-size="10.00">3.15.3&#45;1</text>
 </g>
 <!-- bzip2&#45;&gt;python -->
 <g id="edge19" class="edge">
@@ -700,7 +700,7 @@
 <title>flex</title>
 <path fill="#d1fae5" stroke="#059669" d="M471.75,-6666.74C471.75,-6666.74 440,-6666.74 440,-6666.74 434,-6666.74 428,-6660.74 428,-6654.74 428,-6654.74 428,-6642.74 428,-6642.74 428,-6636.74 434,-6630.74 440,-6630.74 440,-6630.74 471.75,-6630.74 471.75,-6630.74 477.75,-6630.74 483.75,-6636.74 483.75,-6642.74 483.75,-6642.74 483.75,-6654.74 483.75,-6654.74 483.75,-6660.74 477.75,-6666.74 471.75,-6666.74"/>
 <text xml:space="preserve" text-anchor="middle" x="455.88" y="-6651.99" font-family="sans-serif" font-size="10.00">flex</text>
-<text xml:space="preserve" text-anchor="middle" x="455.88" y="-6639.24" font-family="sans-serif" font-size="10.00">2.7.16&#45;1</text>
+<text xml:space="preserve" text-anchor="middle" x="455.88" y="-6639.24" font-family="sans-serif" font-size="10.00">2.7.17&#45;1</text>
 </g>
 <!-- fmt&#45;&gt;mariadb -->
 <g id="edge58" class="edge">
