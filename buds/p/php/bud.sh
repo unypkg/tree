@@ -25,9 +25,6 @@ pkg_prepare_source() {
         rm -f "${ext}.tgz"
     done
 
-    local libintl_header_dir=(/uny/pkg/glibc/*)
-    sed "s|PHP_GETTEXT /usr/local|PHP_GETTEXT ${libintl_header_dir[0]} /usr/local|" -i ext/gettext/config.m4
-
     # PHP 8.6+ removed the unused params argument from php_verror() and EMPTY_SWITCH_DEFAULT_CASE()
     if grep -q 'php_verror(const char \*docref, int type,' main/php.h 2>/dev/null; then
         sed -i 's/php_verror(NULL, "", verbosity, format, args);/php_verror(NULL, verbosity, format, args);/' ext/apcu/apc.c
@@ -57,6 +54,9 @@ pkg_build() {
     ls -la "$(command -v bison)" || true
     bison --version || true
     echo "=== END DEBUG BISON ==="
+
+    local libintl_header_dir=(/uny/pkg/glibc/*)
+    sed "s|PHP_GETTEXT /usr/local|PHP_GETTEXT ${libintl_header_dir[0]} /usr/local|" -i ext/gettext/config.m4
 
     ./buildconf --force
 
