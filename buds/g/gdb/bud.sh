@@ -31,7 +31,9 @@ pkg_build() {
     cd build || exit
 
     python3_bin=(/uny/pkg/python/*/bin/python3)
+    ncurses_dir=(/uny/pkg/ncurses/*)
 
+    CPPFLAGS="${CPPFLAGS:-} -I${ncurses_dir[0]}/include/ncursesw -I${ncurses_dir[0]}/include" \
     ../configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-system-readline \

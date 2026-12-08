@@ -40,6 +40,7 @@ pkg_prepare_source() {
 }
 
 pkg_build() {
+    find /uny/pkg/*/*/lib -maxdepth 1 -name '*.la' -delete 2>/dev/null || true
     local major_ver="${pkgver%%.*}"
     if [[ "${major_ver:-0}" -ge 8 ]]; then
         export CPPFLAGS="-Dphp_strtolower=zend_str_tolower"
