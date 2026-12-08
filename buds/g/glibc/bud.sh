@@ -24,6 +24,11 @@ pkg_fetch() {
 }
 
 pkg_build() {
+    for _pybin in /uny/pkg/python/*/bin; do
+        [[ -d "$_pybin" ]] && PATH="$_pybin:$PATH"
+    done
+    export PATH
+
     sed '/width -=/s/workend - string/number_length/' \
         -i stdio-common/vfprintf-process-arg.c
 
