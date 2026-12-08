@@ -24,6 +24,9 @@ pkg_fetch() {
 }
 
 pkg_build() {
+    # glibc's ld.so asserts info[DT_RPATH] == NULL; drop staged GCC specs rpath injection
+    rm -f /uny/build/"$pkgname"/deps/lib/specs
+
     for _pybin in /uny/pkg/python/*/bin; do
         [[ -d "$_pybin" ]] && PATH="$_pybin:$PATH"
     done
