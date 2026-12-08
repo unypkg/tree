@@ -862,15 +862,6 @@ B:glibc/2.44-1 gmp/6.3.0-1 linux-api-headers/7.3.7-1 mpfr/4.2.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=d2d533f1d79da2198c856630b0817fdb6d0ca23f1bccb91217281429cc833e09 dev=de17aff221dae9d1aa53faae3571f39b04bac20f4ee1a502b7455b500f44f48d doc=c4ec957cf367950e10de6d4c3200bbc5c51c60399c537e208ea16db2db4c3cb9 src=0f0674c0c04ac8f66c4f0956801d250d32d1a34d70a07c2665767acfbe2cbcd0
 
-P:mpfr
-V:emptycommit-12104-1
-U:https://github.com/unypkg/fruits/releases/download/mpfr-emptycommit-12104-1
-A:runtime dev doc src
-D:glibc/2.44-1 gmp/6.3.0-1
-B:glibc/2.44-1 gmp/6.3.0-1 linux-api-headers/7.3.7-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-H:runtime=ed68b52648905ad01610df02483f11cf60911e38bfc2c6695c781eab021136f6 dev=7d241c8fd7fb440b16e63817405bb974508481f34f85504b59d1b4c1410d5d51 doc=2761616bb858babd145bfd4daac90e88b8157a06f7b2a5db1d008306e4af156a src=792910ed786deac4c71a27f1f9600742cff0a074f34feef4654d8573b7bd7a2c
-
 P:nftables
 V:1.1.7-1
 U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-1

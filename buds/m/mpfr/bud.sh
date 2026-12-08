@@ -9,7 +9,7 @@ uny_bdeps=("glibc" "linux-api-headers" "gmp")
 
 pkg_fetch() {
     # shellcheck disable=SC2086
-    latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "[0-9]([.0-9]+)+$" | tail -n 1)"
+    latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "refs/tags/[0-9]+(\.[0-9]+)+$" | tail -n 1)"
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=3)"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details
