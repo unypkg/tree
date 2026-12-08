@@ -126,7 +126,7 @@ jobs:
               if: ${{ !inputs.dry_run }}
               uses: actions/upload-artifact@v7
               with:
-                  name: stanza-${{ matrix.bud }}
+                  name: stanza-${{ replace(matrix.bud, '/', '-') }}
                   path: stanza.idx
                   if-no-files-found: ignore
 
