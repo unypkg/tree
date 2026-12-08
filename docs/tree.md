@@ -87,13 +87,13 @@ flowchart LR
         dejagnu["dejagnu"]:::pending
         gcc["gcc"]:::pending
         gdb["gdb"]:::pending
-        icu["icu<br/>77.1-1"]:::harvested
+        icu["icu<br/>77.1-2"]:::harvested
         libinjection["libinjection"]:::pending
-        libpsl["libpsl<br/>0.23.3-1"]:::harvested
-        libxml2["libxml2<br/>2.15.4-1"]:::harvested
+        libpsl["libpsl<br/>0.23.3-2"]:::harvested
+        libxml2["libxml2<br/>2.15.4-2"]:::harvested
         mercurial["mercurial"]:::pending
-        re2c["re2c<br/>4.6-1"]:::harvested
-        yasm["yasm<br/>1.3.0-1"]:::harvested
+        re2c["re2c<br/>4.6-2"]:::harvested
+        yasm["yasm<br/>1.3.0-2"]:::harvested
     end
     subgraph T6["Tier 6 (10)"]
         direction TB
