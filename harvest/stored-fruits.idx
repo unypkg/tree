@@ -374,6 +374,16 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=26f2a1e330d9300e245345efd340acc5f46d638e3d6cae4cfcd57e70b3ecfb2c dev=5efbfe79f3e8decc96829fbe7c9923ffe8f9fe288cafc154e5b8028815b22c65 doc=e4f7f7f66fd5ce8c75614de35dcc9c39f4d3b4ce0ad7d14718097e2d16684de5 src=09e6eecfa41e4d561113b903f05cc6ef7135b74a072889874426c58bde0fbaa3
 
+P:icu
+V:77.1-2
+U:https://github.com/unypkg/fruits/releases/download/icu-77.1-2
+A:run dev doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:457157a92aa053e632cc7fcfd0e12f8a943b2d11
+H:run=15bea3876fa19e503eb6ae02a81b777a58f4977adc0b3b7c766dd8af650987c0 dev=ed13747f787fe71be459a679cad08969287bfb69336fabdbba11ea110fd21798 doc=f0cfb85c950b16e644866acec970f0981daa271f4a2949e20dce40b980e27b3d src=bd3bed5d38ef7afdd3f5e5992e20cfe6a800431985102bc4fd910c16d26d3c16
+
 P:imagemagick
 V:7.1.2.37-1
 U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.37-1
@@ -632,6 +642,16 @@ B:glibc/2.44-1 libidn2/2.3.8-1 libunistring/1.5-1 linux-api-headers/7.3.7-1 pyth
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=fb5c42961b18fba998b078cebf7354dcb9ab037ec3e59e84cd3eff7fb5266077 dev=8c0262230cdd511baf1483f3f5e92690f852020740bb20b2fbe89e2e22f98d1d doc=251a1ec02abacb36926bccc318f315ba3a18a287e89c7b1c00cc5de2ccc36c2a src=e079dc91835cca51b92d919a0dadd0dd2309620a0356184aabbea5dc14019ca1
 
+P:libpsl
+V:0.23.3-2
+U:https://github.com/unypkg/fruits/releases/download/libpsl-0.23.3-2
+A:run dev doc src
+D:glibc/2.44-1 libidn2/2.3.8-1 libunistring/1.5-1
+B:glibc/2.44-1 libidn2/2.3.8-1 libunistring/1.5-1 linux-api-headers/7.3.7-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:26444a64593519a815a2bd94ae5486f8cebd084e
+H:run=2c288ee8c3794a76ac549b83bbd52f7f0def0969d4da17ca39686599dd9642e5 dev=97dc309010dedf766c526ee06741bab72ea00a024ab1eeaa1073254210c1dd43 doc=de7ea1dd48f191adfbc4c4dad646125bcf53936315f9db465a57d3e682c8da9e src=6a9de9463867874063960a32fea2ce4b9cdf0160246986bdf797bb66aa1e63c8
+
 P:libtiff
 V:4.7.2-1
 U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-1
@@ -731,6 +751,16 @@ D:glibc/2.44-1 ncurses/6.6-1 readline/8.3-1
 B:expat/2.11.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=1d9b0f0ac304caa368f90708dd198a49c30bc3395402940ff2f1dc40ab0e073b dev=5f363ee35fe5cf2c60916e7277d42c847792e9c63b9620b842d05c0692006e63 src=18a71cb46169196ba9b7f044b160c1140e30842a63f7e0f399037d609b1bb3c6
+
+P:libxml2
+V:2.15.4-2
+U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-2
+A:run dev src
+D:glibc/2.44-1 ncurses/6.6-1 readline/8.3-1
+B:expat/2.11.0-2 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:9fac185ccc0b719eb647db902d5c13c3aaa96263
+H:run=b6b75393b107aecbcdfa8766c253ec746c9fdf81955912fa496372cdd3010a2d dev=a45fe6420987264b64d808a7dca03f2278304a28cc19840f6e4f0c21496723bf src=abf1d47cae81f395636d6ef3a1b057dbd4b6a41e16d09b649b935e67a4257b29
 
 P:libxslt
 V:1.1.45-1
@@ -1166,6 +1196,16 @@ B:expat/2.11.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 python/3
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=d84c8f68b5cb0652a4c07b9533fade95b936fd370cc061ded9039d31b409972e dev=e67780a9e99fd45020cbe27da853b78cf6792bfa0b25664fc087ddd18030e03d doc=8a0ef969ee8f09e34748f51ffc412d6a0923d44c394c8cfd8c734f48f85c2f7c src=4be284f9a439adbf0c65e18867ff1945db00f1c5fc3347127d1b6be9b58051ea
 
+P:re2c
+V:4.6-2
+U:https://github.com/unypkg/fruits/releases/download/re2c-4.6-2
+A:run dev doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:expat/2.11.0-2 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
+H:run=fe7c9df9a9c4aa88f84854c14326307cf3b204d6fa907aa57979c9591aa0962c dev=6c6cf974729f27c7a2a294586c31154b82471b5be19e5f3b192d3e949fcbd2f3 doc=8dd2cf450bbb008a0f35981f304e5c821369775404b7a408e75ed75070336fcf src=9c32114f8661bcb0164663e375724a739589f530bec68eecb94254dec6496bfe
+
 P:rsync
 V:3.5.2-1
 U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.2-1
@@ -1352,6 +1392,16 @@ D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=f7467c1b53df409ba6b3899f64acd786d889cefee6a7f70ea94937b34f54ac91 dev=c44ac4e447eb082ebfc9eecd862327cd34b7c0db33741f5ee8a851a37cc713f9 doc=2c0d6c63d26ebda8b9a350c367fbbde013786cd7a22e1ad3f21ada6f3109f427 src=ae2dec5bb68e7422c34674a47cff8f3254adcb4fb77c64c01ef534fc5c407732
+
+P:yasm
+V:1.3.0-2
+U:https://github.com/unypkg/fruits/releases/download/yasm-1.3.0-2
+A:run dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:4134125a43203fe2cd842d9e322116ce285258a7
+H:run=493e2ea5bd9af78a1b88158ae332ef49d477296debefed2d8e18d3ce1c64f059 dev=a509a34646bc9cd49e0b24ce04910eda2ef65f0095baebe1a87b25fe1a83aef1 doc=8f2e475be630b9cd50c5950b0888213262e179d1f0d75d8bb4941a9f422e5eab src=049bebcd621d7988956efe804f877be9a1c08e81b6a123f8baca1856d581b1c7
 
 P:yq
 V:4.54.3-1
