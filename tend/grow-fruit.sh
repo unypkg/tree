@@ -36,7 +36,8 @@ fi
 # Bootstrap /uny base rootfs on fresh runner if not already present
 if [[ ! -d /uny/pkg/glibc ]]; then
     if ! command -v gh >/dev/null 2>&1 || ! command -v zstd >/dev/null 2>&1 || ! command -v autopoint >/dev/null 2>&1 || ! command -v libtoolize >/dev/null 2>&1 || ! command -v po4a >/dev/null 2>&1 || ! command -v unix2dos >/dev/null 2>&1 || ! dpkg -s autoconf-archive >/dev/null 2>&1; then
-        apt-get update && apt-get install -y gh git zstd wget curl xz-utils tar autoconf autoconf-archive automake libtool libltdl-dev gettext autopoint po4a dos2unix
+        sed -i 's|http://[a-z0-9.-]*\.ec2\.archive\.ubuntu\.com/ubuntu|http://archive.ubuntu.com/ubuntu|g' /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
+        apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update && apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y gh git zstd wget curl xz-utils tar autoconf autoconf-archive automake libtool libltdl-dev gettext autopoint po4a dos2unix
     fi
     mkdir -p /uny
     if [[ "$UNY_TEST_MODE" == "yes" ]]; then
