@@ -522,6 +522,16 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=6f61d94a1ffa202f6a4c5427ee72379a736bca31e48b97539fe2d8633003ee99 dev=981b8e76427a82e711a7bc05c609ba05578d6e75a3a7d49f1aeedc562f402d70 doc=59494318b146269235a4729997f5b5038082dcce6faede243783052ef7aab91c src=5c60761781f91961969c3b37327b80073ef3e440ad5882d4711911963dd01b06
 
+P:luajit
+V:2.1.20261128.b82d612f-1
+U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.20261128.b82d612f-1
+A:run dev doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
+H:run=394b360a286a00c75ff210d2559f3c5c93efc3ccc399973d712f6c6d468ac69d dev=65cd145a8d9bf4742c58a86906d45e854a44df2e3d5fb3530d02b2dfec64fd60 doc=48b30642fd34107c20ea13ab6c306760f30f30c982b993e9d96aa08ce7ddfef9 src=c1ecd622eb0d4678719b8a30df02cb135eba379700f33c74f89dbb9102db1631
+
 P:lz4
 V:1.11.1-1
 U:https://github.com/unypkg/fruits/releases/download/lz4-1.11.1-1
