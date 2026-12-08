@@ -26,11 +26,45 @@ env:
     UNY_UNYPKG_REF: ${{ inputs.unypkg_ref }}
 
 jobs:
-    grow-fruit:
-        name: Grow Fruit (${{ inputs.bud }})
+    fetch:
+        name: Fetch (${{ inputs.bud }})
+        runs-on: ubuntu-latest
+        outputs:
+            targets: ${{ steps.fetch.outputs.targets }}
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+
+            - name: Fetch sources and resolve versions
+              id: fetch
+              run: |
+                  chmod +x tend/fetch-bud.sh
+                  ./tend/fetch-bud.sh "${{ inputs.bud }}" _fetched
+
+            - name: Write fetch summary
+              run: |
+                  echo "### Fetched \`${{ inputs.bud }}\`" >> "$GITHUB_STEP_SUMMARY"
+                  echo '```json' >> "$GITHUB_STEP_SUMMARY"
+                  echo '${{ steps.fetch.outputs.targets }}' >> "$GITHUB_STEP_SUMMARY"
+                  echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+            - name: Upload prefetched sources
+              uses: actions/upload-artifact@v7
+              with:
+                  name: fetched-sources
+                  path: _fetched/
+
+    grow:
+        name: Grow (${{ matrix.target.pkg_ver }})
+        needs: fetch
         runs-on: ubuntu-latest
         permissions:
             contents: write
+        strategy:
+            fail-fast: false
+            matrix:
+                target: ${{ fromJson(needs.fetch.outputs.targets) }}
         steps:
             - uses: actions/checkout@v7
               with:
@@ -44,35 +78,90 @@ jobs:
                   token: ${{ secrets.UNY_AUTO_PAT }}
                   path: _unypkg
 
-            - name: Grow fruit (${{ inputs.bud }})
+            - name: Download prefetched sources
+              uses: actions/download-artifact@v7
+              with:
+                  name: fetched-sources
+                  path: _fetched
+
+            - name: Grow fruit (${{ matrix.target.pkg_ver }})
               env:
                   UNY_PUBLISH_FRUITS: ${{ !inputs.dry_run && 'yes' || 'no' }}
                   UNY_UNYPKG_DIR: ${{ github.workspace }}/_unypkg
+                  UNY_PREFETCHED_DIR: ${{ github.workspace }}/_fetched/${{ matrix.target.pkg_ver }}
               run: |
-                  chmod +x tend/ci-grow-bud.sh
-                  ./tend/ci-grow-bud.sh "${{ inputs.bud }}"
+                  mkdir -p "$PWD/artifacts"
+                  sudo mkdir -p /uny/cache
+                  for idx_f in fresh-fruits.idx stored-fruits.idx; do
+                    [[ -f "harvest/${idx_f}" ]] && sudo cp -f "harvest/${idx_f}" "/uny/cache/${idx_f}"
+                  done
+                  chmod +x tend/grow-fruit.sh
+                  sudo -E ./tend/grow-fruit.sh "${{ matrix.target.bud_path }}"
 
-            - name: Harvest Fruit into harvest/fresh-fruits.idx and stored-fruits.idx
-              if: ${{ !inputs.dry_run }}
-              run: |
                   pkg_name="${{ inputs.bud }}"
                   pkg_name="${pkg_name%%/*}"
                   tmp_pkg_root="$(mktemp -d)"
                   mkdir -p "${tmp_pkg_root}/${pkg_name}"
                   sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
                   sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
+                  ./tend/harvest.py "$tmp_pkg_root" "$PWD/stanza.idx" "$PWD/artifacts"
+                  rm -rf "$tmp_pkg_root"
+
+            - name: Upload harvest stanza
+              if: ${{ !inputs.dry_run }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: stanza-${{ matrix.target.pkg_ver }}
+                  path: stanza.idx
+                  if-no-files-found: ignore
+
+            - name: Upload fruit grow outputs
+              if: ${{ always() }}
+              uses: actions/upload-artifact@v7
+              with:
+                  name: fruit-outputs-${{ matrix.target.pkg_ver }}
+                  path: artifacts/
+                  if-no-files-found: ignore
+
+    harvest:
+        name: Harvest (${{ inputs.bud }})
+        needs: [fetch, grow]
+        if: ${{ always() && !inputs.dry_run && (needs.grow.result == 'success' || needs.grow.result == 'failure') }}
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+
+            - name: Download stanza fragments
+              uses: actions/download-artifact@v7
+              with:
+                  pattern: stanza-*
+                  path: _stanzas
+
+            - name: Merge stanzas into harvest/fresh-fruits.idx and stored-fruits.idx
+              run: |
+                  mapfile -t stanzas < <(find _stanzas -type f -name "stanza.idx" | sort)
+                  if [ "${#stanzas[@]}" -eq 0 ]; then
+                    echo "No stanza fragments downloaded; skipping index update."
+                    exit 0
+                  fi
+                  pkg_name="${{ inputs.bud }}"
+                  pkg_name="${pkg_name%%/*}"
                   git config user.name "uny-auto"
                   git config user.email "uny-auto@unyqly.com"
                   pushed=0
                   for attempt in 1 2 3 4 5; do
                     git pull --rebase || true
-                    ./tend/harvest.py "$tmp_pkg_root" harvest/stored-fruits.idx "$PWD/artifacts" --fresh-out harvest/fresh-fruits.idx
+                    ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx
                     git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
                     if git diff --cached --quiet; then
                       pushed=1
                       break
                     fi
-                    git commit -m "harvest: update ${pkg_name} in fruits.idx"
+                    git commit -m "harvest: update ${pkg_name} in fresh-fruits.idx"
                     if git push; then
                       pushed=1
                       break
@@ -81,11 +170,3 @@ jobs:
                     sleep $((attempt * 2))
                   done
                   [ "$pushed" -eq 1 ] || exit 1
-
-            - name: Upload fruit grow outputs
-              if: ${{ always() }}
-              uses: actions/upload-artifact@v7
-              with:
-                  name: fruit-outputs-${{ github.run_id }}
-                  path: artifacts/
-                  if-no-files-found: ignore

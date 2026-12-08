@@ -140,10 +140,21 @@ fi
 mkdir -pv /uny/sources
 cd /uny/sources
 
-if declare -F pkg_fetch >/dev/null 2>&1; then
-    pkg_fetch
+if [[ -n "${UNY_PREFETCHED_DIR:-}" && -d "$UNY_PREFETCHED_DIR" ]]; then
+    echo "Using prefetched sources from $UNY_PREFETCHED_DIR..."
+    if [[ -f "${UNY_PREFETCHED_DIR}/fetch-meta.env" ]]; then
+        # shellcheck source=/dev/null
+        source "${UNY_PREFETCHED_DIR}/fetch-meta.env"
+        export latest_ver latest_commit_id UNY_PKG_REV
+    fi
+    cp -a "${UNY_PREFETCHED_DIR}"/* /uny/sources/
+    rm -f /uny/sources/fetch-meta.env
 else
-    uny_fetch_git
+    if declare -F pkg_fetch >/dev/null 2>&1; then
+        pkg_fetch
+    else
+        uny_fetch_git
+    fi
 fi
 
 # Determine next package revision (-1, -2, ...) from harvest/stored-fruits.idx and existing releases
