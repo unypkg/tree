@@ -78,7 +78,7 @@ flowchart LR
         mpc["mpc<br/>1.4.1-1"]:::harvested
         nftables["nftables<br/>1.1.7-1"]:::harvested
         openresty["openresty<br/>1.31.9.1-2"]:::harvested
-        python["python<br/>3.15.3-1"]:::harvested
+        python["python<br/>3.15.3-2"]:::harvested
         rsync["rsync<br/>3.5.2-2"]:::harvested
         ruby["ruby"]:::pending
     end
