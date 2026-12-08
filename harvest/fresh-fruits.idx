@@ -758,14 +758,14 @@ C:79bba561bc798ab66cdef0ba2423253f04e3629a
 H:run=bc07360eeba11861ba8f9f2df834da1f4019f02513e48995f0a28ec4535a0316 dev=325273d16d3abcd004250b1c196b420dcfab5cb15f9d16c5625ec2efba065a42 doc=9a2a83c1bc021a21adfd9194e204dc30ec2c23d35444eb9cf9ab052dd3903d16 src=4b5c237726f641f18fd734a9867af6d621f5b2d03ab0ef8dba91f2ad6fc5634f
 
 P:python
-V:3.15.3-1
-U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-1
+V:3.15.3-2
+U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-2
 A:run dev doc src
 D:bzip2/1.0.8-1 expat/2.11.0-2 glibc/2.44-1 libffi/3.8.3-2 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
 B:bzip2/1.0.8-1 expat/2.11.0-2 glibc/2.44-1 libffi/3.8.3-2 linux-api-headers/7.3.7-1 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 C:fc794b278040b2d6dc305aa53c4e02c6981017f0
-H:run=e870e506dd105e4e1f55b7dba875d684adad964345bb83bc7a5306c1e92b682e dev=742e7c55017830a764f8f2d65e6c9473c12809bfa832d663a862fee162034004 doc=4364c985016137f272fa7591a0c2eb0170bf9961f67fd7f8c7b92f197bfa92b3 src=bbebd25062a513f122648a5ba22e802aabb943d89c4009f41d3ce714f51abb73
+H:run=8fa2b09ad5f52bf877d74b8b640cbafad437dc153476b2d53257f1184cb0acf0 dev=2a208bb0e940d62cbc9368736398843860777fb91809f664ae100df000b3288c doc=f0278f22f75f57f69db4cf4339c0dd49e59013dc054566b9845f50497e6fdab9 src=e4b7a91607b36f11f5356f7222b41cf2684a994dec7adab3c6ae2f2188bab65e
 
 P:rclone
 V:1.76.0-1
