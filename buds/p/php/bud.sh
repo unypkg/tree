@@ -31,7 +31,7 @@ pkg_prepare_source() {
     # PHP 8.6+ removed the unused params argument from php_verror() and EMPTY_SWITCH_DEFAULT_CASE()
     if grep -q 'php_verror(const char \*docref, int type,' main/php.h 2>/dev/null; then
         sed -i 's/php_verror(NULL, "", verbosity, format, args);/php_verror(NULL, verbosity, format, args);/' ext/apcu/apc.c
-        sed -i 's/EMPTY_SWITCH_DEFAULT_CASE()/ZEND_UNREACHABLE()/g' ext/apcu/*.c
+        sed -i 's/EMPTY_SWITCH_DEFAULT_CASE()/ZEND_UNREACHABLE();/g' ext/apcu/*.c
     fi
 
     cd /uny/sources || exit 1
