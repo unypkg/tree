@@ -184,13 +184,13 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 H:runtime=b056f4bf3d826b346c7d4e8175d6009520d5743f7a67e074da88de03addeb265 src=803acee6dc0ffac2ef516397d0f7ecde7ec1ba1158f67b2363d8b87e67e881a7
 
 P:glibc
-V:2.44-1
-U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-1
+V:2.44-2
+U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-2
 A:run dev doc src
 B:linux-api-headers/7.3.7-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+T:glibc/2.44-2 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 C:a19add984c222ca8da3a788990126a05e358b97f
-H:run=1ecb5b21f2e6f3d0e3b5bf4e9441f9c21d69b8868c5ffa77a85e1b3ed8b4edec dev=014e9122d29dbdf1b30afa7dc62bd17175fdc5e5f0264aac5fd240418ca2ac89 doc=17c5da69b6c712e0328a6ae586f203bf3ad908b869477cbf53ad43064585f46d src=b823e883945ee13422b6fc2a1582027f9b78ec5b566c6237edaaf3be932727f8
+H:run=0718e6988151d91814a2e5308028b719b6da31ffc6709c6276e57c3c2c2385c2 dev=7230c8be27fee5acc5c04d7071ee8b102b7ae37bc04621aacc5bbbd4363ccdd7 doc=e800c3c2266bffb3a44b705b25af5d76e5707f0da01729ec418f24217f2645df src=4aa3dd5eb629de35fb3b0660008d60b22355e3a8569892003ce7189eec29fd57
 
 P:gmp
 V:6.3.0-1
