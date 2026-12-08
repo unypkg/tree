@@ -223,7 +223,11 @@ done
 echo "ELF verification passed for $pkgname (checked \$checked_elfs binaries)."
 UNYVERIFY
 
-pkg_built_dir="$(find /uny/pkg/"$pkgname" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+if [[ -n "${latest_ver:-}" && -n "${UNY_PKG_REV:-}" && -d "/uny/pkg/${pkgname}/${latest_ver}-${UNY_PKG_REV}" ]]; then
+    pkg_built_dir="/uny/pkg/${pkgname}/${latest_ver}-${UNY_PKG_REV}"
+else
+    pkg_built_dir="$(find /uny/pkg/"$pkgname" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+fi
 if [[ -n "$pkg_built_dir" ]]; then
     pkg_built_ver="$(basename "$pkg_built_dir")"
     if [[ -n "${latest_commit_id:-}" ]]; then
@@ -245,9 +249,10 @@ if [[ -n "$pkg_built_dir" ]]; then
         release_tag="${pkgname}-${pkg_built_ver}"
         release_flags=(--generate-notes)
         [[ "$UNY_TEST_MODE" == "yes" ]] && release_flags+=(--prerelease)
+        mapfile -t release_assets < <(find "$fruits_out_dir" -maxdepth 1 -type f \( -name "${pkgname}-${pkg_built_ver}.tar.zst" -o -name "${pkgname}-*-${pkg_built_ver}.tar.zst" \) | sort)
         gh -R "$fruits_repo" release delete "$release_tag" -y >/dev/null 2>&1 || true
         gh -R "$fruits_repo" release create "$release_tag" "${release_flags[@]}" \
-            "$fruits_out_dir/${pkgname}"-*.tar.zst "$fruits_out_dir/${pkgname}-${pkg_built_ver}.sha256"
+            "${release_assets[@]}" "$fruits_out_dir/${pkgname}-${pkg_built_ver}.sha256"
     fi
 fi
 
