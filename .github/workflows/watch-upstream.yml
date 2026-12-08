@@ -1,0 +1,40 @@
+name: Watch Upstream Versions
+
+on:
+    schedule:
+        - cron: "17 */6 * * *"
+    workflow_dispatch:
+        inputs:
+            dry_run:
+                description: "Check only (do not dispatch grow-tree.yml)"
+                type: boolean
+                default: false
+
+env:
+    UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
+    GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+
+jobs:
+    watch:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            actions: write
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Check upstream tags and commits
+              id: watch
+              run: |
+                  python3 tend/watch-upstream.py --github-output "$GITHUB_OUTPUT"
+
+            - name: Trigger downstream rebuild for changed packages
+              if: ${{ !inputs.dry_run && steps.watch.outputs.has_changes == 'true' }}
+              run: |
+                  gh workflow run grow-tree.yml \
+                    -f mode=downstream \
+                    -f pkgs="${{ steps.watch.outputs.changed }}" \
+                    -f tier=0 \
+                    -f batch=0 \
+                    -f auto_chain=true
+                  echo "Dispatched grow-tree.yml (downstream) for: ${{ steps.watch.outputs.changed }}" >> "$GITHUB_STEP_SUMMARY"

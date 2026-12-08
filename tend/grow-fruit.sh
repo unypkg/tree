@@ -216,6 +216,10 @@ UNYVERIFY
 pkg_built_dir="$(find /uny/pkg/"$pkgname" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
 if [[ -n "$pkg_built_dir" ]]; then
     pkg_built_ver="$(basename "$pkg_built_dir")"
+    if [[ -n "${latest_commit_id:-}" ]]; then
+        mkdir -p "${pkg_built_dir}/meta"
+        printf '%s\n' "$latest_commit_id" >"${pkg_built_dir}/meta/commit"
+    fi
     fruits_out_dir="${UNY_ARTIFACT_DIR:-/tmp/uny-fruits-out}"
     mkdir -p "$fruits_out_dir"
     if [[ "${uny_split_fruits:-yes}" == "yes" ]]; then

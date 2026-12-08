@@ -82,6 +82,7 @@ def collect_packages(
             rdeps = [r.removeprefix("unypkg/") for r in read_meta_list(os.path.join(meta_dir, "rdep"))]
             bdeps = [b.removeprefix("unypkg/") for b in read_meta_list(os.path.join(meta_dir, "bdep"))]
             tchain = [t.removeprefix("unypkg/") for t in read_meta_list(os.path.join(meta_dir, "tchain"))]
+            commits = read_meta_list(os.path.join(meta_dir, "commit"))
 
             stanza: dict[str, str] = {
                 "P": pkg,
@@ -90,6 +91,7 @@ def collect_packages(
                 "D": " ".join(rdeps),
                 "B": " ".join(bdeps),
                 "T": " ".join(tchain),
+                "C": commits[0] if commits else "",
             }
 
             if fruits_dir and os.path.isdir(fruits_dir):
@@ -97,7 +99,7 @@ def collect_packages(
                 kinds: list[str] = []
                 hashes: list[str] = []
                 for kind, fname in (
-                    ("runtime", f"{pkg}-{ver}.tar.zst"),
+                    ("run", f"{pkg}-{ver}.tar.zst"),
                     ("dev", f"{pkg}-dev-{ver}.tar.zst"),
                     ("doc", f"{pkg}-doc-{ver}.tar.zst"),
                     ("src", f"{pkg}-src-{ver}.tar.zst"),
@@ -120,7 +122,7 @@ def collect_packages(
 
 def write_idx(path: str, packages: dict[str, dict[str, dict[str, str]]]) -> None:
     """Write packages in APKINDEX-style K:V stanzas sorted by pkg and ascending version."""
-    field_order = ("P", "V", "U", "A", "D", "B", "T", "H")
+    field_order = ("P", "V", "U", "A", "D", "B", "T", "C", "H")
     with open(path, "w", encoding="utf-8") as fh:
         first = True
         for pkg in sorted(packages):
