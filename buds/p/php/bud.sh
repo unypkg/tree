@@ -49,6 +49,7 @@ pkg_build() {
         fi
     else
         export CFLAGS="${CFLAGS:-} -O2 -std=gnu17 -DATTRIBUTE_UNUSED= -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion"
+        export CXXFLAGS="${CXXFLAGS:-} -O2 -std=c++17"
         export CPPFLAGS="${CPPFLAGS:-} -DATTRIBUTE_UNUSED="
     fi
     echo "=== DEBUG BISON ==="

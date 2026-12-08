@@ -27,7 +27,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    sed -i '/GET_TARGET_PROPERTY.*LOCATION/Id; /copy_if_different.*binPath/Id' reformatter/CMakeLists.txt verify/CMakeLists.txt
+    sed -i '/GET_TARGET_PROPERTY/,$d' reformatter/CMakeLists.txt verify/CMakeLists.txt
     mkdir -p build
     cd build || exit
     cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -DCMAKE_C_FLAGS="-fPIC" ..
