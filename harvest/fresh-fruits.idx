@@ -164,14 +164,14 @@ C:7fcb907a10f5adb983ea07bf4329f3e2e4d0bd98
 H:run=0c65f799caef9a75b68fa9923304b536c42d782dc82cf66431cc14df8e66558f dev=000a98e8368283d620b97abb595f8717f7439ef37826866afbc0e484c2715c8e doc=13711a2927f4af99eeef4edde8dcfa8da8f4f2775eb71f08368e905e0b262767 src=1ef967456c9de0cdd0e1280180f9defe934d1bbfc6384c25d26930c2f1d3304f
 
 P:flex
-V:2.7.17-1
-U:https://github.com/unypkg/fruits/releases/download/flex-2.7.17-1
+V:2.7.17-2
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.17-2
 A:run dev doc src
 D:glibc/2.44-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1 m4/1.4.21-2
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 C:6feca4a0d5af4e59c29dba9e99957058b1ebc1db
-H:run=6d8d15a55d4de66f0c70cc3ce6b80a4d993931ee392bf2ee3a6039deb69c922b dev=c28a4322bae22fede79d8282820187f38deb0dfb0a991dcb3ff64800fb27b86f doc=67ab4886f7a170663da7592ccb584a9a0bcf2b339d850734ae25f44a92867f89 src=023e3f9095b3cacfe3e0684eb5bc0c5ec1a86bc3be0e43ebb9fc24fe2106ba45
+H:run=ec6cb706bc05177ef13d0f09f5e5d495dba2f78e566b1464cf8ebd4f1f1e84f6 dev=c2a1b5a2e1ac408b8ffcb48590512f013a8f60e486bca0a896871063ebf61e15 doc=ddcf9709a8ec8d89569e3d7cfd2a090d6ef2104e8bf9f5c57fec7d0d463456cc src=4f39dd19e832e413b35ad2ba5f7231ad9f15232cf4a7d248c8dc42897c9dc35d
 
 P:fmt
 V:12.2.1-1
