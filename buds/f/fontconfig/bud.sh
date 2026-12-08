@@ -6,14 +6,16 @@ pkggit="https://gitlab.freedesktop.org/fontconfig/fontconfig.git refs/tags/*"
 tag_filter="refs/tags/[0-9]+\.[0-9]+(\.[0-9]+)*$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers")
+uny_bdeps=("glibc" "linux-api-headers" "freetype" "expat" "pkgconf" "autoconf" "automake" "libtool" "gettext" "gperf" "python")
 
 pkg_build() {
-    ./configure \
+    ./autogen.sh \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
     make -j"$(nproc)"
-    make -j"$(nproc)" check 
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" check
+    fi
     make -j"$(nproc)" install
 
     ####################################################

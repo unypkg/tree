@@ -27,7 +27,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    CFLAGS="${CFLAGS:-} -O2 -Wno-implicit-function-declaration" ./configure
+    CFLAGS="${CFLAGS:-} -O2 -std=gnu89" ./configure
     #    --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
     make -j"$(nproc)"
