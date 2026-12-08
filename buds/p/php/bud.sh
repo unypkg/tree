@@ -46,6 +46,9 @@ pkg_build() {
         if ! grep -rq 'define XtOffsetOf' Zend/ main/ 2>/dev/null; then
             export CPPFLAGS="${CPPFLAGS} -DXtOffsetOf=offsetof"
         fi
+    else
+        export CFLAGS="${CFLAGS:-} -O2 -DATTRIBUTE_UNUSED= -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion"
+        export CPPFLAGS="${CPPFLAGS:-} -DATTRIBUTE_UNUSED="
     fi
     echo "=== DEBUG BISON ==="
     command -v bison || true

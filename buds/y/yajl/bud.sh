@@ -5,7 +5,7 @@ pkgname="yajl"
 pkggit="https://github.com/lloyd/yajl.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "ruby" "cmake")
+uny_bdeps=("glibc" "linux-api-headers" "cmake")
 
 pkg_fetch() {
 
@@ -27,11 +27,10 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    ./configure \
-        --prefix /uny/pkg/"$pkgname"/"$pkgver"
-
+    mkdir -p build
     cd build || exit
     cmake -DCMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -DCMAKE_C_FLAGS="-fPIC" ..
+    make -j"$(nproc)"
     make install
     cd .. || exit
 
