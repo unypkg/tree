@@ -26,14 +26,17 @@ def filter_tiers(
     mode: str,
     idx_versions: dict[str, list[str]],
     exclude: set[str],
+    target_nodes: set[str] | None = None,
 ) -> list[list[str]]:
-    """Filter each tier's packages while preserving original tier indices."""
+    """Filter each tier's packages while preserving global tier indices."""
     filtered: list[list[str]] = []
     for tier in raw_tiers:
         items = [
             pkg
             for pkg in tier
-            if pkg not in exclude and (mode != "missing" or pkg not in idx_versions)
+            if pkg not in exclude
+            and (target_nodes is None or pkg in target_nodes)
+            and (mode != "missing" or pkg not in idx_versions)
         ]
         filtered.append(items)
     return filtered
@@ -83,23 +86,22 @@ def main() -> int:
     idx_versions = load_idx_versions(args.idx)
     nodes, upstream, downstream = build_graph(buds, include_external=True)
 
+    target_nodes: set[str] | None = None
     if args.mode == "downstream":
         seeds = parse_pkg_list(args.pkgs)
         if not seeds:
             print("ERROR: --mode downstream requires non-empty --pkgs.", file=sys.stderr)
             return 2
-        target_nodes: set[str] = set()
+        target_nodes = set()
         for seed in seeds:
             if seed not in nodes:
                 print(f"ERROR: Unknown package in --pkgs: {seed}", file=sys.stderr)
                 return 2
             sub_nodes, _ = collect_cone(seed, upstream, downstream, "downstream")
             target_nodes.update(p for p in sub_nodes if p in buds)
-        raw_tiers = topo_tiers(nodes, upstream, buds_only=target_nodes)
-    else:
-        raw_tiers = topo_tiers(nodes, upstream, buds_only=set(buds.keys()))
 
-    tiers = filter_tiers(raw_tiers, args.mode, idx_versions, exclude)
+    raw_tiers = topo_tiers(nodes, upstream, buds_only=set(buds.keys()))
+    tiers = filter_tiers(raw_tiers, args.mode, idx_versions, exclude, target_nodes)
     eff_tier, eff_batch, batch_buds = find_next_nonempty(tiers, args.tier, args.batch, batch_size)
 
     if eff_tier == -1:

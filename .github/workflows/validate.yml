@@ -17,3 +17,28 @@ jobs:
                   bash -n buds/**/*.sh tend/*.sh
                   shellcheck -S warning buds/**/*.sh tend/*.sh
                   python3 -m py_compile tend/*.py
+
+    render-dag:
+        needs: validate
+        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+
+            - name: Render full tree DAG SVG
+              run: |
+                  sudo apt-get update && sudo apt-get install -y graphviz
+                  mkdir -p docs
+                  python3 tend/branches.py --format dot | dot -Tsvg -o docs/tree.svg
+                  git config user.name "uny-auto"
+                  git config user.email "uny-auto@unyqly.com"
+                  git add docs/tree.svg
+                  if ! git diff --cached --quiet; then
+                    git commit -m "docs(dag): update tree.svg"
+                    git pull --rebase || true
+                    git push
+                  fi

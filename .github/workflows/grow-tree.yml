@@ -1,5 +1,5 @@
 name: Growing all Fruit on the Tree
-run-name: Growing all Fruit on the Tree (${{ inputs.mode }}, tier ${{ inputs.tier }}, batch ${{ inputs.batch }})
+run-name: "Grow Tree (${{ inputs.mode }}${{ inputs.pkgs && format(' {0}', inputs.pkgs) || '' }}${{ inputs.tier != '0' && format(', tier {0}', inputs.tier) || '' }}${{ inputs.batch != '0' && format(', batch {0}', inputs.batch) || '' }})"
 
 on:
     workflow_dispatch:
@@ -55,7 +55,7 @@ env:
 
 jobs:
     plan:
-        name: Plan Tier (${{ inputs.mode }}, t=${{ inputs.tier }}, b=${{ inputs.batch }})
+        name: Plan (${{ inputs.mode }}, start t=${{ inputs.tier }})
         runs-on: ubuntu-latest
         outputs:
             buds: ${{ steps.plan.outputs.buds }}
