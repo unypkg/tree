@@ -85,10 +85,6 @@ jobs:
                   path: _fetched
 
             - name: Grow fruit (${{ matrix.target.pkg_ver }})
-              env:
-                  UNY_PUBLISH_FRUITS: ${{ !inputs.dry_run && 'yes' || 'no' }}
-                  UNY_UNYPKG_DIR: ${{ github.workspace }}/_unypkg
-                  UNY_PREFETCHED_DIR: ${{ github.workspace }}/_fetched/${{ matrix.target.pkg_ver }}
               run: |
                   mkdir -p "$PWD/artifacts"
                   sudo mkdir -p /uny/cache
@@ -96,7 +92,19 @@ jobs:
                     [[ -f "harvest/${idx_f}" ]] && sudo cp -f "harvest/${idx_f}" "/uny/cache/${idx_f}"
                   done
                   chmod +x tend/grow-fruit.sh
-                  sudo -E ./tend/grow-fruit.sh "${{ matrix.target.bud_path }}"
+                  sudo env \
+                    UNY_AUTO_PAT="${UNY_AUTO_PAT:-}" \
+                    GH_TOKEN="${GH_TOKEN:-}" \
+                    UNY_TEST_MODE="${UNY_TEST_MODE:-no}" \
+                    UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/root}" \
+                    UNY_FRUITS_REPO="${UNY_FRUITS_REPO:-unypkg/fruits}" \
+                    UNY_INDEX_TTL="0" \
+                    UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
+                    UNY_UNYPKG_DIR="${{ github.workspace }}/_unypkg" \
+                    UNY_UNYPKG_REF="${{ env.UNY_UNYPKG_REF }}" \
+                    UNY_PREFETCHED_DIR="${{ github.workspace }}/_fetched/${{ matrix.target.pkg_ver }}" \
+                    UNY_ARTIFACT_DIR="$PWD/artifacts" \
+                    ./tend/grow-fruit.sh "${{ matrix.target.bud_path }}"
 
                   pkg_name="${{ inputs.bud }}"
                   pkg_name="${pkg_name%%/*}"
