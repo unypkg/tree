@@ -67,6 +67,15 @@ pkg_build() {
         sed -i "s|/uny/pkg/pkgconf/[^/\"']*/bin/pkg-config|$(command -v pkg-config)|g" "${imagick_dir[0]}/bin/MagickWand-config"
     fi
 
+    local openssl_flag="--with-openssl"
+    local igbinary_flags=("--enable-igbinary" "--enable-apcu-igbinary" "--enable-redis-igbinary")
+    if [[ "${pkgver%%.*}" -lt 8 ]]; then
+        openssl_flag="--without-openssl"
+    fi
+    if grep -q 'php_verror(const char \*docref, int type,' main/php.h 2>/dev/null; then
+        igbinary_flags=()
+    fi
+
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-config-file-path=/uny/etc/php/"$small_pkgver" \
@@ -81,14 +90,12 @@ pkg_build() {
         --enable-sockets \
         --with-sqlite3 \
         --with-pdo-sqlite \
-        --enable-igbinary \
         --enable-apcu \
-        --enable-apcu-igbinary \
         --with-mysqli=mysqlnd \
         --with-mysql-sock=/run/mysqld/mysqld.sock \
         --with-pdo-mysql \
         --enable-ctype \
-        --with-openssl \
+        "$openssl_flag" \
         --with-curl \
         --enable-exif \
         --enable-mbstring \
@@ -107,7 +114,7 @@ pkg_build() {
         --enable-gd \
         --with-imagick="${imagick_dir[0]}" \
         --enable-redis=shared \
-        --enable-redis-igbinary \
+        "${igbinary_flags[@]}" \
         --enable-opcache
 
     make -j"$(nproc)"

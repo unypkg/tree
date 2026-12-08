@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Check upstream git tags/commits for harvested buds against harvest/fresh-fruits.idx."""
+"""Check upstream git tags/commits for harvested buds using each bud's own fetch logic."""
 
 from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 import os
-import re
-import shlex
 import subprocess
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from harvest import load_existing_idx, version_key  # noqa: E402
+from harvest import get_bud_series, load_existing_idx, version_key  # noqa: E402
 
 
 def discover_bud_files(buds_dir: str) -> list[tuple[str, str]]:
@@ -41,96 +40,98 @@ def discover_bud_files(buds_dir: str) -> list[tuple[str, str]]:
     return results
 
 
-def read_bud_git_spec(bud_path: str) -> tuple[str, str]:
-    """Extract pkggit and tag_filter from a bud script without running pkg_build."""
-    cmd = [
-        "bash",
-        "-c",
-        'source "$1" >/dev/null 2>&1 || true; printf "%s\\n%s\\n" "${pkggit:-}" "${tag_filter:-}"',
-        "_",
-        bud_path,
-    ]
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=10)
-    lines = proc.stdout.splitlines()
-    pkggit = lines[0].strip() if len(lines) > 0 else ""
-    tag_filter = lines[1].strip() if len(lines) > 1 else ""
-    return pkggit, tag_filter
+def probe_bud_upstream(bud_path: str) -> tuple[str, str] | None:
+    """Run the bud's own pkg_fetch or uny_fetch_git with clone/download stubbed out."""
+    bud_abs = os.path.abspath(bud_path)
+    script = r"""
+set +e
+git_clone_source_repo() {
+    pkg_git_repo="$(echo "${pkggit:-}" | cut -d' ' -f1)"
+    pkg_git_repo_dir="$(basename "$pkg_git_repo" | cut -d. -f1)"
+}
+archiving_source() { :; }
+version_details() { :; }
+check_for_repo_and_create() { :; }
+pkg_prepare_source() { :; }
+wget() { :; }
+curl() { :; }
+tar() { :; }
+rm() { :; }
+mv() { :; }
+cd() { builtin cd "$@" 2>/dev/null || true; }
+uny_fetch_git() {
+    gitdepth="${gitdepth---depth=1}"
+    tag_filter="${tag_filter:-v[0-9.]+$}"
+    latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "$tag_filter" | tail --lines=1)"
+    latest_ver="$(echo "$latest_head" | sed -e 's|.*/||' -e 's|^v||' -e "s|^${pkgname}-||")"
+    latest_commit_id="$(echo "$latest_head" | cut -f1)"
+}
+source "$1" >/dev/null 2>&1
+if declare -F pkg_fetch >/dev/null 2>&1; then
+    pkg_fetch >/dev/null 2>&1
+else
+    uny_fetch_git >/dev/null 2>&1
+fi
+printf '__UNY_VER__=%s\n__UNY_COMMIT__=%s\n' "${latest_ver:-}" "${latest_commit_id:-}"
+"""
+    with tempfile.TemporaryDirectory() as tmpd:
+        try:
+            proc = subprocess.run(
+                ["bash", "-c", script, "_", bud_abs],
+                cwd=tmpd,
+                capture_output=True,
+                text=True,
+                timeout=35,
+            )
+        except subprocess.TimeoutExpired:
+            return None
 
-
-def query_upstream(pkg: str, pkggit: str, tag_filter: str) -> tuple[str, str] | None:
-    """Query git ls-remote and return (commit_hash, upstream_ver) or None."""
-    parts = shlex.split(pkggit)
-    if not parts:
-        return None
-    repo_url = parts[0]
-    ref_patterns = parts[1:]
-
-    is_heads = any("refs/heads/" in r for r in ref_patterns)
-    cmd = ["git", "ls-remote", "--refs", "--sort=v:refname"]
-    if not is_heads:
-        cmd.append("--tags")
-    cmd.append(repo_url)
-    cmd.extend(ref_patterns)
-
-    try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=30)
-    except subprocess.TimeoutExpired:
-        return None
-    if proc.returncode != 0 or not proc.stdout.strip():
-        return None
-
-    regex_str = tag_filter or (".*" if is_heads else r"v[0-9.]+$")
-    try:
-        pat = re.compile(regex_str)
-    except re.error:
-        pat = re.compile(r"v[0-9.]+$")
-
-    matched: list[tuple[str, str]] = []
+    ver = ""
+    commit = ""
     for line in proc.stdout.splitlines():
-        cols = line.split("\t")
-        if len(cols) != 2:
-            continue
-        commit, ref = cols[0].strip(), cols[1].strip()
-        if pat.search(line):
-            matched.append((commit, ref))
-
-    if not matched:
+        if line.startswith("__UNY_VER__="):
+            ver = line.split("=", 1)[1].strip()
+        elif line.startswith("__UNY_COMMIT__="):
+            commit = line.split("=", 1)[1].strip()
+    if not ver and not commit:
         return None
-
-    commit, ref = matched[-1]
-    ver = ref.rsplit("/", 1)[-1]
-    if ver.startswith("v"):
-        ver = ver[1:]
-    if ver.startswith(f"{pkg}-"):
-        ver = ver[len(pkg) + 1 :]
     return commit, ver
 
 
 def check_bud(
     pkg: str,
     bud_path: str,
+    buds_dir: str,
     harvested_vers: dict[str, dict[str, str]],
 ) -> tuple[str, str] | None:
     """Return (pkg, reason) if upstream differs from harvested index, else None."""
     if not harvested_vers:
         return None
-    pkggit, tag_filter = read_bud_git_spec(bud_path)
-    if not pkggit:
-        return None
 
-    upstream = query_upstream(pkg, pkggit, tag_filter)
+    upstream = probe_bud_upstream(bud_path)
     if upstream is None:
         return None
     up_commit, up_ver = upstream
 
-    # Match series if bud filename is <series>.sh (not bud.sh)
     bname = os.path.basename(bud_path)
-    series = bname[:-3] if bname != "bud.sh" and bname != f"{pkg}.sh" else ""
-    candidates = [
-        (v, st)
-        for v, st in harvested_vers.items()
-        if not series or v == series or v.startswith(f"{series}.") or v.startswith(f"{series}-")
-    ]
+    series_list = get_bud_series(buds_dir, pkg)
+    if bname != "bud.sh" and bname != f"{pkg}.sh":
+        series = bname[:-3]
+        candidates = [
+            (v, st)
+            for v, st in harvested_vers.items()
+            if v == series or v.startswith(f"{series}.") or v.startswith(f"{series}-")
+        ]
+    elif series_list:
+        # bud.sh alongside <series>.sh: only compare against versions not belonging to explicit series
+        candidates = [
+            (v, st)
+            for v, st in harvested_vers.items()
+            if not any(v == s or v.startswith(f"{s}.") or v.startswith(f"{s}-") for s in series_list)
+        ]
+    else:
+        candidates = list(harvested_vers.items())
+
     if not candidates:
         return None
 
@@ -138,10 +139,12 @@ def check_bud(
     base_ver = best_ver.rsplit("-", 1)[0] if "-" in best_ver else best_ver
     old_commit = best_stanza.get("C", "")
 
-    if up_ver and up_ver != base_ver and version_key(up_ver) > version_key(base_ver):
-        return pkg, f"version {base_ver} -> {up_ver}"
     if old_commit and up_commit and up_commit != old_commit:
-        return pkg, f"commit {old_commit[:10]} -> {up_commit[:10]} ({up_ver})"
+        return pkg, f"commit {old_commit[:10]} -> {up_commit[:10]} ({up_ver or base_ver})"
+    if up_ver and up_ver != base_ver and version_key(up_ver) > version_key(base_ver):
+        # Ignore rolling date-less hash versions when commit already matches or is unavailable
+        if not (old_commit and up_commit and up_commit == old_commit):
+            return pkg, f"version {base_ver} -> {up_ver}"
     return None
 
 
@@ -163,7 +166,7 @@ def main() -> None:
     changed: dict[str, str] = {}
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         futs = {
-            pool.submit(check_bud, pkg, bpath, packages.get(pkg, {})): (pkg, bpath)
+            pool.submit(check_bud, pkg, bpath, args.buds_dir, packages.get(pkg, {})): (pkg, bpath)
             for pkg, bpath in bud_files
         }
         for fut in as_completed(futs):
