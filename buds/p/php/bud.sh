@@ -41,6 +41,9 @@ pkg_prepare_source() {
 pkg_build() {
     if [[ "${php_series%%.*}" -ge 8 ]]; then
         export CPPFLAGS="-Dphp_strtolower=zend_str_tolower"
+        if ! grep -rq 'define XtOffsetOf' Zend/ main/ 2>/dev/null; then
+            export CPPFLAGS="${CPPFLAGS} -DXtOffsetOf=offsetof"
+        fi
     fi
     echo "=== DEBUG BISON ==="
     command -v bison || true

@@ -4,7 +4,7 @@
 pkgname="glibc"
 gitdepth="--depth=1"
 
-uny_bdeps=("linux-api-headers")
+uny_bdeps=("linux-api-headers" "python")
 
 pkg_fetch() {
     if [[ -n "${LFS_GLIBC_VER:-}" ]] && git ls-remote --exit-code --heads https://sourceware.org/git/glibc.git "refs/heads/release/${LFS_GLIBC_VER}/master" >/dev/null 2>&1; then
