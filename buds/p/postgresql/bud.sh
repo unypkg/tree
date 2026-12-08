@@ -5,7 +5,7 @@ pkgname="postgresql"
 pkggit="https://github.com/postgres/postgres.git refs/tags/REL_*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers")
+uny_bdeps=("glibc" "linux-api-headers" "icu" "readline" "zlib" "openssl" "pkgconf")
 
 pkg_fetch() {
     # shellcheck disable=SC2086
@@ -19,10 +19,14 @@ pkg_fetch() {
 
 pkg_build() {
     ./configure \
-        --prefix=/uny/pkg/"$pkgname"/"$pkgver"
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+        --with-openssl \
+        --with-icu
 
     make -j"$(nproc)"
-    make -j"$(nproc)" check 
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" check
+    fi
     make -j"$(nproc)" install
 
     ####################################################

@@ -27,7 +27,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    ./configure
+    CFLAGS="${CFLAGS:-} -O2 -Wno-implicit-function-declaration" ./configure
     #    --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
     make -j"$(nproc)"
