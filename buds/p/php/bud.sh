@@ -28,9 +28,10 @@ pkg_prepare_source() {
     local libintl_header_dir=(/uny/pkg/glibc/*)
     sed "s|PHP_GETTEXT /usr/local|PHP_GETTEXT ${libintl_header_dir[0]} /usr/local|" -i ext/gettext/config.m4
 
-    # PHP 8.6+ removed the unused params argument from php_verror()
+    # PHP 8.6+ removed the unused params argument from php_verror() and EMPTY_SWITCH_DEFAULT_CASE()
     if grep -q 'php_verror(const char \*docref, int type,' main/php.h 2>/dev/null; then
         sed -i 's/php_verror(NULL, "", verbosity, format, args);/php_verror(NULL, verbosity, format, args);/' ext/apcu/apc.c
+        sed -i 's/EMPTY_SWITCH_DEFAULT_CASE()/ZEND_UNREACHABLE()/g' ext/apcu/*.c
     fi
 
     cd /uny/sources || exit 1
@@ -44,9 +45,6 @@ pkg_build() {
         export CPPFLAGS="-Dphp_strtolower=zend_str_tolower"
         if ! grep -rq 'define XtOffsetOf' Zend/ main/ 2>/dev/null; then
             export CPPFLAGS="${CPPFLAGS} -DXtOffsetOf=offsetof"
-        fi
-        if ! grep -rq 'define EMPTY_SWITCH_DEFAULT_CASE' Zend/ main/ 2>/dev/null; then
-            export CPPFLAGS="${CPPFLAGS} -D'EMPTY_SWITCH_DEFAULT_CASE()=ZEND_UNREACHABLE()'"
         fi
     fi
     echo "=== DEBUG BISON ==="
