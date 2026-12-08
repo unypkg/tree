@@ -801,6 +801,16 @@ B:gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=5014201eec5571a373196717f2470f61163ef40cb64b68a14641328d4a4b3ed5 dev=54525de0757a5a58081ea533d2155e947fd286412e90663b3b92cb765bde2e05 doc=08d06a81fc89ecfe4fc398202cd77468848c7db4521592c83a632d29321a581f src=ef2f6367e05febf88a151797727dbcf6394e249cb8279db050f85f97e38f4fa3
 
+P:udns
+V:0.4-1
+U:https://github.com/unypkg/fruits/releases/download/udns-0.4-1
+A:run dev src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:ed204b9e56cdc33092d9e20ba2c26d8eaf8480b5
+H:run=a7d7da57e648d65364ba8b587c1c28a11fbc73c4ecde8fb58f2e1d0f1369e36d dev=7aa9acdc2b554e1f760d40def5270c87220b2b543775e65485a7d6ad119be349 src=cfb0e78b814f00ac7781427b110d9aa983b0cd67c62bdf23fad490bfbb0ed5f7
+
 P:unzip
 V:6.0-1
 U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-1
