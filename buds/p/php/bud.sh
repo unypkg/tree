@@ -45,6 +45,9 @@ pkg_build() {
         if ! grep -rq 'define XtOffsetOf' Zend/ main/ 2>/dev/null; then
             export CPPFLAGS="${CPPFLAGS} -DXtOffsetOf=offsetof"
         fi
+        if ! grep -rq 'define EMPTY_SWITCH_DEFAULT_CASE' Zend/ main/ 2>/dev/null; then
+            export CPPFLAGS="${CPPFLAGS} -D'EMPTY_SWITCH_DEFAULT_CASE()=ZEND_UNREACHABLE()'"
+        fi
     fi
     echo "=== DEBUG BISON ==="
     command -v bison || true
