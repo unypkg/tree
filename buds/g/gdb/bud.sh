@@ -21,7 +21,6 @@ pkg_fetch() {
     git_clone_source_repo
 
     cd "$pkg_git_repo_dir" || exit
-    ./configure --disable-binutils --disable-ld --disable-gold --disable-gas --disable-sim --disable-gprof --disable-gprofng --disable-intl
     rm -rf binutils ld gold gas sim gprof gprofng
     cd /uny/sources || exit
     archiving_source

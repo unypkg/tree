@@ -2,8 +2,8 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname="boringssl"
-pkggit="https://boringssl.googlesource.com/boringssl refs/heads/master"
-gitdepth=""
+pkggit="https://github.com/google/boringssl.git refs/heads/main"
+gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "cmake" "ninja")
 
