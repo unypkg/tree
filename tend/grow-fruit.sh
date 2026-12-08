@@ -92,6 +92,10 @@ if [[ ${#uny_bdeps[@]} -eq 0 && ${#UNY_BDEPS[@]} -gt 0 ]]; then
     uny_bdeps=("${UNY_BDEPS[@]}")
 fi
 
+if [[ "$pkgname" == "glibc" ]] && [[ ! -d /uny/pkg/python ]] && command -v unyp >/dev/null 2>&1; then
+    unyp install python
+fi
+
 if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
     declare -a missing_deps=()
     for dep in "${uny_bdeps[@]}"; do
