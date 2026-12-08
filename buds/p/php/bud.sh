@@ -47,7 +47,7 @@ pkg_build() {
             export CPPFLAGS="${CPPFLAGS} -DXtOffsetOf=offsetof"
         fi
     else
-        export CFLAGS="${CFLAGS:-} -O2 -DATTRIBUTE_UNUSED= -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion"
+        export CFLAGS="${CFLAGS:-} -O2 -std=gnu17 -DATTRIBUTE_UNUSED= -Wno-incompatible-pointer-types -Wno-implicit-function-declaration -Wno-int-conversion"
         export CPPFLAGS="${CPPFLAGS:-} -DATTRIBUTE_UNUSED="
     fi
     echo "=== DEBUG BISON ==="
