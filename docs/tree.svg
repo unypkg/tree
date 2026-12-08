@@ -700,7 +700,7 @@
 <title>flex</title>
 <path fill="#d1fae5" stroke="#059669" d="M471.75,-6666.74C471.75,-6666.74 440,-6666.74 440,-6666.74 434,-6666.74 428,-6660.74 428,-6654.74 428,-6654.74 428,-6642.74 428,-6642.74 428,-6636.74 434,-6630.74 440,-6630.74 440,-6630.74 471.75,-6630.74 471.75,-6630.74 477.75,-6630.74 483.75,-6636.74 483.75,-6642.74 483.75,-6642.74 483.75,-6654.74 483.75,-6654.74 483.75,-6660.74 477.75,-6666.74 471.75,-6666.74"/>
 <text xml:space="preserve" text-anchor="middle" x="455.88" y="-6651.99" font-family="sans-serif" font-size="10.00">flex</text>
-<text xml:space="preserve" text-anchor="middle" x="455.88" y="-6639.24" font-family="sans-serif" font-size="10.00">2.7.17&#45;1</text>
+<text xml:space="preserve" text-anchor="middle" x="455.88" y="-6639.24" font-family="sans-serif" font-size="10.00">2.7.17&#45;2</text>
 </g>
 <!-- fmt&#45;&gt;mariadb -->
 <g id="edge58" class="edge">
