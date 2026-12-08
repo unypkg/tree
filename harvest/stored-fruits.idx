@@ -58,6 +58,16 @@ B:glibc/2.44-1 icu/77.1-1 linux-api-headers/7.3.7-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=5578635fd5fd02459d64f9d2101a53b6395ab105a00e9c92efba01648a090c12 dev=e7e822b285b03ab2e3f74aa3b68ff9c61f3c771bd82fdd7d8139025d2c257c5b src=c124507e7fa245faf24ccb70f4909df6064c917131ce82090bb5489bb6391116
 
+P:boringssl
+V:8db510a-1
+U:https://github.com/unypkg/fruits/releases/download/boringssl-8db510a-1
+A:run dev src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca
+H:run=fd072f5bae861132cd562f1cbde555484f301d86945fc6e64a28f28d11e11b71 dev=89e723818453c5a14995b29930c6d6ee9f559cc715af9b30528da804bd09efa1 src=023f0c6c1fd8ef6ab8dafd590b16c5f29a5428474e9cf015de44e807f367789e
+
 P:brotli
 V:1.2.1-1
 U:https://github.com/unypkg/fruits/releases/download/brotli-1.2.1-1
