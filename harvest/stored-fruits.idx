@@ -704,6 +704,16 @@ B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=518ac63183b6c0d38f97f8c2ffd8289ad9685ad79ec5bcb5d51bb1a5b48c3526 dev=46cda3fa10e2e24ebca235218db48d5579a3e52c93a1424958ecbb772fdc13bb doc=513da7af4d73bd5f5a9ddde2daac7ee29e098a540c61b80ec101211c28b8c0d6 src=4a553f95f7ceb86a7ede8b116f3e7a748e11e933d7d80a1586f29b87648e1f61
 
+P:postgresql
+V:19.0-1
+U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-1
+A:run dev src
+D:gcc/16.2.0-1 glibc/2.44-1 icu/77.1-1 ncurses/6.6-1 openssl/4.1.1-1 readline/8.3-1 zlib/1.4-1
+B:glibc/2.44-1 icu/77.1-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pkgconf/3.0.11-1 readline/8.3-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:5c839a2a08b9b87a349be97371fac6c5a2873b10
+H:run=aadc38ea15eeb94bd3caf28d89be4cff6c6af7d7acf52d183bbba23c0972a9b8 dev=b7fc31870d8d0578badd25f772fa6cf6956baf6d3590f5928d6c33c605109d49 src=1f80541615348f1722a75dc752e30c29691a3ce83c29d65d325ddfe84f2bf05a
+
 P:procps
 V:4.0.7-1
 U:https://github.com/unypkg/fruits/releases/download/procps-4.0.7-1
