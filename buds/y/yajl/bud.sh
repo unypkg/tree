@@ -29,7 +29,7 @@ pkg_fetch() {
 pkg_build() {
     mkdir -p build
     cd build || exit
-    cmake -DCMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -DCMAKE_C_FLAGS="-fPIC" ..
+    cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -DCMAKE_C_FLAGS="-fPIC" ..
     make -j"$(nproc)"
     make install
     cd .. || exit
