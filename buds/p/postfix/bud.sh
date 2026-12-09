@@ -17,13 +17,13 @@ pkg_build() {
             -s /bin/false -u 32 postfix &&
         chown -v postfix:postfix /var/mail
 
-    sed -i 's/.\x08//g' README_FILES/*
+    [[ -d README_FILES ]] && sed -i 's/.\x08//g' README_FILES/*
 
     sed 's#(uname -r) 2>/dev/null#\(uname -r | grep -o "^[0-9.]\*") 2>/dev/null#' -i makedefs
     # shellcheck disable=SC2016
     sed '/	CCARGS="$CCARGS -DNO_EAI"/a SYSLIBS="\$SYSLIBS $icu_ldflags"' -i makedefs
     # shellcheck disable=SC2016
-    sed '#CCARGS="\$CCARGS -DNO_EAI"#CCARGS="\$CCARGS \$icu_cppflags"#' -i makedefs
+    sed 's#CCARGS="\$CCARGS -DNO_EAI"#CCARGS="\$CCARGS \$icu_cppflags"#' -i makedefs
     # shellcheck disable=SC2016
     sed 's#CCARGS="\$CCARGS -DNO_EAI"'\'' -DDEF_SMTPUTF8_ENABLE=\\"no\\"'\''#CCARGS="\$CCARGS $(pkgconf --cflags icu-uc icu-i18n)" SYSLIBS="\$SYSLIBS $(pkgconf --libs icu-uc icu-i18n)"#' -i makedefs
     sed "s|-DNO_EAI||g" -i makedefs
@@ -52,8 +52,10 @@ pkg_build() {
 
     uny_install_root=/uny/pkg/"$pkgname"/"$pkgver"
 
+    local glibc_ld_path
+    glibc_ld_path="$(uny_glibc_ld 2>/dev/null || true)"
     make CCARGS="$CCARGS" AUXLIBS="$AUXLIBS" AUXLIBS_PCRE="$AUXLIBS_PCRE" \
-        SHLIB_RPATH="-Wl,--enable-new-dtags -Wl,--dynamic-linker=$(grep -o "^.*glibc/[^:]*" /uny/paths/lib)/ld-linux-x86-64.so.2 -Wl,-rpath=/uny/pkg/$pkgname/$pkgver/lib:$LIBRARY_PATH" \
+        SHLIB_RPATH="-Wl,--enable-new-dtags ${glibc_ld_path:+-Wl,--dynamic-linker=${glibc_ld_path}} -Wl,-rpath=/uny/pkg/$pkgname/$pkgver/lib:$LIBRARY_PATH" \
         config_directory=/etc/uny/postfix meta_directory=/etc/uny/postfix \
         install_root="$uny_install_root" \
         daemon_directory="$uny_install_root"/lib/postfix \
