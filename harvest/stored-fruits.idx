@@ -145,6 +145,16 @@ B:curl/8.23.0-1 expat/2.11.0-1 glibc/2.44-1 libarchive/3.8.11-1 libuv/1.53.0-1 l
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=0c9c7307580f1174696c67f3d758b09a3fae32abfa7331cea15105a799e67c36 dev=14557d54077561e316ea86236a3b61a426760ab55b5ee97846545cf85237292b src=ef70f6ce54a20362c67e1614dcfd0ca1ae9ffb1ec82b8407332a889ac1a19bb1
 
+P:cmake
+V:4.5.1-2
+U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-2
+A:run dev src
+D:bzip2/1.0.8-1 curl/8.24.0-1 expat/2.11.0-2 gcc/16.2.0-1 glibc/2.44-1 libarchive/3.8.11-1 libidn2/2.3.8-1 libpsl/0.23.3-2 libunistring/1.5-1 libuv/1.53.0-2 libxml2/2.15.4-2 nghttp2/1.71.0-2 openssl/4.1.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:curl/8.24.0-1 expat/2.11.0-2 glibc/2.44-1 libarchive/3.8.11-1 libuv/1.53.0-2 libxml2/2.15.4-2 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:a17e0792313e7009699344ae185b3ef88a322f7d
+H:run=4420cc266ccd0739c9526c8a249c7c20506a5d4de9544a549f8a75dc76859181 dev=fe467f103bf7436dab8697729efe9825f1bfb16fcd71d41091f2b9a2084ba79a src=ad73f79d3f6fb4b045c87520fc6cf961b84788e01605e7c651a0b6a170d62cc7
+
 P:crowdsec
 V:1.8.3-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-1
@@ -409,6 +419,16 @@ D:curl/8.23.0-1 expat/2.11.0-1 glibc/2.44-1 libidn2/2.3.8-1 libpsl/0.23.3-1 libu
 B:curl/8.23.0-1 expat/2.11.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pcre2/10.49-1 python/3.15.2-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=b056f4bf3d826b346c7d4e8175d6009520d5743f7a67e074da88de03addeb265 src=803acee6dc0ffac2ef516397d0f7ecde7ec1ba1158f67b2363d8b87e67e881a7
+
+P:git
+V:2.56.1-2
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-2
+A:run src
+D:curl/8.24.0-1 expat/2.11.0-2 glibc/2.44-1 libidn2/2.3.8-1 libpsl/0.23.3-2 libunistring/1.5-1 nghttp2/1.71.0-2 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
+B:curl/8.24.0-1 expat/2.11.0-2 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pcre2/10.49-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
+H:run=4d2ff4a678430def602a9e9c6909992a099121414629623f07668601092a4cb9 src=920a7b2e3f9ee7c120fdabe473b9f2ba487f9934995ccb59304107299fa90c5a
 
 P:glibc
 V:2.44-1
@@ -1622,6 +1642,16 @@ B:glibc/2.44-1 libxml2/2.15.4-2 libxslt/1.1.45-1 linux-api-headers/7.3.7-1 ninja
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 C:2.44
 H:run=712dbdd24bf267b291cdffb5e3677116d9848bb482f24d67a14035f9759877a2 dev=71f98c81427b179d4cdf12f05e4cee890014e2cbe3cb05e14af7fd951e55087e doc=a906125bfa4bcbf73fc3519b094da005079eaee125cd1b657bad96d9832e4ffa src=84b6296521679938476e51703a27967ab29cdf3f243a8af9ff46d2a191d23043
+
+P:xorg
+V:2.44-2
+U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-2
+A:run dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 libxml2/2.15.4-2 libxslt/1.1.45-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:2.44
+H:run=6d1f0ff1cc9b94312a66567ee053d50f90730ec650d6aa434bab282bbab8a1f3 dev=7c8fe5acfb4fc48b16cbc1c59cab001f060d0d509ed40e62bd7bafd40bd7e521 doc=04abef7d71d343a0951ae4468959d70f6394555e43de9f4fc8ebe956568214dc src=ab5e8387ea1ec1c1ec34487280454dab7dc980d17257ce12cdf2cc5f928b272e
 
 P:xz
 V:5.8.5-1
