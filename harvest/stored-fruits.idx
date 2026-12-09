@@ -609,6 +609,16 @@ B:glibc/2.44-1 gperf/3.3-1 libunistring/1.5-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=be71aa68572c231974a5d43db49aef4bf7bbf5e2a89d32fea753f92cbe070a6a dev=c0b36671bfabf001a5bf0bdf2fd2fd4a86f555d9dca1fbd567b5c57dd70ef842 doc=cd9f964723be903a7d00dd127bc61acea485572ffa05a4dd56048a4a0260948a src=c8ada531d0fbae2fb28bce290720dee774a756a59dca7c2ca41b41aa3f4ee308
 
+P:libinjection
+V:4.0.3-1
+U:https://github.com/unypkg/fruits/releases/download/libinjection-4.0.3-1
+A:run dev src
+D:glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:40946c5c6a0800a6d6c77d829635e66a6353a934
+H:run=bfb99fa551a519d9ae3684d44070d57b1798ca0cf19ee5c938695ee02dd790b2 dev=ed8a57b55312e3a7678abcd4bf0c58f01f54ab9a052b5bec4d11724252a9f5c2 src=9d82469bbb046bbba1b40b2ca37d71814c3c8d33d54278812d31df839d52482c
+
 P:libjpeg-turbo
 V:3.2.1-1
 U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-1
