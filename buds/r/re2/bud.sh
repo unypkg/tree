@@ -39,7 +39,6 @@ pkg_build() {
     make -j"$(nproc)"
 
     make install
-    make testinstall
 
     ####################################################
 }

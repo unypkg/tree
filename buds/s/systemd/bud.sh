@@ -16,7 +16,7 @@ pkg_build() {
     mkdir build
     cd build || exit
 
-    meson setup .. \
+    CFLAGS="${CFLAGS:-} -Dthread_local=_Thread_local" meson setup .. \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --buildtype=release \
         -Ddefault-dnssec=no \
