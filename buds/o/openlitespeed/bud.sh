@@ -134,6 +134,9 @@ pkg_build() {
 
     # Build simplified php for OLS
     cur_dir="$(pwd)"
+    if [[ ! -d /sources/php-src ]]; then
+        git clone --depth=1 https://github.com/php/php-src.git /sources/php-src
+    fi
     cd /sources/php-src || exit
 
     ./buildconf --force

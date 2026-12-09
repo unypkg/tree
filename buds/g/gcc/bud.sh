@@ -53,6 +53,7 @@ pkg_build() {
 
     ../configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         LD=ld \
+        LDFLAGS_FOR_TARGET="-Wl,-rpath,/uny/pkg/${pkgname}/${pkgver}/lib" \
         --enable-languages=c,c++ \
         --enable-default-pie \
         --enable-default-ssp \
