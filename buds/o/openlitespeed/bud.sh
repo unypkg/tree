@@ -236,7 +236,9 @@ END
     ENCRYPT_PASS=$("$SERVERROOT/admin/fcgi-bin/admin_php" -q "$SERVERROOT/admin/misc/htpasswd.php" "$OPENLSWS_PASSWORD")
     echo "$OPENLSWS_ADMIN:$ENCRYPT_PASS" >"$SERVERROOT/admin/conf/htpasswd"
 
-    "$SERVERROOT"/admin/misc/create_admin_keypair.sh
+    if [[ -x "$SERVERROOT"/admin/misc/create_admin_keypair.sh ]]; then
+        "$SERVERROOT"/admin/misc/create_admin_keypair.sh
+    fi
     #"$SERVERROOT"/admin/misc/lscmctl --update-lib
 
     ####################################################
