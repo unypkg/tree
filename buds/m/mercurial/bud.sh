@@ -38,7 +38,7 @@ pkg_build() {
         popd || exit
     fi
 
-    make PREFIX=/uny/pkg/"$pkgname"/"$pkgver" install-bin
+    python3 -m pip install . --prefix="/uny/pkg/$pkgname/$pkgver" --no-deps --ignore-installed -v
 
     ####################################################
 }
