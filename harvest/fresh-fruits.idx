@@ -1001,6 +1001,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:a1d2b6980b84f38b389a6d6dda4a9623f47d13be
 H:run=efcaa342498a3e84a43e2e526c69a0388209fb094f08eaa9f86d72bb36d3d995 dev=866eeeda73a229bea598c02c732539b04e2e716d1cbd45ca331228df9b5aad0b doc=0b52166dee341dfebfd33cca39d6784294330aecd88f8cc4cf941ab579b4ceb7 src=885b6ab883c228e075ed363873de9f969388f17e9c31559a2d4d27641927e9c6
 
+P:valkey
+V:9.2.2-1
+U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-1
+A:run src
+D:glibc/2.44-1 openssl/4.1.1-1 systemd/262.2-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 systemd/262.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:c949477343c6fcdd984530d905f8b73f35951da8
+H:run=3e6cfe5bf3f4097a3ef82fb87328325f47e0f8191b65bb426466c19bc536f688 src=064f472a2764a6b904f3e7ded405a1e4640a9826a13b9755909dec0a1405a404
+
 P:xorg
 V:2.44-1
 U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-1
