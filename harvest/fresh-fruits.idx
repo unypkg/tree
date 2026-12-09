@@ -708,6 +708,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
 H:run=837af719c6cd8470435f05417f99052712ee39f220c71278807a651757c64fe2 doc=bfac197b0c2a1d3cbd869f6cb9ce3cc788c271b6bebf47ff4777b0ffb91a16fc src=56d9e8a1af09ca4f2bafad51796b5d2af27db00c730096a069d186c7e35da9ee
 
+P:mariadb
+V:12.3.4-1
+U:https://github.com/unypkg/fruits/releases/download/mariadb-12.3.4-1
+A:run dev
+D:bzip2/1.0.8-1 curl/8.23.0-2 gcc/16.2.0-1 glibc/2.44-1 libidn2/2.3.8-1 libpsl/0.23.3-2 libunistring/1.5-1 liburing/2.15-2 libxml2/2.15.4-2 lz4/1.11.1-2 ncurses/6.6-1 nghttp2/1.71.0-2 openssl/4.1.1-1 pcre2/10.49-1 systemd/262.2-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:boost/1.92.0-1 cmake/4.5.1-1 curl/8.23.0-2 fmt/12.2.1-1 git/2.56.1-1 glibc/2.44-1 jemalloc/5.4.0-2 libevent/2.2.2-alpha-1 liburing/2.15-2 libxml2/2.15.4-2 linux-api-headers/7.3.7-1 lz4/1.11.1-2 ncurses/6.6-1 openssl/4.1.1-1 pcre2/10.49-1 procps/4.0.7-2 systemd/262.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:89b15ad180ba4f23b53226af5b0c168b0795c991
+H:run=147923092bf5a5e3c7d1bceba9ab250bfe8f62400b120709462dc201dc654420 dev=ee5647342eb450075d40ae3b23aa27cfbe87f2a5015e6f924e17a4252ab170c0
+
 P:mercurial
 V:7.2.6-1
 U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-1
