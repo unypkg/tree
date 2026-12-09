@@ -50,9 +50,9 @@ pkg_build() {
     mkdir -p /sources/third-party/lib
     #cp /uny/pkg/brotli/*/lib/*.a /sources/third-party/lib/
     find /uny/pkg/brotli/*/lib/ -name "*.a" -exec bash -c 'subs="$(basename $1)"; cp "$1" "/sources/third-party/lib/${subs%.a}-static.a"' _ {} \;
-    cp /uny/pkg/boringssl/*/lib/*.a /sources/third-party/lib/
-    cp /uny/pkg/libxml2/*/lib/*.a /sources/third-party/lib/
-    cp /uny/pkg/expat/*/lib/*.a /sources/third-party/lib/
+    for f in /uny/pkg/boringssl/*/lib/*.a /uny/pkg/libxml2/*/lib/*.a /uny/pkg/expat/*/lib/*.a; do
+        [[ -e "$f" ]] && cp "$f" /sources/third-party/lib/
+    done
 
     cd zlib-cf || exit
     CFLAGS="-fPIC -O3" ./configure --prefix=/sources/third-party --static

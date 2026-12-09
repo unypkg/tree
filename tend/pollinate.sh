@@ -241,7 +241,7 @@ function uny_stage_build_deps {
     local build_root="/uny/build/$name"
     local build_deps="$build_root/deps"
     rm -rf "$build_root"
-    mkdir -p "$build_deps/include" "$build_deps/lib" "$build_deps/lib/pkgconfig" "$build_deps/share/pkgconfig"
+    mkdir -p "$build_deps/include" "$build_deps/lib" "$build_deps/lib/pkgconfig" "$build_deps/lib/cmake" "$build_deps/share/pkgconfig"
 
     local -A direct_deps=()
     local dep
@@ -282,12 +282,13 @@ function uny_stage_build_deps {
                     [[ -e "$item" || -L "$item" ]] || continue
                     local b
                     b="$(basename "$item")"
-                    [[ "$b" == "pkgconfig" ]] && continue
+                    [[ "$b" == "pkgconfig" || "$b" == "cmake" ]] && continue
                     ln -sfn "$item" "$build_deps/lib/$b"
                 done
             fi
         done
         uny_link_dir_entries "$dep_dir/lib/pkgconfig" "$build_deps/lib/pkgconfig"
+        uny_link_dir_entries "$dep_dir/lib/cmake" "$build_deps/lib/cmake"
         uny_link_dir_entries "$dep_dir/share/pkgconfig" "$build_deps/share/pkgconfig"
 
         rdep_file=""
