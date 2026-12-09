@@ -797,6 +797,16 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=81361ff6a7cf57daf477f1a32d320d3cf07e705f6966a1c90ab36a2f962f3fd4 src=d926b75a5a534f3443cc4f66a2a2a1d36fb444c5feaee7e4b8846f39ed0671e7
 
+P:ruby
+V:4.0.10-1
+U:https://github.com/unypkg/fruits/releases/download/ruby-4.0.10-1
+A:run dev doc src
+D:glibc/2.44-1 gmp/6.3.0-1 libffi/3.8.3-2 libyaml/0.2.7-2 openssl/4.1.1-1 zlib/1.4-1
+B:glibc/2.44-1 libffi/3.8.3-2 libyaml/0.2.7-2 linux-api-headers/7.3.7-1 openssl/4.1.1-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:a704b7cd95a42cc0cf5f307137bf3aac0285b915
+H:run=52a395471e810285da5e8df6d15059b86f0eda27b14c3d967ab9342cca3dcc0c dev=6ac84e2d45f75581c0ae02b93511b6017f54809abd41027c4dff448497b2cf92 doc=bd0683ae9556b2ce7e27303d17f652760efaa6ef9a528cd2fab821a1ae9496a7 src=a1fb2d8dce44f09cd3ebca9b772a8e5216be22f2ea29fb4904eb505c3cbea967
+
 P:rust
 V:1.100.1-1
 U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-1
