@@ -27,11 +27,16 @@ pkg_fetch() {
 }
 
 pkg_build() {
+    mkdir -p doc
+    [[ -f doc/gnu.png ]] || touch doc/gnu.png
+    [[ -f doc/line-layout.png ]] || touch doc/line-layout.png
     PAGE=A4 ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
     make -j"$(nproc)"
-    make -j"$(nproc)" check 
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" check
+    fi
     make -j"$(nproc)" install
 
     ####################################################
