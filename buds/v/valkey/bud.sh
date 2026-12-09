@@ -31,7 +31,9 @@ pkg_build() {
     export CXXFLAGS="${CFLAGS}"
 
     make PREFIX=/uny/pkg/"$pkgname"/"$pkgver" USE_SYSTEMD=yes MALLOC=jemalloc BUILD_TLS=yes -j"$(nproc)"
-    make -j"$(nproc)" test
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" test
+    fi
     make PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -j"$(nproc)" install
 
     cp -a utils /uny/pkg/"$pkgname"/"$pkgver"

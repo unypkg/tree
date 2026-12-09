@@ -44,6 +44,8 @@ pkg_build() {
     export CXXFLAGS="${CFLAGS}"
 
     cmake -D CMAKE_BUILD_TYPE=Release \
+        -D CURSES_LIBRARY="${ncurses_path[0]}/lib/libncursesw.so" \
+        -D CURSES_INCLUDE_PATH="${ncurses_path[0]}/include/ncursesw" \
         -D BUILD_CONFIG=mysql_release \
         -D WITH_LIBFMT=system \
         -W no-dev \
