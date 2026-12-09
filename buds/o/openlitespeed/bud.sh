@@ -55,7 +55,7 @@ pkg_build() {
     done
 
     cd zlib-cf || exit
-    CFLAGS="-fPIC -O3" ./configure --prefix=/sources/third-party --static
+    CFLAGS="-fPIC -O3 -std=gnu89" ./configure --prefix=/sources/third-party --static
     make install
     cd .. || exit
 
