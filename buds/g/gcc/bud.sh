@@ -74,8 +74,8 @@ pkg_build() {
     make install
 
     gcc_upstream="${pkgver%-*}"
-    ln -sv gcc /uny/pkg/gcc/"$pkgver"/bin/cc
-    ln -svr /uny/pkg/gcc/"$pkgver"/bin/cpp /uny/pkg/"$pkgname"/"$pkgver"/lib
+    ln -svf gcc /uny/pkg/gcc/"$pkgver"/bin/cc
+    ln -svrf /uny/pkg/gcc/"$pkgver"/bin/cpp /uny/pkg/"$pkgname"/"$pkgver"/lib
     mkdir -pv /uny/pkg/binutils/*/lib/bfd-plugins
     ln -sfv /uny/pkg/gcc/"$pkgver"/libexec/gcc/"$(/uny/pkg/gcc/"$pkgver"/bin/gcc -dumpmachine)"/"$gcc_upstream"/liblto_plugin.so \
         /uny/pkg/binutils/*/lib/bfd-plugins/
