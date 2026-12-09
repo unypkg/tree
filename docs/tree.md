@@ -84,7 +84,7 @@ flowchart LR
     end
     subgraph T5["Tier 5 (10)"]
         direction TB
-        dejagnu["dejagnu"]:::pending
+        dejagnu["dejagnu<br/>1.6.3-1"]:::harvested
         gcc["gcc"]:::pending
         gdb["gdb"]:::pending
         icu["icu<br/>77.1-2"]:::harvested
