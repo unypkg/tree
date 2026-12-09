@@ -120,7 +120,6 @@ pkg_build() {
     mkdir build
     cd build || exit
 
-    sed -i 's/SSL_add_dir_cert_subjects_to_stack([^)]*)/1/g' src/sslpp/sslutil.cpp
     boringssl_dir=(/uny/pkg/boringssl/*)
     cmake -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_C_FLAGS="-I${boringssl_dir[0]}/include" \
