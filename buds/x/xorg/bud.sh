@@ -2,6 +2,7 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname="xorg"
+gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "python" "libxml2" "libxslt" "ninja")
 
@@ -13,7 +14,8 @@ pkg_fetch() {
     #latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "v[0-9.]+$" | tail --lines=1)"
     glibc_dir=(/uny/pkg/glibc/*)
     latest_ver="$(basename "${glibc_dir[0]}")"
-    #latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
+    latest_ver="${latest_ver%-*}"
+    latest_commit_id="$latest_ver"
 
     version_details
 
@@ -80,6 +82,7 @@ pkg_fetch() {
 
 pkg_build() {
     #pkgname="xorg"
+gitdepth="--depth=1"
     #pkgver=2.39
     #get_env_var_values
     #get_include_paths
