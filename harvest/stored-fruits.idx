@@ -465,6 +465,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:f5d13cc695d28e362ed100b586f6e7ad31e2821d
 H:run=aaa67aa103c2f11676beee12832ff1fecea74452a988b08619a7081ea5ce250f doc=a9a70123a64aea5620e33337f5912de1bd44a4136e08771977c20b816be3fc6d src=4286667892e2930d42f28777000961bed7bcb392851555e4ec720f950a2afcd7
 
+P:groff
+V:1.25.0-1
+U:https://github.com/unypkg/fruits/releases/download/groff-1.25.0-1
+A:run doc src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 netpbm/10.86.51-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:5aa1e69248ba822ae285b3f3f3106ac331e7ddb0
+H:run=ef921c472688c034626910400b975f668fa2f9544ae3df06ae600089e9858f61 doc=2bfb6ca2705b1115cdcd7a8163ed60c0e07d7338696f8ba6f3d76f126110fcfe src=a3096e7403da1b4ebedd9ac30fb859e6876a745f8a6e917d8f3bcd0c515528b8
+
 P:icu
 V:77.1-1
 U:https://github.com/unypkg/fruits/releases/download/icu-77.1-1
