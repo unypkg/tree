@@ -9,6 +9,7 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "python" "curl" "pcre2" "gperf" "ninja" "cmake" "util-linux" "libbpf" "openssl" "libidn2" "libarchive")
 
 pkg_build() {
+    command -v meson >/dev/null 2>&1 || { python3 -m venv /tmp/meson && /tmp/meson/bin/pip install -q meson && export PATH="/tmp/meson/bin:$PATH"; }
     sed -i -e 's/GROUP="render"/GROUP="video"/' \
         -e 's/GROUP="sgx", //' rules.d/50-udev-default.rules.in
 
