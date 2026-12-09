@@ -923,6 +923,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:3b3446b5883fdba7fb083590ca6234bd4495f355
 H:run=ed14dfdc53665cb683b126df4eabb6ab64b5b1088d8ba303cee6789e272d8777 doc=deef042d7fc095ff7727b794b3f6884136f0d7161d20464f4308b666204c2bf6 src=12ba7a92498ec1ad0a94b7751290288192217563606e2a3442745b4dc4cd93f1
 
+P:systemd
+V:262.2-1
+U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-1
+A:run dev doc src
+D:glibc/2.44-1
+B:cmake/4.5.1-1 curl/8.23.0-2 glibc/2.44-1 gperf/3.3-2 libarchive/3.8.11-1 libbpf/1.8.0-1 libidn2/2.3.8-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1 openssl/4.1.1-1 pcre2/10.49-1 python/3.15.3-2 util-linux/2.42.4-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
+H:run=be64c767e1aaabe11239a4f4cef526977d9b67bf696fa9f35c336e53b7480d94 dev=feb3f0de21cce4a68165cfd6b7d3b86e15b27e40cd5cfce5a2dc448e6791eb3e doc=57f8fb1928b7c1d9c729db3bfdb244a05c27537ca3cdf11c25e92058d63c103d src=e2f70a83ac4fc814cf5699a529309521897806bd3d69f65f3b0a32114f10774d
+
 P:tcl
 V:9.1.0-1
 U:https://github.com/unypkg/fruits/releases/download/tcl-9.1.0-1
