@@ -72,7 +72,7 @@ flowchart LR
     end
     subgraph T4["Tier 4 (9)"]
         direction TB
-        binutils["binutils"]:::pending
+        binutils["binutils<br/>2.47-1"]:::harvested
         expect["expect<br/>6.0a2.f3d4402-1"]:::harvested
         libidn2["libidn2<br/>2.3.8-1"]:::harvested
         mpc["mpc<br/>1.4.1-1"]:::harvested
