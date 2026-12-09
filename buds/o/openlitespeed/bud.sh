@@ -5,7 +5,7 @@ pkgname="openlitespeed"
 pkggit="https://github.com/litespeedtech/openlitespeed.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "curl" "cmake" "libaio" "go" "pcre2" "expat" "libxml2" "brotli" "boringssl" "re2c" "libevent" "libbcrypt" "libinjection" "ip2location" "libmaxminddb" "udns" "lmdb" "yajl" "libcap")
+uny_bdeps=("glibc" "linux-api-headers" "curl" "cmake" "libaio" "go" "pcre2" "expat" "libxml2" "brotli" "boringssl" "re2c" "libevent" "libbcrypt" "libinjection" "ip2location" "libmaxminddb" "udns" "lmdb" "yajl" "libcap" "libxcrypt")
 
 pkg_fetch() {
 
@@ -112,7 +112,10 @@ pkg_build() {
     mkdir build
     cd build || exit
 
+    boringssl_dir=(/uny/pkg/boringssl/*)
     cmake -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_C_FLAGS="-I${boringssl_dir[0]}/include" \
+        -DCMAKE_CXX_FLAGS="-I${boringssl_dir[0]}/include" \
         -Wno-dev \
         -DMOD_PAGESPEED="OFF" \
         -DMOD_SECURITY="OFF" \
