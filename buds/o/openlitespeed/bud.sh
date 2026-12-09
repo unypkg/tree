@@ -41,6 +41,7 @@ pkg_fetch() {
     fi
 
     git clone https://github.com/cloudflare/zlib.git zlib-cf
+    git clone --depth=1 https://github.com/php/php-src.git php-src
 
     cd /uny/sources || exit
     archiving_source
@@ -134,10 +135,7 @@ pkg_build() {
 
     # Build simplified php for OLS
     cur_dir="$(pwd)"
-    if [[ ! -d /sources/php-src ]]; then
-        git clone --depth=1 https://github.com/php/php-src.git /sources/php-src
-    fi
-    cd /sources/php-src || exit
+    cd "$cur_dir/php-src" || exit
 
     ./buildconf --force
     ./configure --prefix=/tmp --disable-all --enable-litespeed --enable-session --enable-posix --enable-xml --without-libxml --with-expat --with-zlib --enable-sockets --enable-bcmath
