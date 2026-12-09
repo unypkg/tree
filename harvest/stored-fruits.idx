@@ -235,6 +235,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:7fcb907a10f5adb983ea07bf4329f3e2e4d0bd98
 H:run=0c65f799caef9a75b68fa9923304b536c42d782dc82cf66431cc14df8e66558f dev=000a98e8368283d620b97abb595f8717f7439ef37826866afbc0e484c2715c8e doc=13711a2927f4af99eeef4edde8dcfa8da8f4f2775eb71f08368e905e0b262767 src=1ef967456c9de0cdd0e1280180f9defe934d1bbfc6384c25d26930c2f1d3304f
 
+P:expect
+V:6.0a2.f3d4402-1
+U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.f3d4402-1
+A:run dev doc src
+D:glibc/2.44-1 tcl/9.1.0-1 zlib/1.4-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 tcl/9.1.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:f3d4402ecd418794298bbbed5458d4454030a50e
+H:run=67973fd85913f2efa6bb6293f24c62af050cffea19b6a9f75c904889068fed71 dev=bbccf02f35221b8f57e61518148f4fbb153799d88d77a712c892526366bb60fa doc=4746f341cb3e381b713e936e9c34f7a7e559b3186595f68c9f0011f1a06d0d39 src=48b3c597644ef0cf41a1a9c9f812e47ab113379c173132a737e1592076c813ec
+
 P:flex
 V:2.7.16-1
 U:https://github.com/unypkg/fruits/releases/download/flex-2.7.16-1
