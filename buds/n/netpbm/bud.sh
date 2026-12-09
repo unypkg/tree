@@ -47,8 +47,8 @@ HAVE_INT64 = Y
 WANT_SSE = N
 CC_FOR_BUILD = $(CC)
 LD_FOR_BUILD = $(LD)
-CFLAGS = -O2 -Wno-discarded-qualifiers
-CFLAGS_FOR_BUILD = $(CFLAGS_CONFIG) -Wno-discarded-qualifiers
+CFLAGS = -O2 -std=gnu17 -Wno-discarded-qualifiers
+CFLAGS_FOR_BUILD = $(CFLAGS_CONFIG) -std=gnu17 -Wno-discarded-qualifiers
 LDFLAGS_FOR_BUILD = $(LDFLAGS)
 WINDRES = windres
 INSTALL = $(SRCDIR)/buildtools/install.sh

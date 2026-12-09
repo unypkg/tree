@@ -6,7 +6,7 @@ pkggit="https://github.com/dovecot/core.git refs/tags/*"
 tag_filter="refs/tags/[0-9]+\.[0-9]+(\.[0-9]+)*$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "openssl" "zlib" "bzip2" "zstd" "lz4" "icu" "sqlite" "libxcrypt" "curl" "autoconf" "automake" "libtool" "pkgconf")
+uny_bdeps=("glibc" "linux-api-headers" "openssl" "zlib" "bzip2" "zstd" "lz4" "icu" "sqlite" "libxcrypt" "curl" "python" "autoconf" "automake" "libtool" "pkgconf")
 
 pkg_build() {
     if ! command -v wget >/dev/null 2>&1; then
