@@ -37,8 +37,8 @@ pkg_build() {
         --disable-slapd
 
     make -j"$(nproc)" depend
-    make -j"$(nproc)"
-    make -j"$(nproc)" install
+    make -j"$(nproc)" SOELIM=cat
+    make -j"$(nproc)" SOELIM=cat install
 
     ####################################################
 }
