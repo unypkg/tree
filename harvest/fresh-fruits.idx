@@ -800,6 +800,16 @@ B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=518ac63183b6c0d38f97f8c2ffd8289ad9685ad79ec5bcb5d51bb1a5b48c3526 dev=46cda3fa10e2e24ebca235218db48d5579a3e52c93a1424958ecbb772fdc13bb doc=513da7af4d73bd5f5a9ddde2daac7ee29e098a540c61b80ec101211c28b8c0d6 src=4a553f95f7ceb86a7ede8b116f3e7a748e11e933d7d80a1586f29b87648e1f61
 
+P:postfix
+V:3.11.8-1
+U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-1
+A:run dev doc src
+D:cyrus-sasl/2.1.28-1 gcc/16.2.0-1 glibc/2.44-1 icu/77.1-2 lmdb/1.0.4-2 openssl/4.1.1-1 pcre2/10.49-1
+B:cyrus-sasl/2.1.28-1 glibc/2.44-1 icu/77.1-2 libnsl/2.0.1-1 linux-api-headers/7.3.7-1 lmdb/1.0.4-2 openssl/4.1.1-1 pcre2/10.49-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:40cb2c9e50b890ad05fe8f6f365d791e8165cec1
+H:run=326339184d1e8776e719ea7dfce26a45d1f11650e0e7137a79b3835eb9a39922 dev=fbd91c906a594eb05ba45b466fa5ccd106881ef9244c9076591397f1455bee27 doc=6fe01334ea1af8d2b512a7a1429d70affb965bef7633662d8c87de9db075c01c src=e0129c17baeba97f2403c95d1ed2d85310bcc34288b09e9a7290377c57b30eb0
+
 P:postgresql
 V:19.0-1
 U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-1
