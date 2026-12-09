@@ -150,7 +150,9 @@ pkg_build() {
     # Installation
 
     cp build/src/openlitespeed dist/bin/
-    cp -a bin/* dist/bin/
+    for f in bin/*; do
+        [[ -e "$f" ]] && cp -a "$f" dist/bin/
+    done
 
     if [ -e build/support/unmount_ns/unmount_ns ]; then
         cp build/support/unmount_ns/unmount_ns dist/bin/
@@ -160,7 +162,9 @@ pkg_build() {
         mkdir dist/modules/
     fi
     for module in build/src/modules/*; do
-        cp -f "${module}"/*.so dist/modules/
+        for so in "${module}"/*.so; do
+            [[ -e "$so" ]] && cp -f "$so" dist/modules/
+        done
     done
 
     cat >dist/ols.conf <<END
@@ -207,7 +211,7 @@ END
     cd dist || exit
 
     sed -e "s/%ADMIN_PORT%/$OPENLSWS_ADMINPORT/" admin/conf/admin_config.conf.in >admin/conf/admin_config.conf
-    sed -e "s/%USER%/$OPENLSWS_USER/" -e "s/%GROUP%/$OPENLSWS_GROUP/" -e "s#%DEFAULT_TMP_DIR%#$DEFAULT_TMP_DIR#" -e "s/%ADMIN_EMAIL%/$OPENLSWS_EMAIL/" -e "s/%HTTP_PORT%/$OPENLSWS_EXAMPLEPORT/" -e "s/%RUBY_BIN%/$RUBY_PATH/" conf/httpd_config.conf.in >conf/httpd_config.conf
+    sed -e "s/%USER%/$OPENLSWS_USER/" -e "s/%GROUP%/$OPENLSWS_GROUP/" -e "s#%DEFAULT_TMP_DIR%#$DEFAULT_TMP_DIR#" -e "s/%ADMIN_EMAIL%/$OPENLSWS_EMAIL/" -e "s/%HTTP_PORT%/$OPENLSWS_EXAMPLEPORT/" -e "s/%RUBY_BIN%/${RUBY_PATH:-}/" conf/httpd_config.conf.in >conf/httpd_config.conf
 
     sed "s:%LSWS_CTRL%:$SERVERROOT/bin/lswsctrl:" admin/misc/lsws.rc.in >admin/misc/lsws.rc
     sed "s:%LSWS_CTRL%:$SERVERROOT/bin/lswsctrl:" admin/misc/lsws.rc.gentoo.in >admin/misc/lsws.rc.gentoo
