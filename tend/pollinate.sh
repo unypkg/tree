@@ -208,7 +208,17 @@ function uny_link_dir_entries {
     for item in "$src_dir"/*; do
         [[ -e "$item" || -L "$item" ]] || continue
         base="$(basename "$item")"
-        ln -sfn "$item" "$dst_dir/$base"
+        if [[ -d "$item" && -d "$dst_dir/$base" ]]; then
+            if [[ -L "$dst_dir/$base" ]]; then
+                local prev_target
+                prev_target="$(readlink "$dst_dir/$base")"
+                rm -f "$dst_dir/$base"
+                uny_link_dir_entries "$prev_target" "$dst_dir/$base"
+            fi
+            uny_link_dir_entries "$item" "$dst_dir/$base"
+        else
+            ln -sfn "$item" "$dst_dir/$base"
+        fi
     done
 }
 
