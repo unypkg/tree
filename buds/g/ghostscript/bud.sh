@@ -2,8 +2,8 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname="ghostscript"
-pkggit="https://git.ghostscript.com/ghostpdl.git refs/tags/*"
-gitdepth=""
+pkggit="https://github.com/ArtifexSoftware/ghostpdl.git refs/tags/*"
+gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "fontconfig" "freetype" "libjpeg-turbo" "libpng" "libtiff" "libwebp")
 
