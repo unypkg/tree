@@ -35,7 +35,11 @@ pkg_build() {
     fi
     make install
 
-    ln -svf expect*/libexpect*.so /uny/pkg/"$pkgname"/"$pkgver"/lib/
+    mkdir -p /uny/pkg/"$pkgname"/"$pkgver"/lib
+    for exp_lib_dir in "${tcldir[0]}"/lib/expect*; do
+        [[ -d "$exp_lib_dir" ]] && mv -v "$exp_lib_dir" /uny/pkg/"$pkgname"/"$pkgver"/lib/
+    done
+    ln -svf /uny/pkg/"$pkgname"/"$pkgver"/lib/expect*/libexpect*.so /uny/pkg/"$pkgname"/"$pkgver"/lib/
 
     tcldir1=(/uny/pkg/tcl/*/lib/tcl*.*)
     tcldir2=(/uny/pkg/tcl/*/lib/tcl*)
