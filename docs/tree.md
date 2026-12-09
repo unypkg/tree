@@ -88,7 +88,7 @@ flowchart LR
         gcc["gcc"]:::pending
         gdb["gdb"]:::pending
         icu["icu<br/>77.1-2"]:::harvested
-        libinjection["libinjection"]:::pending
+        libinjection["libinjection<br/>4.0.3-1"]:::harvested
         libpsl["libpsl<br/>0.23.3-2"]:::harvested
         libxml2["libxml2<br/>2.15.4-2"]:::harvested
         mercurial["mercurial"]:::pending
