@@ -91,7 +91,7 @@ flowchart LR
         libinjection["libinjection<br/>4.0.3-1"]:::harvested
         libpsl["libpsl<br/>0.23.3-2"]:::harvested
         libxml2["libxml2<br/>2.15.4-2"]:::harvested
-        mercurial["mercurial"]:::pending
+        mercurial["mercurial<br/>7.2.6-1"]:::harvested
         re2c["re2c<br/>4.6-2"]:::harvested
         yasm["yasm<br/>1.3.0-2"]:::harvested
     end
