@@ -32,6 +32,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
+    git config --global --add safe.directory '*'
     mkdir build
     cd build || exit
 
