@@ -10,8 +10,7 @@ uny_bdeps=("glibc" "linux-api-headers" "openssl" "zlib" "bzip2" "zstd" "lz4" "ic
 
 pkg_build() {
     if ! command -v wget >/dev/null 2>&1; then
-        mkdir -p /tmp/bin
-        cat >/tmp/bin/wget <<'WGETEOF'
+        cat >/bin/wget <<'WGETEOF'
 #!/bin/sh
 out=""
 url=""
@@ -29,14 +28,13 @@ else
     exec curl -fsSLO "$url"
 fi
 WGETEOF
-        chmod +x /tmp/bin/wget
-        export PATH="/tmp/bin:$PATH"
+        chmod +x /bin/wget
     fi
     ./autogen.sh
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
-    make -j"$(nproc)"
+    make -j"$(nproc)" WGET=/bin/wget
     if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
         make -j"$(nproc)" check
     fi

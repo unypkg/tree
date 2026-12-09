@@ -12,9 +12,11 @@ pkg_fetch() {
     ### Get version info from git remote
     # shellcheck disable=SC2086
     #latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "v[0-9.]+$" | tail --lines=1)"
-    pkg_release_tarball="$(wget -qS --spider --max-redirect=0 https://sourceforge.net/projects/netpbm/files/latest/download -O- 2>&1 | grep "location:" | grep -o "netpbm-.*\.tgz")"
-    latest_ver="$(echo "$pkg_release_tarball" | grep -o "netpbm-[0-9.]*" | sed -e "s|netpbm-||" -e "s|\.$||")"
+    local eff_url
+    eff_url="$(curl -fsSLI -o /dev/null -w '%{url_effective}' https://sourceforge.net/projects/netpbm/files/latest/download)"
+    latest_ver="$(printf '%s\n' "$eff_url" | grep -oE 'netpbm-[0-9.]+' | head -n 1 | sed -e 's|netpbm-||' -e 's|\.$||')"
     latest_commit_id="$latest_ver"
+    export latest_commit_id
 
     version_details
 
