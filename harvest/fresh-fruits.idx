@@ -221,6 +221,16 @@ B:glibc/2.44-1 libpng/1.6.59-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=32adc242fa56ead02b78c10afeb1e493797308f2d881ba83add6808fb84bf537 dev=1d56da11023f5e0463a7ad3deeb1072b07aed8f268c01ce6ffae991ed63e47f7 doc=8e2ab5307f87b9ed40544290ebb22adaa81dc2ae6602f004afc1c0fd6ddfdd54 src=f5d412655cf05b86bd149a72d35d9b9a83cc78b91eb9f4793cad4af0c6b82eab
 
+P:gdb
+V:18.1-1
+U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-1
+A:run dev doc src
+D:expat/2.11.0-2 gcc/16.2.0-1 glibc/2.44-1 gmp/6.3.0-1 mpfr/4.2.2-1 ncurses/6.6-1 python/3.15.3-2 readline/8.3-1 xz/5.8.5-1 zstd/1.6.0-1
+B:expat/2.11.0-2 glibc/2.44-1 gmp/6.3.0-1 linux-api-headers/7.3.7-1 mpfr/4.2.2-1 ncurses/6.6-1 openssl/4.1.1-1 python/3.15.3-2 readline/8.3-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:674073c7ee16345fb9df431434cea7562648d639
+H:run=0aea4931f82191eaebc3c1590fe61a48073283ef61a7108f75f7eb779c4cdfa5 dev=e0786f0d74444ed9ecdc2ac5bd115d056e0ce8f01df3af51d9a8559782310e34 doc=0011011138c6b0dd6a906b81bcc642fcd5422aeb5c4f51021583d36eec07f51f src=0c2020b26be3d05d1379279c0ca4d204718eaea0e30a64ca855a5f5a26c9e485
+
 P:gettext
 V:1.0-1
 U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-1
