@@ -260,6 +260,16 @@ B:gcc/16.2.0-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=7e756c147871a2c80f6d972751bc478fd95dd42da9476e0250eeea3e7882e87a dev=5c009a5960ba2c403b49819d3b6252057b7b252c23b850744b24df6fb408fddb doc=ed9c6bea1c891e6f238886528261746323f8cefdc14a4067b5fcd5b92936c79c src=248402089e48ea7ba750f0a14590aacd13de37e84a974144d5b1869f1f730628
 
+P:ghostscript
+V:10.08.0-1
+U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.0-1
+A:run dev doc src
+D:expat/2.11.0-2 fontconfig/2.18.4-1 freetype/2.15.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libtiff/4.7.2-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:fontconfig/2.18.4-1 freetype/2.15.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libtiff/4.7.2-1 libwebp/1.6.0-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:05631c2cba4e578fdd6bd25cae6f0939436de848
+H:run=8ac40aac062b5cb18f34751e5a5104f3e2a52b146803992f48fde2edfa265b05 dev=de7ca6dae612e9c6f67ce1466daf622100f5d9f5cbbdd0bac591732c3de99b51 doc=0b656ae76512ec02fdde836738b431c97df67ddafa7d6b96cafc02e522b54f25 src=e2eed1bea6c53b5d1598528d78adc0978568adb0c1901c4a26957d1afc0a68a3
+
 P:git
 V:2.56.1-1
 U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-1
