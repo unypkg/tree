@@ -89,6 +89,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 H:runtime=5578635fd5fd02459d64f9d2101a53b6395ab105a00e9c92efba01648a090c12 dev=e7e822b285b03ab2e3f74aa3b68ff9c61f3c771bd82fdd7d8139025d2c257c5b src=c124507e7fa245faf24ccb70f4909df6064c917131ce82090bb5489bb6391116
 
 P:boringssl
+V:22d5994-1
+U:https://github.com/unypkg/fruits/releases/download/boringssl-22d5994-1
+A:run dev src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:cmake/4.5.1-2 glibc/2.44-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:22d599422c6e4274dd252b4cfebfbe98b529cef2
+H:run=06d5a0c00cd21ad745f3dad3f4130cda820c0bb66a2cdb15117cde627972a8c3 dev=4fb8690a7b572535e6f13c6ee90bebdfcf1257ec2e387397cd8013eee7c0c07c src=6dc41594be25bfb7237761cb23913e92fcfab8c9685c1bf8dbbd1d5bf39442f7
+
+P:boringssl
 V:8db510a-1
 U:https://github.com/unypkg/fruits/releases/download/boringssl-8db510a-1
 A:run dev src
