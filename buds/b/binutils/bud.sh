@@ -34,7 +34,7 @@ pkg_fetch() {
     git_clone_source_repo
     latest_commit_id="$(git -C "$pkg_git_repo_dir" log --perl-regexp --author='^((?!GDB Administrator).*)$' -n 1 | grep "commit" | cut -d" " -f 2)"
     git -C "$pkg_git_repo_dir" checkout "$latest_commit_id"
-    rm -r "$pkg_git_repo_dir"/{contrib,djunpack.bat,gdb,gdb*,libbacktrace,libdecnumber,multilib.am,readline,sim}
+    rm -rf "$pkg_git_repo_dir"/{contrib,djunpack.bat,gdb,gdb*,libbacktrace,libdecnumber,multilib.am,readline,sim}
     version_details
     archiving_source
     rm -rf "${pkgname}-${latest_ver}"

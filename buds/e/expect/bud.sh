@@ -2,30 +2,25 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname="expect"
+pkggit="https://github.com/tcltk-depot/expect.git refs/heads/main"
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "tcl")
 
 pkg_fetch() {
-    expectver="5.45.4"
-    latest_ver="$expectver"
-    latest_commit_id="$expectver"
-    curl -LO https://prdownloads.sourceforge.net/expect/expect"$expectver".tar.gz
-    tar xf expect"$expectver".tar.gz
-    rm expect"$expectver".tar.gz
-    chown -R root:root expect"$expectver"
-    mv expect"$expectver" expect-"$expectver"
-    if [[ "${UNY_ARCHIVE_FORMAT:-zst}" == "zst" ]]; then
-        tar --zstd -cf expect-"$expectver".tar.zst expect-"$expectver"
-    else
-        XZ_OPT="--threads=0" tar -cJpf expect-"$expectver".tar.xz expect-"$expectver"
-    fi
-    rm -rf expect-"$expectver"
+    # shellcheck disable=SC2086
+    latest_head="$(git ls-remote --refs --heads $pkggit | tail --lines=1)"
+    latest_commit_id="$(echo "$latest_head" | cut -f1)"
+    latest_ver="6.0a2.${latest_commit_id:0:7}"
+    export latest_commit_id
     version_details
+    git_clone_source_repo
+    archiving_source
 }
 
 pkg_build() {
     tcldir=(/uny/pkg/tcl/*)
+    [[ -f configure ]] || autoconf -f
 
     CFLAGS="${CFLAGS:-} -O2 -Wno-implicit-function-declaration -Wno-implicit-int -Wno-incompatible-pointer-types -std=gnu11" \
         ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
@@ -40,7 +35,7 @@ pkg_build() {
     fi
     make install
 
-    ln -svf expect"${pkgver%-*}"/libexpect"${pkgver%-*}".so /uny/pkg/"$pkgname"/"$pkgver"/lib
+    ln -svf expect*/libexpect*.so /uny/pkg/"$pkgname"/"$pkgver"/lib/
 
     tcldir1=(/uny/pkg/tcl/*/lib/tcl*.*)
     tcldir2=(/uny/pkg/tcl/*/lib/tcl*)
