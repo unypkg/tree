@@ -42,6 +42,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:6b7ff3149dfd35abaab77f167a1e4b2892ba045d
 H:run=7b169dd5cdfa61a736f14aa579648771c0be59fa18958adc7d2246064c94a7e5 doc=1e7d34ed11e228f1e3b93390ab4c24e0b879f038517b792622d1e41289f76192 src=0c3d1ef3c5f13ddcff50ed29366d119957121acc22e5bc64779f44d25c5aedb4
 
+P:binutils
+V:2.47-1
+U:https://github.com/unypkg/fruits/releases/download/binutils-2.47-1
+A:run dev doc src
+D:gcc/16.2.0-1 glibc/2.44-1 zlib/1.4-1 zstd/1.6.0-1
+B:glibc/2.44-1 linux-api-headers/7.3.7-1 zlib/1.4-1 zstd/1.6.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:afdac0852e9a6ac9b592571a935aeffbb71820a1
+H:run=2964507f5f6fdaa9a07d6e18f7657690495e62995f3e7c6990eb454e0233c4b4 dev=7299d419d861658a6d2e1c988802e3aaae13e4adcffe5d9fad9014ba4cd7f0a0 doc=7874a7d8e5c8cd1f3b78e00a9e69c8afa66035109d62bba5ae272ded7e12861b src=06dd220b1892d259276afda7a1bd5ad57463e59149f29f9b47511e8201136da3
+
 P:bison
 V:3.8.2-1
 U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-1
