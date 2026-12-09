@@ -789,17 +789,31 @@ function uny_pack_split_fruits {
 
     local base_ver="${ver_rev%-*}"
     local src_archive=""
+    local src_out="$out_dir/${name}-src-${ver_rev}.tar.zst"
     if [[ -f "/uny/sources/${name}-${base_ver}.tar.zst" ]]; then
-        cp -a "/uny/sources/${name}-${base_ver}.tar.zst" "$out_dir/${name}-src-${ver_rev}.tar.zst"
-        produced+=("${name}-src-${ver_rev}.tar.zst")
+        local src_size
+        src_size="$(stat -c%s "/uny/sources/${name}-${base_ver}.tar.zst" 2>/dev/null || echo 0)"
+        if [[ "$src_size" -lt 2000000000 ]]; then
+            cp -a "/uny/sources/${name}-${base_ver}.tar.zst" "$src_out"
+            produced+=("${name}-src-${ver_rev}.tar.zst")
+        else
+            echo "WARNING: skipping ${name}-src-${ver_rev}.tar.zst (${src_size} bytes >= 2GB GitHub limit)" >&2
+        fi
     else
         src_archive="$(find /uny/sources -maxdepth 1 -type f -name "${name}-${base_ver}.tar.*" | head -n 1)"
         if [[ -n "$src_archive" && -f "$src_archive" ]]; then
             local src_unpack="$work_dir/src_unpack"
             mkdir -p "$src_unpack"
             tar --auto-compress -xf "$src_archive" -C "$src_unpack"
-            tar --zstd -cpf "$out_dir/${name}-src-${ver_rev}.tar.zst" -C "$src_unpack" .
-            produced+=("${name}-src-${ver_rev}.tar.zst")
+            tar --zstd -cpf "$src_out" -C "$src_unpack" .
+            local src_size
+            src_size="$(stat -c%s "$src_out" 2>/dev/null || echo 0)"
+            if [[ "$src_size" -lt 2000000000 ]]; then
+                produced+=("${name}-src-${ver_rev}.tar.zst")
+            else
+                echo "WARNING: skipping ${name}-src-${ver_rev}.tar.zst (${src_size} bytes >= 2GB GitHub limit)" >&2
+                rm -f "$src_out"
+            fi
         fi
     fi
 
