@@ -21,7 +21,7 @@ pkg_fetch() {
 
     #git_clone_source_repo
 
-    wget -O netpbm.tgz https://sourceforge.net/projects/netpbm/files/super_stable/"$latest_ver"/netpbm-"$latest_ver".tgz
+    curl -fsSL -L https://sourceforge.net/projects/netpbm/files/latest/download -o netpbm.tgz
     tar xf netpbm.tgz
     rm netpbm.tgz
     mv netpbm-"$latest_ver" netpbm

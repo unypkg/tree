@@ -27,7 +27,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    export CFLAGS=""
+    export CFLAGS="-Wno-deprecated-declarations"
     export CXXFLAGS="${CFLAGS}"
 
     make PREFIX=/uny/pkg/"$pkgname"/"$pkgver" USE_SYSTEMD=yes MALLOC=jemalloc BUILD_TLS=yes -j"$(nproc)"

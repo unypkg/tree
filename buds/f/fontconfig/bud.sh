@@ -9,6 +9,7 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "freetype" "expat" "pkgconf" "autoconf" "automake" "libtool" "gettext" "gperf" "python")
 
 pkg_build() {
+    rm -f /uny/build/"$pkgname"/deps/lib/*.la
     ./autogen.sh \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
