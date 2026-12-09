@@ -963,6 +963,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
 H:run=837af719c6cd8470435f05417f99052712ee39f220c71278807a651757c64fe2 doc=bfac197b0c2a1d3cbd869f6cb9ce3cc788c271b6bebf47ff4777b0ffb91a16fc src=56d9e8a1af09ca4f2bafad51796b5d2af27db00c730096a069d186c7e35da9ee
 
+P:mercurial
+V:7.2.6-1
+U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-1
+A:run src
+D:glibc/2.44-1
+B:glibc/2.44-1 libffi/3.8.3-2 linux-api-headers/7.3.7-1 openssl/4.1.1-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:7.2.6
+H:run=98a3ddeb2eef13051c6ec8ecf1e0d77d6219298c0630b2646532d1cb35a2620e src=20722123d825015a48276d3415d2009f37596f78cc22c9d12ce94b26e1adce4d
+
 P:mpc
 V:1.4.1-1
 U:https://github.com/unypkg/fruits/releases/download/mpc-1.4.1-1
