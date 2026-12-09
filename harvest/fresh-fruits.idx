@@ -108,6 +108,16 @@ B:curl/8.23.0-1 expat/2.11.0-1 glibc/2.44-1 libarchive/3.8.11-1 libuv/1.53.0-1 l
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=0c9c7307580f1174696c67f3d758b09a3fae32abfa7331cea15105a799e67c36 dev=14557d54077561e316ea86236a3b61a426760ab55b5ee97846545cf85237292b src=ef70f6ce54a20362c67e1614dcfd0ca1ae9ffb1ec82b8407332a889ac1a19bb1
 
+P:crowdsec
+V:1.8.3-1
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-1
+A:run src
+D:gcc/16.2.0-1 glibc/2.44-1
+B:abseil-cpp/20260817.0-1 git/2.56.1-1 glibc/2.44-1 go/1.27.5-1 linux-api-headers/7.3.7-1 re2/2026.12.08-1 sqlite/3.55.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:8a7a177463d6e2a4505eed6e83a624c68319edd7
+H:run=49199af1237797f7e1553300c7165eacee38f952c08f1937ceff2318fae3ea08 src=8c5d8cd316ff8981e6f76160cd9967a12b200027b0f7e74eccc25b3adb24e1cd
+
 P:crowdsec-firewall-bouncer
 V:0.0.38-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-firewall-bouncer-0.0.38-1
