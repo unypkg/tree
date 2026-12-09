@@ -45,7 +45,7 @@ pkg_build() {
     cat gcc/config/i386/linux64.h gcc/config/i386/linux.h
 
     mkdir -p /usr
-    ln -sfn "$build_deps/include" /usr/include
+    ln -sfn "/uny/build/${pkgname}/deps/include" /usr/include
     unset C_INCLUDE_PATH CPLUS_INCLUDE_PATH
 
     mkdir -v build

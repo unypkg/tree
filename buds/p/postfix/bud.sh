@@ -66,6 +66,7 @@ pkg_build() {
         sendmail_path="$uny_install_root"/sbin/sendmail \
         shlib_directory="$uny_install_root"/lib \
         manpage_directory="$uny_install_root"/share/man \
+        default_database_type=lmdb default_cache_db_type=lmdb \
         shared=yes pie=yes dynamicmaps=yes \
         makefiles &&
         make
