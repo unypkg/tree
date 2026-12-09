@@ -44,6 +44,10 @@ pkg_build() {
     sed -e "s|lib64|lib|" -e "s|libx32|lib|" -e "/GLIBC_DYNAMIC_LINKER/s/\/lib/$glibc_dir_fixed/" -i gcc/config/i386/linux64.h gcc/config/i386/linux.h
     cat gcc/config/i386/linux64.h gcc/config/i386/linux.h
 
+    mkdir -p /usr
+    ln -sfn "$build_deps/include" /usr/include
+    unset C_INCLUDE_PATH CPLUS_INCLUDE_PATH
+
     mkdir -v build
     cd build || exit
 
