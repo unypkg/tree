@@ -795,6 +795,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
 H:run=8a423889211de2e8f078bc29e785b24f1e74ad5d2a763b3504f0ce769be2b076 dev=2791e63f8c560080af83278662d4438c8e0f751e72f1e8f478eed2bcbc78b4da doc=4a5b2e106f0089ed2211deb04e6bc3c0d921624e61138d831e0ec0c687a57025 src=22fd97cb679d6b6ac02dd6373e5bf623bdd176da9740e379d4586185cef1d978
 
+P:openlitespeed
+V:1.9.5-1
+U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.5-1
+A:run src
+D:expat/2.11.0-2 gcc/16.2.0-1 glibc/2.44-1 libaio/0.3.113-2 libmaxminddb/1.14.1-2 libxcrypt/4.5.2-1 openssl/4.1.1-1 pcre2/10.49-1 zlib/1.4-1
+B:boringssl/9e0865b-1 brotli/1.2.1-1 cmake/4.5.1-1 curl/8.23.0-2 expat/2.11.0-2 glibc/2.44-1 go/1.27.5-1 ip2location/8.7.0-2 libaio/0.3.113-2 libbcrypt/55ff6434-2 libcap/2.78-1 libevent/2.2.2-alpha-1 libinjection/4.0.3-1 libmaxminddb/1.14.1-2 libxcrypt/4.5.2-1 libxml2/2.15.4-2 linux-api-headers/7.3.7-1 lmdb/1.0.4-2 pcre2/10.49-1 re2c/4.6-2 udns/0.4-2 yajl/2.1.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:21558959863462e1ca4a3de9203cd883104176cc
+H:run=b411f27f7f230baaa1d182092641663af578042c5ef1a11f98efd94db0b320c5 src=68c51e74adc626af07cf395bdc4d19278ce53533ee478f12edfecc91b4c1dfe9
+
 P:openresty
 V:1.31.9.1-2
 U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.9.1-2
