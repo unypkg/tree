@@ -31,7 +31,8 @@ pkg_build() {
     [[ -f doc/gnu.png ]] || touch doc/gnu.png
     [[ -f doc/line-layout.png ]] || touch doc/line-layout.png
     PAGE=A4 ./configure \
-        --prefix=/uny/pkg/"$pkgname"/"$pkgver"
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+        --with-doc=no
 
     make -j"$(nproc)"
     if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
