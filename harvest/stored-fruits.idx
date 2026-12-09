@@ -352,6 +352,16 @@ B:glibc/2.44-1 libpng/1.6.59-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=32adc242fa56ead02b78c10afeb1e493797308f2d881ba83add6808fb84bf537 dev=1d56da11023f5e0463a7ad3deeb1072b07aed8f268c01ce6ffae991ed63e47f7 doc=8e2ab5307f87b9ed40544290ebb22adaa81dc2ae6602f004afc1c0fd6ddfdd54 src=f5d412655cf05b86bd149a72d35d9b9a83cc78b91eb9f4793cad4af0c6b82eab
 
+P:gcc
+V:16.2.0-1
+U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-1
+A:run dev doc src
+D:glibc/2.44-1 gmp/6.3.0-1 mpc/1.4.1-1 mpfr/4.2.2-1 zlib/1.4-1 zstd/1.6.0-1
+B:binutils/2.47-1 glibc/2.44-1 gmp/6.3.0-1 linux-api-headers/7.3.7-1 mpc/1.4.1-1 mpfr/4.2.2-1 zlib/1.4-1 zstd/1.6.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:1831ac03fd08e3400c16b29f21762e6b326a618d
+H:run=69fa186de15ccfab32f323a8a50ac0b1068db14ad34ca6250667271cfeaea35f dev=d1e95d47c999783805684472521e482bc014f34e340eff8469e3e941bf24c0b1 doc=c9a3f69878e6332f92783a9f8b697213af114ff77f4a6784ebff09448fe8a58f src=3f1dd2bdc504281f21840b4dc190fdb7fc5b4bdaf3f489c56551a25475c00d32
+
 P:gdb
 V:18.1-1
 U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-1
