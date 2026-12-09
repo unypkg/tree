@@ -122,7 +122,7 @@ flowchart LR
         direction TB
         abseil_cpp["abseil-cpp<br/>20260817.0-1"]:::harvested
         autoconf["autoconf<br/>2.73-1"]:::harvested
-        boringssl["boringssl<br/>8db510a-1"]:::harvested
+        boringssl["boringssl<br/>9e0865b-1"]:::harvested
         brotli["brotli<br/>1.2.1-1"]:::harvested
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-1"]:::harvested
         fmt["fmt<br/>12.2.1-1"]:::harvested
