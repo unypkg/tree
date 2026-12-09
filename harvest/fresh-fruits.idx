@@ -775,6 +775,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:4ef89209a239c1aea328cf13c05a2807e5c146d1
 H:run=6ba0b4c180bed750eabc7181c6d46b46f59933a359c9538e0364c8e676802bdb dev=f7f30da9f2e46130bcf56610654d8a00c6d739bc484c49de504777431d837ac6 src=baf0b61bc465d442c72f74b2afda79321b945c889566bf6af844c70e1547993b
 
+P:openldap
+V:2.7.2-1
+U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-1
+A:run dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 groff/1.25.0-1 linux-api-headers/7.3.7-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
+H:run=8a423889211de2e8f078bc29e785b24f1e74ad5d2a763b3504f0ce769be2b076 dev=2791e63f8c560080af83278662d4438c8e0f751e72f1e8f478eed2bcbc78b4da doc=4a5b2e106f0089ed2211deb04e6bc3c0d921624e61138d831e0ec0c687a57025 src=22fd97cb679d6b6ac02dd6373e5bf623bdd176da9740e379d4586185cef1d978
+
 P:openresty
 V:1.31.9.1-2
 U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.9.1-2
