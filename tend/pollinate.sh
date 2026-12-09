@@ -318,7 +318,7 @@ function uny_stage_build_deps {
     local cxx_inc_dir=""
     local cxx_arch_dir=""
     local d sub
-    for d in "$build_deps/include/c++"/*; do
+    for d in "$build_deps/include/c++"/* /uny/pkg/gcc/*/include/c++/*; do
         if [[ -d "$d" ]]; then
             cxx_inc_dir="$d"
             for sub in "$cxx_inc_dir"/*-linux-gnu*; do
