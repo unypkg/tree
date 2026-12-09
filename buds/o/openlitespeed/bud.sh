@@ -140,7 +140,9 @@ pkg_build() {
     ./buildconf --force
     ./configure --prefix=/tmp --disable-all --enable-litespeed --enable-session --enable-posix --enable-xml --without-libxml --with-expat --with-zlib --enable-sockets --enable-bcmath
     make -j"$(nproc)"
-    chmod a+rx sapi/litespeed/php
+    local lsphp_bin="sapi/litespeed/lsphp"
+    [[ -f "$lsphp_bin" ]] || lsphp_bin="sapi/litespeed/php"
+    chmod a+rx "$lsphp_bin"
 
     cd "$cur_dir" || exit
 
@@ -200,7 +202,7 @@ END
 
     makedir autoupdate logs tmp/ocspcache admin/tmp admin/logs admin/fcgi-bin cachedata gdata cgid admin/cgid/secret Example/logs Example/fcgi-bin
 
-    cp -a /sources/php-src/sapi/litespeed/php dist/bin/ols_php
+    cp -a "$cur_dir/php-src/$lsphp_bin" dist/bin/ols_php
 
     cd dist || exit
 
