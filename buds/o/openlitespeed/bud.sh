@@ -109,7 +109,7 @@ pkg_build() {
     boringssl_dir=(/uny/pkg/boringssl/*)
     sed -i -e "s|libssl\.a|${boringssl_dir[0]}/lib/libssl.so|g" \
         -e "s|libcrypto\.a|${boringssl_dir[0]}/lib/libcrypto.so|g" \
-        -e "s|libdecrepit\.a|${boringssl_dir[0]}/lib/libdecrepit.so|g" \
+        -e "s|libdecrepit\.a||g" \
         -e "s|libpcre2-8\.a|pcre2-8|g" \
         CMakeLists.txt src/CMakeLists.txt
 
