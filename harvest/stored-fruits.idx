@@ -1287,6 +1287,15 @@ B:glibc/2.44-1 go/1.27.4-1 linux-api-headers/7.3.7-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=26d8abff36912e8362c2632fb21543ff71e7ceca9511d117184adea8c283c174
 
+P:re2
+V:2026.12.08-1
+U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-1
+A:run dev src
+B:abseil-cpp/20260817.0-1 cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 pcre2/10.49-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:6f8bafe83cf30e708f93e3acb6517fc1818df15b
+H:run=d6b197eede85221aadf8595d59b484d705b6fc72e38e20ee02e8888ccb8b189c dev=d3686daeff956a8a6608def29f623c2f963326de2d7124db999a366cb766819f src=267c28ffa2aa794ea3d569d6862431d5b4b0dce3c3cbdf63c5957b9b4d425445
+
 P:re2c
 V:4.6-1
 U:https://github.com/unypkg/fruits/releases/download/re2c-4.6-1
