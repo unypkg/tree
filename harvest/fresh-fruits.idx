@@ -222,6 +222,16 @@ B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1 python/3.1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=ca41d54d17e7a936e28a2d97c17ee3914d6c60dcb24ba13ce8aff7f3ac4cf2f0 dev=e515a2f5e43b258edbce42006bfc799eee9891cbb975fc53fa09e3ded0de645e src=9af85e1ae63b2c1d32220a0f3100c3b68bd0503924c9424f85634df5af18f672
 
+P:fontconfig
+V:2.18.4-1
+U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-1
+A:run dev src
+D:expat/2.11.0-2 freetype/2.15.0-1 glibc/2.44-1 libpng/1.6.59-2 zlib/1.4-1
+B:autoconf/2.73-1 automake/1.20-1 expat/2.11.0-2 freetype/2.15.0-1 gettext/1.0-1 glibc/2.44-1 gperf/3.3-2 libtool/2.6.2-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:1e5ede8f0ab27496cbaef2b96de4cd9c6c6ea0fa
+H:run=eac05e3cf16cf22d0a3d28423ee3ecae3b60bb2da798f3efd63fac549f429df7 dev=605437dce4c574fa16b581310c0db6c2b78790afa26ee948c72c5f98c3380c1d src=57ec5e2f3842119d5d498955c1ce4bdaf14715c69542659f148d1363d5d349fe
+
 P:freetype
 V:2.15.0-1
 U:https://github.com/unypkg/fruits/releases/download/freetype-2.15.0-1
