@@ -144,6 +144,16 @@ B:glibc/2.44-1 libxcrypt/4.5.2-1 linux-api-headers/7.3.7-1 lmdb/1.0.4-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=9b80ac7c7a91fb1afd8b27304c9f17f4ef8aaffb9d034377dc9bac047c5ae718 dev=9a1fa5e0aa60617bd1d6afdc92915d16f3fbc84769e42106ea812d098eedfabe doc=330bb405a8c064558fae6ae6dbe06bd941c5aa6417452c5b4efae51af316f32f src=ecf2ecd8e314c2297be93ace03a8e8be88cf80d9d9eb2b2d89ada5efdab5002c
 
+P:dejagnu
+V:1.6.3-1
+U:https://github.com/unypkg/fruits/releases/download/dejagnu-1.6.3-1
+A:run dev doc src
+D:expect/6.0a2.f3d4402-1 tcl/9.1.0-1
+B:expect/6.0a2.f3d4402-1 glibc/2.44-1 linux-api-headers/7.3.7-1 tcl/9.1.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:1.6.3
+H:run=728ca4442273c08f5ca151b64a889f59e80c1994417e1882e038a340053ec6e0 dev=fc9029fa6d84b6863b6cc01c4a2934425a82bf9a77fe3e4d4833b22ebb5ccc42 doc=367acba14f6ecda3e01822c980b19277c541949fe265db1080bd833c9d90d645 src=4a1d4c96816a5766af1841d173e4aad815dfdd76af7dc0583bb51826cbc4ced8
+
 P:dos2unix
 V:7.5.7-2
 U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-2
