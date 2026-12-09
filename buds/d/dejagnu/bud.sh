@@ -2,20 +2,31 @@
 # shellcheck disable=SC2034,SC2154
 
 pkgname="dejagnu"
-pkggit="https://https.git.savannah.gnu.org/git/dejagnu.git refs/tags/dejagnu-[0-9.]*"
+pkggit="https://git.savannah.gnu.org/git/dejagnu.git refs/tags/dejagnu-[0-9.]*"
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "tcl" "expect")
 
 pkg_fetch() {
-    # shellcheck disable=SC2086
-    # shellcheck disable=SC2086
-    latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "dejagnu-[0-9](\.[0-9]+)+-release$" | tail -n 1)"
-    latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=3 | sed -e "s|dejagnu-||" -e "s|-release||")"
-    latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
+    local tarball
+    tarball="$(curl -fsSL https://ftpmirror.gnu.org/gnu/dejagnu/ | grep -oE 'dejagnu-[0-9]+\.[0-9]+(\.[0-9]+)?\.tar\.gz' | sort -V | tail -n 1)"
+    latest_ver="${tarball#dejagnu-}"
+    latest_ver="${latest_ver%.tar.gz}"
+    latest_commit_id="$latest_ver"
+    export latest_commit_id
+
+    rm -rf "dejagnu-${latest_ver}" "${tarball}" "dejagnu-${latest_ver}.tar.zst"
+    curl -fsSL "https://ftpmirror.gnu.org/gnu/dejagnu/${tarball}" -o "${tarball}"
+    tar -xf "${tarball}"
+    rm -f "${tarball}"
+    [[ $EUID -eq 0 ]] && chown -R root:root "dejagnu-${latest_ver}"
+    if [[ "${UNY_ARCHIVE_FORMAT:-zst}" == "zst" ]]; then
+        tar --zstd -cf "dejagnu-${latest_ver}.tar.zst" "dejagnu-${latest_ver}"
+    else
+        XZ_OPT="--threads=0" tar -cJpf "dejagnu-${latest_ver}.tar.xz" "dejagnu-${latest_ver}"
+    fi
+    rm -rf "dejagnu-${latest_ver}"
     version_details
-    git_clone_source_repo
-    archiving_source
 }
 
 pkg_build() {

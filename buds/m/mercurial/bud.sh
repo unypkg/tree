@@ -29,7 +29,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    make build
+    make local
 
     if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
         sed -i '138,142d' Makefile

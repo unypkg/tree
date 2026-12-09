@@ -34,6 +34,8 @@ pkg_build() {
     ncurses_dir=(/uny/pkg/ncurses/*)
 
     CPPFLAGS="${CPPFLAGS:-} -I${ncurses_dir[0]}/include/ncursesw -I${ncurses_dir[0]}/include" \
+    CFLAGS="${CFLAGS:-} -O2 -I${ncurses_dir[0]}/include/ncursesw" \
+    CXXFLAGS="${CXXFLAGS:-} -O2 -I${ncurses_dir[0]}/include/ncursesw" \
     ../configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-system-readline \
