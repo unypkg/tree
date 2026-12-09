@@ -106,6 +106,9 @@ pkg_build() {
     cp lsrecaptcha ../../../dist/lsrecaptcha/_recaptcha
     cd ../../../
 
+    boringssl_dir=(/uny/pkg/boringssl/*)
+    sed -i -e "s|libssl\.a|${boringssl_dir[0]}/lib/libssl.so|g" -e "s|libcrypto\.a|${boringssl_dir[0]}/lib/libcrypto.so|g" src/CMakeLists.txt
+
     rm -f CMakeCache.txt
     rm -f build/CMakeCache.txt
 
