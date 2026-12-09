@@ -237,6 +237,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
 H:run=54a99868482862a04adbb7c894ef5e72c4e79205fd8c63351fec8690190f0196 doc=0fa3c432f1940b7c85737d5f1dad6952c7f8a4783e89d82a27055ae5fde2d141 src=ca6dbb8ec9de6a7d27890763d7abb124d8aba595ca5f402fa01010909b88f579
 
+P:dovecot
+V:2.4.5-1
+U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-1
+A:run dev doc src
+D:bzip2/1.0.8-1 gcc/16.2.0-1 glibc/2.44-1 icu/77.1-2 libxcrypt/4.5.2-1 lz4/1.11.1-2 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
+B:autoconf/2.73-1 automake/1.20-1 bzip2/1.0.8-1 curl/8.23.0-2 glibc/2.44-1 icu/77.1-2 libtool/2.6.2-1 libxcrypt/4.5.2-1 linux-api-headers/7.3.7-1 lz4/1.11.1-2 openssl/4.1.1-1 pkgconf/3.0.11-1 python/3.15.3-2 sqlite/3.55.0-1 zlib/1.4-1 zstd/1.6.0-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:0df514df79c52c4e03c557e4b0570213ad2ec344
+H:run=6bbabcb7439cb16f326d7b0abd4d7bb958f2e43c616a272951646cf2978733a2 dev=7de57f74239534c6db848310599dabdf3a0595dae5e66b8e9c6f6a27603febf0 doc=b4257af2ca355c2ca2d93c090679df8843c35722022d204449eda2e657d42c94 src=f5dd4000b01042bd29b44a0e92c6a605f88fdad2a15524420bcf56270381eceb
+
 P:elfutils
 V:0.197-1
 U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-1
