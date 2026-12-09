@@ -7,10 +7,23 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "zlib" "zstd")
 
 pkg_fetch() {
-    if [[ -n "${LFS_BINUTILS_VER:-}" ]] && git ls-remote --exit-code --heads https://sourceware.org/git/binutils-gdb.git "refs/heads/binutils-${LFS_BINUTILS_VER//./_}-branch" >/dev/null 2>&1; then
-        pkggit="https://sourceware.org/git/binutils-gdb.git refs/heads/binutils-${LFS_BINUTILS_VER//./_}-branch"
+    local git_repo="https://sourceware.org/git/binutils-gdb.git"
+    local refs_out=""
+    for attempt in 1 2 3; do
+        refs_out="$(git ls-remote --refs --sort="v:refname" "$git_repo" "refs/tags/binutils-[0-9_]*" 2>/dev/null || true)"
+        [[ -n "$refs_out" ]] && break
+        sleep $((attempt * 2))
+    done
+    if [[ -z "$refs_out" ]]; then
+        git_repo="https://github.com/bminor/binutils-gdb.git"
+        refs_out="$(git ls-remote --refs --sort="v:refname" "$git_repo" "refs/tags/binutils-[0-9_]*" 2>/dev/null || true)"
+    fi
+    if [[ -n "${LFS_BINUTILS_VER:-}" ]] && git ls-remote --exit-code --heads "$git_repo" "refs/heads/binutils-${LFS_BINUTILS_VER//./_}-branch" >/dev/null 2>&1; then
+        pkggit="${git_repo} refs/heads/binutils-${LFS_BINUTILS_VER//./_}-branch"
     else
-        pkggit="https://sourceware.org/git/binutils-gdb.git refs/heads/binutils-$(git ls-remote --refs --sort="v:refname" https://sourceware.org/git/binutils-gdb.git refs/tags/binutils-[0-9_]* | tail -n 1 | grep -Eo "[0-9_]*" | tail -n 1 | grep -Eo "[0-9]_[0-9]*")-branch"
+        local branch_ver
+        branch_ver="$(printf '%s\n' "$refs_out" | tail -n 1 | grep -Eo "[0-9_]*" | tail -n 1 | grep -Eo "[0-9]_[0-9]*")"
+        pkggit="${git_repo} refs/heads/binutils-${branch_ver}-branch"
     fi
     gitdepth="--depth=25"
     # shellcheck disable=SC2086

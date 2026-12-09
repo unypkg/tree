@@ -27,7 +27,8 @@ pkg_fetch() {
 pkg_build() {
     tcldir=(/uny/pkg/tcl/*)
 
-    ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+    CFLAGS="${CFLAGS:-} -O2 -Wno-implicit-function-declaration -Wno-implicit-int -Wno-incompatible-pointer-types -std=gnu11" \
+        ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-tcl="${tcldir[*]}"/lib \
         --enable-shared \
         --mandir=/uny/pkg/"$pkgname"/"$pkgver"/share/man \
