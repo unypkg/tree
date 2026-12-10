@@ -924,14 +924,14 @@ C:5c839a2a08b9b87a349be97371fac6c5a2873b10
 H:run=aadc38ea15eeb94bd3caf28d89be4cff6c6af7d7acf52d183bbba23c0972a9b8 dev=b7fc31870d8d0578badd25f772fa6cf6956baf6d3590f5928d6c33c605109d49 src=1f80541615348f1722a75dc752e30c29691a3ce83c29d65d325ddfe84f2bf05a
 
 P:procps
-V:4.0.7-2
-U:https://github.com/unypkg/fruits/releases/download/procps-4.0.7-2
+V:4.0.8-1
+U:https://github.com/unypkg/fruits/releases/download/procps-4.0.8-1
 A:run dev doc src
 D:glibc/2.44-1 ncurses/6.6-1
 B:glibc/2.44-1 linux-api-headers/7.3.7-1 ncurses/6.6-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-C:79bba561bc798ab66cdef0ba2423253f04e3629a
-H:run=bc07360eeba11861ba8f9f2df834da1f4019f02513e48995f0a28ec4535a0316 dev=325273d16d3abcd004250b1c196b420dcfab5cb15f9d16c5625ec2efba065a42 doc=9a2a83c1bc021a21adfd9194e204dc30ec2c23d35444eb9cf9ab052dd3903d16 src=4b5c237726f641f18fd734a9867af6d621f5b2d03ab0ef8dba91f2ad6fc5634f
+C:3a0c230c5f78af18ece8eaea404157660f0c8eff
+H:run=bca146556a0e0305bf9a678548d08a0878bf4c4c6827911cd9fa652b2cb821ac dev=5352e8dce2c657a90f1fe08535928636eb7d980131fdd1a92a3bc732c594272a doc=6850f5ca971ecb5ff3da175b9da2ab63ae9b716c26811373af94ac9e2fbd6c7b src=0f88083155441b675aacbfda8c46f84a04cdc5a77096873c9408c6cace181d10
 
 P:python
 V:3.15.3-2
