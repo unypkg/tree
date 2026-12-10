@@ -51,6 +51,7 @@ git_clone_source_repo() {
 }
 archiving_source() { :; }
 version_details() { :; }
+uny_git_commit_count() { echo "0"; }
 check_for_repo_and_create() { :; }
 pkg_prepare_source() { :; }
 wget() { :; }

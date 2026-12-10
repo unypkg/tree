@@ -12,8 +12,10 @@ pkg_fetch() {
     ### Get version info from git remote
     # shellcheck disable=SC2086
     latest_head="$(git ls-remote --refs --sort="v:refname" $pkggit)"
-    latest_ver="${latest_head:0:8}"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
+    local commit_count
+    commit_count="$(uny_git_commit_count "https://github.com/litespeedtech/libbcrypt.git" "master")"
+    latest_ver="${commit_count}.${latest_commit_id:0:8}"
 
     version_details
 

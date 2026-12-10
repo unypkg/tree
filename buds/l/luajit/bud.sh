@@ -11,10 +11,11 @@ pkg_fetch() {
     # shellcheck disable=SC2086
     latest_head="$(git ls-remote --refs --heads $pkggit | tail --lines=1)"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
-    git_clone_source_repo
-    commit_date="$(git -C "$pkg_git_repo_dir" log -1 --format=%cd --date=format:%Y%m%d)"
-    latest_ver="2.1.${commit_date}.$(echo "$latest_commit_id" | cut -c1-8)"
+    local commit_count
+    commit_count="$(uny_git_commit_count "https://github.com/LuaJIT/LuaJIT.git" "v2.1")"
+    latest_ver="2.1.${commit_count}.${latest_commit_id:0:8}"
     version_details
+    git_clone_source_repo
     archiving_source
 }
 

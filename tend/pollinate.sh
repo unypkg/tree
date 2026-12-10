@@ -142,7 +142,27 @@ function check_if_newer_version {
     return 0
 }
 
+function uny_git_commit_count {
+    local repo_url="${1:-}"
+    local ref_name="${2:-}"
+    local tmp_dir
+    tmp_dir="$(mktemp -d)"
+    local branch_arg=()
+    if [[ -n "$ref_name" ]]; then
+        ref_name="${ref_name#refs/heads/}"
+        ref_name="${ref_name#refs/tags/}"
+        branch_arg=(-b "$ref_name")
+    fi
+    if git clone --filter=blob:none --no-checkout --single-branch "${branch_arg[@]}" "$repo_url" "$tmp_dir" >/dev/null 2>&1; then
+        git -C "$tmp_dir" rev-list --count HEAD 2>/dev/null || echo "0"
+    else
+        echo "0"
+    fi
+    rm -rf "$tmp_dir"
+}
+
 function version_details {
+    latest_ver="${latest_ver//-/.}"
     {
         echo "$latest_ver"
         echo "$latest_commit_id"

@@ -12,7 +12,7 @@ pkg_fetch() {
     ### Get version info from git remote
     # shellcheck disable=SC2086
     latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | tail --lines=1)"
-    latest_ver="$(echo "$latest_head" | grep -o "release-[0-9.].*" | sed -e "s|release-||" -e "s|-stable||")"
+    latest_ver="$(echo "$latest_head" | grep -o "release-[0-9.].*" | sed -e "s|release-||" -e "s|-stable||" -e "s|-|.|g")"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
 
     version_details
