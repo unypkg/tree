@@ -865,34 +865,34 @@ C:712e60f9edfd03f0960fc4fc3c2c375f42b90aa2
 H:run=6bae812a7c908685243de58a2108c222ed6b3275f84608d5219726059f2d2968 dev=ce41e14b87686db98b7707c0e61489b4364dd7b13732c43c0f6483c35ec2f968 src=c9fe2cd958d202b23ecb8d9b5f6951036d88dbb8fc69712b73b9c5e6108fc9e1
 
 P:php
-V:8.4.28-2
-U:https://github.com/unypkg/fruits/releases/download/php-8.4.28-2
+V:8.4.28-3
+U:https://github.com/unypkg/fruits/releases/download/php-8.4.28-3
 A:run dev src
-D:argon2/20190702-2 bzip2/1.0.8-1 curl/8.23.0-2 freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-1 imagemagick/7.1.2.37-1 libidn2/2.3.8-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libpsl/0.23.3-1 libtool/2.6.2-1 libunistring/1.5-1 libwebp/1.6.0-1 libxml2/2.15.4-1 libzip/1.12.1-1 ncurses/6.6-1 nghttp2/1.71.0-2 oniguruma/6.9.10-2 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
-B:argon2/20190702-2 autoconf/2.73-1 bison/3.8.2-1 bzip2/1.0.8-1 curl/8.23.0-2 freetype/2.15.0-1 gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-1 imagemagick/7.1.2.37-1 libexif/0.6.26-2 libgd/2.3.3-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libwebp/1.6.0-1 libxml2/2.15.4-1 libxslt/1.1.45-1 libzip/1.12.1-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 oniguruma/6.9.10-2 openssl/4.1.1-1 pcre2/10.49-1 pkgconf/3.0.11-1 re2c/4.6-1 readline/8.3-1 sqlite/3.55.0-1 zlib/1.4-1
+D:argon2/20190702-2 bzip2/1.0.8-1 curl/8.24.0-1 freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-2 imagemagick/7.1.2.37-1 libidn2/2.3.8-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libpsl/0.23.3-2 libtool/2.6.2-1 libunistring/1.5-1 libwebp/1.6.0-1 libxml2/2.15.4-2 libzip/1.12.1-1 ncurses/6.6-1 nghttp2/1.71.0-2 oniguruma/6.9.10-2 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:argon2/20190702-2 autoconf/2.73-1 bison/3.8.2-1 bzip2/1.0.8-1 curl/8.24.0-1 freetype/2.15.0-1 gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-2 imagemagick/7.1.2.37-1 libexif/0.6.26-2 libgd/2.3.3-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libwebp/1.6.0-1 libxml2/2.15.4-2 libxslt/1.1.45-1 libzip/1.12.1-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 oniguruma/6.9.10-2 openssl/4.1.1-1 pcre2/10.49-1 pkgconf/3.0.11-1 re2c/4.6-2 readline/8.3-1 sqlite/3.55.0-1 zlib/1.4-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 C:863204ea4c4deea0d7e6bcedf59c9b3fba4508ca
-H:run=338168d0bbd24b32ded1f42c6df5609c62629729c8336d932a9332b1f18bdc85 dev=e506bdedfcce006004184bea9b4a4edc62d43db0e25fc979cc17ece31006b2e3 src=4ad1891841022fb32162407bdb72c0457e0665d19db7ab6ee2a7607796f9ea02
+H:run=b7fc3efce2621f7f49a712c78334a19de1a211799733ecb309b69d8faeb20282 dev=9a27496dc57496b8a07edcee5a75ebf3be36f555828ad0520798858c57638616 src=28089c065991af33a69301736c0f9e3457458d5d2d6a63638f6478e48a4997db
 
 P:php
-V:8.5.13-2
-U:https://github.com/unypkg/fruits/releases/download/php-8.5.13-2
-A:run dev src
-D:argon2/20190702-2 bzip2/1.0.8-1 curl/8.23.0-2 freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-1 imagemagick/7.1.2.37-1 libidn2/2.3.8-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libpsl/0.23.3-1 libtool/2.6.2-1 libunistring/1.5-1 libwebp/1.6.0-1 libxml2/2.15.4-1 libzip/1.12.1-1 ncurses/6.6-1 nghttp2/1.71.0-2 oniguruma/6.9.10-2 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
-B:argon2/20190702-2 autoconf/2.73-1 bison/3.8.2-1 bzip2/1.0.8-1 curl/8.23.0-2 freetype/2.15.0-1 gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-1 imagemagick/7.1.2.37-1 libexif/0.6.26-2 libgd/2.3.3-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libwebp/1.6.0-1 libxml2/2.15.4-1 libxslt/1.1.45-1 libzip/1.12.1-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 oniguruma/6.9.10-2 openssl/4.1.1-1 pcre2/10.49-1 pkgconf/3.0.11-1 re2c/4.6-1 readline/8.3-1 sqlite/3.55.0-1 zlib/1.4-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-C:2e5288267a4e5e3235abb5f356cc6d2be02c2740
-H:run=ff15fd493fecc92bc5a8a67650c5109ab2a6e7341baf8649294b41356e6773a2 dev=afc4e1f00d89dbb0617ee2db76c7002f21ee1cbc3bff3cdc03a6e2d2519e8269 src=b4967915342e1dbe2a4f2aa0c964c8d797dc1bd1d19f22f242cc0844f24ed51d
-
-P:php
-V:8.6.0-6
-U:https://github.com/unypkg/fruits/releases/download/php-8.6.0-6
+V:8.5.13-3
+U:https://github.com/unypkg/fruits/releases/download/php-8.5.13-3
 A:run dev src
 D:argon2/20190702-2 bzip2/1.0.8-1 curl/8.24.0-1 freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-2 imagemagick/7.1.2.37-1 libidn2/2.3.8-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libpsl/0.23.3-2 libtool/2.6.2-1 libunistring/1.5-1 libwebp/1.6.0-1 libxml2/2.15.4-2 libzip/1.12.1-1 ncurses/6.6-1 nghttp2/1.71.0-2 oniguruma/6.9.10-2 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
 B:argon2/20190702-2 autoconf/2.73-1 bison/3.8.2-1 bzip2/1.0.8-1 curl/8.24.0-1 freetype/2.15.0-1 gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-2 imagemagick/7.1.2.37-1 libexif/0.6.26-2 libgd/2.3.3-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libwebp/1.6.0-1 libxml2/2.15.4-2 libxslt/1.1.45-1 libzip/1.12.1-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 oniguruma/6.9.10-2 openssl/4.1.1-1 pcre2/10.49-1 pkgconf/3.0.11-1 re2c/4.6-2 readline/8.3-1 sqlite/3.55.0-1 zlib/1.4-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 C:2e5288267a4e5e3235abb5f356cc6d2be02c2740
-H:run=dda5e0778dbd617b8da051c56215b276ca00c6da35f8a4e6e7d3e2d8ffeb497c dev=ec825f3f6642c9dac64b32a4335c992326548bc3dd6326447dd85979368b6935 src=ed796e601c2c7c888ec618825bb2b092096aa92dbb9ce653272239c6ac7a673a
+H:run=ee514724eb1a5bc58f654c4b3bd58f962e46672642f0d60f527978320e8e2d3d dev=acbc0e95868056389c44ca2846a88a156c62eeff23c40098b5a9bbbf6d7fe325 src=53f598bc6856cebd4ef0590c3d86c4ab3f92833496b2823757690ad76f5b63b5
+
+P:php
+V:8.6.0-7
+U:https://github.com/unypkg/fruits/releases/download/php-8.6.0-7
+A:run dev src
+D:argon2/20190702-2 bzip2/1.0.8-1 curl/8.24.0-1 freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-2 imagemagick/7.1.2.37-1 libidn2/2.3.8-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libpsl/0.23.3-2 libtool/2.6.2-1 libunistring/1.5-1 libwebp/1.6.0-1 libxml2/2.15.4-2 libzip/1.12.1-1 ncurses/6.6-1 nghttp2/1.71.0-2 oniguruma/6.9.10-2 openssl/4.1.1-1 readline/8.3-1 sqlite/3.55.0-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
+B:argon2/20190702-2 autoconf/2.73-1 bison/3.8.2-1 bzip2/1.0.8-1 curl/8.24.0-1 freetype/2.15.0-1 gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-1 gmp/6.3.0-1 icu/77.1-2 imagemagick/7.1.2.37-1 libexif/0.6.26-2 libgd/2.3.3-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-2 libwebp/1.6.0-1 libxml2/2.15.4-2 libxslt/1.1.45-1 libzip/1.12.1-1 linux-api-headers/7.3.7-1 ncurses/6.6-1 oniguruma/6.9.10-2 openssl/4.1.1-1 pcre2/10.49-1 pkgconf/3.0.11-1 re2c/4.6-2 readline/8.3-1 sqlite/3.55.0-1 zlib/1.4-1
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:48a5ee8a311db69103a6fa25b330e5ff3847af3d
+H:run=acfe1866585fcb9644bc10f09149686319da8a48218e2c9715cb7686f03974be dev=bdd776a1a4a4513da9dc46e3d360775a3da78e2dbd7839087dc01c32be646b35 src=9d5906399ef4e0a89bb9b1076c1e2fe990e8ac9b1db6f6ca79d3d52ecfa171ab
 
 P:pkgconf
 V:3.0.11-1
