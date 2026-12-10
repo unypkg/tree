@@ -1713,6 +1713,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:2.44
 H:run=6d1f0ff1cc9b94312a66567ee053d50f90730ec650d6aa434bab282bbab8a1f3 dev=7c8fe5acfb4fc48b16cbc1c59cab001f060d0d509ed40e62bd7bafd40bd7e521 doc=04abef7d71d343a0951ae4468959d70f6394555e43de9f4fc8ebe956568214dc src=ab5e8387ea1ec1c1ec34487280454dab7dc980d17257ce12cdf2cc5f928b272e
 
+P:xorg
+V:2.44-3
+U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-3
+A:run dev doc src
+D:glibc/2.44-1
+B:glibc/2.44-1 libxml2/2.15.4-2 libxslt/1.1.45-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1 python/3.15.3-2
+T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+C:2.44
+H:run=a3a9657e65c0d4b4565f5afc48789776ec769023459cd732ebf62fedc53ba6b4 dev=6fe392f0246edd04caa62321cb3695ad7928d28691721d46898bad7a3cd9704a doc=f1b17b926fef95085dc5f27c9b127e9ac5645bb363c6d3ae94ff5af6bca72e4b src=0a959e5a6f96fcf689c8fdd3e2ac7c1b13e20b81c56c0a8776ee8caa3683639c
+
 P:xz
 V:5.8.5-1
 U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-1
