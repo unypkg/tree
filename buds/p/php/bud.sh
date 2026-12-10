@@ -86,6 +86,7 @@ pkg_build() {
         --with-config-file-path=/uny/etc/php/"$small_pkgver" \
         --sysconfdir=/uny/etc/php/"$small_pkgver" \
         --enable-fpm \
+        --enable-embed=shared \
         --with-fpm-user=unyphp \
         --with-fpm-group=unyweb \
         --with-gettext="${gettext_dir[0]}" \
