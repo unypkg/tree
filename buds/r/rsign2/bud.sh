@@ -13,7 +13,11 @@ pkg_prepare_source() {
         (
             cd "$pkg_git_repo_dir" || exit 1
             mkdir -p .cargo
-            cargo vendor --locked >.cargo/config.toml
+            if [[ -f Cargo.lock ]]; then
+                cargo vendor --locked >.cargo/config.toml
+            else
+                cargo vendor >.cargo/config.toml
+            fi
         )
     fi
 }
@@ -21,7 +25,8 @@ pkg_prepare_source() {
 pkg_build() {
     export SSL_CERT_FILE=/uny/etc/ssl/certs/ca-certificates.crt
     export CARGO_HOME="/uny/build/${pkgname}/cargo-home"
-    local -a cargo_flags=(--release --locked)
+    local -a cargo_flags=(--release)
+    [[ -f Cargo.lock ]] && cargo_flags+=(--locked)
     if [[ -d vendor ]]; then
         cargo_flags+=(--offline)
     fi
