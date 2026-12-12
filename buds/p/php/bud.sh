@@ -138,7 +138,7 @@ pkg_post_install() {
     local small_pkgver
     small_pkgver="$(basename "$UNY_PKG_DIR" | cut -d. -f1,2)"
 
-    mkdir -pv /uny/etc/php/"$small_pkgver"/php-fpm.d /etc/uny/php
+    mkdir -pv /uny/etc/php/"$small_pkgver"/php-fpm.d
 
     if [[ ! -f /uny/etc/php/"$small_pkgver"/php.ini && -f etc/php.ini-production ]]; then
         cp -a etc/php.ini-production /uny/etc/php/"$small_pkgver"/php.ini
