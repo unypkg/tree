@@ -19,7 +19,7 @@ pkg_build() {
     make -j"$(nproc)"
     make -j"$(nproc)" install
 
-    tee /uny/pkg/"$pkgname"/"$pkgver"/etc/uny-nftables.service <<EOF
+    tee /uny/pkg/"$pkgname"/"$pkgver"/uny/etc-nftables.service <<EOF
 [Unit]
 Description=nftables
 Documentation=man:nft(8) http://wiki.nftables.org
@@ -34,8 +34,8 @@ RemainAfterExit=yes
 StandardInput=null
 ProtectSystem=full
 ProtectHome=true
-ExecStart=/uny/pkg/$pkgname/$pkgver/sbin/nft -f /etc/uny/nftables.conf
-ExecReload=/uny/pkg/$pkgname/$pkgver/sbin/nft -f /etc/uny/nftables.conf
+ExecStart=/uny/pkg/$pkgname/$pkgver/sbin/nft -f /uny/etc/nftables.conf
+ExecReload=/uny/pkg/$pkgname/$pkgver/sbin/nft -f /uny/etc/nftables.conf
 ExecStop=/uny/pkg/$pkgname/$pkgver/sbin/nft flush ruleset
 
 [Install]

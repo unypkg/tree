@@ -13,7 +13,7 @@ pkg_build() {
 
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
-        --sysconfdir=/etc/uny \
+        --sysconfdir=/uny/etc \
         --disable-static
 
     make -j"$(nproc)"

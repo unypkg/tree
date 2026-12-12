@@ -30,7 +30,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
-    make DEFAULT_CONFIGDIR=/etc/uny/crowdsec BUILD_VERSION=v"$pkgver" build #BUILD_STATIC=1
+    make DEFAULT_CONFIGDIR=/uny/etc/crowdsec BUILD_VERSION=v"$pkgver" build #BUILD_STATIC=1
     #make BUILD_VERSION=v"$pkgver" -j"$(nproc)" test
 
     dest_dir="/uny/pkg/$pkgname/$pkgver"
@@ -52,7 +52,7 @@ pkg_build() {
     mv -v config/crowdsec.service config/uny-crowdsec.service
 
     cp -a config "$dest_dir"/
-    find "$dest_dir"/config/ -type f -exec sed -i -e "s|/etc/crowdsec|/etc/uny/crowdsec|g" -e "s|/usr/local|/uny/pkg/$pkgname/$pkgver|g" {} +
+    find "$dest_dir"/config/ -type f -exec sed -i -e "s|/etc/crowdsec|/uny/etc/crowdsec|g" -e "s|/usr/local|/uny/pkg/$pkgname/$pkgver|g" {} +
     sed "s|listen_uri: 127.0.0.1:8080|listen_uri: 127.0.0.1:6066|" -i "$dest_dir"/config/config.yaml
 
     cp -a scripts "$dest_dir"/
@@ -60,7 +60,7 @@ pkg_build() {
     cp -a wizard.sh "$dest_dir"/
     sed -e "s|CROWDSEC_USR_DIR=.*|CROWDSEC_USR_DIR=$dest_dir|" \
         -e "s|BIN_INSTALL_PATH=.*|BIN_INSTALL_PATH=$dest_dir/bin|" \
-        -e "s|/etc/crowdsec|/etc/uny/crowdsec|g" \
+        -e "s|/etc/crowdsec|/uny/etc/crowdsec|g" \
         -e "s|crowdsec.service|uny-crowdsec.service|g" \
         -e "s|systemctl restart crowdsec|systemctl restart uny-crowdsec|g" \
         -e "s|systemctl stop crowdsec|systemctl stop uny-crowdsec|g" \

@@ -11,7 +11,7 @@ uny_bdeps=("glibc" "linux-api-headers" "openssl")
 pkg_build() {
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
-        --sysconfdir=/etc/uny/rsync \
+        --sysconfdir=/uny/etc/rsync \
         --disable-lz4 \
         --disable-xxhash \
         --without-included-zlib \
@@ -29,9 +29,9 @@ pkg_post_install() {
     getent group rsyncd >/dev/null || groupadd -r rsyncd
     getent passwd rsyncd >/dev/null || useradd -c "rsyncd Daemon User" -d /var/rsync -g rsyncd -s /bin/false -r rsyncd
 
-    mkdir -pv /etc/uny/rsync
-    if [[ ! -f /etc/uny/rsync/rsyncd.conf ]]; then
-        cat >/etc/uny/rsync/rsyncd.conf <<"EOF"
+    mkdir -pv /uny/etc/rsync
+    if [[ ! -f /uny/etc/rsync/rsyncd.conf ]]; then
+        cat >/uny/etc/rsync/rsyncd.conf <<"EOF"
 motd file = /var/rsync/welcome
 use chroot = yes
 

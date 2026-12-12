@@ -31,7 +31,7 @@ pkg_build() {
 
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
-        --sysconfdir=/etc/uny \
+        --sysconfdir=/uny/etc \
         --enable-dynamic \
         --disable-debug \
         --disable-slapd

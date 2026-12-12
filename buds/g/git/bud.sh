@@ -13,7 +13,7 @@ pkg_build() {
 
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
-        --with-gitconfig=/etc/uny/gitconfig \
+        --with-gitconfig=/uny/etc/gitconfig \
         --with-python=python3
 
     make -j"$(nproc)" NO_RUST=1

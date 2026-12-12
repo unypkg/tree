@@ -18,7 +18,7 @@ pkg_build() {
     export CFLAGS="${CFLAGS:-} -std=gnu17"
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
-        --sysconfdir=/etc/uny \
+        --sysconfdir=/uny/etc \
         --enable-auth-sasldb \
         --with-dblib=lmdb \
         --with-dbpath=/var/lib/sasl/sasldb2 \

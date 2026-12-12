@@ -244,7 +244,11 @@ if [[ -n "$pkg_built_dir" ]]; then
     if [[ -f "${tree_root}/tend/check-abi.py" ]]; then
         idx_for_abi="${tree_root}/harvest/fresh-fruits.idx"
         [[ -f "$idx_for_abi" ]] || idx_for_abi="/uny/cache/fresh-fruits.idx"
-        python3 "${tree_root}/tend/check-abi.py" "$pkgname" "$pkg_built_dir" --idx "$idx_for_abi"
+        abi_allow_bump="${UNY_ABI_ALLOW_BUMP:-${allow_abi_bump:-no}}"
+        if [[ -f "${bud_dir}/abi-bump" ]]; then
+            abi_allow_bump="yes"
+        fi
+        UNY_ABI_ALLOW_BUMP="$abi_allow_bump" python3 "${tree_root}/tend/check-abi.py" "$pkgname" "$pkg_built_dir" --idx "$idx_for_abi"
     fi
     if [[ -n "${latest_commit_id:-}" ]]; then
         mkdir -p "${pkg_built_dir}/meta"

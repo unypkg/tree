@@ -57,7 +57,7 @@ pkg_build() {
     glibc_ld_path="$(uny_glibc_ld 2>/dev/null || true)"
     make CCARGS="$CCARGS" AUXLIBS="$AUXLIBS" AUXLIBS_PCRE="$AUXLIBS_PCRE" \
         SHLIB_RPATH="-Wl,--enable-new-dtags ${glibc_ld_path:+-Wl,--dynamic-linker=${glibc_ld_path}} -Wl,-rpath=/uny/pkg/$pkgname/$pkgver/lib:$LIBRARY_PATH" \
-        config_directory=/etc/uny/postfix meta_directory=/etc/uny/postfix \
+        config_directory=/uny/etc/postfix meta_directory=/uny/etc/postfix \
         install_root="$uny_install_root" \
         daemon_directory="$uny_install_root"/lib/postfix \
         command_directory="$uny_install_root"/bin \
@@ -80,7 +80,7 @@ pkg_build() {
 
     sh postfix-install -non-interactive -package \
         install_root=/postfix \
-        config_directory=/etc/uny/postfix meta_directory=/etc/uny/postfix \
+        config_directory=/uny/etc/postfix meta_directory=/uny/etc/postfix \
         daemon_directory="$uny_install_root"/lib/postfix \
         command_directory="$uny_install_root"/bin \
         mailq_path="$uny_install_root"/sbin/mailq \

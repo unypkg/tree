@@ -47,7 +47,7 @@ pkg_build() {
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-ld-opt="$LDFLAGS" \
-        --conf-path=/etc/uny/openresty/nginx.conf \
+        --conf-path=/uny/etc/openresty/nginx.conf \
         --with-openssl-opt=enable-ec_nistp_64_gcc_128 \
         --with-openssl-opt=no-weak-ssl-ciphers \
         --with-pcre-jit \
@@ -72,7 +72,7 @@ pkg_build() {
     make install
 
     mkdir -pv /uny/pkg/"$pkgname"/"$pkgver"/nginx/conf
-    cp -a /etc/uny/openresty/* /uny/pkg/"$pkgname"/"$pkgver"/nginx/conf/
+    cp -a /uny/etc/openresty/* /uny/pkg/"$pkgname"/"$pkgver"/nginx/conf/
     sed "s|.*pid.*|pid /run/openresty/openresty.pid;|" -i /uny/pkg/"$pkgname"/"$pkgver"/nginx/conf/nginx.conf
 
     cp -a /sources/lua-resty-http/lib/resty/* /uny/pkg/"$pkgname"/"$pkgver"/lualib/resty/
@@ -104,9 +104,9 @@ EOF
 
 pkg_post_install() {
     cd "$UNY_PKG_DIR" || exit 1
-    mkdir -pv /etc/uny/openresty/{sites-enabled,sites-available,conf.d} /var/www /var/log/openresty
-    if [[ ! -s /etc/uny/openresty/nginx.conf && -d nginx/conf ]]; then
-        cp -a nginx/conf/* /etc/uny/openresty/
+    mkdir -pv /uny/etc/openresty/{sites-enabled,sites-available,conf.d} /var/www /var/log/openresty
+    if [[ ! -s /uny/etc/openresty/nginx.conf && -d nginx/conf ]]; then
+        cp -a nginx/conf/* /uny/etc/openresty/
     fi
     touch /var/log/openresty/error.log
 

@@ -16,6 +16,10 @@ on:
                 description: "Grow and verify only (skip publishing to unypkg/fruits and updating harvest indices)"
                 type: boolean
                 default: false
+            allow_abi_bump:
+                description: "Allow intentional ABI/SONAME bump for major version transitions"
+                type: boolean
+                default: false
 
 env:
     UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
@@ -100,6 +104,7 @@ jobs:
                     UNY_FRUITS_REPO="${UNY_FRUITS_REPO:-unypkg/fruits}" \
                     UNY_INDEX_TTL="0" \
                     UNY_PUBLISH_FRUITS="${{ !inputs.dry_run && 'yes' || 'no' }}" \
+                    UNY_ABI_ALLOW_BUMP="${{ inputs.allow_abi_bump && 'yes' || 'no' }}" \
                     UNY_UNYPKG_DIR="${{ github.workspace }}/_unypkg" \
                     UNY_UNYPKG_REF="${{ env.UNY_UNYPKG_REF }}" \
                     UNY_PREFETCHED_DIR="${{ github.workspace }}/_fetched/${{ matrix.target.pkg_ver }}" \
@@ -150,11 +155,24 @@ jobs:
                   path: _stanzas
 
             - name: Merge stanzas into harvest/fresh-fruits.idx and stored-fruits.idx
+              env:
+                  UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
               run: |
                   mapfile -t stanzas < <(find _stanzas -type f -name "stanza.idx" | sort)
                   if [ "${#stanzas[@]}" -eq 0 ]; then
                     echo "No stanza fragments downloaded; skipping index update."
                     exit 0
+                  fi
+                  sign_key_file=""
+                  cleanup_sign_key() { [ -n "$sign_key_file" ] && rm -f "$sign_key_file"; }
+                  trap cleanup_sign_key EXIT
+                  if [ -n "${UNY_SIGN_SECRET_KEY:-}" ]; then
+                    if ! command -v rsign >/dev/null 2>&1; then
+                      cargo install rsign2 --locked
+                    fi
+                    sign_key_file="$(mktemp)"
+                    chmod 600 "$sign_key_file"
+                    printf '%s\n' "$UNY_SIGN_SECRET_KEY" > "$sign_key_file"
                   fi
                   pkg_name="${{ inputs.bud }}"
                   pkg_name="${pkg_name%%/*}"
@@ -163,8 +181,9 @@ jobs:
                   pushed=0
                   for attempt in 1 2 3 4 5; do
                     git pull --rebase || true
-                    ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx
+                    ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx ${sign_key_file:+--sign-key "$sign_key_file"}
                     git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
+                    [ -f harvest/fresh-fruits.idx.minisig ] && git add harvest/fresh-fruits.idx.minisig
                     if git diff --cached --quiet; then
                       pushed=1
                       break

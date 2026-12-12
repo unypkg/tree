@@ -29,7 +29,7 @@ pkg_fetch() {
 pkg_build() {
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
-        --sysconfdir=/etc/uny \
+        --sysconfdir=/uny/etc \
         --enable-hdri \
         --with-modules \
         --without-perl \

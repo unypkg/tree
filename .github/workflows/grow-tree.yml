@@ -155,19 +155,33 @@ jobs:
 
             - name: Merge stanzas into harvest/fruits.idx
               if: ${{ !inputs.dry_run && needs.plan.outputs.buds != '[]' }}
+              env:
+                  UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
               run: |
                   mapfile -t stanzas < <(find _stanzas -type f -name "stanza.idx" | sort)
                   if [ "${#stanzas[@]}" -eq 0 ]; then
                     echo "No stanza fragments downloaded; skipping fruits.idx update."
                     exit 0
                   fi
+                  sign_key_file=""
+                  cleanup_sign_key() { [ -n "$sign_key_file" ] && rm -f "$sign_key_file"; }
+                  trap cleanup_sign_key EXIT
+                  if [ -n "${UNY_SIGN_SECRET_KEY:-}" ]; then
+                    if ! command -v rsign >/dev/null 2>&1; then
+                      cargo install rsign2 --locked
+                    fi
+                    sign_key_file="$(mktemp)"
+                    chmod 600 "$sign_key_file"
+                    printf '%s\n' "$UNY_SIGN_SECRET_KEY" > "$sign_key_file"
+                  fi
                   git config user.name "uny-auto"
                   git config user.email "uny-auto@unyqly.com"
                   pushed=0
                   for attempt in 1 2 3 4 5; do
                     git pull --rebase || true
-                    ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx
+                    ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx ${sign_key_file:+--sign-key "$sign_key_file"}
                     git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
+                    [ -f harvest/fresh-fruits.idx.minisig ] && git add harvest/fresh-fruits.idx.minisig
                     if git diff --cached --quiet; then
                       pushed=1
                       break

@@ -2,7 +2,11 @@
 """Generate or incrementally update harvest/fruits.idx (K:V stanzas) from built package metadata."""
 
 import argparse
+import glob
 import os
+import shutil
+import subprocess
+import time
 
 
 def version_key(ver: str) -> list[tuple[int, int | str]]:
@@ -196,6 +200,36 @@ def build_fresh_packages(
     return fresh
 
 
+def find_rsign_bin() -> str | None:
+    """Locate the rsign binary in PATH or /uny/pkg/rsign2."""
+    rsign_bin = shutil.which("rsign")
+    if rsign_bin:
+        return rsign_bin
+    for cand in sorted(glob.glob("/uny/pkg/rsign2/*/bin/rsign"), reverse=True):
+        if os.path.isfile(cand) and os.access(cand, os.X_OK):
+            return cand
+    return None
+
+
+def sign_index(idx_path: str, key_file: str, channel: str) -> None:
+    """Sign idx_path with rsign2 producing <idx_path>.minisig if key_file is provided."""
+    if not key_file:
+        return
+    if not os.path.isfile(key_file):
+        raise FileNotFoundError(f"Signing key file not found: {key_file}")
+    rsign_bin = find_rsign_bin()
+    if not rsign_bin:
+        raise RuntimeError("rsign binary not found in PATH or /uny/pkg/rsign2/*/bin/rsign")
+    ts = int(time.time())
+    sig_path = f"{idx_path}.minisig"
+    trusted_comment = f"channel={channel} ts={ts}"
+    subprocess.run(
+        [rsign_bin, "sign", idx_path, "-s", key_file, "-x", sig_path, "-t", trusted_comment],
+        check=True,
+    )
+    print(f"Signed {idx_path} -> {sig_path} ({trusted_comment})")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Update harvest/fruits.idx from built packages.")
     parser.add_argument("pkg_root", nargs="?", default="/uny/pkg")
@@ -212,6 +246,16 @@ def main() -> None:
     parser.add_argument("--out", default="", help="Override output .idx file path")
     parser.add_argument("--fresh-out", default="", help="Optional path to write fresh-fruits.idx (latest per package/series)")
     parser.add_argument("--stored-out", default="", help="Optional path to write stored-fruits.idx (complete archive)")
+    parser.add_argument(
+        "--sign-key",
+        default=os.environ.get("UNY_SIGN_KEY_FILE", ""),
+        help="Path to rsign2 secret key file for signing .idx outputs",
+    )
+    parser.add_argument(
+        "--channel",
+        default=os.environ.get("UNY_CHANNEL", "rolling"),
+        help="Release channel name embedded in trusted comment (default: rolling)",
+    )
     args = parser.parse_args()
 
     out_file = args.out or args.out_file
@@ -238,6 +282,9 @@ def main() -> None:
             os.makedirs(fresh_dir, exist_ok=True)
         fresh = build_fresh_packages(packages, args.buds_dir)
         write_idx(args.fresh_out, fresh)
+        sign_index(args.fresh_out, args.sign_key, args.channel)
+    elif os.path.basename(out_file) == "fresh-fruits.idx":
+        sign_index(out_file, args.sign_key, args.channel)
 
     print(f"Wrote {len(packages)} packages to {out_file}")
 

@@ -62,7 +62,7 @@ pkg_build() {
         -D GRN_LOG_PATH=/var/log/groonga.log \
         -D MYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock \
         -D MYSQL_DATADIR=/var/lib/mysql \
-        -D INSTALL_SYSCONFDIR=/etc/uny/mariadb \
+        -D INSTALL_SYSCONFDIR=/uny/etc/mariadb \
         -D DEFAULT_CHARSET=utf8mb4 \
         -D CONC_DEFAULT_CHARSET=utf8mb4 \
         -D DEFAULT_COLLATION=utf8mb4_unicode_ci \
@@ -95,8 +95,8 @@ pkg_build() {
     make -j"$(nproc)" install
 
     mkdir -pv /uny/pkg/"$pkgname"/"$pkgver"/etc
-    cp -a /etc/uny/mariadb/* /uny/pkg/"$pkgname"/"$pkgver"/etc
-    sed "s|/etc/my.cnf.d|/etc/uny/mariadb/my.cnf.d|" -i /uny/pkg/"$pkgname"/"$pkgver"/etc/my.cnf
+    cp -a /uny/etc/mariadb/* /uny/pkg/"$pkgname"/"$pkgver"/etc
+    sed "s|/etc/my.cnf.d|/uny/etc/mariadb/my.cnf.d|" -i /uny/pkg/"$pkgname"/"$pkgver"/etc/my.cnf
 
     sed "s|# OOMScoreAdjust=.*|OOMScoreAdjust=-900|" -i /uny/pkg/"$pkgname"/"$pkgver"/support-files/systemd/mariadb.service
     sed "s|Restart=on-abort|Restart=on-abnormal|" -i /uny/pkg/"$pkgname"/"$pkgver"/support-files/systemd/mariadb.service
@@ -120,11 +120,11 @@ pkg_post_install() {
         fi
     fi
 
-    install -v -dm 755 -o mysql -g mysql /etc/uny/mariadb /etc/uny/mariadb/my.cnf.d
-    [[ -f etc/my.cnf ]] && cp -a etc/my.cnf /etc/uny/mariadb
+    install -v -dm 755 -o mysql -g mysql /uny/etc/mariadb /uny/etc/mariadb/my.cnf.d
+    [[ -f etc/my.cnf ]] && cp -a etc/my.cnf /uny/etc/mariadb
 
-    if [[ ! -s /etc/uny/mariadb/my.cnf.d/00-base.cnf ]]; then
-        cat >/etc/uny/mariadb/my.cnf.d/00-base.cnf <<"EOF"
+    if [[ ! -s /uny/etc/mariadb/my.cnf.d/00-base.cnf ]]; then
+        cat >/uny/etc/mariadb/my.cnf.d/00-base.cnf <<"EOF"
 [client]
 port            = 3306
 socket          = /run/mysqld/mysqld.sock

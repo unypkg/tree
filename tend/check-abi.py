@@ -15,6 +15,18 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harvest import load_existing_idx, version_key  # noqa: E402
 
 SONAME_RE = re.compile(r"\(SONAME\)\s+Library soname:\s+\[([^\]]+)\]")
+CORE_ABI_PKGS = frozenset({
+    "glibc",
+    "openssl",
+    "zlib",
+    "zstd",
+    "pcre2",
+    "libffi",
+    "ncurses",
+    "readline",
+    "xz",
+    "bzip2",
+})
 
 
 def is_shared_lib(path: str) -> bool:
@@ -109,10 +121,18 @@ def main() -> int:
     parser.add_argument("pkg_dir", help="Path to built package directory (/uny/pkg/<pkg>/<ver>)")
     parser.add_argument("--idx", default="harvest/fresh-fruits.idx", help="Path to fresh-fruits.idx")
     parser.add_argument("--fruits-repo", default=os.environ.get("UNY_FRUITS_REPO", "unypkg/fruits"))
-    parser.add_argument("--gate", default=os.environ.get("UNY_ABI_GATE", "warn"), choices=["off", "warn", "strict"])
+    parser.add_argument("--gate", default=os.environ.get("UNY_ABI_GATE", ""), choices=["", "off", "warn", "strict"])
+    parser.add_argument(
+        "--allow-bump",
+        action="store_true",
+        default=os.environ.get("UNY_ABI_ALLOW_BUMP", "no").lower() in ("1", "true", "yes"),
+        help="Allow intentional SONAME/ABI break (for major version transitions)",
+    )
     args = parser.parse_args()
 
-    if args.gate == "off":
+    gate = args.gate or ("strict" if args.pkgname in CORE_ABI_PKGS else "warn")
+
+    if gate == "off":
         return 0
     if not shutil.which("abidiff"):
         print("ABI check: abidiff not installed, skipping.")
@@ -171,11 +191,18 @@ def main() -> int:
 
         removed = sorted(set(old_sonames) - set(new_sonames))
         for sname in removed:
-            print(f"ABI check [{args.pkgname}]: removed/bumped SONAME {sname} (was in {prev_ver})")
+            print(f"ABI BREAK [{args.pkgname}]: removed/bumped SONAME {sname} (was in {prev_ver})")
+            breaking.append(f"removed:{sname}")
 
-        if breaking and args.gate == "strict":
-            print(f"ERROR: ABI gate failed for {args.pkgname} ({', '.join(breaking)})", file=sys.stderr)
-            return 1
+        if breaking and gate == "strict":
+            if args.allow_bump:
+                print(
+                    f"WARNING: ABI gate override (allow_bump) active for {args.pkgname} ({', '.join(breaking)})",
+                    file=sys.stderr,
+                )
+            else:
+                print(f"ERROR: ABI gate failed for {args.pkgname} ({', '.join(breaking)})", file=sys.stderr)
+                return 1
 
     return 0
 

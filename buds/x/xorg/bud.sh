@@ -90,7 +90,7 @@ gitdepth="--depth=1"
     export XORG_PREFIX=/uny/pkg/"$pkgname"/"$pkgver"
     local -a xorg_config=(
         --prefix="$XORG_PREFIX"
-        --sysconfdir=/etc/uny
+        --sysconfdir=/uny/etc
         --localstatedir=/var/uny
         --disable-static
     )

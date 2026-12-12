@@ -255,18 +255,18 @@ pkg_post_install() {
 
     rm -rf /tmp/lshttpd
 
-    if [[ ! -d /etc/uny/openlitespeed ]]; then
-        mkdir -pv /etc/uny/openlitespeed/admin
-        [[ -d conf ]] && cp -av conf /etc/uny/openlitespeed
-        [[ -d admin/conf ]] && cp -av admin/conf /etc/uny/openlitespeed/admin
+    if [[ ! -d /uny/etc/openlitespeed ]]; then
+        mkdir -pv /uny/etc/openlitespeed/admin
+        [[ -d conf ]] && cp -av conf /uny/etc/openlitespeed
+        [[ -d admin/conf ]] && cp -av admin/conf /uny/etc/openlitespeed/admin
     fi
 
     if [[ ! -L conf && -d conf ]]; then
         rm -rf conf_bak admin/conf_bak
         mv conf conf_bak
         mv admin/conf admin/conf_bak
-        ln -sfvn /etc/uny/openlitespeed/conf conf
-        ln -sfvn /etc/uny/openlitespeed/admin/conf admin/conf
+        ln -sfvn /uny/etc/openlitespeed/conf conf
+        ln -sfvn /uny/etc/openlitespeed/admin/conf admin/conf
     fi
 
     mkdir -pv /var/log/openlitespeed/{admin,logs} /var/log/openlitespeed/admin/logs /var/www
