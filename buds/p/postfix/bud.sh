@@ -9,7 +9,9 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "lmdb" "libnsl" "cyrus-sasl" "icu" "openssl" "pcre2")
 
 pkg_build() {
-    [[ -d postfix && ! -f makedefs ]] && cd postfix
+    if [[ -d postfix && ! -f makedefs ]]; then
+        cd postfix || exit 1
+    fi
     unset LD_LIBRARY_PATH
 
     groupadd -g 32 postfix &&
