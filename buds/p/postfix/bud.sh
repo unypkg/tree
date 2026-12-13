@@ -98,8 +98,14 @@ pkg_build() {
         shlib_directory="$uny_install_root"/lib \
         manpage_directory="$uny_install_root"/share/man
 
-    mv -v /postfix/etc /postfix/uny/pkg/"$pkgname"/"$pkgver"/
+    if [[ -d /postfix/etc ]]; then
+        mv -v /postfix/etc /postfix/uny/pkg/"$pkgname"/"$pkgver"/
+    elif [[ -d /postfix/uny/etc/postfix ]]; then
+        mkdir -p /postfix/uny/pkg/"$pkgname"/"$pkgver"/etc
+        cp -a /postfix/uny/etc/postfix/* /postfix/uny/pkg/"$pkgname"/"$pkgver"/etc/
+    fi
     cp -a /postfix/uny/pkg/"$pkgname"/"$pkgver"/* "$uny_install_root"/
+    mkdir -p "$uny_install_root"/etc
 
     tee "$uny_install_root"/etc/postfix.service >/dev/null <<EOF
 [Unit]

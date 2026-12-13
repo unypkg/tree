@@ -126,7 +126,10 @@ pkg_build() {
     cp -a /uny/etc/openresty/* /uny/pkg/"$pkgname"/"$pkgver"/nginx/conf/
     sed "s|.*pid.*|pid /run/openresty/openresty.pid;|" -i /uny/pkg/"$pkgname"/"$pkgver"/nginx/conf/nginx.conf
 
-    cp -a /sources/lua-resty-http/lib/resty/* /uny/pkg/"$pkgname"/"$pkgver"/lualib/resty/
+    if [[ -d /sources/lua-resty-http/lib/resty ]]; then
+        mkdir -pv /uny/pkg/"$pkgname"/"$pkgver"/lualib/resty
+        cp -a /sources/lua-resty-http/lib/resty/* /uny/pkg/"$pkgname"/"$pkgver"/lualib/resty/
+    fi
 
     mkdir -pv /uny/pkg/"$pkgname"/"$pkgver"/systemd
     tee /uny/pkg/"$pkgname"/"$pkgver"/systemd/openresty.service <<EOF

@@ -19,7 +19,8 @@ pkg_build() {
     make -j"$(nproc)"
     make -j"$(nproc)" install
 
-    tee /uny/pkg/"$pkgname"/"$pkgver"/uny/etc-nftables.service <<EOF
+    mkdir -p /uny/pkg/"$pkgname"/"$pkgver"/etc
+    tee /uny/pkg/"$pkgname"/"$pkgver"/etc/uny-nftables.service <<EOF
 [Unit]
 Description=nftables
 Documentation=man:nft(8) http://wiki.nftables.org
