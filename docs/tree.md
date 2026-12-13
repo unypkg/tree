@@ -67,7 +67,7 @@ flowchart LR
         pcre2["pcre2<br/>10.49-2"]:::harvested
         rclone["rclone<br/>1.76.1-1"]:::harvested
         tcl["tcl<br/>9.1.0-2"]:::harvested
-        yq["yq<br/>4.54.3-1"]:::harvested
+        yq["yq<br/>4.55.1-1"]:::harvested
         zstd["zstd<br/>1.6.0-5"]:::harvested
     end
     subgraph T4["Tier 4 (9)"]
