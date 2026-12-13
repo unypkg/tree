@@ -365,13 +365,14 @@ C:457157a92aa053e632cc7fcfd0e12f8a943b2d11
 H:run=15bea3876fa19e503eb6ae02a81b777a58f4977adc0b3b7c766dd8af650987c0 dev=ed13747f787fe71be459a679cad08969287bfb69336fabdbba11ea110fd21798 doc=f0cfb85c950b16e644866acec970f0981daa271f4a2949e20dce40b980e27b3d src=bd3bed5d38ef7afdd3f5e5992e20cfe6a800431985102bc4fd910c16d26d3c16
 
 P:imagemagick
-V:7.1.2.37-1
-U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.37-1
-A:runtime dev doc src
-D:freetype/2.15.0-1 gcc/16.2.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 libtool/2.6.2-1 libwebp/1.6.0-1 libxml2/2.15.4-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
-B:curl/8.23.0-2 freetype/2.15.0-1 glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 libtool/2.6.2-1 libwebp/1.6.0-1 libxml2/2.15.4-1 linux-api-headers/7.3.7-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-H:runtime=2321542383a97c36185655628dbc433105a7bf050c93e5e7ae6af10f78a0e3d3 dev=be33c30a1d4fdfafc3b08ed14dd049bd2c747ede7c9484cfcb045dea483293d5 doc=2a67f7c8d969f022035686ee473bbaf645d1cb67ae4853723fed18976465f00e src=024837071684cd1a981b1bd4d9ad6906be895b4ca6fd8b23ebbfa2bf3f64a639
+V:7.1.2.38-1
+U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.38-1
+A:run dev doc src
+D:freetype/2.15.0-2 gcc/16.2.0-1 glibc/2.44-3 libjpeg-turbo/3.2.1-1 libpng/1.6.59-3 libtiff/4.7.2-1 libtool/2.6.2-1 libwebp/1.6.0-1 libxml2/2.15.4-2 xz/5.8.5-3 zlib/1.4-3 zstd/1.6.0-5
+B:curl/8.24.0-1 freetype/2.15.0-2 glibc/2.44-3 libjpeg-turbo/3.2.1-1 libpng/1.6.59-3 libtiff/4.7.2-1 libtool/2.6.2-1 libwebp/1.6.0-1 libxml2/2.15.4-2 linux-api-headers/7.3.8-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:2edec0e20d6cb891cd0daee054ac5a985b807af2
+H:run=ebd1f8cba1cc62a8bf15dec08edbcbffa02d57c8ee5ff332e42d4fd888bc632d dev=12cb95b55afdf33bbcd9c54508f7b363e894197fd89e6699038ffebb5e7e5c30 doc=8616f70eb44f29e24e385e6c178479193d1cccedab9611744b521e396ea74584 src=a1016a3cd93ca3b26cfedfed9e58e355a0bfd8c1c06d269c762592a1702b5d2e
 
 P:ip2location
 V:8.7.0-3
