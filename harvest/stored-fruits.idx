@@ -1616,6 +1616,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 H:runtime=3a7a4bcb080824df244cf8ce1d82c97c335cd60645c36ff21bfc0cab4d141ad0 src=8110c15305d87c75a2d85521c3e80af974dcc4a57b290f8d05362021cd342e4e
 
 P:openssl
+V:3.5.10-1
+U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-1
+A:run dev doc src
+D:glibc/2.44-3
+B:glibc/2.44-3 linux-api-headers/7.3.8-2 zlib/1.4-3
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:777d7e2866af4d21e9b1080c696ba5422b953d4f
+H:run=7b90436fbb426f3e8ecbeb16be5a998ff6c12fff54222bc7b17c0cc0d002a161 dev=46fc10d761452b794891f776d552a078643d66698fe5900d5f837b2213ebc747 doc=80f858e0c1e1292090a1b6ffa7d0888f27b65786f88c1de5f8a81bcde5e457be src=90e93b9293e39244e0dc50cdfcad679df4916501fe80783a7332b2854175c5b5
+
+P:openssl
 V:4.1.1-1
 U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-1
 A:runtime dev doc src
