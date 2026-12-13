@@ -23,7 +23,36 @@ pkg_fetch() {
     cd openresty || exit
     #wget -O pcre.patch https://patch-diff.githubusercontent.com/raw/openresty/openresty/pull/956.patch
     #git apply pcre.patch
-    make
+    if ! command -v wget >/dev/null 2>&1 && command -v curl >/dev/null 2>&1; then
+        local shim_dir
+        shim_dir="$(mktemp -d)"
+        cat >"${shim_dir}/wget" <<'SHIM'
+#!/usr/bin/env sh
+out=""
+url=""
+while [ $# -gt 0 ]; do
+    case "$1" in
+        -O|--output-document) out="$2"; shift 2 ;;
+        -O*) out="${1#-O}"; shift ;;
+        -q|-v|-c|--no-check-certificate) shift ;;
+        -T|-t) shift 2 ;;
+        --timeout=*|--tries=*) shift ;;
+        http://*|https://*|ftp://*) url="$1"; shift ;;
+        *) shift ;;
+    esac
+done
+if [ -n "$out" ]; then
+    exec curl -fsSL -o "$out" "$url"
+else
+    exec curl -fsSL -O "$url"
+fi
+SHIM
+        chmod +x "${shim_dir}/wget"
+        PATH="${shim_dir}:$PATH" make
+        rm -rf "$shim_dir"
+    else
+        make
+    fi
 
     cd /uny/sources || exit
     mv openresty openrestysource

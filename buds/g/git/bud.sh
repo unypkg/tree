@@ -11,10 +11,16 @@ uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl" "curl" "pcre2"
 pkg_build() {
     make configure
 
+    local curl_prefix=""
+    if command -v curl-config >/dev/null 2>&1; then
+        curl_prefix="$(dirname "$(dirname "$(readlink -f "$(command -v curl-config)")")")"
+    fi
+
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-gitconfig=/uny/etc/gitconfig \
-        --with-python=python3
+        --with-python=python3 \
+        ${curl_prefix:+--with-curl="$curl_prefix"}
 
     make -j"$(nproc)" NO_RUST=1
 

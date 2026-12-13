@@ -60,6 +60,8 @@ if [[ "${UNY_FETCH_IN_CHROOT:-no}" == "yes" ]]; then
         printf 'export PATH="/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
         printf 'export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt\n'
         printf 'export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt\n'
+        printf 'export M4=/uny/nux/bin/m4\n'
+        printf '[ -x "$M4" ] || M4="$(command -v m4 || true)"\n'
         printf 'export UNY_FETCH_IN_CHROOT=no\n'
         printf 'export UNY_ARCHIVE_FORMAT=%q\n' "${UNY_ARCHIVE_FORMAT:-zst}"
         printf 'export UNY_FRUITS_REPO=%q\n' "${UNY_FRUITS_REPO:-unypkg/fruits}"
@@ -133,10 +135,15 @@ for bud_path in "${bud_files[@]}"; do
         latest_commit_id=""
         unset -f pkg_fetch pkg_prepare_source 2>/dev/null || true
 
-        # Provide /uny/sources compatibility symlink if pkg_prepare_source cds to /uny/sources
+        # Provide /uny/sources compatibility symlink if pkg_prepare_source/pkg_fetch cds to /uny/sources
         if [[ ! -e /uny/sources ]]; then
-            sudo mkdir -p /uny 2>/dev/null || true
-            sudo ln -sfn "$work_src" /uny/sources 2>/dev/null || true
+            if [[ $EUID -eq 0 ]]; then
+                mkdir -p /uny 2>/dev/null || true
+                ln -sfn "$work_src" /uny/sources 2>/dev/null || true
+            else
+                sudo mkdir -p /uny 2>/dev/null || true
+                sudo ln -sfn "$work_src" /uny/sources 2>/dev/null || true
+            fi
         fi
 
         # shellcheck source=/dev/null
