@@ -79,7 +79,7 @@ flowchart LR
         nftables["nftables<br/>1.1.7-1"]:::harvested
         openresty["openresty<br/>1.31.9.1-2"]:::harvested
         python["python<br/>3.15.3-2"]:::harvested
-        rsync["rsync<br/>3.5.2-2"]:::harvested
+        rsync["rsync<br/>3.5.2-3"]:::harvested
         ruby["ruby<br/>4.0.10-1"]:::harvested
     end
     subgraph T5["Tier 5 (10)"]
