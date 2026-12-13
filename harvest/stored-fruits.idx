@@ -2011,6 +2011,16 @@ B:glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=81361ff6a7cf57daf477f1a32d320d3cf07e705f6966a1c90ab36a2f962f3fd4 src=d926b75a5a534f3443cc4f66a2a2a1d36fb444c5feaee7e4b8846f39ed0671e7
 
+P:rsync
+V:3.5.2-3
+U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.2-3
+A:run src
+D:glibc/2.44-3 openssl/3.5.10-1 zlib/1.4-3 zstd/1.6.0-5
+B:glibc/2.44-3 linux-api-headers/7.3.8-2 openssl/3.5.10-1
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:8f7c8bb71f5276115a60afce578a235fbec519ab
+H:run=3ef2ced63a5d20e9d14a80f47c9d6036d2753db24ecc60d771d8f32cb43ccc2b src=f7a01a72de8b742a708fe52ae84096b7f1f3adff18e4c03cd956d0b126519f62
+
 P:ruby
 V:4.0.10-1
 U:https://github.com/unypkg/fruits/releases/download/ruby-4.0.10-1
