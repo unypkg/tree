@@ -158,7 +158,7 @@ flowchart LR
         direction TB
         ghostscript["ghostscript<br/>10.08.0-1"]:::harvested
         groff["groff<br/>1.25.0-1"]:::harvested
-        imagemagick["imagemagick<br/>7.1.2.37-1"]:::harvested
+        imagemagick["imagemagick<br/>7.1.2.38-1"]:::harvested
         libgd["libgd<br/>2.3.3-1"]:::harvested
     end
     subgraph T12["Tier 12 (2)"]
