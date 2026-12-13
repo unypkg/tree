@@ -60,7 +60,7 @@ flowchart LR
         flex["flex<br/>2.7.20-1"]:::harvested
         freetype["freetype<br/>2.15.0-2"]:::harvested
         libnftnl["libnftnl<br/>1.3.2-1"]:::harvested
-        libnsl["libnsl<br/>2.0.1-2"]:::harvested
+        libnsl["libnsl<br/>2.0.1-3"]:::harvested
         libunistring["libunistring<br/>1.5-2"]:::harvested
         mpfr["mpfr<br/>4.2.2-2"]:::harvested
         openssl["openssl<br/>4.1.1-2"]:::harvested
