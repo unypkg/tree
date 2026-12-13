@@ -146,7 +146,7 @@ flowchart LR
     end
     subgraph T10["Tier 10 (7)"]
         direction TB
-        crowdsec["crowdsec<br/>1.8.3-1"]:::harvested
+        crowdsec["crowdsec<br/>1.8.3-2"]:::harvested
         dovecot["dovecot<br/>2.4.5-1"]:::harvested
         fontconfig["fontconfig<br/>2.18.4-1"]:::harvested
         libwebp["libwebp<br/>1.6.0-1"]:::harvested
