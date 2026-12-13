@@ -91,8 +91,9 @@ def pick_previous_version(versions: dict[str, dict[str, str]], cur_ver: str) -> 
     if len(cur_parts) >= 2:
         prefix = f"{cur_parts[0]}.{cur_parts[1]}"
         same_series = [v for v in candidates if v.startswith(f"{prefix}.") or v.startswith(f"{prefix}-")]
-        if same_series:
-            candidates = same_series
+        if not same_series:
+            return None
+        candidates = same_series
     older = [v for v in candidates if version_key(v) <= version_key(cur_ver)]
     pool = older if older else candidates
     return max(pool, key=version_key)
