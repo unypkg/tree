@@ -671,6 +671,12 @@ function uny_unregister_paths {
 
 function uny_prepare_build {
     SECONDS=0
+    if [[ -x /uny/nux/bin/m4 ]]; then
+        export M4=/uny/nux/bin/m4
+    elif command -v m4 >/dev/null 2>&1; then
+        M4="$(command -v m4)"
+        export M4
+    fi
     shopt -s nocaseglob
     local src_match
     src_match="$(echo /sources/"$pkgname"-*.tar* | awk '{print $1}')"
