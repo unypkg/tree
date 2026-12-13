@@ -141,7 +141,7 @@ flowchart LR
         libtiff["libtiff<br/>4.7.2-1"]:::harvested
         openlitespeed["openlitespeed<br/>1.9.6-1"]:::harvested
         re2["re2<br/>2026.12.08-1"]:::harvested
-        rsign2["rsign2<br/>0.7.0-1"]:::harvested
+        rsign2["rsign2<br/>0.7.0-2"]:::harvested
         systemd["systemd<br/>262.2-1"]:::harvested
     end
     subgraph T10["Tier 10 (7)"]
