@@ -109,12 +109,14 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
             dep_pkg="${dep%%/*}"
             dep_ver="${dep#*/}"
             stage_deps+=("$dep")
-            if ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*" >/dev/null; then
+            if ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*/include" >/dev/null && ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*/lib/pkgconfig" >/dev/null; then
                 missing_deps+=("${dep_pkg}/${dep_ver}/dev")
             fi
         else
             stage_deps+=("$dep")
-            [[ -d "/uny/pkg/$dep" ]] || missing_deps+=("${dep}/latest/dev")
+            if ! compgen -G "/uny/pkg/${dep}/*/include" >/dev/null && ! compgen -G "/uny/pkg/${dep}/*/lib/pkgconfig" >/dev/null; then
+                missing_deps+=("${dep}/latest/dev")
+            fi
         fi
     done
     if [[ ${#missing_deps[@]} -gt 0 ]]; then

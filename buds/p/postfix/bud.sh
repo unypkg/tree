@@ -41,9 +41,16 @@ pkg_build() {
     CCARGS="$CCARGS -DHAS_LMDB"
     AUXLIBS="$AUXLIBS -llmdb"
 
-    openssl_dir=(/uny/pkg/openssl/*)
-    CCARGS="$CCARGS -DUSE_TLS -I${openssl_dir[0]}/include/openssl"
-    AUXLIBS="$AUXLIBS -L${openssl_dir[0]}/lib -lssl -lcrypto"
+    local openssl_inc="" openssl_lib="" d
+    for d in /uny/pkg/openssl/*; do
+        if [[ -d "${d}/include/openssl" ]]; then
+            openssl_inc="${d}/include/openssl"
+            openssl_lib="${d}/lib"
+        fi
+    done
+    [[ -n "$openssl_inc" ]] || { echo "ERROR: OpenSSL headers not found under /uny/pkg/openssl/*" >&2; exit 1; }
+    CCARGS="$CCARGS -DUSE_TLS -I${openssl_inc}"
+    AUXLIBS="$AUXLIBS -L${openssl_lib} -lssl -lcrypto"
 
     icu_dir=(/uny/pkg/icu/*)
     CCARGS="$CCARGS -I${icu_dir[0]}/include"
