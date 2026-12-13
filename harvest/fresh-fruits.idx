@@ -1155,12 +1155,13 @@ C:4134125a43203fe2cd842d9e322116ce285258a7
 H:run=493e2ea5bd9af78a1b88158ae332ef49d477296debefed2d8e18d3ce1c64f059 dev=a509a34646bc9cd49e0b24ce04910eda2ef65f0095baebe1a87b25fe1a83aef1 doc=8f2e475be630b9cd50c5950b0888213262e179d1f0d75d8bb4941a9f422e5eab src=049bebcd621d7988956efe804f877be9a1c08e81b6a123f8baca1856d581b1c7
 
 P:yq
-V:4.54.3-1
-U:https://github.com/unypkg/fruits/releases/download/yq-4.54.3-1
-A:runtime src
-B:glibc/2.44-1 go/1.27.4-1 linux-api-headers/7.3.7-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-H:runtime=fd19ea93ad4176e794b35bcdd92fe6cc4bfc69b4297da8e41ea7b25241d2afb2 src=57df95ac42fd663d6a339ed746af14d40be2c2ee98384d49e51c75d824e710b7
+V:4.55.1-1
+U:https://github.com/unypkg/fruits/releases/download/yq-4.55.1-1
+A:run src
+B:glibc/2.44-3 go/1.27.5-2 linux-api-headers/7.3.8-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:237d96737517a569fbf834bb4a6b2328c7731d17
+H:run=38597dcecb18964a0de152b120d6f9d46f14ac066cf4063252ac6c1fd2e513f5 src=37cc42bed83b3c7a6de2ea7dc7898da27195e1fe25a0e93f9c06c78843ae6782
 
 P:zip
 V:3.0-3
