@@ -575,14 +575,14 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 H:runtime=4f1327ef4e25e9cfe74d7af4f343ac8e9c924d54fd75beeea2552e1424ea8ed3 dev=9ce22529e6583b8c222dd82beacbfb4cd024ca8a82601cc54a3e5678e43a0524 src=4dae2079c692f155423eb476e1316128ece7e89f6e9e2036b3976f4d030f4df2
 
 P:libtirpc
-V:1.3.8-3
-U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-3
+V:1.3.8-4
+U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-4
 A:run dev doc src
-D:glibc/2.44-1
-B:glibc/2.44-1 linux-api-headers/7.3.7-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+D:glibc/2.44-3
+B:glibc/2.44-3 linux-api-headers/7.3.8-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
 C:b2a58e4ac15dd5f45952210ef466e9fd88dda553
-H:run=56721738e61cb599c8a44be30d65b44bbb5844dec273538a44dfb74ced42c7bb dev=1030506f19d59e7c5d7460a6f18a9a1351fc1eb2ea506d720735a27cf4c42888 doc=9233e5a76c71d6ced7e12e809a0c0801e0787934c7ba56a2d94f3c0a22df6329 src=514c56aea028ca2b81ffeb6aa3c4b51b41c90ba9b20ecaeca43ed2d8f6be6fb5
+H:run=c26a1379df8c8b7d7b879c2046a2efc470425bb96b35f92fdcb33c1ebea362e4 dev=59d0a68c3776b0eafbca9e457e6f85703c7feeda81e18f450a034466e47f5bef doc=6ff3532478a7c88f51c7b797387dd3ae181604d4aa1d17565a5b1538887fdf35 src=38471ac757f82aba2a7c4fdb16de0452cd154a799d16388e0b754ee92b556e77
 
 P:libtool
 V:2.6.2-1
