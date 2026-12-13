@@ -85,14 +85,18 @@ pkg_build() {
     #    --with-cc-opt="-I${pcre2_path[0]}include" \
     #    --with-ld-opt="-L${pcre2_path[0]}lib" \
 
-    local ssl_cc_opt="" ssl_ld_opt=""
-    if pkg-config --exists openssl 2>/dev/null; then
-        ssl_cc_opt="$(pkg-config --cflags openssl)"
-        ssl_ld_opt="$(pkg-config --libs-only-L openssl)"
-    fi
+    local ssl_cc_opt="" ssl_ld_opt="" d
+    for d in /uny/pkg/openssl/*; do
+        if [[ -f "${d}/include/openssl/ssl.h" ]]; then
+            ssl_cc_opt="-I${d}/include"
+            [[ -d "${d}/lib64" ]] && ssl_ld_opt="-L${d}/lib64"
+            [[ -d "${d}/lib" ]] && ssl_ld_opt="${ssl_ld_opt}${ssl_ld_opt:+ }-L${d}/lib"
+            break
+        fi
+    done
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
-        --with-cc-opt="$ssl_cc_opt" \
+        ${ssl_cc_opt:+--with-cc-opt="$ssl_cc_opt"} \
         --with-ld-opt="${ssl_ld_opt}${ssl_ld_opt:+ }$LDFLAGS" \
         --conf-path=/uny/etc/openresty/nginx.conf \
         --with-openssl-opt=enable-ec_nistp_64_gcc_128 \
