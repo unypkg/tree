@@ -149,14 +149,14 @@ C:c380a273054602bca11c99541e31e14b8570a5e4
 H:run=5e6d1ac5ee38b2b273c0789ed47722e8d1a400602e7700fc8a3efb3b1c0da1b4 dev=7593f35387c68087909265a5397878e4240a06bac07cbecf03aa1dc26954292a doc=c126f1ae997791194988dd9ebf4c882d7cb2be3294579e8a5ba1d510bea6da74 src=59dddfd005923f8023f2fdcfa3f01cbefdea06478b6218c73e6ac299e1226d95
 
 P:cyrus-sasl
-V:2.1.28-2
-U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-2
+V:2.1.28-3
+U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-3
 A:run dev doc src
-D:glibc/2.44-1 libxcrypt/4.5.2-1 lmdb/1.0.4-3
-B:glibc/2.44-1 libxcrypt/4.5.2-1 linux-api-headers/7.3.7-1 lmdb/1.0.4-3
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+D:glibc/2.44-3 libxcrypt/4.5.2-1 lmdb/1.0.4-3
+B:glibc/2.44-3 libxcrypt/4.5.2-1 linux-api-headers/7.3.8-2 lmdb/1.0.4-3
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
 C:7abb51ce7a3e22f97e05b89273c9afedfe75dfa9
-H:run=e0eab66eacffe5db4d54174d0f09c18113c2bdb514fe9500b12fc9faf9064944 dev=e97084fea347a8f4840502f13c6084d7dc63095fd137f7e56c0d24cf9287370f doc=dc7cb22c1d70dca226ae5f4759f8c7d95cf6d232f8cef3305d85ecea1ee50bb0 src=bdbf72a51ef99fc870b80e56981a5b43b7936cb3f147df0e3422e3e65dc74a99
+H:run=20f6de69f33d71483244a97123d29e2c34fe42395902f81b5efd72b1c539e1f4 dev=2448c25591e4cdf213b964ffef76eef90d63d78187a8a188b3ffac2351090354 doc=7d32a4519d7168d8d7d1b44d0637dc576ad85004a67b901f80f797f0727524c3 src=2b2e0cbf48ce80dab5ed78a21a1656317c0edf73c36ae8dab386d0f95b106188
 
 P:dejagnu
 V:1.6.3-1
