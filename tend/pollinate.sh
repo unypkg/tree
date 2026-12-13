@@ -293,13 +293,22 @@ function uny_stage_build_deps {
     while [[ ${#stage_queue[@]} -gt 0 ]]; do
         dep="${stage_queue[0]}"
         stage_queue=("${stage_queue[@]:1}")
-        [[ -n "$dep" && -z "${seen_deps[$dep]:-}" ]] || continue
-        seen_deps["$dep"]=1
+        local dep_pkg="$dep" dep_slot=""
+        if [[ "$dep" == */* ]]; then
+            dep_pkg="${dep%%/*}"
+            dep_slot="${dep#*/}"
+        fi
+        [[ -n "$dep_pkg" && -z "${seen_deps[$dep_pkg]:-}" ]] || continue
+        seen_deps["$dep_pkg"]=1
 
-        dep_dir="$(uny_latest_pkg_dir "$dep" 2>/dev/null || true)"
+        if [[ -n "$dep_slot" ]]; then
+            dep_dir="$(find "/uny/pkg/${dep_pkg}" -mindepth 1 -maxdepth 1 -type d -name "${dep_slot}*" 2>/dev/null | sort -V | tail -n 1 || true)"
+        else
+            dep_dir="$(uny_latest_pkg_dir "$dep_pkg" 2>/dev/null || true)"
+        fi
         [[ -n "$dep_dir" && -d "$dep_dir" ]] || continue
         if [[ -n "${direct_deps[$dep]:-}" ]]; then
-            staged_bdeps+=("unypkg/${dep}/$(basename "$dep_dir")")
+            staged_bdeps+=("unypkg/${dep_pkg}/$(basename "$dep_dir")")
             if [[ -d "$dep_dir/bin" ]]; then
                 bin_dirs+=("$dep_dir/bin")
             fi

@@ -40,11 +40,29 @@ jobs:
               with:
                   token: ${{ secrets.UNY_AUTO_PAT }}
 
-            - name: Fetch sources and resolve versions
+            - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
+              uses: actions/checkout@v7
+              with:
+                  repository: unypkg/unypkg
+                  ref: ${{ env.UNY_UNYPKG_REF }}
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+                  path: _unypkg
+
+            - name: Fetch sources and resolve versions (inside unyc)
               id: fetch
               run: |
                   chmod +x tend/fetch-bud.sh
-                  ./tend/fetch-bud.sh "${{ inputs.bud }}" _fetched
+                  sudo env \
+                    UNY_FETCH_IN_CHROOT="yes" \
+                    UNY_AUTO_PAT="${UNY_AUTO_PAT:-}" \
+                    GH_TOKEN="${GH_TOKEN:-}" \
+                    UNY_TEST_MODE="${UNY_TEST_MODE:-no}" \
+                    UNY_TEST_REPO="${UNY_TEST_REPO:-unypkg/root}" \
+                    UNY_FRUITS_REPO="${UNY_FRUITS_REPO:-unypkg/fruits}" \
+                    UNY_UNYPKG_DIR="${{ github.workspace }}/_unypkg" \
+                    GITHUB_OUTPUT="$GITHUB_OUTPUT" \
+                    ./tend/fetch-bud.sh "${{ inputs.bud }}" _fetched
+                  sudo chown -R "$(id -u):$(id -g)" _fetched
 
             - name: Write fetch summary
               run: |

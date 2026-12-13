@@ -13,6 +13,70 @@ if [[ -z "$target" ]]; then
 fi
 
 tree_root="$(pwd)"
+
+if [[ "${UNY_FETCH_IN_CHROOT:-no}" == "yes" ]]; then
+    if [[ $EUID -gt 0 ]]; then
+        echo "ERROR: UNY_FETCH_IN_CHROOT=yes requires root." >&2
+        exit 1
+    fi
+    if [[ ! -d /uny/pkg/glibc ]]; then
+        mkdir -p /uny
+        if [[ "${UNY_TEST_MODE:-no}" == "yes" ]]; then
+            base_tag="$(gh release list -R "${UNY_TEST_REPO:-unypkg/root}" --limit 50 --json tagName -q '[.[] | select(.tagName | startswith("trunk-test-") or startswith("sapling-test-") or startswith("base-test-"))][0].tagName')"
+        else
+            base_tag="$(gh release list -R unypkg/root --limit 50 --json tagName,isPrerelease -q '[.[] | select((.isPrerelease | not) and (.tagName | startswith("trunk-") or startswith("sapling-")))][0].tagName')"
+        fi
+        if [[ -z "$base_tag" || "$base_tag" == "null" ]]; then
+            echo "ERROR: No trunk/sapling release found to bootstrap /uny for fetch." >&2
+            exit 1
+        fi
+        echo "Bootstrapping /uny from ${UNY_TEST_REPO:-unypkg/root} ($base_tag) for hermetic fetch..."
+        rm -rf /tmp/uny-fetch-dl
+        mkdir -p /tmp/uny-fetch-dl
+        gh release download "$base_tag" -R "${UNY_TEST_REPO:-unypkg/root}" -p "unypkg-*.tar.*" -D /tmp/uny-fetch-dl
+        base_archive="$(find /tmp/uny-fetch-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
+        tar --auto-compress -xf "$base_archive" -C /uny
+        rm -rf /tmp/uny-fetch-dl
+    fi
+
+    mkdir -p /uny/pkg/unypkg /uny/build/tree-fetch /uny/tmp /uny/etc/ssl/certs
+    chmod 1777 /uny/tmp
+    cp -L /etc/resolv.conf /uny/etc/resolv.conf 2>/dev/null || true
+    cp -L /etc/ssl/certs/ca-certificates.crt /uny/etc/ssl/certs/ca-certificates.crt 2>/dev/null || true
+    if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
+        rm -rf /uny/pkg/unypkg/bin /uny/pkg/unypkg/lib /uny/pkg/unypkg/inst /uny/pkg/unypkg/keys
+        cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
+    fi
+    chmod +x /uny/pkg/unypkg/bin/unyp /uny/pkg/unypkg/bin/unyc
+    ln -sf /uny/pkg/unypkg/bin/unyp /bin/unyp
+    ln -sf /uny/pkg/unypkg/bin/unyc /bin/unyc
+
+    rm -rf /uny/build/tree-fetch /uny/build/fetched-out /uny/build/fetched-targets.json
+    mkdir -p /uny/build/tree-fetch
+    cp -a "${tree_root}/tend" "${tree_root}/buds" "${tree_root}/harvest" /uny/build/tree-fetch/
+
+    {
+        printf 'set -euo pipefail\n'
+        printf 'export PATH="/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
+        printf 'export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt\n'
+        printf 'export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt\n'
+        printf 'export UNY_FETCH_IN_CHROOT=no\n'
+        printf 'export UNY_ARCHIVE_FORMAT=%q\n' "${UNY_ARCHIVE_FORMAT:-zst}"
+        printf 'export UNY_FRUITS_REPO=%q\n' "${UNY_FRUITS_REPO:-unypkg/fruits}"
+        printf 'export UNY_TARGETS_FILE=/build/fetched-targets.json\n'
+        printf 'cd /build/tree-fetch\n'
+        printf './tend/fetch-bud.sh %q /build/fetched-out\n' "$target"
+    } | unyc
+
+    mkdir -p "$out_dir"
+    out_abs="$(readlink -f "$out_dir")"
+    cp -a /uny/build/fetched-out/. "$out_abs/"
+    if [[ -n "${GITHUB_OUTPUT:-}" && -s /uny/build/fetched-targets.json ]]; then
+        printf 'targets=%s\n' "$(cat /uny/build/fetched-targets.json)" >>"$GITHUB_OUTPUT"
+    fi
+    exit 0
+fi
+
 out_abs="$(mkdir -p "$out_dir" && readlink -f "$out_dir")"
 
 bucket="${target:0:1}"
@@ -134,6 +198,9 @@ EOF
 done
 
 targets_json+="]"
+if [[ -n "${UNY_TARGETS_FILE:-}" ]]; then
+    printf '%s\n' "$targets_json" >"$UNY_TARGETS_FILE"
+fi
 if [[ -n "${GITHUB_OUTPUT:-}" ]]; then
     printf 'targets=%s\n' "$targets_json" >>"$GITHUB_OUTPUT"
 fi

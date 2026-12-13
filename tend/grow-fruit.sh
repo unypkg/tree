@@ -103,15 +103,29 @@ fi
 
 if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
     declare -a missing_deps=()
+    declare -a stage_deps=()
     for dep in "${uny_bdeps[@]}"; do
-        [[ -d "/uny/pkg/$dep" ]] || missing_deps+=("${dep}/latest/dev")
+        if [[ "$dep" == */* ]]; then
+            dep_pkg="${dep%%/*}"
+            dep_ver="${dep#*/}"
+            stage_deps+=("$dep")
+            if ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*" >/dev/null; then
+                missing_deps+=("${dep_pkg}/${dep_ver}/dev")
+            fi
+        else
+            stage_deps+=("$dep")
+            [[ -d "/uny/pkg/$dep" ]] || missing_deps+=("${dep}/latest/dev")
+        fi
     done
     if [[ ${#missing_deps[@]} -gt 0 ]]; then
         unyp install "${missing_deps[@]}"
     fi
 
     # Ensure transitive runtime deps also have -dev headers/.pc files for pkg-config Requires.private
-    declare -a rdep_queue=("${uny_bdeps[@]}")
+    declare -a rdep_queue=()
+    for dep in "${stage_deps[@]}"; do
+        rdep_queue+=("${dep%%/*}")
+    done
     declare -A seen_rdeps=()
     declare -a missing_dev_rdeps=()
     while [[ ${#rdep_queue[@]} -gt 0 ]]; do

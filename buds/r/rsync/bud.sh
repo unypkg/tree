@@ -6,7 +6,7 @@ pkggit="https://github.com/rsyncproject/rsync.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "openssl")
+uny_bdeps=("glibc" "linux-api-headers" "openssl/3.5")
 
 pkg_build() {
     ./configure \
