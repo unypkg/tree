@@ -275,6 +275,9 @@ def main() -> None:
         if stored_dir:
             os.makedirs(stored_dir, exist_ok=True)
         write_idx(args.stored_out, packages)
+        sign_index(args.stored_out, args.sign_key, args.channel)
+    elif os.path.basename(out_file) == "stored-fruits.idx":
+        sign_index(out_file, args.sign_key, args.channel)
 
     if args.fresh_out:
         fresh_dir = os.path.dirname(args.fresh_out)

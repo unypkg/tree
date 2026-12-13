@@ -182,6 +182,7 @@ jobs:
                     ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx ${sign_key_file:+--sign-key "$sign_key_file"}
                     git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
                     [ -f harvest/fresh-fruits.idx.minisig ] && git add harvest/fresh-fruits.idx.minisig
+                    [ -f harvest/stored-fruits.idx.minisig ] && git add harvest/stored-fruits.idx.minisig
                     if git diff --cached --quiet; then
                       pushed=1
                       break
