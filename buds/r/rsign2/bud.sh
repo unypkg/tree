@@ -25,6 +25,8 @@ pkg_prepare_source() {
 pkg_build() {
     export SSL_CERT_FILE=/uny/etc/ssl/certs/ca-certificates.crt
     export CARGO_HOME="/uny/build/${pkgname}/cargo-home"
+    # Statically link libgcc/libc so bootstrap verification never pulls in full gcc
+    export RUSTFLAGS="-C target-feature=+crt-static${RUSTFLAGS:+ ${RUSTFLAGS}}"
     local -a cargo_flags=(--release)
     [[ -f Cargo.lock ]] && cargo_flags+=(--locked)
     if [[ -d vendor ]]; then
