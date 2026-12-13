@@ -21,8 +21,22 @@ pkg_fetch() {
     git_clone_source_repo
 
     cd "$pkg_git_repo_dir" || exit
-    if ! command -v go >/dev/null 2>&1 && command -v unyp >/dev/null 2>&1; then
-        unyp install go
+    if ! command -v go >/dev/null 2>&1; then
+        local unyp_bin=""
+        if command -v unyp >/dev/null 2>&1; then
+            unyp_bin="$(command -v unyp)"
+        elif [[ -x /uny/pkg/unypkg/bin/unyp ]]; then
+            unyp_bin="/uny/pkg/unypkg/bin/unyp"
+        elif [[ -x /pkg/unypkg/bin/unyp ]]; then
+            unyp_bin="/pkg/unypkg/bin/unyp"
+        fi
+        if [[ -n "$unyp_bin" ]]; then
+            "$unyp_bin" install go
+            local go_bin
+            for go_bin in /uny/pkg/go/*/bin /pkg/go/*/bin; do
+                [[ -d "$go_bin" ]] && export PATH="${go_bin}:$PATH"
+            done
+        fi
     fi
     make BUILD_STATIC=1 vendor
     rm -fv vendor.tgz
