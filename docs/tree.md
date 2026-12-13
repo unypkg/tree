@@ -139,7 +139,7 @@ flowchart LR
         direction TB
         automake["automake<br/>1.20-1"]:::harvested
         libtiff["libtiff<br/>4.7.2-1"]:::harvested
-        openlitespeed["openlitespeed<br/>1.9.6-1"]:::harvested
+        openlitespeed["openlitespeed<br/>1.9.6-2"]:::harvested
         re2["re2<br/>2026.12.08-1"]:::harvested
         rsign2["rsign2<br/>0.7.0-3"]:::harvested
         systemd["systemd<br/>262.2-1"]:::harvested
