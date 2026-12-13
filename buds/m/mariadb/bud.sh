@@ -8,8 +8,8 @@ gitdepth="--depth=1"
 uny_bdeps=("glibc" "linux-api-headers" "cmake" "libxml2" "pcre2" "libevent" "openssl" "curl" "boost" "fmt" "procps" "liburing" "lz4" "jemalloc" "ncurses" "systemd" "git")
 
 pkg_fetch() {
-    latest_stable_ver_start="$(wget -O- -q https://downloads.mariadb.org/rest-api/mariadb/ |
-        jq -r '[.major_releases[] | select(.release_status=="Stable") | select(.release_support_type=="Long Term Support")][0].release_id')"
+    latest_stable_ver_start="$(curl -fsSL https://downloads.mariadb.org/rest-api/mariadb/ |
+        python3 -c 'import json,sys; d=json.load(sys.stdin); print([r["release_id"] for r in d["major_releases"] if r.get("release_status")=="Stable" and r.get("release_support_type")=="Long Term Support"][0])')"
 
     refs="refs/tags/mariadb-$latest_stable_ver_start.*"
 

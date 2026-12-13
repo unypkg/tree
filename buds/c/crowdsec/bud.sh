@@ -21,6 +21,9 @@ pkg_fetch() {
     git_clone_source_repo
 
     cd "$pkg_git_repo_dir" || exit
+    if ! command -v go >/dev/null 2>&1 && command -v unyp >/dev/null 2>&1; then
+        unyp install go
+    fi
     make BUILD_STATIC=1 vendor
     rm -fv vendor.tgz
     cd /uny/sources || exit
