@@ -76,7 +76,7 @@ flowchart LR
         expect["expect<br/>6.0a2.f3d4402-1"]:::harvested
         libidn2["libidn2<br/>2.3.8-1"]:::harvested
         mpc["mpc<br/>1.4.1-1"]:::harvested
-        nftables["nftables<br/>1.1.7-1"]:::harvested
+        nftables["nftables<br/>1.1.7-2"]:::harvested
         openresty["openresty<br/>1.31.9.1-2"]:::harvested
         python["python<br/>3.15.3-2"]:::harvested
         rsync["rsync<br/>3.5.2-3"]:::harvested
