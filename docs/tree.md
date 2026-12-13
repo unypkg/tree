@@ -106,7 +106,7 @@ flowchart LR
         libxslt["libxslt<br/>1.1.45-1"]:::harvested
         ninja["ninja<br/>1.13.2-1"]:::harvested
         pkgconf["pkgconf<br/>3.0.11-1"]:::harvested
-        postfix["postfix<br/>3.11.8-1"]:::harvested
+        postfix["postfix<br/>3.11.8-2"]:::harvested
     end
     subgraph T7["Tier 7 (7)"]
         direction TB
