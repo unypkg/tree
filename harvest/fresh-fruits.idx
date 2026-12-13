@@ -296,14 +296,14 @@ C:05631c2cba4e578fdd6bd25cae6f0939436de848
 H:run=8ac40aac062b5cb18f34751e5a5104f3e2a52b146803992f48fde2edfa265b05 dev=de7ca6dae612e9c6f67ce1466daf622100f5d9f5cbbdd0bac591732c3de99b51 doc=0b656ae76512ec02fdde836738b431c97df67ddafa7d6b96cafc02e522b54f25 src=e2eed1bea6c53b5d1598528d78adc0978568adb0c1901c4a26957d1afc0a68a3
 
 P:git
-V:2.56.1-2
-U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-2
+V:2.56.1-3
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-3
 A:run src
-D:curl/8.24.0-1 expat/2.11.0-2 glibc/2.44-1 libidn2/2.3.8-1 libpsl/0.23.3-2 libunistring/1.5-1 nghttp2/1.71.0-2 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
-B:curl/8.24.0-1 expat/2.11.0-2 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pcre2/10.49-1 python/3.15.3-2
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+D:curl/8.24.0-1 expat/2.11.0-3 glibc/2.44-3 libidn2/2.3.8-1 libpsl/0.23.3-2 libunistring/1.5-2 nghttp2/1.71.0-3 openssl/4.1.1-2 zlib/1.4-3 zstd/1.6.0-5
+B:curl/8.24.0-1 expat/2.11.0-3 glibc/2.44-3 linux-api-headers/7.3.8-2 openssl/4.1.1-2 pcre2/10.49-2 python/3.15.3-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
 C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
-H:run=4d2ff4a678430def602a9e9c6909992a099121414629623f07668601092a4cb9 src=920a7b2e3f9ee7c120fdabe473b9f2ba487f9934995ccb59304107299fa90c5a
+H:run=9cb708c59ba6155a144caa1d79fb9e9838a3782844101f0a91a841bd410ef799 src=135d15e5915738857a33dbe7785ffedfad16ba148eeaba54de2d5f4ddee355d1
 
 P:glibc
 V:2.44-3
