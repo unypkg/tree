@@ -1033,6 +1033,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:d4b22e54b5e6637a69b26eab5faad2a326c9b182
 H:run=f09f2c1066f31d00e727519f702ee36cb807af79d0d150464d23f04fef1f6ae8 dev=7c972794a20bcdba8dbac945533e98b6eedbe8c1b7940460500f072ce18a3ca2 src=0837a4a729f07282866a6c59ccbe0058c5a8ea49f83814d764d76fd6b3618b2f
 
+P:libnsl
+V:2.0.1-3
+U:https://github.com/unypkg/fruits/releases/download/libnsl-2.0.1-3
+A:run dev src
+D:glibc/2.44-3 libtirpc/1.3.8-4
+B:glibc/2.44-3 libtirpc/1.3.8-4 linux-api-headers/7.3.8-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:d4b22e54b5e6637a69b26eab5faad2a326c9b182
+H:run=468b57307b1a28d2945163a12dde2c7dc0ec58468da3bfd584b6fef296eed20a dev=53a73a40af9596b06a01a26d91f9c64273a87c17342db4359d2481e2ab195788 src=3503c862883f5fe669fbd80ac78adff45fdb64f8e44755d97017c1e212c3a022
+
 P:libpng
 V:1.6.59-1
 U:https://github.com/unypkg/fruits/releases/download/libpng-1.6.59-1
