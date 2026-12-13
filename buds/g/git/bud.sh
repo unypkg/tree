@@ -13,7 +13,7 @@ pkg_build() {
 
     local curl_prefix=""
     if command -v curl-config >/dev/null 2>&1; then
-        curl_prefix="$(dirname "$(dirname "$(readlink -f "$(command -v curl-config)")")")"
+        curl_prefix="$(dirname "$(dirname "$(command -v curl-config)")")"
     fi
 
     ./configure \
