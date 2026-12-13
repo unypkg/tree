@@ -34,7 +34,7 @@ flowchart LR
         libmaxminddb["libmaxminddb<br/>1.14.1-3"]:::harvested
         libmnl["libmnl<br/>1.0.5-2"]:::harvested
         libpng["libpng<br/>1.6.59-3"]:::harvested
-        libtirpc["libtirpc<br/>1.3.8-3"]:::harvested
+        libtirpc["libtirpc<br/>1.3.8-4"]:::harvested
         liburing["liburing<br/>2.15-2"]:::harvested
         libuv["libuv<br/>1.53.0-3"]:::harvested
         libyaml["libyaml<br/>0.2.7-3"]:::harvested
