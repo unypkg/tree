@@ -769,13 +769,14 @@ C:10.86.51
 H:run=6cafe57141d57015e6508aeb441d6ff6ba4ecab1a5892072d9ae2ca12ffc57f0 dev=3ef33d4cb4c8be05c35138e1e1cc757550e4b4818a58431c3874a68153a47c96 src=39cb0ba8a16df69b623e4a1c67157134eb87e705ba88e8428a1f98538d4cbe30
 
 P:nftables
-V:1.1.7-1
-U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-1
-A:runtime dev doc src
-D:glibc/2.44-1 gmp/6.3.0-1 libmnl/1.0.5-1 libnftnl/1.3.2-1 ncurses/6.6-1 readline/8.3-1
-B:glibc/2.44-1 gmp/6.3.0-1 libmnl/1.0.5-1 libnftnl/1.3.2-1 linux-api-headers/7.3.7-1 readline/8.3-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-H:runtime=acc9758584b4d0934ef2e81ee9a1b86cd28b4f4d87a694874a84395336112c1d dev=c3481c68c55ee7e1999ccbcaeb5dfd927fba43d1d605a4e84261a8397fbf4532 doc=ad4fdd3d352c660c3827020ebb45f24494db6bfb216ff154e02d88426dd37c0e src=08735576ca00e0f4db6d190beab5d9980f92d62e516f81c9c6cbc93c2353504d
+V:1.1.7-2
+U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-2
+A:run dev doc src
+D:glibc/2.44-3 gmp/6.3.0-3 libmnl/1.0.5-2 libnftnl/1.3.2-2 ncurses/6.6-1 readline/8.3-1
+B:glibc/2.44-3 gmp/6.3.0-3 libmnl/1.0.5-2 libnftnl/1.3.2-2 linux-api-headers/7.3.8-2 readline/8.3-1
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:4af22fb3bef5f1672878fd7ee373947c36d33dbd
+H:run=8c663cfbc17fccb0cc5d96578463bef3e90d474c29eb716d2cd1bc7e0c230c1f dev=f06f64846fc754a9491bcafdafd695e018fa0650da6ef58b02d979f01617ea69 doc=31f8ca7a1abc2bac4a31525477334508a5ef26a697d16b203b6be71a68e3c5d5 src=c4c54e24379f7541f1a7a3985c5ece0592bd34a83d10274fe82e8681b7e1cbf7
 
 P:nghttp2
 V:1.71.0-3
