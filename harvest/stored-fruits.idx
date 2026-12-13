@@ -1587,6 +1587,16 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
 H:run=8a423889211de2e8f078bc29e785b24f1e74ad5d2a763b3504f0ce769be2b076 dev=2791e63f8c560080af83278662d4438c8e0f751e72f1e8f478eed2bcbc78b4da doc=4a5b2e106f0089ed2211deb04e6bc3c0d921624e61138d831e0ec0c687a57025 src=22fd97cb679d6b6ac02dd6373e5bf623bdd176da9740e379d4586185cef1d978
 
+P:openldap
+V:2.7.2-2
+U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-2
+A:run dev doc src
+D:glibc/2.44-3
+B:glibc/2.44-3 groff/1.25.0-1 linux-api-headers/7.3.8-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
+H:run=5990f04e7c71507c5d35ff227897c0a9ab8cf4bfaecad4815f91b8f4364a481a dev=11310d99ad087851d7717c44b2fefbd3fc916e1557ba292e529c61d025454987 doc=4e901c8046fe06ddd5385a1c67c41e01cd9ecdcdfa2e7fa382ada5a035144b9a src=5fa18ea98aaa3804406218ea3dbe71e3c54240be86c81102006540bd01709720
+
 P:openlitespeed
 V:1.9.5-1
 U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.5-1
