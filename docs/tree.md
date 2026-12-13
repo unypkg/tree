@@ -150,7 +150,7 @@ flowchart LR
         dovecot["dovecot<br/>2.4.5-1"]:::harvested
         fontconfig["fontconfig<br/>2.18.4-1"]:::harvested
         libwebp["libwebp<br/>1.6.0-1"]:::harvested
-        mariadb["mariadb<br/>12.3.4-3"]:::harvested
+        mariadb["mariadb<br/>12.3.4-4"]:::harvested
         netpbm["netpbm<br/>10.86.51-3"]:::harvested
         valkey["valkey<br/>9.2.2-1"]:::harvested
     end
