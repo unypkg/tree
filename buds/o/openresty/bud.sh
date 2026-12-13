@@ -48,6 +48,17 @@ else
 fi
 SHIM
         chmod +x "${shim_dir}/wget"
+        if ! command -v unix2dos >/dev/null 2>&1; then
+            cat >"${shim_dir}/unix2dos" <<'SHIM'
+#!/usr/bin/env sh
+for f in "$@"; do
+    case "$f" in -*) continue ;; esac
+    [ -f "$f" ] || continue
+    awk '{ sub(/\r$/, ""); printf "%s\r\n", $0 }' "$f" >"$f.tmp" && mv "$f.tmp" "$f"
+done
+SHIM
+            chmod +x "${shim_dir}/unix2dos"
+        fi
         PATH="${shim_dir}:$PATH" make
         rm -rf "$shim_dir"
     else
