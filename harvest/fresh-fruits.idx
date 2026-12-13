@@ -1126,14 +1126,14 @@ C:c949477343c6fcdd984530d905f8b73f35951da8
 H:run=3e6cfe5bf3f4097a3ef82fb87328325f47e0f8191b65bb426466c19bc536f688 src=064f472a2764a6b904f3e7ded405a1e4640a9826a13b9755909dec0a1405a404
 
 P:xorg
-V:2.44-4
-U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-4
+V:2.44-5
+U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-5
 A:run dev doc src
-D:glibc/2.44-1
-B:glibc/2.44-1 libxml2/2.15.4-2 libxslt/1.1.45-1 linux-api-headers/7.3.7-1 ninja/1.13.2-1 python/3.15.3-2
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+D:glibc/2.44-3
+B:glibc/2.44-3 libxml2/2.15.4-2 libxslt/1.1.45-1 linux-api-headers/7.3.8-2 ninja/1.13.2-1 python/3.15.3-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
 C:2.44
-H:run=25435d69e0d1c1899d9c83f7da5a3005fce92e727d0a5911fe8b4acf27adb00f dev=c73fd78eeb797fcd3c14964dcc03dd6455b28bc73aeaaef59419a0447e2a1d9f doc=1123c5847f287d5d89fb2cfdf04e470ba5984bf1e5c83bec63fb6b19a7428f36 src=47c53fb060b1985e34d711e8bb1c8c01cfdb9db825a4975edd5acd0cfff51c0e
+H:run=23493a0c5bc1e430f6c595f7e6ccdae139e679da7b1c59ed777ecef9b6a8f574 dev=7c99b5453955f4bb0790b6c8ff4cdad71594ddfee9fb217bea22fdbbac63e735 doc=1c7edc28928c40c576c3b3e0d01f1a36ba84a665242b4a788625e278da6290af src=4928897757e55427c1a04002c0d6c57094a4d1c0e0615213b3f86814a4aad5f1
 
 P:xz
 V:5.8.5-3
