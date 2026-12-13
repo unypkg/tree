@@ -1705,6 +1705,16 @@ B:dos2unix/7.5.7-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1 pcre2/
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=3a7a4bcb080824df244cf8ce1d82c97c335cd60645c36ff21bfc0cab4d141ad0 src=8110c15305d87c75a2d85521c3e80af974dcc4a57b290f8d05362021cd342e4e
 
+P:openresty
+V:1.31.9.1-3
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.9.1-3
+A:run src
+D:gcc/16.2.0-1 glibc/2.44-3 openssl/4.1.1-2 pcre2/10.49-2 zlib/1.4-3
+B:dos2unix/7.5.7-3 glibc/2.44-3 linux-api-headers/7.3.8-2 openssl/4.1.1-2 pcre2/10.49-2
+T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:fd029bbd07cd4bcf0a152c002063a631db4dfeb7
+H:run=0c6655ddf1df3ee960adc3db81fbc087bdc82efe0850ed1d7c47ff0cf17385ab src=96b42e189bcca0abbb407acd965b4eee1acce05e1767a30ea57338a02af3353c
+
 P:openssl
 V:3.5.10-1
 U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-1
