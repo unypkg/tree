@@ -113,12 +113,16 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
             dep_pkg="${dep%%/*}"
             dep_ver="${dep#*/}"
             stage_deps+=("$dep")
-            if ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*/include" >/dev/null && ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*/lib/pkgconfig" >/dev/null; then
+            if [[ "$dep_pkg" == "glibc" ]] && ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*/lib/crt1.o" >/dev/null; then
+                missing_deps+=("${dep_pkg}/${dep_ver}/dev")
+            elif ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*/include" >/dev/null && ! compgen -G "/uny/pkg/${dep_pkg}/${dep_ver}*/lib/pkgconfig" >/dev/null; then
                 missing_deps+=("${dep_pkg}/${dep_ver}/dev")
             fi
         else
             stage_deps+=("$dep")
-            if ! compgen -G "/uny/pkg/${dep}/*/include" >/dev/null && ! compgen -G "/uny/pkg/${dep}/*/lib/pkgconfig" >/dev/null; then
+            if [[ "$dep" == "glibc" ]] && ! compgen -G "/uny/pkg/${dep}/*/lib/crt1.o" >/dev/null; then
+                missing_deps+=("${dep}/latest/dev")
+            elif ! compgen -G "/uny/pkg/${dep}/*/include" >/dev/null && ! compgen -G "/uny/pkg/${dep}/*/lib/pkgconfig" >/dev/null; then
                 missing_deps+=("${dep}/latest/dev")
             fi
         fi
@@ -146,7 +150,9 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
                 rpkg="${rline%%/*}"
                 [[ -n "$rpkg" && -z "${seen_rdeps[$rpkg]:-}" ]] || continue
                 rdep_queue+=("$rpkg")
-                if ! compgen -G "/uny/pkg/${rpkg}/*/include" >/dev/null && ! compgen -G "/uny/pkg/${rpkg}/*/lib/pkgconfig" >/dev/null; then
+                if [[ "$rpkg" == "glibc" ]] && ! compgen -G "/uny/pkg/${rpkg}/*/lib/crt1.o" >/dev/null; then
+                    missing_dev_rdeps+=("${rpkg}/latest/dev")
+                elif ! compgen -G "/uny/pkg/${rpkg}/*/include" >/dev/null && ! compgen -G "/uny/pkg/${rpkg}/*/lib/pkgconfig" >/dev/null; then
                     missing_dev_rdeps+=("${rpkg}/latest/dev")
                 fi
             done <"$rdep_file"

@@ -5,6 +5,7 @@ pkgname="gcc"
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "zlib" "zstd" "gmp" "mpfr" "mpc" "binutils")
+uny_rdeps=("glibc:dev")
 
 uny_lib_splits="
 lib-gcc:    lib/libgcc_s.so*

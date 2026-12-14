@@ -569,15 +569,16 @@ function uny_finalize_pkg {
         done
     fi
     if [[ -n "${uny_rdeps[*]:-}" ]]; then
-        local rdep_decl rdep_ver
+        local rdep_decl rdep_pkg_part rdep_ver
         for rdep_decl in "${uny_rdeps[@]}"; do
             rdep_decl="${rdep_decl#unypkg/}"
-            if [[ "$rdep_decl" == */* ]]; then
-                rdep_pkgs["unypkg/$rdep_decl"]=1
+            rdep_pkg_part="${rdep_decl%:*}"
+            if [[ "$rdep_pkg_part" == */* ]]; then
+                rdep_pkgs["unypkg/$rdep_pkg_part"]=1
             else
-                rdep_ver="$(uny_latest_pkg_ver "$rdep_decl" 2>/dev/null || true)"
+                rdep_ver="$(uny_latest_pkg_ver "$rdep_pkg_part" 2>/dev/null || true)"
                 if [[ -n "$rdep_ver" ]]; then
-                    rdep_pkgs["unypkg/$rdep_decl/$rdep_ver"]=1
+                    rdep_pkgs["unypkg/$rdep_pkg_part/$rdep_ver"]=1
                 fi
             fi
         done
@@ -882,10 +883,31 @@ function uny_pack_split_fruits {
         include | include/* | lib/pkgconfig | lib/pkgconfig/* | share/pkgconfig | share/pkgconfig/* | share/aclocal | share/aclocal/* | lib/cmake | lib/cmake/* | lib/*.a | lib/*.la)
             bucket="dev"
             ;;
+        lib/*.o)
+            if [[ "$rel" != lib/*/* ]]; then
+                bucket="dev"
+            fi
+            ;;
+        lib/*.so)
+            if [[ "$rel" != lib/*/* ]]; then
+                if [[ -L "$f" ]]; then
+                    local so_link_tgt
+                    so_link_tgt="$(readlink "$f" 2>/dev/null || true)"
+                    case "$so_link_tgt" in
+                    *.so.*) bucket="dev" ;;
+                    esac
+                elif ! uny_is_elf "$f"; then
+                    # GNU ld linker script (e.g. glibc's lib/libc.so, lib/libm.so)
+                    bucket="dev"
+                fi
+            fi
+            ;;
         share/man | share/man/* | share/doc | share/doc/* | share/info | share/info/*)
             bucket="doc"
             ;;
-        *)
+        esac
+
+        if [[ "$bucket" == "run" ]]; then
             matched=0
             for sname in "${named_split_order[@]}"; do
                 for pat in ${named_split_globs[$sname]}; do
@@ -906,8 +928,7 @@ function uny_pack_split_fruits {
                     ;;
                 esac
             fi
-            ;;
-        esac
+        fi
 
         dst_root="$work_dir/split/$bucket"
         mkdir -p "$(dirname "$dst_root/$rel")"
@@ -1029,11 +1050,18 @@ function uny_pack_split_fruits {
                 sp_rdeps["${name}/${ver_rev}:${ls}"]=1
             done
             if [[ -n "${uny_rdeps[*]:-}" ]]; then
-                local er er_ver
+                local er er_pkg_part er_sp er_ver
                 for er in "${uny_rdeps[@]}"; do
                     er="${er#unypkg/}"
                     if [[ "$er" == *:* ]]; then
-                        sp_rdeps["$er"]=1
+                        er_pkg_part="${er%:*}"
+                        er_sp="${er##*:}"
+                        if [[ "$er_pkg_part" == */* ]]; then
+                            sp_rdeps["${er_pkg_part}:${er_sp}"]=1
+                        else
+                            er_ver="$(uny_latest_pkg_ver "$er_pkg_part" 2>/dev/null || true)"
+                            [[ -n "$er_ver" ]] && sp_rdeps["${er_pkg_part}/${er_ver}:${er_sp}"]=1
+                        fi
                     elif [[ "$er" == */* ]]; then
                         sp_rdeps["${er}:run"]=1
                     else
