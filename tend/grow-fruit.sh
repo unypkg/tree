@@ -182,6 +182,28 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
     # Installing a runtime dep split (e.g. m4 -> glibc/2.44-5:lib) can place a newer
     # glibc/<ver> directory in /uny/pkg/glibc alongside trunk's older glibc with crt1.o;
     # uny_stage_build_deps picks the newest directory, so it must have :dev files.
+    pkg_has_dev_split() {
+        local p="$1" v="${2:-}"
+        local idx="${tree_root}/harvest/fresh-fruits.idx"
+        [[ -f "$idx" ]] || idx="${tree_root}/harvest/stored-fruits.idx"
+        [[ -f "$idx" ]] || return 1
+        awk -v p="$p" -v v="$v" '
+            BEGIN { RS=""; FS="\n"; has=0 }
+            {
+                cp=""; cv=""; ca=""
+                for (i = 1; i <= NF; i++) {
+                    if (substr($i, 1, 2) == "P:") cp = substr($i, 3)
+                    else if (substr($i, 1, 2) == "V:") cv = substr($i, 3)
+                    else if (substr($i, 1, 2) == "A:") ca = substr($i, 3)
+                }
+                if (cp == p && (v == "" || cv == v)) {
+                    if ((" " ca " ") ~ / dev /) has = 1
+                }
+            }
+            END { exit(has ? 0 : 1) }
+        ' "$idx"
+    }
+
     declare -a ensure_latest_dev=()
     declare -A checked_latest_dev=()
     for dep in "${stage_deps[@]}" glibc; do
@@ -197,7 +219,9 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
                 ensure_latest_dev+=("glibc/${latest_dep_ver}:dev")
             fi
         elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
-            ensure_latest_dev+=("${dep_pkg}/${latest_dep_ver}:dev")
+            if pkg_has_dev_split "$dep_pkg" "$latest_dep_ver"; then
+                ensure_latest_dev+=("${dep_pkg}/${latest_dep_ver}:dev")
+            fi
         fi
     done
     if [[ ${#ensure_latest_dev[@]} -gt 0 ]]; then
