@@ -148,7 +148,7 @@ flowchart LR
         direction TB
         crowdsec["crowdsec<br/>1.8.3-2"]:::harvested
         dovecot["dovecot<br/>2.4.5-1"]:::harvested
-        fontconfig["fontconfig<br/>2.18.4-1"]:::harvested
+        fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
         libwebp["libwebp<br/>1.6.0-2"]:::harvested
         mariadb["mariadb<br/>12.3.4-4"]:::harvested
         netpbm["netpbm<br/>10.86.51-3"]:::harvested
