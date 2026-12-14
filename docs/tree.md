@@ -151,7 +151,7 @@ flowchart LR
         fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
         libwebp["libwebp<br/>1.6.0-2"]:::harvested
         mariadb["mariadb<br/>12.3.4-4"]:::harvested
-        netpbm["netpbm<br/>10.86.51-3"]:::harvested
+        netpbm["netpbm<br/>10.86.51-4"]:::harvested
         valkey["valkey<br/>9.2.2-1"]:::harvested
     end
     subgraph T11["Tier 11 (4)"]
