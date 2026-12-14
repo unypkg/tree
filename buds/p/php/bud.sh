@@ -123,8 +123,12 @@ pkg_build() {
         --enable-redis=shared \
         "${igbinary_flags[@]}" \
         --enable-opcache || {
-        echo "=== PHP config.log tail ===" >&2
-        tail -n 60 config.log >&2 || true
+        echo "=== PHP config.log error ===" >&2
+        grep -B 3 -A 12 "error:\|cannot\|not found\|conftest.c" config.log | head -n 60 >&2 || true
+        echo "=== cc diag ===" >&2
+        command -v cc >&2 || true
+        echo 'int main(void){return 0;}' | cc -x c - -o /tmp/php_cc_test 2>&1 >&2 || true
+        rm -f /tmp/php_cc_test
         exit 1
     }
 
