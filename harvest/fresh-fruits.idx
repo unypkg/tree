@@ -769,13 +769,16 @@ Z:run=351 lib=60854 dev=11261 src=127678
 H:run=aeace66148c6219597e2fced84b619371f4832928c47bf87e11f4a1003852a34 lib=44d54e5cf236f96bd465da94cf99be426c5d5cb99a4382b023ce26913ec940bd dev=8fc1e2a27ebd968dfedcff948d03606c0cb387fe0facb8b45b25726e6ba64d64 src=1ed5cfa3848bf416e26b64f7b93fd5b1eff667a5211f520f876a8c7dc753f3c7
 
 P:libzip
-V:1.12.1-1
-U:https://github.com/unypkg/fruits/releases/download/libzip-1.12.1-1
-A:runtime dev doc src
-D:bzip2/1.0.8-1 glibc/2.44-1 openssl/4.1.1-1 xz/5.8.5-1 zlib/1.4-1 zstd/1.6.0-1
-B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
-H:runtime=383ddf1ffdc881196ed63ffe87c481d914892720eba00beed53f895565cb8452 dev=5930ce24977112b0a2bbcee0326f8d22a9f1415122118d829f46e42bc19b95f7 doc=d56447ab7e0192968169f1c45ac50604cffea11815d1803fa87ac1e22d23ae57 src=bf585df21fa1eb421bedfc5265d8266e8375588c4d327d54b42375dedfa29688
+V:1.12.1-2
+U:https://github.com/unypkg/fruits/releases/download/libzip-1.12.1-2
+A:run lib dev doc src
+D:glibc/2.44-5 openssl/4.1.1-5 zlib/1.4-5
+R:lib=glibc/2.44-5:lib,openssl/4.1.1-5:lib,zlib/1.4-5:lib run=glibc/2.44-5:lib,libzip/1.12.1-2:lib,zlib/1.4-5:lib
+B:cmake/4.5.1-3 glibc/2.44-5 linux-api-headers/7.3.8-2 openssl/4.1.1-5 zlib/1.4-5
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:8e037534ccd62f444abbe4ce265443ee74bbfeb3
+Z:run=28416 lib=72703 dev=13367 doc=2045 src=1084127
+H:run=ef7346b8909394be1c2354e4ba0446baaff97f5ebe439f345871d77b176d19c8 lib=fb8331139c31749946e45aba5020565a5481d930b4d23633384415e0d9de44d4 dev=2ccca2c456b9320b4fc8eeaceaa25fc79978c0dda0d89246d0c8d2f8ba282d60 doc=64525a5a87f56bd817908f421495d3786cc21544a5cbe29012ce1055333fc338 src=03429da0871faf3eb470467aacc61129a839419d3c15fd9985b5e3e823ee03b4
 
 P:linux-api-headers
 V:7.3.9-1
