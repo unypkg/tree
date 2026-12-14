@@ -41,7 +41,7 @@ flowchart LR
         lmdb["lmdb<br/>1.0.4-5"]:::harvested
         luajit["luajit<br/>2.1.b82d612f-1"]:::harvested
         lz4["lz4<br/>1.11.1-5"]:::harvested
-        m4["m4<br/>1.4.21-5"]:::harvested
+        m4["m4<br/>1.4.21-6"]:::harvested
         nghttp2["nghttp2<br/>1.71.0-5"]:::harvested
         oniguruma["oniguruma<br/>6.9.10-5"]:::harvested
         procps["procps<br/>4.0.8-4"]:::harvested
