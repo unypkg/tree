@@ -55,21 +55,22 @@ pkg_build() {
     bison --version || true
     echo "=== END DEBUG BISON ==="
 
-    local libintl_header_dir=(/uny/pkg/glibc/*)
-    sed "s|PHP_GETTEXT /usr/local|PHP_GETTEXT ${libintl_header_dir[0]} /usr/local|" -i ext/gettext/config.m4
+    local libintl_header_dir readline_dir bzip2_dir argon2_dir imagick_dir gettext_dir
+    libintl_header_dir="$(uny_latest_pkg_dir glibc)"
+    sed "s|PHP_GETTEXT /usr/local|PHP_GETTEXT ${libintl_header_dir} /usr/local|" -i ext/gettext/config.m4
 
     ./buildconf --force
 
-    local readline_dir=(/uny/pkg/readline/*)
-    local bzip2_dir=(/uny/pkg/bzip2/*)
-    local argon2_dir=(/uny/pkg/argon2/*)
-    local imagick_dir=(/uny/pkg/imagemagick/*)
-    local gettext_dir=(/uny/pkg/gettext/*)
+    readline_dir="$(uny_latest_pkg_dir readline)"
+    bzip2_dir="$(uny_latest_pkg_dir bzip2)"
+    argon2_dir="$(uny_latest_pkg_dir argon2)"
+    imagick_dir="$(uny_latest_pkg_dir imagemagick)"
+    gettext_dir="$(uny_latest_pkg_dir gettext)"
     local small_pkgver
     small_pkgver="$(echo "$pkgver" | cut -d. -f1,2)"
 
-    if [[ -f "${imagick_dir[0]}/bin/MagickWand-config" ]]; then
-        sed -i "s|/uny/pkg/pkgconf/[^/\"']*/bin/pkg-config|$(command -v pkg-config)|g" "${imagick_dir[0]}/bin/MagickWand-config"
+    if [[ -f "${imagick_dir}/bin/MagickWand-config" ]]; then
+        sed -i "s|/uny/pkg/pkgconf/[^/\"']*/bin/pkg-config|$(command -v pkg-config)|g" "${imagick_dir}/bin/MagickWand-config"
     fi
 
     local openssl_flag="--with-openssl"
@@ -89,8 +90,8 @@ pkg_build() {
         --enable-embed=shared \
         --with-fpm-user=unyphp \
         --with-fpm-group=unyweb \
-        --with-gettext="${gettext_dir[0]}" \
-        --with-readline="${readline_dir[0]}" \
+        --with-gettext="${gettext_dir}" \
+        --with-readline="${readline_dir}" \
         --disable-cgi \
         --disable-phpdbg \
         --enable-sockets \
@@ -106,22 +107,26 @@ pkg_build() {
         --enable-exif \
         --enable-mbstring \
         --with-zip \
-        --with-bz2="${bzip2_dir[0]}" \
+        --with-bz2="${bzip2_dir}" \
         --enable-bcmath \
         --with-jpeg \
         --with-webp \
         --enable-intl \
         --enable-pcntl \
         --with-gmp \
-        --with-password-argon2="${argon2_dir[0]}" \
+        --with-password-argon2="${argon2_dir}" \
         --with-zlib \
         --with-freetype \
         --enable-soap \
         --enable-gd \
-        --with-imagick="${imagick_dir[0]}" \
+        --with-imagick="${imagick_dir}" \
         --enable-redis=shared \
         "${igbinary_flags[@]}" \
-        --enable-opcache
+        --enable-opcache || {
+        echo "=== PHP config.log tail ===" >&2
+        tail -n 60 config.log >&2 || true
+        exit 1
+    }
 
     make -j"$(nproc)"
     make install
