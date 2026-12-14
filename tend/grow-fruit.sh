@@ -51,14 +51,30 @@ if [[ ! -d /uny/pkg/glibc ]]; then
             exit 1
         fi
         echo "Bootstrapping /uny from $UNY_TEST_REPO ($base_tag)..."
-        gh release download "$base_tag" -R "$UNY_TEST_REPO" -p "unypkg-*.tar.*" -D /tmp/uny-base-dl
+        for _dl_try in 1 2 3 4; do
+            rm -rf /tmp/uny-base-dl && mkdir -p /tmp/uny-base-dl
+            if gh release download "$base_tag" -R "$UNY_TEST_REPO" -p "unypkg-*.tar.*" -D /tmp/uny-base-dl; then
+                break
+            fi
+            [[ "$_dl_try" -eq 4 ]] && exit 1
+            echo "WARNING: bootstrap download attempt ${_dl_try}/4 failed; retrying in $((_dl_try * 3))s..." >&2
+            sleep "$((_dl_try * 3))"
+        done
         base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-base-dl
     else
         base_tag="$(gh release list -R unypkg/root --limit 50 --json tagName,isPrerelease -q '[.[] | select((.isPrerelease | not) and (.tagName | startswith("trunk-") or startswith("sapling-")))][0].tagName')"
         echo "Bootstrapping /uny from unypkg/root ($base_tag)..."
-        gh release download "$base_tag" -R unypkg/root -p "unypkg-*.tar.*" -D /tmp/uny-base-dl
+        for _dl_try in 1 2 3 4; do
+            rm -rf /tmp/uny-base-dl && mkdir -p /tmp/uny-base-dl
+            if gh release download "$base_tag" -R unypkg/root -p "unypkg-*.tar.*" -D /tmp/uny-base-dl; then
+                break
+            fi
+            [[ "$_dl_try" -eq 4 ]] && exit 1
+            echo "WARNING: bootstrap download attempt ${_dl_try}/4 failed; retrying in $((_dl_try * 3))s..." >&2
+            sleep "$((_dl_try * 3))"
+        done
         base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-base-dl
