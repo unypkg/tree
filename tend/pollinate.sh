@@ -909,6 +909,9 @@ function uny_pack_split_fruits {
 
         if [[ "$bucket" == "run" ]]; then
             matched=0
+            local _had_noglob=0
+            [[ $- == *f* ]] && _had_noglob=1
+            set -f
             for sname in "${named_split_order[@]}"; do
                 for pat in ${named_split_globs[$sname]}; do
                     # shellcheck disable=SC2254
@@ -921,6 +924,7 @@ function uny_pack_split_fruits {
                     esac
                 done
             done
+            [[ "$_had_noglob" -eq 0 ]] && set +f
             if [[ "$matched" -eq 0 ]]; then
                 case "$rel" in
                 lib/*.so | lib/*.so.*)

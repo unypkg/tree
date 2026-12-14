@@ -25,17 +25,20 @@ pkg_fetch() {
 
 pkg_build() {
     get_pkgconfig_paths
-    openssl_dir=(/uny/pkg/openssl/*)
-    #libffi_include_dir=(/uny/pkg/libffi/*/lib/pkgconfig)
-
-    #PKG_CONFIG_PATH="${libffi_include_dir[0]}"
+    local openssl_dir="" d
+    for d in /uny/pkg/openssl/*; do
+        if [[ -f "${d}/include/openssl/ssl.h" ]]; then
+            openssl_dir="$d"
+        fi
+    done
+    [[ -n "$openssl_dir" ]] || openssl_dir="$(uny_latest_pkg_dir openssl)"
 
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --enable-shared \
         --with-system-expat \
         --enable-optimizations \
-        --with-openssl="${openssl_dir[0]}"
+        --with-openssl="${openssl_dir}"
 
     make -j"$(nproc)"
     make install

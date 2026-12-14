@@ -30,16 +30,17 @@ pkg_build() {
     mkdir build
     cd build || exit
 
-    python3_bin=(/uny/pkg/python/*/bin/python3)
-    ncurses_dir=(/uny/pkg/ncurses/*)
+    local python3_dir ncurses_dir
+    python3_dir="$(uny_latest_pkg_dir python)"
+    ncurses_dir="$(uny_latest_pkg_dir ncurses)"
 
-    CPPFLAGS="${CPPFLAGS:-} -I${ncurses_dir[0]}/include/ncursesw -I${ncurses_dir[0]}/include" \
-    CFLAGS="${CFLAGS:-} -O2 -I${ncurses_dir[0]}/include/ncursesw" \
-    CXXFLAGS="${CXXFLAGS:-} -O2 -I${ncurses_dir[0]}/include/ncursesw" \
+    CPPFLAGS="${CPPFLAGS:-} -I${ncurses_dir}/include/ncursesw -I${ncurses_dir}/include" \
+    CFLAGS="${CFLAGS:-} -O2 -I${ncurses_dir}/include/ncursesw" \
+    CXXFLAGS="${CXXFLAGS:-} -O2 -I${ncurses_dir}/include/ncursesw" \
     ../configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-system-readline \
-        --with-python="${python3_bin[0]}" \
+        --with-python="${python3_dir}/bin/python3" \
         --without-auto-load-safe-path \
         --disable-binutils --disable-ld --disable-gold --disable-gas --disable-sim --disable-gprof --disable-gprofng --disable-intl
 
