@@ -6,7 +6,7 @@ pkggit="https://chromium.googlesource.com/webm/libwebp refs/tags/*"
 tag_filter="v[0-9.]*$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "libpng" "libjpeg-turbo" "libtiff")
+uny_bdeps=("glibc" "linux-api-headers" "libpng" "libjpeg-turbo" "libtiff" "zlib")
 
 pkg_build() {
     ./autogen.sh

@@ -6,6 +6,7 @@ pkggit="https://https.git.savannah.gnu.org/git/autoconf.git refs/tags/v[0-9.]*"
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "gcc" "m4" "perl")
+uny_rdeps=("perl")
 
 pkg_fetch() {
     # shellcheck disable=SC2086
