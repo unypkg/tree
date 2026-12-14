@@ -120,20 +120,20 @@ flowchart LR
     end
     subgraph T8["Tier 8 (14)"]
         direction TB
-        abseil_cpp["abseil-cpp<br/>20260817.0-1"]:::harvested
-        autoconf["autoconf<br/>2.73-1"]:::harvested
+        abseil_cpp["abseil-cpp<br/>20260817.0-2"]:::harvested
+        autoconf["autoconf<br/>2.73-2"]:::harvested
         boringssl["boringssl<br/>9e0865b-1"]:::harvested
-        brotli["brotli<br/>1.2.1-1"]:::harvested
-        crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-1"]:::harvested
-        fmt["fmt<br/>12.2.1-1"]:::harvested
+        brotli["brotli<br/>1.2.1-2"]:::harvested
+        crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-2"]:::harvested
+        fmt["fmt<br/>12.2.1-2"]:::harvested
         libbpf["libbpf<br/>1.8.0-2"]:::harvested
         libevent["libevent<br/>2.2.2-alpha-1"]:::harvested
-        libjpeg_turbo["libjpeg-turbo<br/>3.2.1-1"]:::harvested
+        libjpeg_turbo["libjpeg-turbo<br/>3.2.1-2"]:::harvested
         libzip["libzip<br/>1.12.1-2"]:::harvested
-        rust["rust<br/>1.100.1-1"]:::harvested
-        snappy["snappy<br/>1.3.1-1"]:::harvested
-        texinfo["texinfo<br/>7.3-1"]:::harvested
-        yajl["yajl<br/>2.1.0-1"]:::harvested
+        rust["rust<br/>1.100.1-2"]:::harvested
+        snappy["snappy<br/>1.3.1-2"]:::harvested
+        texinfo["texinfo<br/>7.3-2"]:::harvested
+        yajl["yajl<br/>2.1.0-2"]:::harvested
     end
     subgraph T9["Tier 9 (6)"]
         direction TB
