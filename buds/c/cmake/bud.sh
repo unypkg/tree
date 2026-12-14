@@ -6,7 +6,7 @@ pkggit="https://gitlab.kitware.com/cmake/cmake.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "expat" "curl" "libarchive" "libuv" "libxml2")
+uny_bdeps=("glibc" "linux-api-headers" "expat" "curl" "libarchive" "libuv" "libxml2" "zlib")
 
 pkg_build() {
     ./bootstrap --prefix=/uny/pkg/"$pkgname"/"$pkgver" \

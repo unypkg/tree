@@ -6,7 +6,7 @@ pkggit="https://sourceware.org/git/elfutils.git refs/tags/*"
 tag_filter="elfutils-[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "curl" "libarchive")
+uny_bdeps=("glibc" "linux-api-headers" "curl" "libarchive" "zlib")
 
 pkg_build() {
     autoreconf -i -f
