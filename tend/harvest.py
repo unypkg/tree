@@ -61,13 +61,44 @@ def load_existing_idx(path: str) -> dict[str, dict[str, dict[str, str]]]:
     return packages
 
 
+def detect_split_archives(fruits_dir: str, pkg: str, ver: str) -> list[tuple[str, str]]:
+    """Return ordered list of (split_name, filename) present in fruits_dir for pkg-ver."""
+    if not fruits_dir or not os.path.isdir(fruits_dir):
+        return []
+    found: dict[str, str] = {}
+    run_fname = f"{pkg}-{ver}.tar.zst"
+    if os.path.isfile(os.path.join(fruits_dir, run_fname)):
+        found["run"] = run_fname
+    prefix = f"{pkg}-"
+    suffix = f"-{ver}.tar.zst"
+    for entry in sorted(os.listdir(fruits_dir)):
+        if not (entry.startswith(prefix) and entry.endswith(suffix)):
+            continue
+        split_name = entry[len(prefix) : -len(suffix)]
+        if split_name and split_name not in found:
+            found[split_name] = entry
+    ordered: list[tuple[str, str]] = []
+    if "run" in found:
+        ordered.append(("run", found.pop("run")))
+    if "lib" in found:
+        ordered.append(("lib", found.pop("lib")))
+    for k in sorted(k for k in found if k.startswith("lib-")):
+        ordered.append((k, found.pop(k)))
+    for k in ("dev", "doc", "src"):
+        if k in found:
+            ordered.append((k, found.pop(k)))
+    for k in sorted(found):
+        ordered.append((k, found[k]))
+    return ordered
+
+
 def collect_packages(
     pkg_root: str,
     existing: dict[str, dict[str, dict[str, str]]],
     fruits_dir: str,
     fruits_repo: str,
 ) -> dict[str, dict[str, dict[str, str]]]:
-    """Merge metadata and optional split-fruit checksums from pkg_root into existing."""
+    """Merge metadata and optional split-fruit checksums/sizes/per-split rdeps from pkg_root into existing."""
     packages = {p: dict(vers) for p, vers in existing.items()}
     if not os.path.isdir(pkg_root):
         return packages
@@ -98,26 +129,36 @@ def collect_packages(
                 "C": commits[0] if commits else "",
             }
 
+            split_rdeps: list[str] = []
+            for entry in sorted(os.listdir(meta_dir)):
+                if not entry.startswith("rdep."):
+                    continue
+                sp = entry[5:]
+                if not sp:
+                    continue
+                sp_list = [r.removeprefix("unypkg/") for r in read_meta_list(os.path.join(meta_dir, entry))]
+                split_rdeps.append(f"{sp}={','.join(sp_list) if sp_list else '-'}")
+
             if fruits_dir and os.path.isdir(fruits_dir):
                 sums = parse_sha256(os.path.join(fruits_dir, f"{pkg}-{ver}.sha256"))
                 kinds: list[str] = []
                 hashes: list[str] = []
-                for kind, fname in (
-                    ("run", f"{pkg}-{ver}.tar.zst"),
-                    ("dev", f"{pkg}-dev-{ver}.tar.zst"),
-                    ("doc", f"{pkg}-doc-{ver}.tar.zst"),
-                    ("src", f"{pkg}-src-{ver}.tar.zst"),
-                ):
+                sizes: list[str] = []
+                for kind, fname in detect_split_archives(fruits_dir, pkg, ver):
                     fpath = os.path.join(fruits_dir, fname)
-                    if os.path.isfile(fpath):
-                        kinds.append(kind)
-                        if fname in sums:
-                            hashes.append(f"{kind}={sums[fname]}")
+                    kinds.append(kind)
+                    if fname in sums:
+                        hashes.append(f"{kind}={sums[fname]}")
+                    sizes.append(f"{kind}={os.path.getsize(fpath)}")
                 if not kinds:
                     continue
                 stanza["A"] = " ".join(kinds)
                 if hashes:
                     stanza["H"] = " ".join(hashes)
+                if sizes:
+                    stanza["Z"] = " ".join(sizes)
+            if split_rdeps:
+                stanza["R"] = " ".join(split_rdeps)
 
             packages.setdefault(pkg, {})[ver] = stanza
 
@@ -126,7 +167,7 @@ def collect_packages(
 
 def write_idx(path: str, packages: dict[str, dict[str, dict[str, str]]]) -> None:
     """Write packages in APKINDEX-style K:V stanzas sorted by pkg and ascending version."""
-    field_order = ("P", "V", "U", "A", "D", "B", "T", "C", "H")
+    field_order = ("P", "V", "U", "A", "D", "R", "B", "T", "C", "Z", "H")
     with open(path, "w", encoding="utf-8") as fh:
         first = True
         for pkg in sorted(packages):

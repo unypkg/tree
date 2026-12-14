@@ -6,6 +6,13 @@ gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "zlib" "zstd" "gmp" "mpfr" "mpc" "binutils")
 
+uny_lib_splits="
+lib-gcc:    lib/libgcc_s.so*
+lib-stdcxx: lib/libstdc++.so*
+lib-gomp:   lib/libgomp.so*
+lib-atomic: lib/libatomic.so*
+"
+
 pkg_fetch() {
     if [[ -n "${LFS_GCC_VER:-}" ]]; then
         gcc_major="${LFS_GCC_VER%%.*}"

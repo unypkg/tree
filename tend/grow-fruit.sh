@@ -88,9 +88,13 @@ source /uny/git/tree/tend/pollinate.sh
 uny_auto_github_conf
 uny_build_date
 
-# Source bud metadata and hooks (pkgname, pkggit, uny_bdeps, pkg_fetch, pkg_build)
+# Source bud metadata and hooks (pkgname, pkggit, uny_bdeps, uny_rdeps, uny_lib_splits, pkg_fetch, pkg_build)
 declare -a uny_bdeps=()
 declare -a UNY_BDEPS=()
+# shellcheck disable=SC2034
+declare -a uny_rdeps=()
+# shellcheck disable=SC2034
+uny_lib_splits=""
 # shellcheck source=/dev/null
 source "$bud_abs"
 if [[ ${#uny_bdeps[@]} -eq 0 && ${#UNY_BDEPS[@]} -gt 0 ]]; then

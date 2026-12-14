@@ -568,6 +568,20 @@ function uny_finalize_pkg {
             fi
         done
     fi
+    if [[ -n "${uny_rdeps[*]:-}" ]]; then
+        local rdep_decl rdep_ver
+        for rdep_decl in "${uny_rdeps[@]}"; do
+            rdep_decl="${rdep_decl#unypkg/}"
+            if [[ "$rdep_decl" == */* ]]; then
+                rdep_pkgs["unypkg/$rdep_decl"]=1
+            else
+                rdep_ver="$(uny_latest_pkg_ver "$rdep_decl" 2>/dev/null || true)"
+                if [[ -n "$rdep_ver" ]]; then
+                    rdep_pkgs["unypkg/$rdep_decl/$rdep_ver"]=1
+                fi
+            fi
+        done
+    fi
 
     : >"$pkgdir/meta/rdep"
     if [[ ${#rdep_pkgs[@]} -gt 0 ]]; then
@@ -771,7 +785,42 @@ function dependencies_file_and_unset_vars { uny_finalize_pkg "$pkgname" "$pkgver
 function cleanup_verbose_off_timing_end { uny_finish_build "$@"; }
 function binary_stripping { uny_strip_pkg "$@"; }
 
-# Split /uny/pkg/<name>/<ver_rev> into runtime, -dev, and -doc .tar.zst archives
+# Read DT_SONAME from an ELF shared object, falling back to its basename.
+function uny_get_soname {
+    local f="$1"
+    local soname=""
+    if command -v readelf >/dev/null 2>&1 && uny_is_elf "$f"; then
+        soname="$(readelf -d "$f" 2>/dev/null | sed -n 's/.*(SONAME).*Shared library: \[\(.*\)\].*/\1/p' | head -n 1 || true)"
+    fi
+    if [[ -z "$soname" ]]; then
+        soname="$(basename "$f")"
+    fi
+    printf '%s\n' "$soname"
+}
+
+# Resolve a SONAME provided by /uny/pkg/<dep_pkg>/<dep_ver> to its owning split name.
+function uny_lookup_dep_split {
+    local dep_pkg_dir="$1"
+    local soname="$2"
+    local split=""
+    if [[ -s "$dep_pkg_dir/meta/provides" ]]; then
+        split="$(awk -v s="$soname" '$1 == s { print $2; exit }' "$dep_pkg_dir/meta/provides")"
+    fi
+    if [[ -n "$split" ]]; then
+        printf '%s\n' "$split"
+        return 0
+    fi
+    if [[ -e "$dep_pkg_dir/lib/$soname" || -L "$dep_pkg_dir/lib/$soname" ]]; then
+        if [[ -s "$dep_pkg_dir/meta/rdep.lib" ]]; then
+            printf 'lib\n'
+            return 0
+        fi
+    fi
+    printf 'run\n'
+}
+
+# Split /uny/pkg/<name>/<ver_rev> into run, optional :lib / uny_lib_splits, -dev, -doc, and -src .tar.zst archives.
+# Emits meta/provides and per-split meta/rdep.<split>.
 # Usage: uny_pack_split_fruits <pkgname> <ver_rev> <output_dir>
 function uny_pack_split_fruits {
     local name="$1"
@@ -780,19 +829,55 @@ function uny_pack_split_fruits {
     local src_dir="/uny/pkg/$name/$ver_rev"
     [[ -d "$src_dir" ]] || return 1
 
-    mkdir -p "$out_dir"
+    mkdir -p "$out_dir" "$src_dir/meta"
     local work_dir
     work_dir="$(mktemp -d)"
 
-    local rt_root="$work_dir/rt"
-    local dev_root="$work_dir/dev"
-    local doc_root="$work_dir/doc"
-    mkdir -p "$rt_root" "$dev_root" "$doc_root"
+    # Parse optional uny_lib_splits (lines of "<split_name>: <glob1> [glob2 ...]")
+    local -a named_split_order=()
+    local -A named_split_globs=()
+    if [[ -n "${uny_lib_splits:-}" ]]; then
+        local sline sname sglobs
+        while IFS= read -r sline || [[ -n "$sline" ]]; do
+            sline="${sline%%#*}"
+            sline="${sline#"${sline%%[![:space:]]*}"}"
+            sline="${sline%"${sline##*[![:space:]]}"}"
+            [[ -n "$sline" && "$sline" == *:* ]] || continue
+            sname="${sline%%:*}"
+            sname="${sname%"${sname##*[![:space:]]}"}"
+            sglobs="${sline#*:}"
+            sglobs="${sglobs#"${sglobs%%[![:space:]]*}"}"
+            [[ -n "$sname" && -n "$sglobs" ]] || continue
+            if [[ -z "${named_split_globs[$sname]:-}" ]]; then
+                named_split_order+=("$sname")
+            fi
+            named_split_globs["$sname"]="${named_split_globs[$sname]:+${named_split_globs[$sname]} }${sglobs}"
+        done <<<"$uny_lib_splits"
+    fi
 
-    local f rel bucket dst_root
+    local -A split_has_files=()
+    local -A soname_to_split=()
+    local -a provides_lines=()
+    local -a lib_splits_present=()
+    local -A lib_splits_seen=()
+    local -a dep_symlinks=()
+
+    # Step 1: Classify every file/symlink into run, lib, lib-*, dev, or doc.
+    # Defer dep/ symlinks and generated meta/{provides,rdep.*} until Step 2.
+    local f rel bucket dst_root matched sname pat
     while IFS= read -r -d '' f; do
         rel="${f#"$src_dir/"}"
-        bucket="rt"
+        case "$rel" in
+        dep/*)
+            dep_symlinks+=("$rel")
+            continue
+            ;;
+        meta/provides | meta/rdep.* | meta/splits)
+            continue
+            ;;
+        esac
+
+        bucket="run"
         case "$rel" in
         include | include/* | lib/pkgconfig | lib/pkgconfig/* | share/pkgconfig | share/pkgconfig/* | share/aclocal | share/aclocal/* | lib/cmake | lib/cmake/* | lib/*.a | lib/*.la)
             bucket="dev"
@@ -800,27 +885,208 @@ function uny_pack_split_fruits {
         share/man | share/man/* | share/doc | share/doc/* | share/info | share/info/*)
             bucket="doc"
             ;;
+        *)
+            matched=0
+            for sname in "${named_split_order[@]}"; do
+                for pat in ${named_split_globs[$sname]}; do
+                    # shellcheck disable=SC2254
+                    case "$rel" in
+                    $pat)
+                        bucket="$sname"
+                        matched=1
+                        break 2
+                        ;;
+                    esac
+                done
+            done
+            if [[ "$matched" -eq 0 ]]; then
+                case "$rel" in
+                lib/*.so | lib/*.so.*)
+                    bucket="lib"
+                    ;;
+                esac
+            fi
+            ;;
         esac
-        dst_root="$rt_root"
-        [[ "$bucket" == "dev" ]] && dst_root="$dev_root"
-        [[ "$bucket" == "doc" ]] && dst_root="$doc_root"
+
+        dst_root="$work_dir/split/$bucket"
         mkdir -p "$(dirname "$dst_root/$rel")"
         cp -a "$f" "$dst_root/$rel"
+        split_has_files["$bucket"]=1
+
+        if [[ "$bucket" == "lib" || "$bucket" == lib-* ]]; then
+            if [[ -z "${lib_splits_seen[$bucket]:-}" ]]; then
+                lib_splits_seen["$bucket"]=1
+                lib_splits_present+=("$bucket")
+            fi
+            case "$rel" in
+            *.so | *.so.*)
+                if [[ ! -L "$f" ]] && uny_is_elf "$f"; then
+                    local so_name
+                    so_name="$(uny_get_soname "$f")"
+                    soname_to_split["$so_name"]="$bucket"
+                    provides_lines+=("${so_name}	${bucket}")
+                elif [[ -L "$f" ]]; then
+                    local base_so
+                    base_so="$(basename "$f")"
+                    if [[ -z "${soname_to_split[$base_so]:-}" ]]; then
+                        soname_to_split["$base_so"]="$bucket"
+                    fi
+                fi
+                ;;
+            esac
+        fi
     done < <(find "$src_dir" -mindepth 1 \( -type f -o -type l \) -print0)
 
+    # Step 2: Write meta/provides (in $src_dir and copy into :lib* and :dev splits).
+    : >"$src_dir/meta/provides"
+    if [[ ${#provides_lines[@]} -gt 0 ]]; then
+        printf '%s\n' "${provides_lines[@]}" | sort -u >"$src_dir/meta/provides"
+        local ls
+        for ls in "${lib_splits_present[@]}"; do
+            mkdir -p "$work_dir/split/$ls/meta"
+            cp -f "$src_dir/meta/provides" "$work_dir/split/$ls/meta/provides"
+        done
+        if [[ -n "${split_has_files[dev]:-}" ]]; then
+            mkdir -p "$work_dir/split/dev/meta"
+            cp -f "$src_dir/meta/provides" "$work_dir/split/dev/meta/provides"
+        fi
+    else
+        rm -f "$src_dir/meta/provides"
+    fi
+
+    # Step 3: Per-split ELF DT_NEEDED scan, dep/ symlink copy, and meta/rdep.<split> generation.
+    rm -f "$src_dir/meta/rdep."*
+    local -a active_runtime_splits=()
+    if [[ -n "${split_has_files[run]:-}" ]]; then
+        active_runtime_splits+=("run")
+    fi
+    for ls in "${lib_splits_present[@]}"; do
+        active_runtime_splits+=("$ls")
+    done
+
+    local sp sp_root
+    for sp in "${active_runtime_splits[@]}"; do
+        sp_root="$work_dir/split/$sp"
+        local -A sp_rdeps=()
+        local -A sp_seen_sonames=()
+        local -a sp_soname_queue=()
+        local elf_f needed_so
+
+        if command -v readelf >/dev/null 2>&1; then
+            while IFS= read -r -d '' elf_f; do
+                uny_is_elf "$elf_f" || continue
+                while IFS= read -r needed_so; do
+                    [[ -n "$needed_so" ]] && sp_soname_queue+=("$needed_so")
+                done < <(readelf -d "$elf_f" 2>/dev/null | sed -n 's/.*(NEEDED).*Shared library: \[\(.*\)\].*/\1/p')
+            done < <(find "$sp_root" -path "$sp_root/meta" -prune -o -path "$sp_root/dep" -prune -o -type f -print0)
+        fi
+
+        local cur_so target_path dep_rel dep_pkg_ver dep_split own_split trans_so
+        while [[ ${#sp_soname_queue[@]} -gt 0 ]]; do
+            cur_so="${sp_soname_queue[0]}"
+            sp_soname_queue=("${sp_soname_queue[@]:1}")
+            [[ -n "$cur_so" && -z "${sp_seen_sonames[$cur_so]:-}" ]] || continue
+            sp_seen_sonames["$cur_so"]=1
+            [[ "$cur_so" == ld-linux* ]] && continue
+
+            # Intra-package library split dependency
+            own_split="${soname_to_split[$cur_so]:-}"
+            if [[ -n "$own_split" ]]; then
+                if [[ "$own_split" != "$sp" ]]; then
+                    sp_rdeps["${name}/${ver_rev}:${own_split}"]=1
+                fi
+                continue
+            fi
+
+            # External dependency resolved through $src_dir/dep/<soname>
+            if [[ -L "$src_dir/dep/$cur_so" || -e "$src_dir/dep/$cur_so" ]]; then
+                mkdir -p "$sp_root/dep"
+                cp -a "$src_dir/dep/$cur_so" "$sp_root/dep/$cur_so"
+                target_path="$(readlink -f "$src_dir/dep/$cur_so" 2>/dev/null || true)"
+                if [[ "$target_path" == /pkg/* ]]; then
+                    target_path="/uny${target_path}"
+                fi
+                if [[ "$target_path" == /uny/pkg/* ]]; then
+                    dep_rel="${target_path#/uny/pkg/}"
+                    dep_pkg_ver="$(printf '%s\n' "$dep_rel" | cut -d/ -f1,2)"
+                    if [[ "$dep_pkg_ver" != "${name}/${ver_rev}" ]]; then
+                        dep_split="$(uny_lookup_dep_split "/uny/pkg/$dep_pkg_ver" "$cur_so")"
+                        sp_rdeps["${dep_pkg_ver}:${dep_split}"]=1
+                    fi
+                fi
+                if [[ -n "$target_path" && -e "$target_path" ]] && command -v readelf >/dev/null 2>&1; then
+                    while IFS= read -r trans_so; do
+                        [[ -n "$trans_so" && -z "${sp_seen_sonames[$trans_so]:-}" ]] && sp_soname_queue+=("$trans_so")
+                    done < <(readelf -d "$target_path" 2>/dev/null | sed -n 's/.*(NEEDED).*Shared library: \[\(.*\)\].*/\1/p')
+                fi
+            fi
+        done
+
+        # For :run, depend on all library splits of this package and explicit uny_rdeps as :run.
+        if [[ "$sp" == "run" ]]; then
+            for ls in "${lib_splits_present[@]}"; do
+                sp_rdeps["${name}/${ver_rev}:${ls}"]=1
+            done
+            if [[ -n "${uny_rdeps[*]:-}" ]]; then
+                local er er_ver
+                for er in "${uny_rdeps[@]}"; do
+                    er="${er#unypkg/}"
+                    if [[ "$er" == *:* ]]; then
+                        sp_rdeps["$er"]=1
+                    elif [[ "$er" == */* ]]; then
+                        sp_rdeps["${er}:run"]=1
+                    else
+                        er_ver="$(uny_latest_pkg_ver "$er" 2>/dev/null || true)"
+                        [[ -n "$er_ver" ]] && sp_rdeps["${er}/${er_ver}:run"]=1
+                    fi
+                done
+            fi
+        fi
+
+        mkdir -p "$sp_root/meta"
+        : >"$sp_root/meta/rdep.${sp}"
+        if [[ ${#sp_rdeps[@]} -gt 0 ]]; then
+            printf '%s\n' "${!sp_rdeps[@]}" | sort -u >"$sp_root/meta/rdep.${sp}"
+        fi
+        cp -f "$sp_root/meta/rdep.${sp}" "$src_dir/meta/rdep.${sp}"
+    done
+
+    # Step 4: Pack tarballs for every non-empty split.
     local -a produced=()
-    tar --zstd -cpf "$out_dir/${name}-${ver_rev}.tar.zst" -C "$rt_root" .
-    produced+=("${name}-${ver_rev}.tar.zst")
-
-    if find "$dev_root" -mindepth 1 -maxdepth 1 -print -quit | grep -q .; then
-        tar --zstd -cpf "$out_dir/${name}-dev-${ver_rev}.tar.zst" -C "$dev_root" .
-        produced+=("${name}-dev-${ver_rev}.tar.zst")
+    local -a ordered_splits=()
+    if [[ -n "${split_has_files[run]:-}" ]]; then
+        ordered_splits+=("run")
+    fi
+    for ls in "${lib_splits_present[@]}"; do
+        ordered_splits+=("$ls")
+    done
+    if [[ -n "${split_has_files[dev]:-}" ]]; then
+        ordered_splits+=("dev")
+    fi
+    if [[ -n "${split_has_files[doc]:-}" ]]; then
+        ordered_splits+=("doc")
     fi
 
-    if find "$doc_root" -mindepth 1 -maxdepth 1 -print -quit | grep -q .; then
-        tar --zstd -cpf "$out_dir/${name}-doc-${ver_rev}.tar.zst" -C "$doc_root" .
-        produced+=("${name}-doc-${ver_rev}.tar.zst")
+    # Ensure at least run exists even if everything was classified into lib/dev/doc
+    if [[ -z "${split_has_files[run]:-}" && -d "$work_dir/split/run" ]]; then
+        ordered_splits=("run" "${ordered_splits[@]}")
     fi
+
+    local out_tar
+    for sp in "${ordered_splits[@]}"; do
+        sp_root="$work_dir/split/$sp"
+        [[ -d "$sp_root" ]] || continue
+        if [[ "$sp" == "run" ]]; then
+            out_tar="${name}-${ver_rev}.tar.zst"
+        else
+            out_tar="${name}-${sp}-${ver_rev}.tar.zst"
+        fi
+        if find "$sp_root" -mindepth 1 -maxdepth 1 -print -quit | grep -q .; then
+            tar --zstd -cpf "$out_dir/$out_tar" -C "$sp_root" .
+            produced+=("$out_tar")
+        fi
+    done
 
     local base_ver="${ver_rev%-*}"
     local src_archive=""

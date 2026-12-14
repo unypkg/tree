@@ -14,6 +14,58 @@ fi
 
 tree_root="$(pwd)"
 
+# Bounded retry/backoff helper for transient upstream mirror/network hiccups.
+uny_fetch_retry() {
+    local attempts="${UNY_FETCH_RETRIES:-4}"
+    local delay="${UNY_FETCH_RETRY_DELAY:-3}"
+    local n=1
+    local rc=0
+    while true; do
+        if "$@"; then
+            return 0
+        else
+            rc=$?
+        fi
+        if [[ "$n" -ge "$attempts" ]]; then
+            echo "ERROR: Command failed after ${attempts} attempts (exit ${rc}): $*" >&2
+            return "$rc"
+        fi
+        echo "WARNING: Attempt ${n}/${attempts} failed (exit ${rc}); retrying in ${delay}s: $*" >&2
+        sleep "$delay"
+        n=$((n + 1))
+        delay=$((delay * 2))
+    done
+}
+
+# Wrap curl and wget so bud pkg_fetch() hooks inherit bounded retry/backoff.
+curl() {
+    local arg has_retry=0
+    for arg in "$@"; do
+        case "$arg" in
+        --retry | --retry=*) has_retry=1 ;;
+        esac
+    done
+    if [[ "$has_retry" -eq 0 ]]; then
+        command curl --retry 4 --retry-delay 3 --retry-all-errors --connect-timeout 15 "$@"
+    else
+        command curl "$@"
+    fi
+}
+
+wget() {
+    local arg has_tries=0
+    for arg in "$@"; do
+        case "$arg" in
+        --tries | --tries=* | -t | -t*) has_tries=1 ;;
+        esac
+    done
+    if [[ "$has_tries" -eq 0 ]]; then
+        command wget --tries=4 --waitretry=3 --retry-connrefused --timeout=20 "$@"
+    else
+        command wget "$@"
+    fi
+}
+
 if [[ "${UNY_FETCH_IN_CHROOT:-no}" == "yes" ]]; then
     if [[ $EUID -gt 0 ]]; then
         echo "ERROR: UNY_FETCH_IN_CHROOT=yes requires root." >&2
@@ -33,7 +85,7 @@ if [[ "${UNY_FETCH_IN_CHROOT:-no}" == "yes" ]]; then
         echo "Bootstrapping /uny from ${UNY_TEST_REPO:-unypkg/root} ($base_tag) for hermetic fetch..."
         rm -rf /tmp/uny-fetch-dl
         mkdir -p /tmp/uny-fetch-dl
-        gh release download "$base_tag" -R "${UNY_TEST_REPO:-unypkg/root}" -p "unypkg-*.tar.*" -D /tmp/uny-fetch-dl
+        uny_fetch_retry gh release download "$base_tag" -R "${UNY_TEST_REPO:-unypkg/root}" -p "unypkg-*.tar.*" -D /tmp/uny-fetch-dl
         base_archive="$(find /tmp/uny-fetch-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-fetch-dl
@@ -150,9 +202,15 @@ for bud_path in "${bud_files[@]}"; do
         source "$bud_abs"
 
         if declare -F pkg_fetch >/dev/null 2>&1; then
-            pkg_fetch
+            uny_fetch_retry pkg_fetch || {
+                echo "ERROR: Failed to fetch sources for ${bud_path} (pkg_fetch)." >&2
+                exit 1
+            }
         else
-            uny_fetch_git
+            uny_fetch_retry uny_fetch_git || {
+                echo "ERROR: Failed to fetch sources for ${bud_path} (uny_fetch_git)." >&2
+                exit 1
+            }
         fi
 
         # Compute next revision (-1, -2, ...)
