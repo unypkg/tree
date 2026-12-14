@@ -169,8 +169,8 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
             stage_deps+=("$dep")
             fresh_ver="$(pkg_latest_idx_ver "$dep")"
             if [[ -n "$fresh_ver" ]]; then
-                if [[ "$dep" == "glibc" ]] && [[ ! -e "/uny/pkg/${dep}/${fresh_ver}/lib/crt1.o" ]]; then
-                    missing_deps+=("${dep}/${fresh_ver}:dev")
+                if [[ "$dep" == "glibc" ]] && [[ ! -e "/uny/pkg/${dep}/${fresh_ver}/lib/crt1.o" || ! -e "/uny/pkg/${dep}/${fresh_ver}/lib/libc.so.6" ]]; then
+                    missing_deps+=("${dep}/${fresh_ver}:lib" "${dep}/${fresh_ver}:dev")
                 elif [[ ! -d "/uny/pkg/${dep}/${fresh_ver}/include" && ! -d "/uny/pkg/${dep}/${fresh_ver}/lib/pkgconfig" ]]; then
                     if pkg_has_dev_split "$dep" "$fresh_ver"; then
                         missing_deps+=("${dep}/${fresh_ver}:dev")
@@ -235,6 +235,9 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
         [[ -n "$latest_dep_dir" && -d "$latest_dep_dir" ]] || continue
         latest_dep_ver="$(basename "$latest_dep_dir")"
         if [[ "$dep_pkg" == "glibc" ]]; then
+            if [[ ! -e "${latest_dep_dir}/lib/libc.so.6" ]]; then
+                ensure_latest_dev+=("glibc/${latest_dep_ver}:lib")
+            fi
             if [[ ! -e "${latest_dep_dir}/lib/crt1.o" ]]; then
                 ensure_latest_dev+=("glibc/${latest_dep_ver}:dev")
             fi
