@@ -146,13 +146,13 @@ flowchart LR
     end
     subgraph T10["Tier 10 (7)"]
         direction TB
-        crowdsec["crowdsec<br/>1.8.3-2"]:::harvested
+        crowdsec["crowdsec<br/>1.8.3-3"]:::harvested
         dovecot["dovecot<br/>2.4.5-1"]:::harvested
         fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
         libwebp["libwebp<br/>1.6.0-2"]:::harvested
-        mariadb["mariadb<br/>12.3.4-4"]:::harvested
+        mariadb["mariadb<br/>12.3.4-5"]:::harvested
         netpbm["netpbm<br/>10.86.51-4"]:::harvested
-        valkey["valkey<br/>9.2.2-1"]:::harvested
+        valkey["valkey<br/>9.2.2-2"]:::harvested
     end
     subgraph T11["Tier 11 (4)"]
         direction TB
