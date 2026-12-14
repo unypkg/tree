@@ -17,7 +17,7 @@ pkg_fetch() {
         latest_commit_id=""
     fi
     [[ -n "$latest_ver" ]] || { echo "ERROR: Could not resolve latest automake version." >&2; exit 1; }
-    wget "https://ftp.gnu.org/gnu/automake/automake-${latest_ver}.tar.xz"
+    curl -fsSLO "https://ftp.gnu.org/gnu/automake/automake-${latest_ver}.tar.xz"
     version_details
 }
 
