@@ -8,7 +8,7 @@ gitdepth="--depth=1"
 
 uny_bdeps=(
     "glibc" "linux-api-headers" "gcc" "pkgconf" "perl" "autoconf" "bison"
-    "zlib" "bzip2" "gmp" "ncurses" "readline" "gettext"
+    "zlib" "zstd" "bzip2" "gmp" "ncurses" "readline" "gettext"
     "openssl" "re2c" "icu" "curl" "libpng" "libwebp" "libjpeg-turbo"
     "freetype" "libgd" "imagemagick" "pcre2" "libxml2" "libxslt"
     "libexif" "libzip" "oniguruma" "argon2" "sqlite"
@@ -122,15 +122,7 @@ pkg_build() {
         --with-imagick="${imagick_dir}" \
         --enable-redis=shared \
         "${igbinary_flags[@]}" \
-        --enable-opcache || {
-        echo "=== PHP config.log error ===" >&2
-        grep -B 3 -A 12 "error:\|cannot\|not found\|conftest.c" config.log | head -n 60 >&2 || true
-        echo "=== cc diag ===" >&2
-        command -v cc >&2 || true
-        echo 'int main(void){return 0;}' | cc -x c - -o /tmp/php_cc_test 2>&1 >&2 || true
-        rm -f /tmp/php_cc_test
-        exit 1
-    }
+        --enable-opcache
 
     make -j"$(nproc)"
     make install
