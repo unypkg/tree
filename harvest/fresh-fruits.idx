@@ -972,14 +972,16 @@ C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
 H:run=5990f04e7c71507c5d35ff227897c0a9ab8cf4bfaecad4815f91b8f4364a481a dev=11310d99ad087851d7717c44b2fefbd3fc916e1557ba292e529c61d025454987 doc=4e901c8046fe06ddd5385a1c67c41e01cd9ecdcdfa2e7fa382ada5a035144b9a src=5fa18ea98aaa3804406218ea3dbe71e3c54240be86c81102006540bd01709720
 
 P:openlitespeed
-V:1.9.6-2
-U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-2
+V:1.9.6-3
+U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-3
 A:run src
-D:expat/2.11.0-3 gcc/16.2.0-1 glibc/2.44-3 libaio/0.3.113-3 libmaxminddb/1.14.1-3 libxcrypt/4.5.2-1 openssl/4.1.1-2 pcre2/10.49-2 zlib/1.4-3
-B:boringssl/9e0865b-1 brotli/1.2.1-1 cmake/4.5.1-2 curl/8.24.0-1 expat/2.11.0-3 glibc/2.44-3 go/1.27.5-2 ip2location/8.7.0-3 libaio/0.3.113-3 libbcrypt/55ff6434-2 libcap/2.78-1 libevent/2.2.2-alpha-1 libinjection/4.0.3-1 libmaxminddb/1.14.1-3 libxcrypt/4.5.2-1 libxml2/2.15.4-2 linux-api-headers/7.3.8-2 lmdb/1.0.4-3 pcre2/10.49-2 re2c/4.6-2 udns/0.4-3 yajl/2.1.0-1
-T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+D:expat/2.11.0-5 gcc/16.2.0-3 glibc/2.44-5 libaio/0.3.113-5 libmaxminddb/1.14.1-5 libxcrypt/4.5.2-1 openssl/4.1.1-5 pcre2/10.49-6 zlib/1.4-5
+R:run=expat/2.11.0-5:lib,gcc/16.2.0-3:lib,gcc/16.2.0-3:lib-gcc,glibc/2.44-5:lib,libaio/0.3.113-5:lib,libmaxminddb/1.14.1-5:lib,libxcrypt/4.5.2-1:run,openssl/4.1.1-5:lib,pcre2/10.49-6:lib,zlib/1.4-5:lib
+B:boringssl/9e0865b-1 brotli/1.2.1-2 cmake/4.5.1-3 curl/8.24.0-2 expat/2.11.0-5 glibc/2.44-5 go/1.27.5-4 ip2location/8.7.0-5 libaio/0.3.113-5 libbcrypt/55ff6434-2 libcap/2.78-1 libevent/2.2.2-alpha-1 libinjection/4.0.3-3 libmaxminddb/1.14.1-5 libxcrypt/4.5.2-1 libxml2/2.15.4-4 linux-api-headers/7.3.8-2 lmdb/1.0.4-5 pcre2/10.49-6 re2c/4.6-4 udns/0.4-5 yajl/2.1.0-2 zlib/1.4-5
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
 C:7442a87c59402b9e919398717d1c92d0fb4f44f4
-H:run=4ce9044b04c4e3def3c7699dcd267c3604a58049b0fa94ae6296cd9c5c5e719b src=1c11ecba20ba412bd99e9b623d525415cdd802bf171410d58db36cc1efe2dcfa
+Z:run=13753152 src=83979703
+H:run=486c8d470e7cd14898ef56d8c60c6588c751d3d741c670801dbd0966abe50788 src=540548b17f5b5c0ebb1508e026232121dc632b4ac5692f31717b2a554ae817dc
 
 P:openresty
 V:1.31.9.1-5
