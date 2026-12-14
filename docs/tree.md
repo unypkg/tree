@@ -126,7 +126,7 @@ flowchart LR
         brotli["brotli<br/>1.2.1-1"]:::harvested
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-1"]:::harvested
         fmt["fmt<br/>12.2.1-1"]:::harvested
-        libbpf["libbpf<br/>1.8.0-1"]:::harvested
+        libbpf["libbpf<br/>1.8.0-2"]:::harvested
         libevent["libevent<br/>2.2.2-alpha-1"]:::harvested
         libjpeg_turbo["libjpeg-turbo<br/>3.2.1-1"]:::harvested
         libzip["libzip<br/>1.12.1-1"]:::harvested
