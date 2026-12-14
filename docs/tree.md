@@ -62,13 +62,13 @@ flowchart LR
         libnftnl["libnftnl<br/>1.3.2-2"]:::harvested
         libnsl["libnsl<br/>2.0.1-3"]:::harvested
         libunistring["libunistring<br/>1.5-2"]:::harvested
-        mpfr["mpfr<br/>4.2.2-2"]:::harvested
+        mpfr["mpfr<br/>4.2.2-3"]:::harvested
         openssl["openssl<br/>4.1.1-2"]:::harvested
-        pcre2["pcre2<br/>10.49-2"]:::harvested
+        pcre2["pcre2<br/>10.49-3"]:::harvested
         rclone["rclone<br/>1.76.1-1"]:::harvested
-        tcl["tcl<br/>9.1.0-2"]:::harvested
-        yq["yq<br/>4.55.1-1"]:::harvested
-        zstd["zstd<br/>1.6.0-5"]:::harvested
+        tcl["tcl<br/>9.1.0-3"]:::harvested
+        yq["yq<br/>4.55.1-2"]:::harvested
+        zstd["zstd<br/>1.6.0-6"]:::harvested
     end
     subgraph T4["Tier 4 (9)"]
         direction TB
