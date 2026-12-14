@@ -19,6 +19,7 @@ texinfo/latest/dev
 rsign2/latest
 util-linux/latest
 gperf/latest
+curl/latest
 python/latest
 pkgconf/latest
 git/latest
