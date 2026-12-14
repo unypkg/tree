@@ -7,7 +7,7 @@ tag_filter="php-${php_series:-}[0-9.]*$"
 gitdepth="--depth=1"
 
 uny_bdeps=(
-    "glibc" "linux-api-headers" "gcc" "pkgconf" "autoconf" "bison"
+    "glibc" "linux-api-headers" "gcc" "pkgconf" "perl" "autoconf" "bison"
     "zlib" "bzip2" "gmp" "ncurses" "readline" "gettext"
     "openssl" "re2c" "icu" "curl" "libpng" "libwebp" "libjpeg-turbo"
     "freetype" "libgd" "imagemagick" "pcre2" "libxml2" "libxslt"
