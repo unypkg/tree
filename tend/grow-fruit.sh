@@ -225,6 +225,9 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
             if [[ ! -e "${latest_dep_dir}/lib/libatomic.so.1" ]]; then
                 ensure_latest_dev+=("gcc/${latest_dep_ver}:lib-atomic")
             fi
+            if [[ ! -e "${latest_dep_dir}/lib/libgcc_s.so" || ! -e "${latest_dep_dir}/lib/libgcc_s_asneeded.so" ]]; then
+                ensure_latest_dev+=("gcc/${latest_dep_ver}:dev")
+            fi
         elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
             if pkg_has_dev_split "$dep_pkg" "$latest_dep_ver"; then
                 ensure_latest_dev+=("${dep_pkg}/${latest_dep_ver}:dev")
