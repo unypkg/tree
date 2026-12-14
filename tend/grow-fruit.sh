@@ -206,7 +206,7 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
 
     declare -a ensure_latest_dev=()
     declare -A checked_latest_dev=()
-    for dep in "${stage_deps[@]}" glibc; do
+    for dep in "${stage_deps[@]}" glibc gcc; do
         dep_pkg="${dep%%/*}"
         [[ -n "$dep_pkg" && -z "${checked_latest_dev[$dep_pkg]:-}" ]] || continue
         checked_latest_dev["$dep_pkg"]=1
@@ -217,6 +217,13 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
         if [[ "$dep_pkg" == "glibc" ]]; then
             if [[ ! -e "${latest_dep_dir}/lib/crt1.o" ]]; then
                 ensure_latest_dev+=("glibc/${latest_dep_ver}:dev")
+            fi
+        elif [[ "$dep_pkg" == "gcc" ]]; then
+            if [[ ! -e "${latest_dep_dir}/lib/libgomp.so.1" ]]; then
+                ensure_latest_dev+=("gcc/${latest_dep_ver}:lib-gomp")
+            fi
+            if [[ ! -e "${latest_dep_dir}/lib/libatomic.so.1" ]]; then
+                ensure_latest_dev+=("gcc/${latest_dep_ver}:lib-atomic")
             fi
         elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
             if pkg_has_dev_split "$dep_pkg" "$latest_dep_ver"; then
