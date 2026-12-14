@@ -72,15 +72,15 @@ flowchart LR
     end
     subgraph T4["Tier 4 (9)"]
         direction TB
-        binutils["binutils<br/>2.47-2"]:::harvested
+        binutils["binutils<br/>2.47-3"]:::harvested
         expect["expect<br/>6.0a2.f3d4402-1"]:::harvested
-        libidn2["libidn2<br/>2.3.8-2"]:::harvested
-        mpc["mpc<br/>1.4.1-2"]:::harvested
-        nftables["nftables<br/>1.1.7-3"]:::harvested
-        openresty["openresty<br/>1.31.9.1-3"]:::harvested
-        python["python<br/>3.15.3-2"]:::harvested
-        rsync["rsync<br/>3.5.2-4"]:::harvested
-        ruby["ruby<br/>4.0.10-2"]:::harvested
+        libidn2["libidn2<br/>2.3.8-3"]:::harvested
+        mpc["mpc<br/>1.4.1-3"]:::harvested
+        nftables["nftables<br/>1.1.7-4"]:::harvested
+        openresty["openresty<br/>1.31.9.1-4"]:::harvested
+        python["python<br/>3.15.3-3"]:::harvested
+        rsync["rsync<br/>3.5.2-5"]:::harvested
+        ruby["ruby<br/>4.0.10-3"]:::harvested
     end
     subgraph T5["Tier 5 (10)"]
         direction TB
