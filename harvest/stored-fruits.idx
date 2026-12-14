@@ -2392,6 +2392,18 @@ B:glibc/2.44-1 libjpeg-turbo/3.2.1-1 libpng/1.6.59-1 libtiff/4.7.2-1 linux-api-h
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=8be42a49a13d8231a6c38ff62af9a49c6ca9a4aa53d48a03d8674a2474ec2ef7 dev=150c670028c59a96217efe99db732f23fd7c3b48ab760638dbc958ff0eea2ed1 doc=a37959549055c41a6047ef76889a84bc87e2328154a88a445501f45d7ac9004f src=d11375422994977345c66dd351928e1e5201bccff04c1856bbe7867b1bccac34
 
+P:libwebp
+V:1.6.0-2
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-2
+A:run lib dev doc src
+D:glibc/2.44-5 libjpeg-turbo/3.2.1-2 libpng/1.6.59-5 libtiff/4.7.2-2 zlib/1.4-5
+R:lib=glibc/2.44-5:lib run=glibc/2.44-5:lib,libjpeg-turbo/3.2.1-2:lib,libpng/1.6.59-5:lib,libtiff/4.7.2-2:lib,libwebp/1.6.0-2:lib,zlib/1.4-5:lib
+B:glibc/2.44-5 libjpeg-turbo/3.2.1-2 libpng/1.6.59-5 libtiff/4.7.2-2 linux-api-headers/7.3.8-2 zlib/1.4-5
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
+Z:run=70383 lib=329761 dev=30692 doc=10384 src=2525722
+H:run=7ed191609d693eaccbd129a56bbcf919746a8422a7fa7218978bab505a540504 lib=69c9616415d1b36cda4a3dfee2685cfec672f77ecc85b040027d712745756a81 dev=ccc9653a04d10e52bc43785dfd971cebf87b4e1ccb3cfa736fa2ab64cd5df420 doc=366aae886ec1daaa3f99dbf77aab5c7f748e0d710d6c759735533737a1a901cb src=56882c15364e4f48a595d65b9b068d923c7ad0eab80c7b55fea4744345978034
+
 P:libxml2
 V:2.15.4-1
 U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-1
