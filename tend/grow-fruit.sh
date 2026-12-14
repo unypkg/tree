@@ -161,6 +161,32 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
     if [[ ${#missing_dev_rdeps[@]} -gt 0 ]]; then
         unyp install "${missing_dev_rdeps[@]}"
     fi
+
+    # Ensure the latest installed version of each bdep (and glibc) has its :dev split.
+    # Installing a runtime dep split (e.g. m4 -> glibc/2.44-5:lib) can place a newer
+    # glibc/<ver> directory in /uny/pkg/glibc alongside trunk's older glibc with crt1.o;
+    # uny_stage_build_deps picks the newest directory, so it must have :dev files.
+    declare -a ensure_latest_dev=()
+    declare -A checked_latest_dev=()
+    for dep in "${stage_deps[@]}" glibc; do
+        dep_pkg="${dep%%/*}"
+        [[ -n "$dep_pkg" && -z "${checked_latest_dev[$dep_pkg]:-}" ]] || continue
+        checked_latest_dev["$dep_pkg"]=1
+        [[ "$dep" == */* ]] && continue
+        latest_dep_dir="$(uny_latest_pkg_dir "$dep_pkg" 2>/dev/null || true)"
+        [[ -n "$latest_dep_dir" && -d "$latest_dep_dir" ]] || continue
+        latest_dep_ver="$(basename "$latest_dep_dir")"
+        if [[ "$dep_pkg" == "glibc" ]]; then
+            if [[ ! -e "${latest_dep_dir}/lib/crt1.o" ]]; then
+                ensure_latest_dev+=("glibc/${latest_dep_ver}:dev")
+            fi
+        elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
+            ensure_latest_dev+=("${dep_pkg}/${latest_dep_ver}:dev")
+        fi
+    done
+    if [[ ${#ensure_latest_dev[@]} -gt 0 ]]; then
+        unyp install "${ensure_latest_dev[@]}"
+    fi
 fi
 
 mkdir -pv /uny/sources
