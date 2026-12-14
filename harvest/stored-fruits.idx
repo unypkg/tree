@@ -1560,6 +1560,18 @@ B:cmake/4.5.1-1 glibc/2.44-1 linux-api-headers/7.3.7-1 openssl/4.1.1-1
 T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
 H:runtime=b1cc8c256cc0f5c657ff5f8d868a6f5f8d8e39014e66240980d224fae6f086bf dev=da8ce9977158a2c0c994f2e52897bf24bfa824a6caa632e6651f080085c76e1a src=c1be55c04c27ea9adf0f03b64daa421f767425d361382c5d9f57e30c63d78654
 
+P:libevent
+V:2.2.2.alpha-1
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-1
+A:run lib dev src
+D:glibc/2.44-5 openssl/4.1.1-5
+R:lib=glibc/2.44-5:lib,openssl/4.1.1-5:lib run=libevent/2.2.2.alpha-1:lib
+B:cmake/4.5.1-3 glibc/2.44-5 linux-api-headers/7.3.8-2 openssl/4.1.1-5
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:58bc9c771db13a518362ed5803739d7942ea7650
+Z:run=12286 lib=258014 dev=341456 src=839140
+H:run=135abd80f9be4de7e14ee7bd982a6ab189d6e4e9c7b09e862e2e095e2c885240 lib=1d400963c0e516f4ef9ef917bd48aeff73f48704f184429266b3139f06918842 dev=37468ec6277656b9fd154937380fe5d79ae777572051024ac7f2d7ffe1510b86 src=4380ffab5e1b6314d05ac47e1033c30614cf1fb17a6e27963712e17fdfe1a08f
+
 P:libexif
 V:0.6.26-1
 U:https://github.com/unypkg/fruits/releases/download/libexif-0.6.26-1
