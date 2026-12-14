@@ -56,19 +56,19 @@ flowchart LR
     end
     subgraph T3["Tier 3 (13)"]
         direction TB
-        cyrus_sasl["cyrus-sasl<br/>2.1.28-4"]:::harvested
-        flex["flex<br/>2.7.20-1"]:::harvested
-        freetype["freetype<br/>2.15.0-3"]:::harvested
-        libnftnl["libnftnl<br/>1.3.2-3"]:::harvested
-        libnsl["libnsl<br/>2.0.1-4"]:::harvested
-        libunistring["libunistring<br/>1.5-2"]:::harvested
-        mpfr["mpfr<br/>4.2.2-5"]:::harvested
-        openssl["openssl<br/>4.1.1-4"]:::harvested
-        pcre2["pcre2<br/>10.49-5"]:::harvested
-        rclone["rclone<br/>1.76.1-3"]:::harvested
-        tcl["tcl<br/>9.1.0-5"]:::harvested
-        yq["yq<br/>4.55.1-3"]:::harvested
-        zstd["zstd<br/>1.6.0-8"]:::harvested
+        cyrus_sasl["cyrus-sasl<br/>2.1.28-5"]:::harvested
+        flex["flex<br/>2.7.20-2"]:::harvested
+        freetype["freetype<br/>2.15.0-4"]:::harvested
+        libnftnl["libnftnl<br/>1.3.2-4"]:::harvested
+        libnsl["libnsl<br/>2.0.1-5"]:::harvested
+        libunistring["libunistring<br/>1.5-3"]:::harvested
+        mpfr["mpfr<br/>4.2.2-6"]:::harvested
+        openssl["openssl<br/>4.1.1-5"]:::harvested
+        pcre2["pcre2<br/>10.49-6"]:::harvested
+        rclone["rclone<br/>1.76.1-4"]:::harvested
+        tcl["tcl<br/>9.1.0-6"]:::harvested
+        yq["yq<br/>4.55.1-4"]:::harvested
+        zstd["zstd<br/>1.6.0-9"]:::harvested
     end
     subgraph T4["Tier 4 (9)"]
         direction TB
