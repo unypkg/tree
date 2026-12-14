@@ -220,14 +220,16 @@ Z:run=120370 doc=433788 src=801899
 H:run=5b4c453b8f37b145658822de40024416bc2c50f3624c5d2b0f57c1bfaec7f051 doc=3ee64cae2711a6867f8e5801552a90bbb752091b80f5c1e53ca0ff3819872678 src=a8461d244e296d295bbf6e4a0b83b7abaa08260ca92319b31eae2c3649f4105d
 
 P:dovecot
-V:2.4.5-1
-U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-1
-A:run dev doc src
-D:bzip2/1.0.8-1 gcc/16.2.0-1 glibc/2.44-1 icu/77.1-2 libxcrypt/4.5.2-1 lz4/1.11.1-2 openssl/4.1.1-1 zlib/1.4-1 zstd/1.6.0-1
-B:autoconf/2.73-1 automake/1.20-1 bzip2/1.0.8-1 curl/8.23.0-2 glibc/2.44-1 icu/77.1-2 libtool/2.6.2-1 libxcrypt/4.5.2-1 linux-api-headers/7.3.7-1 lz4/1.11.1-2 openssl/4.1.1-1 pkgconf/3.0.11-1 python/3.15.3-2 sqlite/3.55.0-1 zlib/1.4-1 zstd/1.6.0-1
-T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.0.11-1
+V:2.4.5-2
+U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-2
+A:run lib dev doc src
+D:bzip2/1.0.8-5 gcc/16.2.0-3 glibc/2.44-5 icu/77.1-4 libxcrypt/4.5.2-1 lz4/1.11.1-5 openssl/4.1.1-5 zlib/1.4-5 zstd/1.6.0-9
+R:lib=bzip2/1.0.8-5:lib,gcc/16.2.0-3:lib,gcc/16.2.0-3:lib-gcc,glibc/2.44-5:lib,icu/77.1-4:lib,lz4/1.11.1-5:lib,openssl/4.1.1-5:lib,zlib/1.4-5:lib,zstd/1.6.0-9:lib run=bzip2/1.0.8-5:lib,dovecot/2.4.5-2:lib,gcc/16.2.0-3:lib,gcc/16.2.0-3:lib-gcc,glibc/2.44-5:lib,icu/77.1-4:lib,libxcrypt/4.5.2-1:run,lz4/1.11.1-5:lib,zlib/1.4-5:lib,zstd/1.6.0-9:lib
+B:autoconf/2.73-2 automake/1.20-2 bzip2/1.0.8-5 curl/8.24.0-2 glibc/2.44-5 icu/77.1-4 libtool/2.6.2-1 libxcrypt/4.5.2-1 linux-api-headers/7.3.8-2 lz4/1.11.1-5 openssl/4.1.1-5 perl/5.44.0-3 pkgconf/3.0.11-1 python/3.15.3-4 sqlite/3.55.0-4 zlib/1.4-5 zstd/1.6.0-9
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
 C:0df514df79c52c4e03c557e4b0570213ad2ec344
-H:run=6bbabcb7439cb16f326d7b0abd4d7bb958f2e43c616a272951646cf2978733a2 dev=7de57f74239534c6db848310599dabdf3a0595dae5e66b8e9c6f6a27603febf0 doc=b4257af2ca355c2ca2d93c090679df8843c35722022d204449eda2e657d42c94 src=f5dd4000b01042bd29b44a0e92c6a605f88fdad2a15524420bcf56270381eceb
+Z:run=1413935 lib=2673319 dev=3962154 doc=59175 src=6162556
+H:run=2e36caa7701db49aaa1d715ffd3661a67ca962f1d473922a38ad763d5e58c38a lib=6e36ecdf83a0b9802b84c5dea729cccdbf7eb39b887e7ced0b00c1f25ce71cc9 dev=403cd5059f686b0a996dea4a68356d415f68982e84c722206a269bba5fae3ee2 doc=128aee73f84f956c32bc519ba95aa6fdff338b9e63cccbf73fd14a6d8e6ff9ad src=bb9b5949c64c8e2df6e99f7f2d908e194455686321ad3827157a7e1b3f85aedd
 
 P:elfutils
 V:0.197-2
