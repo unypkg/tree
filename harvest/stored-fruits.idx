@@ -3010,6 +3010,18 @@ T:glibc/2.44-1 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.7-1 pkgconf/3.
 C:10.86.51
 H:run=6cafe57141d57015e6508aeb441d6ff6ba4ecab1a5892072d9ae2ca12ffc57f0 dev=3ef33d4cb4c8be05c35138e1e1cc757550e4b4818a58431c3874a68153a47c96 src=39cb0ba8a16df69b623e4a1c67157134eb87e705ba88e8428a1f98538d4cbe30
 
+P:netpbm
+V:10.86.51-4
+U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-4
+A:run lib dev src
+D:glibc/2.44-5 libjpeg-turbo/3.2.1-2 libpng/1.6.59-5 libtiff/4.7.2-2 libxml2/2.15.4-4 xorg/2.44-7 zlib/1.4-5
+R:lib=glibc/2.44-5:lib run=glibc/2.44-5:lib,libjpeg-turbo/3.2.1-2:lib,libpng/1.6.59-5:lib,libtiff/4.7.2-2:lib,libxml2/2.15.4-4:lib,netpbm/10.86.51-4:lib,xorg/2.44-7:lib,zlib/1.4-5:lib
+B:glibc/2.44-5 libjpeg-turbo/3.2.1-2 libpng/1.6.59-5 libtiff/4.7.2-2 libxml2/2.15.4-4 linux-api-headers/7.3.8-2 xorg/2.44-7 zlib/1.4-5
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:10.86.51
+Z:run=2244660 lib=132847 dev=34860 src=2799118
+H:run=e38bf6a07f4ec0f6bfd849f45d0266c04bf3fa45540f86ed5c26566b5db70159 lib=c554362d67441655b21e7f64d5cda03a18792c18136f3ca162649543d7f46269 dev=2515724ef83b48cb2aa8edac000b736ca38c192ddb97f0eece963840f1a11b67 src=39cb0ba8a16df69b623e4a1c67157134eb87e705ba88e8428a1f98538d4cbe30
+
 P:nftables
 V:1.1.7-1
 U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-1
