@@ -6,7 +6,7 @@ pkggit="https://github.com/libbpf/libbpf.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "elfutils")
+uny_bdeps=("glibc" "linux-api-headers" "elfutils" "zlib")
 
 pkg_build() {
     cd src || exit

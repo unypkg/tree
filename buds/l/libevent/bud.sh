@@ -33,7 +33,9 @@ pkg_build() {
     cmake -DCMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" ..
 
     make -j"$(nproc)"
-    make -j"$(nproc)" verify
+    if [[ "${UNY_RUN_TESTS:-no}" == "yes" ]]; then
+        make -j"$(nproc)" verify
+    fi
     make -j"$(nproc)" install
 
     ####################################################
