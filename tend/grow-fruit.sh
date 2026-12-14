@@ -114,6 +114,45 @@ if [[ "$pkgname" == "glibc" ]] && [[ ! -d /uny/pkg/python ]] && command -v unyp 
 fi
 
 if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
+    pkg_has_dev_split() {
+        local p="$1" v="${2:-}"
+        local idx="${tree_root}/harvest/fresh-fruits.idx"
+        [[ -f "$idx" ]] || idx="${tree_root}/harvest/stored-fruits.idx"
+        [[ -f "$idx" ]] || return 1
+        awk -v p="$p" -v v="$v" '
+            BEGIN { RS=""; FS="\n"; has=0 }
+            {
+                cp=""; cv=""; ca=""
+                for (i = 1; i <= NF; i++) {
+                    if (substr($i, 1, 2) == "P:") cp = substr($i, 3)
+                    else if (substr($i, 1, 2) == "V:") cv = substr($i, 3)
+                    else if (substr($i, 1, 2) == "A:") ca = substr($i, 3)
+                }
+                if (cp == p && (v == "" || cv == v)) {
+                    if ((" " ca " ") ~ / dev /) has = 1
+                }
+            }
+            END { exit(has ? 0 : 1) }
+        ' "$idx"
+    }
+    pkg_latest_idx_ver() {
+        local p="$1"
+        local idx="${tree_root}/harvest/fresh-fruits.idx"
+        [[ -f "$idx" ]] || idx="/uny/cache/fresh-fruits.idx"
+        [[ -f "$idx" ]] || return 0
+        awk -v p="$p" '
+            BEGIN { RS=""; FS="\n" }
+            {
+                cp=""; cv=""
+                for (i = 1; i <= NF; i++) {
+                    if (substr($i, 1, 2) == "P:") cp = substr($i, 3)
+                    else if (substr($i, 1, 2) == "V:") cv = substr($i, 3)
+                }
+                if (cp == p && cv != "") ver = cv
+            }
+            END { if (ver != "") print ver }
+        ' "$idx"
+    }
     declare -a missing_deps=()
     declare -a stage_deps=()
     for dep in "${uny_bdeps[@]}"; do
@@ -128,7 +167,18 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
             fi
         else
             stage_deps+=("$dep")
-            if [[ "$dep" == "glibc" ]] && ! compgen -G "/uny/pkg/${dep}/*/lib/crt1.o" >/dev/null; then
+            fresh_ver="$(pkg_latest_idx_ver "$dep")"
+            if [[ -n "$fresh_ver" ]]; then
+                if [[ "$dep" == "glibc" ]] && [[ ! -e "/uny/pkg/${dep}/${fresh_ver}/lib/crt1.o" ]]; then
+                    missing_deps+=("${dep}/${fresh_ver}:dev")
+                elif [[ ! -d "/uny/pkg/${dep}/${fresh_ver}/include" && ! -d "/uny/pkg/${dep}/${fresh_ver}/lib/pkgconfig" ]]; then
+                    if pkg_has_dev_split "$dep" "$fresh_ver"; then
+                        missing_deps+=("${dep}/${fresh_ver}:dev")
+                    elif [[ ! -d "/uny/pkg/${dep}/${fresh_ver}" ]]; then
+                        missing_deps+=("${dep}/${fresh_ver}")
+                    fi
+                fi
+            elif [[ "$dep" == "glibc" ]] && ! compgen -G "/uny/pkg/${dep}/*/lib/crt1.o" >/dev/null; then
                 missing_deps+=("${dep}/latest/dev")
             elif ! compgen -G "/uny/pkg/${dep}/*/include" >/dev/null && ! compgen -G "/uny/pkg/${dep}/*/lib/pkgconfig" >/dev/null; then
                 missing_deps+=("${dep}/latest/dev")
@@ -174,28 +224,6 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
     # Installing a runtime dep split (e.g. m4 -> glibc/2.44-5:lib) can place a newer
     # glibc/<ver> directory in /uny/pkg/glibc alongside trunk's older glibc with crt1.o;
     # uny_stage_build_deps picks the newest directory, so it must have :dev files.
-    pkg_has_dev_split() {
-        local p="$1" v="${2:-}"
-        local idx="${tree_root}/harvest/fresh-fruits.idx"
-        [[ -f "$idx" ]] || idx="${tree_root}/harvest/stored-fruits.idx"
-        [[ -f "$idx" ]] || return 1
-        awk -v p="$p" -v v="$v" '
-            BEGIN { RS=""; FS="\n"; has=0 }
-            {
-                cp=""; cv=""; ca=""
-                for (i = 1; i <= NF; i++) {
-                    if (substr($i, 1, 2) == "P:") cp = substr($i, 3)
-                    else if (substr($i, 1, 2) == "V:") cv = substr($i, 3)
-                    else if (substr($i, 1, 2) == "A:") ca = substr($i, 3)
-                }
-                if (cp == p && (v == "" || cv == v)) {
-                    if ((" " ca " ") ~ / dev /) has = 1
-                }
-            }
-            END { exit(has ? 0 : 1) }
-        ' "$idx"
-    }
-
     declare -a ensure_latest_dev=()
     declare -A checked_latest_dev=()
     for dep in "${stage_deps[@]}" glibc gcc; do
