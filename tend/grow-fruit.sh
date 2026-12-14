@@ -114,12 +114,12 @@ if [[ "$pkgname" == "glibc" ]] && [[ ! -d /uny/pkg/python ]] && command -v unyp 
 fi
 
 if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
-    pkg_has_dev_split() {
-        local p="$1" v="${2:-}"
+    pkg_has_split() {
+        local p="$1" v="${2:-}" sp="${3:-dev}"
         local idx="${tree_root}/harvest/fresh-fruits.idx"
         [[ -f "$idx" ]] || idx="${tree_root}/harvest/stored-fruits.idx"
         [[ -f "$idx" ]] || return 1
-        awk -v p="$p" -v v="$v" '
+        awk -v p="$p" -v v="$v" -v sp="$sp" '
             BEGIN { RS=""; FS="\n"; has=0 }
             {
                 cp=""; cv=""; ca=""
@@ -129,11 +129,14 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
                     else if (substr($i, 1, 2) == "A:") ca = substr($i, 3)
                 }
                 if (cp == p && (v == "" || cv == v)) {
-                    if ((" " ca " ") ~ / dev /) has = 1
+                    if (index(" " ca " ", " " sp " ") > 0) has = 1
                 }
             }
             END { exit(has ? 0 : 1) }
         ' "$idx"
+    }
+    pkg_has_dev_split() {
+        pkg_has_split "$1" "${2:-}" dev
     }
     pkg_latest_idx_ver() {
         local p="$1"
@@ -173,6 +176,9 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
                     missing_deps+=("${dep}/${fresh_ver}:lib" "${dep}/${fresh_ver}:dev")
                 elif [[ ! -d "/uny/pkg/${dep}/${fresh_ver}/include" && ! -d "/uny/pkg/${dep}/${fresh_ver}/lib/pkgconfig" ]]; then
                     if pkg_has_dev_split "$dep" "$fresh_ver"; then
+                        if pkg_has_split "$dep" "$fresh_ver" lib; then
+                            missing_deps+=("${dep}/${fresh_ver}:lib")
+                        fi
                         missing_deps+=("${dep}/${fresh_ver}:dev")
                     elif [[ ! -d "/uny/pkg/${dep}/${fresh_ver}" ]]; then
                         missing_deps+=("${dep}/${fresh_ver}")
