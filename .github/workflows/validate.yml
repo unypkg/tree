@@ -18,6 +18,41 @@ jobs:
                   shellcheck -S warning buds/**/*.sh tend/*.sh
                   python3 -m py_compile tend/*.py
 
+            - name: Validate assortments/*.fruits
+              run: |
+                  shopt -s nullglob
+                  files=(assortments/*.fruits)
+                  if [ "${#files[@]}" -eq 0 ]; then
+                    echo "ERROR: No assortments/*.fruits files found." >&2
+                    exit 1
+                  fi
+                  . tend/lib-assortment.sh
+                  rc=0
+                  for af in "${files[@]}"; do
+                    count=0
+                    while IFS= read -r spec; do
+                      count=$((count + 1))
+                      if ! printf '%s\n' "$spec" | grep -Eq '^[a-z0-9][a-z0-9._+-]*((/[a-z0-9._+-]+){0,2})?(:[a-z0-9._-]+)?$'; then
+                        echo "ERROR: Invalid spec '$spec' in $af" >&2
+                        rc=1
+                        continue
+                      fi
+                      pkg="${spec%%[:/]*}"
+                      bucket="${pkg:0:1}"
+                      bucket="${bucket,,}"
+                      if [ ! -f "buds/${bucket}/${pkg}/bud.sh" ] && [ ! -f "buds/${pkg}/bud.sh" ]; then
+                        echo "ERROR: Missing bud for '$spec' (expected buds/${bucket}/${pkg}/bud.sh) in $af" >&2
+                        rc=1
+                      fi
+                    done < <(uny_assortment_specs "$af")
+                    echo "Validated $af ($count specs)."
+                    if [ "$count" -eq 0 ]; then
+                      echo "ERROR: Assortment $af is empty." >&2
+                      rc=1
+                    fi
+                  done
+                  exit "$rc"
+
     render-dag:
         needs: validate
         if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}

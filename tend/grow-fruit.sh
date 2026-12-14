@@ -35,14 +35,6 @@ fi
 
 # Bootstrap /uny base rootfs on fresh runner if not already present
 if [[ ! -d /uny/pkg/glibc ]]; then
-    if ! command -v gh >/dev/null 2>&1 || ! command -v zstd >/dev/null 2>&1 || ! command -v autopoint >/dev/null 2>&1 || ! command -v libtoolize >/dev/null 2>&1 || ! command -v po4a >/dev/null 2>&1 || ! command -v unix2dos >/dev/null 2>&1 || ! command -v abidiff >/dev/null 2>&1 || ! dpkg -s autoconf-archive >/dev/null 2>&1; then
-        apt_mirror="http://archive.ubuntu.com/ubuntu"
-        if curl -fsI --max-time 3 http://azure.archive.ubuntu.com/ubuntu/ >/dev/null 2>&1; then
-            apt_mirror="http://azure.archive.ubuntu.com/ubuntu"
-        fi
-        sed -i "s|http://[a-z0-9.-]*\.ec2\.archive\.ubuntu\.com/ubuntu|${apt_mirror}|g" /etc/apt/sources.list /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources 2>/dev/null || true
-        apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update && apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y gh git zstd wget curl xz-utils tar autoconf autoconf-archive automake libtool libltdl-dev gettext autopoint po4a dos2unix abigail-tools
-    fi
     mkdir -p /uny
     if [[ "$UNY_TEST_MODE" == "yes" ]]; then
         base_tag="$(gh release list -R "$UNY_TEST_REPO" --limit 50 --json tagName -q '[.[] | select(.tagName | startswith("trunk-test-") or startswith("sapling-test-") or startswith("base-test-"))][0].tagName')"
@@ -344,6 +336,10 @@ fi
 if [[ -n "$pkg_built_dir" ]]; then
     pkg_built_ver="$(basename "$pkg_built_dir")"
     if [[ -f "${tree_root}/tend/check-abi.py" ]]; then
+        if ! command -v abidiff >/dev/null 2>&1 && command -v apt-get >/dev/null 2>&1; then
+            apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update >/dev/null 2>&1 || true
+            apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends abigail-tools >/dev/null 2>&1 || true
+        fi
         idx_for_abi="${tree_root}/harvest/fresh-fruits.idx"
         [[ -f "$idx_for_abi" ]] || idx_for_abi="/uny/cache/fresh-fruits.idx"
         abi_allow_bump="${UNY_ABI_ALLOW_BUMP:-${allow_abi_bump:-no}}"

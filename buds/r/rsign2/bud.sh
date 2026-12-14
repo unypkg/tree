@@ -7,6 +7,7 @@ tag_filter='refs/tags/[0-9]+\.[0-9]+\.[0-9]+$'
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "rust")
+uny_fetch_deps=("rust")
 
 pkg_prepare_source() {
     if command -v cargo >/dev/null 2>&1; then

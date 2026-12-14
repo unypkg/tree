@@ -1,0 +1,26 @@
+# Canonical buildroot package assortment for unypkg/root `trunk`.
+# One package spec per line (supports optional /<series> or :<split> suffixes).
+# Blank lines and `#` comments are ignored.
+#
+# All packages listed here are automatically subject to UNY_ABI_GATE=strict
+# and changes trigger a canary-gated `trunk` refresh in unypkg/root.
+
+m4/latest/dev
+flex/latest/dev
+bison/latest/dev
+libtool/latest/dev
+autoconf/latest/dev
+automake/latest/dev
+perl/latest/dev
+gettext/latest/dev
+bc/latest/dev
+less/latest/dev
+texinfo/latest/dev
+rsign2/latest
+util-linux/latest
+gperf/latest
+python/latest
+pkgconf/latest
+git/latest
+rsync/latest
+ninja/latest

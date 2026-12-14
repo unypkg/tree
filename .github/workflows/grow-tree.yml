@@ -136,8 +136,12 @@ jobs:
     harvest-and-next:
         name: Harvest & Chain Next
         needs: [plan, grow]
-        if: always() && (needs.plan.outputs.buds != '[]' || needs.plan.outputs.has_next == 'true')
+        if: ${{ !cancelled() && (needs.plan.outputs.buds != '[]' || needs.plan.outputs.has_next == 'true') }}
         runs-on: ubuntu-latest
+        concurrency:
+            group: harvest-index
+            cancel-in-progress: false
+            queue: max
         permissions:
             contents: write
             actions: write
@@ -178,7 +182,8 @@ jobs:
                   git config user.email "uny-auto@unyqly.com"
                   pushed=0
                   for attempt in 1 2 3 4 5; do
-                    git pull --rebase || true
+                    git fetch origin main
+                    git reset --hard origin/main
                     ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx ${sign_key_file:+--sign-key "$sign_key_file"}
                     git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
                     [ -f harvest/fresh-fruits.idx.minisig ] && git add harvest/fresh-fruits.idx.minisig
@@ -188,11 +193,10 @@ jobs:
                       break
                     fi
                     git commit -m "harvest: update tier ${{ needs.plan.outputs.effective_tier }} batch ${{ needs.plan.outputs.effective_batch }} in fruits.idx"
-                    if git push; then
+                    if git push origin HEAD:main; then
                       pushed=1
                       break
                     fi
-                    git reset --hard HEAD~1
                     sleep $((attempt * 2))
                   done
                   [ "$pushed" -eq 1 ] || exit 1
@@ -217,3 +221,54 @@ jobs:
               run: |
                   echo "### Chain paused due to grow failure(s) in tier ${{ needs.plan.outputs.effective_tier }} batch ${{ needs.plan.outputs.effective_batch }}" >> "$GITHUB_STEP_SUMMARY"
                   echo "Successful fruits from this batch were still harvested. Fix failed buds and resume with \`tier=${{ needs.plan.outputs.effective_tier }}\`." >> "$GITHUB_STEP_SUMMARY"
+
+    refresh-trunk:
+        name: Refresh Trunk (if changed)
+        needs: [plan, grow, harvest-and-next]
+        if: ${{ !cancelled() && !inputs.dry_run && needs.plan.outputs.has_next != 'true' && needs.plan.outputs.buds != '[]' }}
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+
+            - name: Download harvested stanza fragments
+              uses: actions/download-artifact@v7
+              with:
+                  pattern: stanza-*
+                  path: _stanzas
+                  merge-multiple: false
+
+            - name: Dispatch trunk refresh if any trunk package changed
+              env:
+                  GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+              run: |
+                  if [ ! -f assortments/trunk.fruits ]; then
+                    echo "No assortments/trunk.fruits found; skipping."
+                    exit 0
+                  fi
+                  . tend/lib-assortment.sh
+                  trunk_pkgs="$(uny_assortment_pkgs assortments/trunk.fruits)"
+                  changed=""
+                  while IFS= read -r st; do
+                    [ -f "$st" ] || continue
+                    while IFS= read -r p; do
+                      if printf '%s\n' "$trunk_pkgs" | grep -qx "$p"; then
+                        changed="$changed $p"
+                      fi
+                    done < <(awk -F: '/^P:/{print $2}' "$st" | sort -u)
+                  done < <(find _stanzas -type f -name "stanza.idx" 2>/dev/null | sort)
+                  changed="$(printf '%s\n' "$changed" | tr ' ' '\n' | grep -v '^$' | sort -u | tr '\n' ' ' | sed 's/ $//')"
+                  if [ -z "$changed" ]; then
+                    echo "No assortments/trunk.fruits packages were harvested in this run; skipping trunk refresh."
+                    exit 0
+                  fi
+                  echo "Trunk packages harvested: $changed"
+                  if [ -z "${GH_TOKEN:-}" ]; then
+                    echo "::warning::UNY_AUTO_PAT secret is not configured; cannot dispatch unypkg-root-grow-trunk.yml to unypkg/root."
+                    exit 0
+                  fi
+                  gh workflow run unypkg-root-grow-trunk.yml \
+                    --repo unypkg/root \
+                    --ref main
+                  echo "Dispatched \`unypkg-root-grow-trunk.yml\` on \`unypkg/root@main\` for: \`${changed}\`" >> "$GITHUB_STEP_SUMMARY"

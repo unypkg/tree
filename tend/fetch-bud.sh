@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# shellcheck disable=SC1091,SC2154
+# shellcheck disable=SC1091,SC2034,SC2154
 set -euo pipefail
 
 # Pre-fetch upstream sources for a bud target (single bud.sh or multi-series directory)
@@ -66,7 +66,7 @@ wget() {
     fi
 }
 
-if [[ "${UNY_FETCH_IN_CHROOT:-no}" == "yes" ]]; then
+if [[ "${UNY_FETCH_IN_CHROOT:-yes}" == "yes" ]]; then
     if [[ $EUID -gt 0 ]]; then
         echo "ERROR: UNY_FETCH_IN_CHROOT=yes requires root." >&2
         exit 1
@@ -94,7 +94,15 @@ if [[ "${UNY_FETCH_IN_CHROOT:-no}" == "yes" ]]; then
     mkdir -p /uny/pkg/unypkg /uny/build/tree-fetch /uny/tmp /uny/etc/ssl/certs
     chmod 1777 /uny/tmp
     cp -L /etc/resolv.conf /uny/etc/resolv.conf 2>/dev/null || true
-    cp -L /etc/ssl/certs/ca-certificates.crt /uny/etc/ssl/certs/ca-certificates.crt 2>/dev/null || true
+    # Prefer unypkg-managed CA bundle if present; fall back to host bundle during bootstrap.
+    if [[ ! -s /uny/etc/ssl/certs/ca-certificates.crt ]]; then
+        uny_ca="$(find /uny/pkg/ca-certificates -type f \( -name 'ca-certificates.crt' -o -name 'ca-bundle.crt' \) 2>/dev/null | sort -V | tail -n 1 || true)"
+        if [[ -n "$uny_ca" ]]; then
+            cp -L "$uny_ca" /uny/etc/ssl/certs/ca-certificates.crt
+        elif [[ -s /etc/ssl/certs/ca-certificates.crt ]]; then
+            cp -L /etc/ssl/certs/ca-certificates.crt /uny/etc/ssl/certs/ca-certificates.crt
+        fi
+    fi
     if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
         rm -rf /uny/pkg/unypkg/bin /uny/pkg/unypkg/lib /uny/pkg/unypkg/inst /uny/pkg/unypkg/keys
         cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
@@ -110,8 +118,11 @@ if [[ "${UNY_FETCH_IN_CHROOT:-no}" == "yes" ]]; then
     {
         printf 'set -euo pipefail\n'
         printf 'export PATH="/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
-        printf 'export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt\n'
-        printf 'export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt\n'
+        printf 'ca_bundle=/etc/ssl/certs/ca-certificates.crt\n'
+        printf 'for _c in /uny/pkg/ca-certificates/*/etc/ssl/certs/ca-certificates.crt /pkg/ca-certificates/*/etc/ssl/certs/ca-certificates.crt; do [ -s "$_c" ] && ca_bundle="$_c"; done\n'
+        printf 'export SSL_CERT_FILE="$ca_bundle"\n'
+        printf 'export CURL_CA_BUNDLE="$ca_bundle"\n'
+        printf 'export GIT_SSL_CAINFO="$ca_bundle"\n'
         printf 'export M4=/uny/nux/bin/m4\n'
         printf '[ -x "$M4" ] || M4="$(command -v m4 || true)"\n'
         printf 'export UNY_FETCH_IN_CHROOT=no\n'
@@ -185,6 +196,7 @@ for bud_path in "${bud_files[@]}"; do
         gitdepth=""
         latest_ver=""
         latest_commit_id=""
+        declare -a uny_fetch_deps=()
         unset -f pkg_fetch pkg_prepare_source 2>/dev/null || true
 
         # Provide /uny/sources compatibility symlink if pkg_prepare_source/pkg_fetch cds to /uny/sources
@@ -200,6 +212,29 @@ for bud_path in "${bud_files[@]}"; do
 
         # shellcheck source=/dev/null
         source "$bud_abs"
+
+        # Ensure any bud-specific fetch tools (uny_fetch_deps) are installed inside unyc.
+        if [[ "${#uny_fetch_deps[@]}" -gt 0 ]] && command -v unyp >/dev/null 2>&1; then
+            declare -a missing_fetch_deps=()
+            for fdep in "${uny_fetch_deps[@]}"; do
+                fdep_pkg="${fdep%%[:/]*}"
+                if [[ -n "$fdep_pkg" ]] && ! compgen -G "/uny/pkg/${fdep_pkg}/*" >/dev/null && ! compgen -G "/pkg/${fdep_pkg}/*" >/dev/null; then
+                    missing_fetch_deps+=("$fdep")
+                fi
+            done
+            if [[ "${#missing_fetch_deps[@]}" -gt 0 ]]; then
+                echo "Installing fetch deps inside unyc: ${missing_fetch_deps[*]}"
+                unyp install "${missing_fetch_deps[@]}"
+            fi
+            for fdep in "${uny_fetch_deps[@]}"; do
+                fdep_pkg="${fdep%%[:/]*}"
+                for fbin in /uny/pkg/"${fdep_pkg}"/*/bin /pkg/"${fdep_pkg}"/*/bin; do
+                    if [[ -d "$fbin" && ":${PATH}:" != *":${fbin}:"* ]]; then
+                        export PATH="${fbin}:${PATH}"
+                    fi
+                done
+            done
+        fi
 
         if declare -F pkg_fetch >/dev/null 2>&1; then
             uny_fetch_retry pkg_fetch || {

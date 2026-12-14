@@ -6,6 +6,7 @@ pkggit="https://github.com/crowdsecurity/cs-firewall-bouncer.git refs/tags/*"
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "go" "git")
+uny_fetch_deps=("go")
 
 pkg_fetch() {
 

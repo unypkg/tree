@@ -29,6 +29,22 @@ CORE_ABI_PKGS = frozenset({
 })
 
 
+def load_assortment_pkgs(path: str) -> frozenset[str]:
+    """Load base package names from an assortments/*.fruits file."""
+    pkgs: set[str] = set()
+    if not os.path.isfile(path):
+        return frozenset()
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.split("#", 1)[0].strip()
+            if not line:
+                continue
+            base = re.split(r"[:/]", line, maxsplit=1)[0].strip()
+            if base:
+                pkgs.add(base)
+    return frozenset(pkgs)
+
+
 def is_shared_lib(path: str) -> bool:
     """Return True if path is a regular ELF shared object."""
     if os.path.islink(path) or not os.path.isfile(path):
@@ -131,7 +147,13 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    gate = args.gate or ("strict" if args.pkgname in CORE_ABI_PKGS else "warn")
+    trunk_fruits_path = os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "assortments",
+        "trunk.fruits",
+    )
+    strict_pkgs = CORE_ABI_PKGS | load_assortment_pkgs(trunk_fruits_path)
+    gate = args.gate or ("strict" if args.pkgname in strict_pkgs else "warn")
 
     if gate == "off":
         return 0

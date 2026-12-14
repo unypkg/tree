@@ -1,0 +1,25 @@
+name: Refresh Trunk on Assortment Change
+
+on:
+    push:
+        branches:
+            - main
+        paths:
+            - "assortments/trunk.fruits"
+
+jobs:
+    dispatch-trunk:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Dispatch unypkg-root-grow-trunk.yml in unypkg/root
+              env:
+                  GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+              run: |
+                  if [ -z "${GH_TOKEN:-}" ]; then
+                    echo "::warning::UNY_AUTO_PAT secret is not configured; skipping automatic trunk refresh dispatch to unypkg/root."
+                    exit 0
+                  fi
+                  gh workflow run unypkg-root-grow-trunk.yml \
+                    --repo unypkg/root \
+                    --ref main
+                  echo "Dispatched unypkg-root-grow-trunk.yml on unypkg/root@main (assortments/trunk.fruits updated)." >> "$GITHUB_STEP_SUMMARY"
