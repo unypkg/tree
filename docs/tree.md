@@ -110,13 +110,13 @@ flowchart LR
     end
     subgraph T7["Tier 7 (7)"]
         direction TB
-        bison["bison<br/>3.8.2-2"]:::harvested
-        cmake["cmake<br/>4.5.1-2"]:::harvested
-        elfutils["elfutils<br/>0.197-1"]:::harvested
-        git["git<br/>2.56.1-3"]:::harvested
-        perl["perl<br/>5.44.0-2"]:::harvested
-        postgresql["postgresql<br/>19.0-2"]:::harvested
-        xorg["xorg<br/>2.44-6"]:::harvested
+        bison["bison<br/>3.8.2-3"]:::harvested
+        cmake["cmake<br/>4.5.1-3"]:::harvested
+        elfutils["elfutils<br/>0.197-2"]:::harvested
+        git["git<br/>2.56.1-4"]:::harvested
+        perl["perl<br/>5.44.0-3"]:::harvested
+        postgresql["postgresql<br/>19.0-3"]:::harvested
+        xorg["xorg<br/>2.44-7"]:::harvested
     end
     subgraph T8["Tier 8 (14)"]
         direction TB
