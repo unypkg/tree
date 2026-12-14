@@ -137,7 +137,7 @@ flowchart LR
     end
     subgraph T9["Tier 9 (6)"]
         direction TB
-        automake["automake<br/>1.20-1"]:::harvested
+        automake["automake<br/>1.20-2"]:::harvested
         libtiff["libtiff<br/>4.7.2-2"]:::harvested
         openlitespeed["openlitespeed<br/>1.9.6-3"]:::harvested
         re2["re2<br/>2026.12.08-2"]:::harvested
