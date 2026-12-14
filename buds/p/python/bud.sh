@@ -40,7 +40,7 @@ pkg_build() {
     make -j"$(nproc)"
     make install
 
-    cd /uny/pkg/python/*/bin || exit
+    cd "/uny/pkg/python/${pkgver}/bin" || exit
     ln -sfv python3 python
     ln -sfv pip3 pip
 
