@@ -559,6 +559,18 @@ C:c380a273054602bca11c99541e31e14b8570a5e4
 Z:run=213857 lib=508978 dev=61411 doc=1205958 src=3664533
 H:run=ef32ba28b51cf9f191e5fc7df05be0507098f8c2cd01c79417b7463ada9fe861 lib=c623e20fc3dd3590dc5f765bd06dccbd26b3e01539c16c24fb82d0a403472ba3 dev=46993b494b7624cc1b8e919cf3c4f18a24044d02b55cddca026053707ea452a8 doc=fce2af344836ffe5a01f7190cb74063fc5df75079651473f55511b53dc778239 src=36e01ca00616e26edf5cb1cf7bf0b00b385a8c4d26c5024da57e6f11945a4759
 
+P:curl
+V:8.24.0-3
+U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-3
+A:run lib dev doc src
+D:glibc/2.44-5 libidn2/2.3.8-4 libpsl/0.23.3-4 libunistring/1.5-3 nghttp2/1.71.0-5 openssl/4.1.1-5 zlib/1.4-3 zstd/1.6.0-5
+R:lib=glibc/2.44-5:lib,libidn2/2.3.8-4:lib,libpsl/0.23.3-4:lib,libunistring/1.5-3:lib,nghttp2/1.71.0-5:lib,openssl/4.1.1-5:lib,zlib/1.4-3:run,zstd/1.6.0-5:run run=curl/8.24.0-3:lib,glibc/2.44-5:lib,libidn2/2.3.8-4:lib,libpsl/0.23.3-4:lib,libunistring/1.5-3:lib,nghttp2/1.71.0-5:lib,openssl/4.1.1-5:lib,zlib/1.4-3:run,zstd/1.6.0-5:run
+B:glibc/2.44-5 libidn2/2.3.8-4 libpsl/0.23.3-4 libunistring/1.5-3 linux-api-headers/7.3.8-2 nghttp2/1.71.0-5 openssl/4.1.1-5 zlib/1.4-3 zstd/1.6.0-5
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+C:c380a273054602bca11c99541e31e14b8570a5e4
+Z:run=213859 lib=508966 dev=61414 doc=1206374 src=3663508
+H:run=d2c25063b6097698558411a0f91e2f380db84d26fad59ef88cac02b0dff21772 lib=c9547909c445957ddd13edbe0159d8077c0385e14504dc5a2f7ad245b976b54f dev=90575813752502081b88b080917a15125e971168afea7654ea01ae2e9ae963ca doc=3aae71e2dc17ba671ed06a3c759350dac35a34a0dbff2d3f51612a4e90d1bb6e src=754656f55cc9b330abe22567246049244414fce712bec1e47d008ef24fa93e37
+
 P:cyrus-sasl
 V:2.1.28-1
 U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-1
