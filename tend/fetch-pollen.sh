@@ -89,26 +89,62 @@ for pfile in "${pollen_files[@]}"; do
         printf "pkgname=%q\npkg_ver_pin=%q\n" "${pkgname:-}" "${pkg_ver:-}"
     ' _ "$pfile")"
 
-    # Look up in harvest/pollen.idx
-    idx_row=""
+    # Look up K:V stanza in harvest/pollen.idx (POSIX awk)
+    stanza_env=""
     if [[ "$has_idx" -eq 1 && -n "$pkgname" ]]; then
-        if [[ -n "$pkg_ver_pin" ]]; then
-            idx_row="$(awk -F'\t' -v p="$pkgname" -v v="$pkg_ver_pin" '$1==p && $2==v { row=$0 } END { print row }' "$pollen_idx")"
-        else
-            idx_row="$(awk -F'\t' -v p="$pkgname" '$1==p { row=$0 } END { print row }' "$pollen_idx")"
-        fi
+        stanza_env="$(awk -v p="$pkgname" -v v="$pkg_ver_pin" '
+            BEGIN { RS=""; FS="\n" }
+            {
+                cp=""; cv=""; cf=""; ch=""; cz=""; cc=""; ct=""; cu=""; cm=""
+                for (i = 1; i <= NF; i++) {
+                    line = $i
+                    if (substr(line, 1, 2) == "P:") cp = substr(line, 3)
+                    else if (substr(line, 1, 2) == "V:") cv = substr(line, 3)
+                    else if (substr(line, 1, 2) == "F:") cf = substr(line, 3)
+                    else if (substr(line, 1, 2) == "H:") ch = substr(line, 3)
+                    else if (substr(line, 1, 2) == "Z:") cz = substr(line, 3)
+                    else if (substr(line, 1, 2) == "C:") cc = substr(line, 3)
+                    else if (substr(line, 1, 2) == "T:") ct = substr(line, 3)
+                    else if (substr(line, 1, 2) == "U:") cu = substr(line, 3)
+                    else if (substr(line, 1, 2) == "M:") cm = substr(line, 3)
+                }
+                if (cp == p && (v == "" || cv == v)) {
+                    out_v = cv; out_f = cf; out_h = ch; out_c = cc
+                    out_u = cu; out_m = cm; found = 1
+                }
+            }
+            END {
+                if (found) {
+                    printf "latest_ver=%s\nfilename=%s\nexpected_sha=%s\nlatest_commit_id=%s\nupstream_url=%s\nmirror_url=%s\n",
+                        out_v, out_f, out_h, out_c, out_u, out_m
+                }
+            }
+        ' "$pollen_idx")"
     fi
 
     pollen_tar=""
     latest_ver=""
     latest_commit_id=""
+    filename=""
+    expected_sha=""
+    upstream_url=""
+    mirror_url=""
 
-    if [[ -n "$idx_row" ]]; then
+    if [[ -n "$stanza_env" ]]; then
         # Cache HIT: download from unypkg/pollen Releases & verify exact sha256
-        IFS=$'\t' read -r _p latest_ver filename expected_sha _size _url latest_commit_id _epoch <<<"$idx_row"
+        while IFS='=' read -r k val; do
+            case "$k" in
+            latest_ver) latest_ver="$val" ;;
+            filename) filename="$val" ;;
+            expected_sha) expected_sha="$val" ;;
+            latest_commit_id) latest_commit_id="$val" ;;
+            upstream_url) upstream_url="$val" ;;
+            mirror_url) mirror_url="$val" ;;
+            esac
+        done <<<"$stanza_env"
         dl_url="https://github.com/${pollen_repo}/releases/download/${pkgname}/${filename}"
         pollen_tar="${out_abs}/${filename}"
-        echo "Pollen HIT for ${pkgname}/${latest_ver}: downloading ${dl_url}"
+        echo "Pollen HIT for ${pkgname}/${latest_ver}: downloading ${dl_url} (provenance: ${upstream_url}${mirror_url:+ via ${mirror_url}})"
         curl -fsSL --retry 4 --retry-delay 3 --retry-all-errors -o "$pollen_tar" "$dl_url"
         actual_sha="$(sha256sum "$pollen_tar" | awk '{print $1}')"
         if [[ "$actual_sha" != "$expected_sha" ]]; then
@@ -127,8 +163,14 @@ for pfile in "${pollen_files[@]}"; do
         echo "Pollen MISS for '${pkgname}' (UNY_POLLEN_STRICT=no): running pack-pollen.sh --local"
         tmp_pollen_out="$(mktemp -d)"
         "${tree_root}/tend/pack-pollen.sh" "$target" "$tmp_pollen_out" --local
-        tsv_file="$(find "$tmp_pollen_out" -maxdepth 1 -name '*-pollen.tsv' | head -n 1)"
-        IFS=$'\t' read -r _p latest_ver filename _sha _size _url latest_commit_id _epoch <"$tsv_file"
+        stanza_file="$(find "$tmp_pollen_out" -maxdepth 1 -name '*-pollen.idx' | head -n 1)"
+        while IFS= read -r line; do
+            case "$line" in
+            V:*) latest_ver="${line#V:}" ;;
+            F:*) filename="${line#F:}" ;;
+            C:*) latest_commit_id="${line#C:}" ;;
+            esac
+        done <"$stanza_file"
         mv -f "${tmp_pollen_out}/${filename}" "${out_abs}/${filename}"
         pollen_tar="${out_abs}/${filename}"
         rm -rf "$tmp_pollen_out"

@@ -65,6 +65,42 @@ jobs:
                   print(f"Validated {len(recipe_dirs)} bloom recipe directories (strict pollen.sh/flower.sh split).")
                   PYEOF
 
+            - name: Validate harvest/pollen.idx K:V schema (if present)
+              run: |
+                  python3 - <<'PYEOF'
+                  import os, sys
+
+                  idx_path = "harvest/pollen.idx"
+                  if not os.path.isfile(idx_path):
+                      print("No harvest/pollen.idx yet; skipping.")
+                      sys.exit(0)
+                  text = open(idx_path, encoding="utf-8").read()
+                  if text.startswith("pkg\t"):
+                      print("NOTE: harvest/pollen.idx still in legacy TSV; will be migrated by next pack-pollen sign job.")
+                      sys.exit(0)
+                  errors = []
+                  req = {"P", "V", "F", "H", "Z", "C", "T", "U"}
+                  blocks = [b for b in text.strip().split("\n\n") if b.strip()]
+                  for i, b in enumerate(blocks, 1):
+                      st = {}
+                      for line in b.splitlines():
+                          if ":" not in line:
+                              errors.append(f"Stanza {i}: invalid line (missing ':'): {line!r}")
+                              continue
+                          k, v = line.split(":", 1)
+                          st[k.strip()] = v.strip()
+                      missing = req - set(st.keys())
+                      if missing:
+                          errors.append(f"Stanza {i} ({st.get('P','?')}): missing keys {sorted(missing)}")
+                      if "github.com/unysrc/" in st.get("U", ""):
+                          errors.append(f"Stanza {i} ({st.get('P','?')}): U: must be canonical upstream, never unysrc!")
+                  if errors:
+                      for e in errors:
+                          print(f"ERROR: {e}", file=sys.stderr)
+                      sys.exit(1)
+                  print(f"Validated {len(blocks)} K:V stanzas in {idx_path}.")
+                  PYEOF
+
             - name: Validate assortments/*.fruits
               run: |
                   shopt -s nullglob

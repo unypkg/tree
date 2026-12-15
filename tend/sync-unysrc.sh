@@ -71,11 +71,29 @@ for pfile in bloom/**/pollen.sh; do
             dest_url="https://x-access-token:${gh_token}@github.com/${mirror_org}/${uny_mirror_repo}.git"
         fi
         if retry git clone --mirror "$uny_mirror_upstream" "${work_dir}/repo.git"; then
-            # Strip GitHub-internal refs if any upstream happens to live on GitHub
-            git -C "${work_dir}/repo.git" for-each-ref --format='%(refname)' refs/pull/ | while IFS= read -r ref; do
-                [[ -n "$ref" ]] && git -C "${work_dir}/repo.git" update-ref -d "$ref"
-            done
-            retry git -C "${work_dir}/repo.git" push --mirror "$dest_url" || mirror_ok=0
+            # Fail loudly if upstream clone yielded zero refs
+            local_ref_count="$(git -C "${work_dir}/repo.git" for-each-ref --format='%(refname)' | wc -l | tr -d ' ')"
+            if [[ "${local_ref_count:-0}" -eq 0 ]]; then
+                echo "ERROR: Mirror clone for ${uny_mirror_repo} yielded 0 refs from ${uny_mirror_upstream}!" >&2
+                mirror_ok=0
+            else
+                # Strip GitHub-internal refs if any upstream happens to live on GitHub
+                git -C "${work_dir}/repo.git" for-each-ref --format='%(refname)' refs/pull/ | while IFS= read -r ref; do
+                    [[ -n "$ref" ]] && git -C "${work_dir}/repo.git" update-ref -d "$ref"
+                done
+                if retry git -C "${work_dir}/repo.git" push --mirror "$dest_url"; then
+                    # Post-push check: confirm destination mirror is non-empty
+                    remote_ref_count="$(git ls-remote "$dest_url" 2>/dev/null | wc -l | tr -d ' ')"
+                    if [[ "${remote_ref_count:-0}" -eq 0 ]]; then
+                        echo "ERROR: Post-push check failed — ${mirror_org}/${uny_mirror_repo} is still empty (0 refs)!" >&2
+                        mirror_ok=0
+                    else
+                        echo "Verified ${mirror_org}/${uny_mirror_repo} has ${remote_ref_count} refs."
+                    fi
+                else
+                    mirror_ok=0
+                fi
+            fi
         else
             mirror_ok=0
         fi

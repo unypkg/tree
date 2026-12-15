@@ -6,7 +6,7 @@ set -euo pipefail
 # Usage: pack-pollen.sh <target> [out-dir] [--local] [--force]
 #   <target>: e.g. bash, m4, openssl, openssl/3.5, php/7.4
 #   Produces: <out-dir>/<pkg>-<upstream_ver>-pollen.tar.zst
-#             <out-dir>/<pkg>-<upstream_ver>-pollen.tsv (single TSV row for harvest/pollen.idx)
+#             <out-dir>/<pkg>-<upstream_ver>-pollen.idx (APKINDEX-style K:V stanza for harvest/pollen.idx)
 
 target=""
 out_dir="_pollen"
@@ -242,6 +242,8 @@ trap 'rm -rf "$work_src"' EXIT
     fi
 
     # M4.6.4: When uny_mirror_repo is set, rewrite Savannah/upstream URL to unysrc mirror for cloning
+    # Always preserve authoritative canonical upstream URL in upstream_url (U:).
+    used_mirror_url=""
     upstream_url="${uny_mirror_upstream:-}"
     if [[ -z "$upstream_url" && -n "${pkggit:-}" ]]; then
         upstream_url="$(printf '%s' "$pkggit" | awk '{print $1}')"
@@ -252,6 +254,7 @@ trap 'rm -rf "$work_src"' EXIT
             refspec="$(printf '%s' "$pkggit" | awk '{$1=""; sub(/^[[:space:]]+/, ""); print}')"
             if GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$mirror_url" HEAD >/dev/null 2>&1; then
                 pkggit="${mirror_url}${refspec:+ ${refspec}}"
+                used_mirror_url="$mirror_url"
                 echo "Using unysrc mirror for ${pkgname}: ${mirror_url} (provenance: ${upstream_url})"
             else
                 echo "WARNING: unysrc mirror ${mirror_url} not reachable yet; falling back to upstream ${upstream_url}" >&2
@@ -340,13 +343,22 @@ trap 'rm -rf "$work_src"' EXIT
         exit 1
     fi
 
-    # Emit single TSV manifest row matching M4.6.2 schema:
-    # pkg	upstream_ver	filename	sha256	size_bytes	upstream_url	git_commit	source_date_epoch
-    printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
-        "$pkgname" "$latest_ver" "$filename" "$sha256" "$size_bytes" \
-        "${upstream_url:--}" "${git_commit:--}" "$source_date_epoch" \
-        >"${out_abs}/${pkgname}-${latest_ver}-pollen.tsv"
+    # Emit APKINDEX-style K:V stanza for harvest/pollen.idx
+    # Include M: only when actually fetched via a mirror.
+    {
+        printf 'P:%s\n' "$pkgname"
+        printf 'V:%s\n' "$latest_ver"
+        printf 'F:%s\n' "$filename"
+        printf 'H:%s\n' "$sha256"
+        printf 'Z:%s\n' "$size_bytes"
+        printf 'C:%s\n' "${git_commit:--}"
+        printf 'T:%s\n' "$source_date_epoch"
+        printf 'U:%s\n' "${upstream_url:--}"
+        if [[ -n "${used_mirror_url:-}" ]]; then
+            printf 'M:%s\n' "$used_mirror_url"
+        fi
+    } >"${out_abs}/${pkgname}-${latest_ver}-pollen.idx"
 
     echo "Packed pollen: ${out_tarball}"
-    echo "  sha256=${sha256} size_bytes=${size_bytes} commit=${git_commit} epoch=${source_date_epoch}"
+    echo "  sha256=${sha256} size_bytes=${size_bytes} commit=${git_commit} epoch=${source_date_epoch}${used_mirror_url:+ mirror=${used_mirror_url}}"
 )

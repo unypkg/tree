@@ -106,8 +106,11 @@ jobs:
 
             - name: Upload pollen asset to unypkg/pollen Releases
               run: |
-                  tsv="$(find _pollen -maxdepth 1 -name '*-pollen.tsv' | head -n 1)"
-                  IFS=$'\t' read -r pkg ver filename sha size _url _commit _epoch <"$tsv"
+                  stanza="$(find _pollen -maxdepth 1 -name '*-pollen.idx' | head -n 1)"
+                  pkg="$(awk -F: '/^P:/{sub(/^P:/,""); print; exit}' "$stanza")"
+                  filename="$(awk -F: '/^F:/{sub(/^F:/,""); print; exit}' "$stanza")"
+                  sha="$(awk -F: '/^H:/{sub(/^H:/,""); print; exit}' "$stanza")"
+                  size="$(awk -F: '/^Z:/{sub(/^Z:/,""); print; exit}' "$stanza")"
                   tarball="_pollen/${filename}"
                   if ! gh release view "$pkg" -R "$UNY_POLLEN_REPO" >/dev/null 2>&1; then
                     gh release create "$pkg" -R "$UNY_POLLEN_REPO" --title "$pkg" --notes "Immutable vendored pollen archives for ${pkg}"
@@ -120,11 +123,11 @@ jobs:
                     echo "Uploaded ${filename} (${size} bytes, sha256=${sha}) to ${UNY_POLLEN_REPO}@${pkg}"
                   fi
 
-            - name: Upload pollen TSV row
+            - name: Upload pollen K:V stanza
               uses: actions/upload-artifact@v7
               with:
-                  name: pollen-tsv-${{ strategy.job-index }}
-                  path: _pollen/*-pollen.tsv
+                  name: pollen-stanza-${{ strategy.job-index }}
+                  path: _pollen/*-pollen.idx
                   if-no-files-found: error
 
     sign-index:
@@ -143,19 +146,19 @@ jobs:
               with:
                   token: ${{ secrets.UNY_AUTO_PAT }}
 
-            - name: Download pollen TSV fragments
+            - name: Download pollen K:V stanza fragments
               uses: actions/download-artifact@v7
               with:
-                  pattern: pollen-tsv-*
-                  path: _tsv
+                  pattern: pollen-stanza-*
+                  path: _stanzas
 
-            - name: Upsert harvest/pollen.idx and sign with rsign2
+            - name: Upsert harvest/pollen.idx (K:V stanzas) and sign with rsign2
               env:
                   UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
               run: |
-                  mapfile -t tsvs < <(find _tsv -type f -name "*-pollen.tsv" | sort)
-                  if [ "${#tsvs[@]}" -eq 0 ]; then
-                    echo "No TSV fragments downloaded; skipping pollen.idx update."
+                  mapfile -t stanzas < <(find _stanzas -type f -name "*-pollen.idx" | sort)
+                  if [ "${#stanzas[@]}" -eq 0 ]; then
+                    echo "No K:V stanza fragments downloaded; skipping pollen.idx update."
                     exit 0
                   fi
                   sign_key_file=""
@@ -176,35 +179,54 @@ jobs:
                     git fetch origin main
                     git reset --hard origin/main
                     mkdir -p harvest
-                    python3 - "${tsvs[@]}" <<'PYEOF'
+                    python3 - "${stanzas[@]}" <<'PYEOF'
                   import os, sys
 
                   idx_path = "harvest/pollen.idx"
-                  header = "pkg\tupstream_ver\tfilename\tsha256\tsize_bytes\tupstream_url\tgit_commit\tsource_date_epoch"
-                  rows = {}
-                  if os.path.isfile(idx_path):
-                      with open(idx_path, encoding="utf-8") as fh:
-                          for line in fh:
-                              line = line.rstrip("\n")
+                  KEY_ORDER = ["P", "V", "F", "H", "Z", "C", "T", "U", "M"]
+
+                  def parse_stanzas(text):
+                      out = {}
+                      # Support existing K:V stanzas and gracefully migrate any legacy TSV rows
+                      if text.startswith("pkg\t"):
+                          for line in text.splitlines():
                               if not line or line.startswith("pkg\t"):
                                   continue
                               parts = line.split("\t")
-                              if len(parts) >= 2:
-                                  rows[(parts[0], parts[1])] = line
-                  for tf in sys.argv[1:]:
-                      with open(tf, encoding="utf-8") as fh:
-                          for line in fh:
-                              line = line.rstrip("\n")
-                              if not line:
-                                  continue
-                              parts = line.split("\t")
                               if len(parts) >= 8:
-                                  rows[(parts[0], parts[1])] = line
+                                  st = {
+                                      "P": parts[0], "V": parts[1], "F": parts[2],
+                                      "H": parts[3], "Z": parts[4], "U": parts[5],
+                                      "C": parts[6], "T": parts[7],
+                                  }
+                                  out[(st["P"], st["V"])] = st
+                          return out
+                      for block in text.strip().split("\n\n"):
+                          st = {}
+                          for line in block.splitlines():
+                              if ":" in line:
+                                  k, v = line.split(":", 1)
+                                  st[k.strip()] = v.strip()
+                          if st.get("P") and st.get("V"):
+                              out[(st["P"], st["V"])] = st
+                      return out
+
+                  entries = {}
+                  if os.path.isfile(idx_path):
+                      with open(idx_path, encoding="utf-8") as fh:
+                          entries.update(parse_stanzas(fh.read()))
+                  for sf in sys.argv[1:]:
+                      with open(sf, encoding="utf-8") as fh:
+                          entries.update(parse_stanzas(fh.read()))
+
+                  blocks = []
+                  for key in sorted(entries.keys()):
+                      st = entries[key]
+                      lines = [f"{k}:{st[k]}" for k in KEY_ORDER if st.get(k)]
+                      blocks.append("\n".join(lines))
                   with open(idx_path, "w", encoding="utf-8") as fh:
-                      fh.write(header + "\n")
-                      for k in sorted(rows.keys()):
-                          fh.write(rows[k] + "\n")
-                  print(f"Updated {idx_path} ({len(rows)} entries).")
+                      fh.write("\n\n".join(blocks) + ("\n" if blocks else ""))
+                  print(f"Updated {idx_path} ({len(entries)} K:V stanzas).")
                   PYEOF
                     if [ -n "$sign_key_file" ]; then
                       ts="$(date -u +%s)"
@@ -216,7 +238,7 @@ jobs:
                       pushed=1
                       break
                     fi
-                    git commit -m "harvest(pollen): update pollen.idx"
+                    git commit -m "harvest(pollen): update pollen.idx (K:V stanzas)"
                     if git push origin HEAD:main; then
                       pushed=1
                       break
