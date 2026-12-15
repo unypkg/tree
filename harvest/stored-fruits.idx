@@ -4886,6 +4886,18 @@ C:8f7c8bb71f5276115a60afce578a235fbec519ab
 Z:run=342936 src=9808415
 H:run=8f67aeeb87129cfac237718696029b490e19940535374ba36b7e951796089f20 src=a0237f47259058d2c582827202945430bf7b31e1db982cc4431f0c12bb4de89a
 
+P:rsync
+V:3.5.2-8
+U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.2-8
+A:run src
+D:glibc/2.44-6 openssl/3.5.10-5 zlib/1.4-6 zstd/1.6.0-10
+R:run=glibc/2.44-6:lib,openssl/3.5.10-5:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 openssl/3.5.10-5 zlib/1.4-6 zstd/1.6.0-10
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+C:8f7c8bb71f5276115a60afce578a235fbec519ab
+Z:run=342923 src=9808156
+H:run=369514148b6e8c7b4bd8138bb77aa307957efbae5c6520d04adaa2c6e5b1717a src=c80d49930bf2d049fb0193077d6c01c64e967a82830d076fb9f32f322f068f86
+
 P:ruby
 V:4.0.10-1
 U:https://github.com/unypkg/fruits/releases/download/ruby-4.0.10-1
