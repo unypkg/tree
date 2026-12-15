@@ -50,7 +50,7 @@ flowchart LR
         udns["udns<br/>0.4-6"]:::harvested
         unzip["unzip<br/>6.0-6"]:::harvested
         util_linux["util-linux<br/>2.42.4-6"]:::harvested
-        xz["xz<br/>5.8.5-5"]:::harvested
+        xz["xz<br/>5.8.5-6"]:::harvested
         zip["zip<br/>3.0-6"]:::harvested
         zlib["zlib<br/>1.4-6"]:::harvested
     end
