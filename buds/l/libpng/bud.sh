@@ -20,8 +20,8 @@ pkg_fetch() {
 
     #git_clone_source_repo
 
-    wget https://downloads.sourceforge.net/libpng/libpng-"$latest_ver".tar.xz
-    wget https://downloads.sourceforge.net/sourceforge/libpng-apng/libpng-"$latest_ver"-apng.patch.gz
+    curl -fsSLO https://downloads.sourceforge.net/libpng/libpng-"$latest_ver".tar.xz
+    curl -fsSLO https://downloads.sourceforge.net/sourceforge/libpng-apng/libpng-"$latest_ver"-apng.patch.gz
     tar xf libpng-"$latest_ver".tar.xz
     mv libpng-"$latest_ver" libpng
 

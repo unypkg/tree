@@ -6,6 +6,7 @@ pkggit="https://github.com/gwsw/less.git refs/tags/v[0-9.]*"
 gitdepth="--depth=1"
 
 uny_bdeps=("glibc" "linux-api-headers" "gcc" "ncurses")
+uny_fetch_deps=("perl" "autoconf" "automake")
 
 pkg_fetch() {
     # shellcheck disable=SC2086
