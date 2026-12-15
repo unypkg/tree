@@ -705,7 +705,7 @@ function uny_prepare_build {
     local src_match
     src_match="$(echo /sources/"$pkgname"-*.tar* | awk '{print $1}')"
     local upstream_ver
-    upstream_ver="$(echo "$src_match" | sed -e "s|^.*/$pkgname-||" -e "s|\.tar\..*||")"
+    upstream_ver="$(echo "$src_match" | sed -e "s|^.*/$pkgname-||" -e "s|-pollen\.tar\..*||" -e "s|\.tar\..*||")"
     if [[ "${UNY_PKG_REV:-}" != "" ]]; then
         pkgver="${upstream_ver}-${UNY_PKG_REV}"
     elif [[ "$upstream_ver" == *-[0-9]* ]]; then
