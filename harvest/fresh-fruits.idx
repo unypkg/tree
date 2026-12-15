@@ -1450,16 +1450,16 @@ Z:run=192591 src=1030532
 H:run=d73d66943475122bc1c9c8fc38a609b433e740a6c4709ea51f51b6b7a3219c74 src=58b2c67a6b0c891c96ddda389eaf98fa131fa22a2e551ecd5f4296b14d3a56f6
 
 P:zlib
-V:1.4-6
-U:https://github.com/unypkg/fruits/releases/download/zlib-1.4-6
-A:run lib dev doc src
+V:1.4-7
+U:https://github.com/unypkg/fruits/releases/download/zlib-1.4-7
+A:run lib dev doc
 D:glibc/2.44-6
-R:lib=glibc/2.44-6:lib run=zlib/1.4-6:lib
+R:lib=glibc/2.44-6:lib run=zlib/1.4-7:lib
 B:glibc/2.44-6 linux-api-headers/7.3.9-1
-T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:dd9d5c2d62b52e8acb0e678de5768087eedce914
-Z:run=345 lib=60390 dev=35029 doc=2307 src=1487980
-H:run=2ba36898fc082d7ddf6c7c380e8e5970f326d3a7427ad69d63b56d1457a2e407 lib=e18b2efd26acb3c4f7d15f17a2f96c8856cdcb881c11f88cc7ffac026ecba990 dev=92b97674beddb5cd258aa5a6cfe58b5e689d6be956366dce20dc3f19040d38c5 doc=0e2082225bbf57656b861dffc2b2216f41d0f9231f7d387d3859b323958d2935 src=c535bea4cd10e6d7bada84d6149a10ac406c69f90aa9b8b22cd16ce77f39fa36
+Z:run=340 lib=60392 dev=35029 doc=2307
+H:run=f1454aca0c561451bc0c521ef11a2f6998e177b6a5e57a41fe876654b009520d lib=d515630cc31f032308372f6077e25665fb4ab55fb68f8f08c5f7cdaebfa04513 dev=edd00012f59e88902108819726a6e2bce5810caccef38fa1af10fcced97c5f67 doc=c96b1be2b5b5e76609f0fbcc979716b2f9fa5234abba80ab825d473d74c9816a
 
 P:zstd
 V:1.6.0-10
