@@ -7,6 +7,7 @@ pkgname="crowdsec"
 uny_bdeps=("glibc" "linux-api-headers" "go" "re2" "abseil-cpp" "git" "sqlite")
 
 pkg_build() {
+    export GOFLAGS="-mod=vendor"
     make DEFAULT_CONFIGDIR=/uny/etc/crowdsec BUILD_VERSION=v"$pkgver" build #BUILD_STATIC=1
     #make BUILD_VERSION=v"$pkgver" -j"$(nproc)" test
 
