@@ -155,10 +155,10 @@ U:https://github.com/cyrusimap/cyrus-sasl
 P:dejagnu
 V:1.6.3
 F:dejagnu-1.6.3-pollen.tar.zst
-H:bb618a0d4f5110659184f377769b710d51ea08dbb866f773e282e08736c3f8ce
-Z:475033
+H:722aa3d9aab6bd2ea04e7d0920b61df71f783bee8c67f85551b5768421c5266a
+Z:474952
 C:1.6.3
-T:1797361460
+T:1797361874
 U:https://git.savannah.gnu.org/git/dejagnu.git
 M:https://github.com/unysrc/dejagnu.git
 
