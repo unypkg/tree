@@ -30,7 +30,7 @@ flowchart LR
         libaio["libaio<br/>0.3.113-6"]:::harvested
         libbcrypt["libbcrypt<br/>55ff6434-2"]:::harvested
         libexif["libexif<br/>0.6.26-6"]:::harvested
-        libffi["libffi<br/>3.8.3-5"]:::harvested
+        libffi["libffi<br/>3.8.3-6"]:::harvested
         libmaxminddb["libmaxminddb<br/>1.14.1-6"]:::harvested
         libmnl["libmnl<br/>1.0.5-5"]:::harvested
         libpng["libpng<br/>1.6.59-6"]:::harvested
