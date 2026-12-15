@@ -49,7 +49,7 @@ flowchart LR
         unzip["unzip<br/>6.0-6"]:::harvested
         xz["xz<br/>5.8.5-6"]:::harvested
         zip["zip<br/>3.0-6"]:::harvested
-        zlib["zlib<br/>1.4-6"]:::harvested
+        zlib["zlib<br/>1.4-7"]:::harvested
     end
     subgraph T3["Tier 3 (15)"]
         direction TB
