@@ -959,10 +959,10 @@ U:https://github.com/ruby/ruby.git
 P:rust
 V:1.100.1
 F:rust-1.100.1-pollen.tar.zst
-H:ca6e0f2f1289e6819bded7b4403884b28a568f5615a0b3ddb00f09412dc9c780
-Z:344567157
+H:a04813e11d4219aaa456242081c1dafb8bc6ce8f0f6d7de34249c206f62d3ef7
+Z:583598637
 C:cb66036c61403d002f3e093b9952d660eab7892c
-t:1797360776
+t:1797366891
 U:https://github.com/rust-lang/rust.git
 
 P:snappy
