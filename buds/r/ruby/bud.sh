@@ -6,7 +6,7 @@ pkggit="https://github.com/ruby/ruby.git refs/tags/*"
 tag_filter="v[0-9.]+$"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers" "libyaml" "openssl" "libffi")
+uny_bdeps=("glibc" "linux-api-headers" "libyaml" "openssl" "libffi" "gmp" "zlib")
 
 pkg_fetch() {
     latest_head="$(git ls-remote --refs --tags --sort="v:refname" https://github.com/ruby/ruby.git "refs/tags/*" | grep -E "$tag_filter" | tail --lines=1)"

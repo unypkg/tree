@@ -5,7 +5,7 @@ pkgname="util-linux"
 pkggit="https://github.com/util-linux/util-linux.git refs/tags/v[0-9.]*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers")
+uny_bdeps=("glibc" "linux-api-headers" "zlib")
 
 pkg_fetch() {
 

@@ -5,7 +5,7 @@ pkgname="sqlite"
 pkggit="https://github.com/sqlite/sqlite.git refs/tags/*"
 gitdepth="--depth=1"
 
-uny_bdeps=("glibc" "linux-api-headers")
+uny_bdeps=("glibc" "linux-api-headers" "zlib")
 
 pkg_fetch() {
 
