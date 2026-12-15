@@ -715,16 +715,16 @@ Z:run=349 lib=82945 dev=38282 doc=31034 src=646621
 H:run=c71402cfed39446cd051d11171b6b2b71fecb4146422c3322b6946bfa09746ca lib=f6fe656c81307780b4672de382209eb243c3d02d01056ec5daa2ef8115b8ff22 dev=e688593fae17cee97784b1f370ec808f7ccd518d6acfdf6f34ac9f142058eaa6 doc=422003466b172035dde64eff152d30c1f587a6b3e57d4adc03f39b83e94ef572 src=afc24956a7e9037c5fab2e4da508731a307f4d0426018e853ad6d722f5179d3b
 
 P:libtool
-V:2.6.2-2
-U:https://github.com/unypkg/fruits/releases/download/libtool-2.6.2-2
+V:2.6.2-3
+U:https://github.com/unypkg/fruits/releases/download/libtool-2.6.2-3
 A:run lib dev doc src
-D:glibc/2.44-5
-R:lib=glibc/2.44-5:lib run=libtool/2.6.2-2:lib
-B:gcc/16.2.0-1 glibc/2.44-5 linux-api-headers/7.3.8-2 m4/1.4.21-6
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+D:glibc/2.44-6
+R:lib=glibc/2.44-6:lib run=libtool/2.6.2-3:lib
+B:gcc/16.2.0-4 glibc/2.44-6 linux-api-headers/7.3.9-1 m4/1.4.21-7
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:88eac65736853fe5298cb8498ce8ee0857826960
-Z:run=338421 lib=18989 dev=93298 doc=107596 src=1595570
-H:run=47b4122581902046b9999c44d0946c9e80b986d311a2560df68cf98d3b5e8f6c lib=1cad7ae837dbaefcd88d1ec9239f9dec7a1f19eb06a15ad090c64e2b89e0be3d dev=b9287fbd339deff5601e4580e053d295efbc99902e1b09da262a9bd79e62f75e doc=0005809bf7d4841be513485741d2a97f44666c5aa9d3df29ef8fa9a2002d795e src=7899b5c3c4a5895165319762dcf9228559a8db603b9a1a0734d62c04b29af3d8
+Z:run=338412 lib=19003 dev=93298 doc=107592 src=1595570
+H:run=f3d2cb7041d93ecb720a22803ffa62dd8576f96f306f5037e14e4ddf7ca0aa24 lib=7a5d1d4d5e56c94a7e77123453be25511041634e65e05e54b221cb9f3ebeb9b6 dev=cf7215b0fcd797e2cfb166e06bbdeaa952ae5cd009f085a4f1ecf68437b72492 doc=c694d433ae1f468f452b6de55a300d17102bdf83cf7e13527b10564ff13ab282 src=621c081ace00ecc88e2095f41f249fac4ee1ff1d5a0bf194135c17ce58835b6b
 
 P:libunistring
 V:1.5-4
