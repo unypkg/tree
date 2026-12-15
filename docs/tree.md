@@ -14,7 +14,7 @@ flowchart LR
         direction TB
         glibc["glibc<br/>2.44-6"]:::harvested
     end
-    subgraph T2["Tier 2 (37)"]
+    subgraph T2["Tier 2 (34)"]
         direction TB
         argon2["argon2<br/>20190702-6"]:::harvested
         bc["bc<br/>7.1.0-6"]:::harvested
@@ -33,7 +33,6 @@ flowchart LR
         libffi["libffi<br/>3.8.3-6"]:::harvested
         libmaxminddb["libmaxminddb<br/>1.14.1-6"]:::harvested
         libmnl["libmnl<br/>1.0.5-5"]:::harvested
-        libpng["libpng<br/>1.6.59-6"]:::harvested
         libtirpc["libtirpc<br/>1.3.8-7"]:::harvested
         liburing["liburing<br/>2.15-5"]:::harvested
         libuv["libuv<br/>1.53.0-6"]:::harvested
@@ -45,35 +44,36 @@ flowchart LR
         nghttp2["nghttp2<br/>1.71.0-6"]:::harvested
         oniguruma["oniguruma<br/>6.9.10-6"]:::harvested
         procps["procps<br/>4.0.8-5"]:::harvested
-        sqlite["sqlite<br/>3.55.0-5"]:::harvested
         strace["strace<br/>7.3-6"]:::harvested
         udns["udns<br/>0.4-6"]:::harvested
         unzip["unzip<br/>6.0-6"]:::harvested
-        util_linux["util-linux<br/>2.42.4-6"]:::harvested
         xz["xz<br/>5.8.5-6"]:::harvested
         zip["zip<br/>3.0-6"]:::harvested
         zlib["zlib<br/>1.4-6"]:::harvested
     end
-    subgraph T3["Tier 3 (13)"]
+    subgraph T3["Tier 3 (15)"]
         direction TB
         cyrus_sasl["cyrus-sasl<br/>2.1.28-6"]:::harvested
         flex["flex<br/>2.7.21-2"]:::harvested
-        freetype["freetype<br/>2.15.0-5"]:::harvested
         libnftnl["libnftnl<br/>1.3.2-5"]:::harvested
         libnsl["libnsl<br/>2.0.1-6"]:::harvested
+        libpng["libpng<br/>1.6.59-6"]:::harvested
         libunistring["libunistring<br/>1.5-4"]:::harvested
         mpfr["mpfr<br/>4.2.2-7"]:::harvested
         openssl["openssl<br/>4.1.1-6"]:::harvested
         pcre2["pcre2<br/>10.50-2"]:::harvested
         rclone["rclone<br/>1.76.1-5"]:::harvested
+        sqlite["sqlite<br/>3.55.0-5"]:::harvested
         tcl["tcl<br/>9.1.0-7"]:::harvested
+        util_linux["util-linux<br/>2.42.4-6"]:::harvested
         yq["yq<br/>4.55.1-5"]:::harvested
         zstd["zstd<br/>1.6.0-10"]:::harvested
     end
-    subgraph T4["Tier 4 (9)"]
+    subgraph T4["Tier 4 (10)"]
         direction TB
         binutils["binutils<br/>2.47-5"]:::harvested
         expect["expect<br/>6.0a2.f3d4402-1"]:::harvested
+        freetype["freetype<br/>2.15.0-5"]:::harvested
         libidn2["libidn2<br/>2.3.8-5"]:::harvested
         mpc["mpc<br/>1.4.1-5"]:::harvested
         nftables["nftables<br/>1.1.7-6"]:::harvested
