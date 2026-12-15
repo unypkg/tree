@@ -932,10 +932,10 @@ U:https://github.com/skvadrik/re2c.git
 P:rsign2
 V:0.7.0
 F:rsign2-0.7.0-pollen.tar.zst
-H:a577349962b70264e30d22374a347816ac964d5725c46927388a666f3428f196
-Z:8775
+H:55c0937d53921e5d0e6d35341a8aeb94d0f0c5069e0f15fc1a88e56a772f9028
+Z:7903380
 C:bcf93d6d1f3c8dead6c5f5e87cbb4ee137c452f5
-t:1797359370
+t:1797375150
 U:https://github.com/jedisct1/rsign2.git
 
 P:rsync
