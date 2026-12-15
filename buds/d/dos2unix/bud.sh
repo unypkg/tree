@@ -16,15 +16,10 @@ pkg_fetch() {
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
 
     version_details
-
-
-    git_clone_source_repo
-
-    cd dos2unix || exit
-    make dist
-    cd /uny/sources || exit
-    rm -rvf d2u752 d2u752.zip dos2unix dos2unix-*.tar.gz
-    mv -v dos2unix-* dos2unix
+    curl -fsSLO "https://downloads.sourceforge.net/project/dos2unix/dos2unix/${latest_ver}/dos2unix-${latest_ver}.tar.gz"
+    tar -xf "dos2unix-${latest_ver}.tar.gz"
+    rm -f "dos2unix-${latest_ver}.tar.gz"
+    mv "dos2unix-${latest_ver}" dos2unix
     archiving_source
 }
 

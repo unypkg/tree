@@ -15,10 +15,9 @@ pkg_fetch() {
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=3 | sed "s|v||")"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details
-    git_clone_source_repo
-    cd "$pkg_git_repo_dir" || exit 1
-    make -f Makefile.aut distfiles
-    cd /uny/sources || exit 1
+    curl -fsSLO "https://www.greenwoodsoftware.com/less/less-${latest_ver}.tar.gz"
+    tar -xf "less-${latest_ver}.tar.gz"
+    mv "less-${latest_ver}" less
     archiving_source
 }
 
