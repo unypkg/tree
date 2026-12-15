@@ -16,9 +16,6 @@ pkg_fetch() {
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details
     curl -fsSLO "https://www.greenwoodsoftware.com/less/less-${latest_ver}.tar.gz"
-    tar -xf "less-${latest_ver}.tar.gz"
-    mv "less-${latest_ver}" less
-    archiving_source
 }
 
 pkg_build() {
