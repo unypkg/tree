@@ -113,7 +113,7 @@ flowchart LR
         bison["bison<br/>3.8.2-4"]:::harvested
         cmake["cmake<br/>4.5.1-3"]:::harvested
         elfutils["elfutils<br/>0.197-2"]:::harvested
-        git["git<br/>2.56.1-4"]:::harvested
+        git["git<br/>2.56.1-5"]:::harvested
         perl["perl<br/>5.44.0-4"]:::harvested
         postgresql["postgresql<br/>19.0-3"]:::harvested
         xorg["xorg<br/>2.44-7"]:::harvested
