@@ -3473,6 +3473,18 @@ C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
 Z:run=219221 doc=109397 src=3178432
 H:run=54c21fc44f2d4270970391e2b45bc5ecba038512355d04250f5d18b6b7f5d0d7 doc=284be3370fbea9962100917182bd12ebdfed09c45f252a2c517b316b10a992dc src=c65cdb3aa4fb32c9e1c15633fa3abc8a776fa20b44e5c725ebf8d2055e592779
 
+P:m4
+V:1.4.21-8
+U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-8
+A:run doc
+D:glibc/2.44-6
+R:run=glibc/2.44-6:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
+Z:run=220720 doc=109395
+H:run=e0f5491ab2afa3c1866cd647cd1988a3797a57ef04e3d3b9f67cb85af5237929 doc=6153c72e66a292745b2d6bfe96f2c12dc9f838f70fe2805b70ae5515dd1178ec
+
 P:mariadb
 V:12.3.4-1
 U:https://github.com/unypkg/fruits/releases/download/mariadb-12.3.4-1
