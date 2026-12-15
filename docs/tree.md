@@ -101,7 +101,7 @@ flowchart LR
         curl["curl<br/>8.24.0-4"]:::harvested
         gettext["gettext<br/>1.0-2"]:::harvested
         less["less<br/>714-2"]:::harvested
-        libarchive["libarchive<br/>3.8.11-2"]:::harvested
+        libarchive["libarchive<br/>3.8.11-3"]:::harvested
         libtool["libtool<br/>2.6.2-2"]:::harvested
         libxslt["libxslt<br/>1.1.45-2"]:::harvested
         ninja["ninja<br/>1.13.2-2"]:::harvested
