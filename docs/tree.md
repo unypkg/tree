@@ -102,7 +102,7 @@ flowchart LR
         gettext["gettext<br/>1.0-3"]:::harvested
         less["less<br/>714-3"]:::harvested
         libarchive["libarchive<br/>3.8.11-4"]:::harvested
-        libtool["libtool<br/>2.6.2-2"]:::harvested
+        libtool["libtool<br/>2.6.2-3"]:::harvested
         libxslt["libxslt<br/>1.1.45-2"]:::harvested
         ninja["ninja<br/>1.13.2-3"]:::harvested
         pkgconf["pkgconf<br/>3.0.11-3"]:::harvested
