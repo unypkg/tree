@@ -22,7 +22,7 @@ pkg_build() {
         --with-python=python3 \
         ${curl_prefix:+--with-curl="$curl_prefix"}
 
-    local -a make_args=(NO_RUST=1)
+    local -a make_args=(NO_RUST=1 NO_TCLTK=YesPlease)
     if [[ -n "$curl_prefix" ]]; then
         make_args+=("CURLDIR=$curl_prefix" "CURL_CFLAGS=-I${curl_prefix}/include" "CURL_LDFLAGS=-L${curl_prefix}/lib -lcurl")
     fi

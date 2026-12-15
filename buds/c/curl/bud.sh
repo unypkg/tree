@@ -29,6 +29,7 @@ pkg_fetch() {
 }
 
 pkg_build() {
+    find /uny/pkg/*/*/lib -maxdepth 1 -name '*.la' -delete 2>/dev/null || true
     autoreconf -fi
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \

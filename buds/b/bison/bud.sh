@@ -13,7 +13,7 @@ pkg_fetch() {
     latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "v[0-9]([.0-9]+)+$" | tail -n 1)"
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=3 | sed "s|v||")"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
-    wget https://ftp.gnu.org/gnu/bison/bison-"$latest_ver".tar.xz
+    curl -fsSLO https://ftp.gnu.org/gnu/bison/bison-"$latest_ver".tar.xz
     version_details
 }
 
