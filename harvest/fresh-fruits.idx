@@ -362,16 +362,16 @@ Z:run=13160346 lib=4060106 dev=663613 doc=11155422 src=92985648
 H:run=31ca8a28220d8f55e112e286a652a0d83510ecade741b52289ffee0660a466b5 lib=7b1107f9aeb169588b066e24561e1be5803ce8e4efe5cca7eb07f9853f15eac4 dev=654c3c3548a3ee84d69ca6b707069842fa5109992e6c0fb0c1102a15f154068d doc=5024ce39b99c0af9fa4bb293353eee5e614615550d5649ab7b80c46d234e7720 src=f5f667d918554b43f1d6a89caae84259930609d0a9a044241506cc6fe5b17fa2
 
 P:git
-V:2.56.1-4
-U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-4
+V:2.56.1-5
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-5
 A:run src
-D:curl/8.24.0-2 expat/2.11.0-5 glibc/2.44-5 libidn2/2.3.8-4 libpsl/0.23.3-4 libunistring/1.5-3 nghttp2/1.71.0-5 openssl/4.1.1-5 zlib/1.4-5 zstd/1.6.0-9
-R:run=curl/8.24.0-2:lib,expat/2.11.0-5:lib,glibc/2.44-5:lib,libidn2/2.3.8-4:lib,libpsl/0.23.3-4:lib,libunistring/1.5-3:lib,nghttp2/1.71.0-5:lib,openssl/4.1.1-5:lib,zlib/1.4-5:lib,zstd/1.6.0-9:lib
-B:curl/8.24.0-2 expat/2.11.0-5 glibc/2.44-5 linux-api-headers/7.3.8-2 openssl/4.1.1-5 pcre2/10.49-6 python/3.15.3-4 zlib/1.4-5
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+D:curl/8.24.0-5 expat/2.11.0-6 glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 nghttp2/1.71.0-6 openssl/4.1.1-6 zlib/1.4-6 zstd/1.6.0-10
+R:run=curl/8.24.0-5:lib,expat/2.11.0-6:lib,glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-6:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib
+B:curl/8.24.0-5 expat/2.11.0-6 glibc/2.44-6 linux-api-headers/7.3.9-1 openssl/4.1.1-6 pcre2/10.50-2 python/3.15.3-6 zlib/1.4-6
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
-Z:run=379025196 src=12580140
-H:run=1bb568c1e036527ebcc115e5c9e3de9d71412bda5a4ae8b6e0752abf93f6abbe src=440ddfd0143decdb08178ec9bff79ae193a100e9dde3a4a7ac23fad8f96931d6
+Z:run=375759735 src=12579675
+H:run=de8c033b78b55955cb5eb929500149e7c5e4d64f6ed7b25adef059ba602078b2 src=5d6430b979e4e0d37778cd13dc41497e7b3ef9aca2a71181269a27499c7456a9
 
 P:glibc
 V:2.44-6
