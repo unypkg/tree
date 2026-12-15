@@ -14,6 +14,7 @@ gitdepth="--depth=1"
 # Strip legacy CVS-converted tags with malformed missingSpaceBeforeDate headers
 # that GitHub's HTTP receive-pack rejects with HTTP 500.
 pkg_mirror() {
+    set -e
     local dest_url="https://github.com/${UNYSRC_ORG:-unysrc}/${uny_mirror_repo}.git"
     local tok="${UNYSRC_TOKEN:-${GH_TOKEN:-${UNY_AUTO_PAT:-}}}"
     if [[ -n "$tok" ]]; then
@@ -23,7 +24,7 @@ pkg_mirror() {
     git -C repo.git for-each-ref --format='%(refname)' refs/pull/ refs/remotes/ | while IFS= read -r ref; do
         [[ -n "$ref" ]] && git -C repo.git update-ref -d "$ref"
     done
-    # Drop any tag objects flagged by git fsck with malformed headers
+    # Drop any tag objects flagged by git fsck with malformed headers (strip trailing ':')
     local bad_sha
     while IFS= read -r bad_sha; do
         [[ -n "$bad_sha" ]] || continue
@@ -31,7 +32,7 @@ pkg_mirror() {
             echo "Dropping malformed legacy tag: ${tref} (${bad_sha})"
             git -C repo.git update-ref -d "$tref"
         done
-    done < <(git -C repo.git fsck --no-progress 2>&1 | awk '/^error in tag / { print $4 }')
+    done < <(git -C repo.git fsck --no-progress 2>&1 | awk '/^error in tag / { sub(/:$/, "", $4); print $4 }')
     git -C repo.git push --prune "$dest_url" '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'
     local remote_refs
     remote_refs="$(git ls-remote "$dest_url" 2>/dev/null | wc -l | tr -d ' ')"
