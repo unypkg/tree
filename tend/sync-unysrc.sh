@@ -77,11 +77,11 @@ for pfile in bloom/**/pollen.sh; do
                 echo "ERROR: Mirror clone for ${uny_mirror_repo} yielded 0 refs from ${uny_mirror_upstream}!" >&2
                 mirror_ok=0
             else
-                # Strip GitHub-internal refs if any upstream happens to live on GitHub
-                git -C "${work_dir}/repo.git" for-each-ref --format='%(refname)' refs/pull/ | while IFS= read -r ref; do
+                # Strip hidden/non-standard refs (e.g. refs/pull/*, refs/remotes/*) that GitHub rejects
+                git -C "${work_dir}/repo.git" for-each-ref --format='%(refname)' refs/pull/ refs/remotes/ | while IFS= read -r ref; do
                     [[ -n "$ref" ]] && git -C "${work_dir}/repo.git" update-ref -d "$ref"
                 done
-                if retry git -C "${work_dir}/repo.git" push --mirror "$dest_url"; then
+                if retry git -C "${work_dir}/repo.git" push --prune "$dest_url" '+refs/heads/*:refs/heads/*' '+refs/tags/*:refs/tags/*'; then
                     # Post-push check: confirm destination mirror is non-empty
                     remote_ref_count="$(git ls-remote "$dest_url" 2>/dev/null | wc -l | tr -d ' ')"
                     if [[ "${remote_ref_count:-0}" -eq 0 ]]; then
