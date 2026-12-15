@@ -219,8 +219,12 @@ trap 'rm -rf "$work_src"' EXIT
         mirror_url="https://github.com/unysrc/${uny_mirror_repo}.git"
         if [[ -n "${pkggit:-}" ]]; then
             refspec="$(printf '%s' "$pkggit" | awk '{$1=""; sub(/^[[:space:]]+/, ""); print}')"
-            pkggit="${mirror_url}${refspec:+ ${refspec}}"
-            echo "Using unysrc mirror for ${pkgname}: ${mirror_url} (provenance: ${upstream_url})"
+            if GIT_TERMINAL_PROMPT=0 git ls-remote --exit-code "$mirror_url" HEAD >/dev/null 2>&1; then
+                pkggit="${mirror_url}${refspec:+ ${refspec}}"
+                echo "Using unysrc mirror for ${pkgname}: ${mirror_url} (provenance: ${upstream_url})"
+            else
+                echo "WARNING: unysrc mirror ${mirror_url} not reachable yet; falling back to upstream ${upstream_url}" >&2
+            fi
         fi
     fi
 
