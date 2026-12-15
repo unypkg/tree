@@ -670,10 +670,10 @@ U:https://github.com/lz4/lz4.git
 P:m4
 V:1.4.21
 F:m4-1.4.21-pollen.tar.zst
-H:450bfdf830b6cceb54afe14dde7099970c015d798a6c5207b8f02a1a91efd94c
-Z:2170280
+H:d5ceb4186f6ad8f51471f967677698bd7f14f82b0940af5e8f8fee65e45b0ca9
+Z:2169960
 C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
-T:1797361834
+T:1797365256
 U:https://git.savannah.gnu.org/git/m4.git
 M:https://github.com/unysrc/m4.git
 
