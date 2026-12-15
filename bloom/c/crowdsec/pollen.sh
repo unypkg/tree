@@ -27,6 +27,7 @@ pkg_fetch() {
 
     cd "$pkg_git_repo_dir" || exit
     make BUILD_STATIC=1 vendor
+    go mod vendor
     rm -fv vendor.tgz
     cd /uny/sources || exit
 

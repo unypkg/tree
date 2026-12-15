@@ -8,6 +8,7 @@ uny_bdeps=("glibc" "linux-api-headers" "go")
 
 pkg_build() {
     export CGO_ENABLED=0
+    export GOFLAGS="-mod=vendor"
 
     go build
 

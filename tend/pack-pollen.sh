@@ -268,6 +268,20 @@ trap 'rm -rf "$work_src"' EXIT
         source_date_epoch="$(date -u +%s)"
     fi
 
+    # Enforce complete offline vendoring for Go/Rust ecosystems
+    if [[ " ${uny_fetch_deps[*]:-} " == *" rust "* ]]; then
+        if [[ ! -d "${stage_dir}/vendor" || ! -s "${stage_dir}/.cargo/config.toml" ]]; then
+            echo "ERROR: Rust pollen for ${pkgname}-${latest_ver} is missing vendor/ or .cargo/config.toml!" >&2
+            exit 1
+        fi
+    fi
+    if [[ " ${uny_fetch_deps[*]:-} " == *" go "* ]]; then
+        if [[ ! -d "${stage_dir}/vendor" || ! -s "${stage_dir}/vendor/modules.txt" ]]; then
+            echo "ERROR: Go pollen for ${pkgname}-${latest_ver} is missing vendor/ or vendor/modules.txt!" >&2
+            exit 1
+        fi
+    fi
+
     # Strip .git unless UNY_POLLEN_KEEP_GIT=yes (e.g. crowdsec)
     if [[ "${UNY_POLLEN_KEEP_GIT}" != "yes" ]]; then
         rm -rf "${stage_dir}/.git"

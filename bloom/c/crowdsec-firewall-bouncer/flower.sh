@@ -7,6 +7,7 @@ pkgname="crowdsec-firewall-bouncer"
 uny_bdeps=("glibc" "linux-api-headers" "go" "git")
 
 pkg_build() {
+    export GOFLAGS="-mod=vendor"
     make BUILD_VERSION=v"$pkgver" release
 
     tar xzvf "$pkgname".tgz

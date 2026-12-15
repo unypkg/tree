@@ -8,6 +8,8 @@ pkggit="https://github.com/mikefarah/yq.git refs/tags/*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("go")
+
 pkg_fetch() {
 
     ### Get version info from git remote
@@ -21,11 +23,8 @@ pkg_fetch() {
 
     git_clone_source_repo
 
-    uny_go_path=/uny/uny/root/go
-    uny_go_bin=(/uny/pkg/go/*/bin/go)
-
     cd "$pkg_git_repo_dir" || exit
-    GOPATH="$uny_go_path" "${uny_go_bin[0]}" mod vendor
+    GOPATH="${GOPATH:-/tmp/uny-gopath}" go mod vendor
     cd /uny/sources || exit
     archiving_source
 }
