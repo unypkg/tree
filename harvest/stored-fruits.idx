@@ -5193,6 +5193,19 @@ C:cb66036c61403d002f3e093b9952d660eab7892c
 Z:run=277575674 lib=82891296 doc=101386 src=566210131
 H:run=660570ca5e71ef969f81c570f7bde8a1e203631cf8a81800aed62c3b162c5695 lib=55916a849a2b56404f47a76963c5daf0e50bf115b8894d3c210b64aeffa0dc20 doc=baf94641b8a9847db4459e729318287b56e5414c69dc6dc0ae64b8c3e4999468 src=5a162724ac5fa29cd507539d839eb51ba329f2ed26750849b691e44ea5ed42f3
 
+P:rust
+V:1.100.1-3
+U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-3
+A:run lib doc
+D:curl/8.24.0-5 gcc/16.2.0-4 glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 nghttp2/1.71.0-6 openssl/4.1.1-6 zlib/1.4-7 zstd/1.6.0-10
+R:lib=gcc/16.2.0-4:lib,gcc/16.2.0-4:lib-gcc,glibc/2.44-6:lib,zlib/1.4-7:lib run=curl/8.24.0-5:lib,gcc/16.2.0-4:lib,gcc/16.2.0-4:lib-gcc,glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-6:lib,rust/1.100.1-3:lib,zlib/1.4-7:lib,zstd/1.6.0-10:lib
+B:cmake/4.5.1-4 curl/8.24.0-5 glibc/2.44-6 linux-api-headers/7.3.9-1 ninja/1.13.2-3 openssl/4.1.1-6 python/3.15.3-6 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:cb66036c61403d002f3e093b9952d660eab7892c
+t:1797375041
+Z:run=277049135 lib=82891299 doc=101381
+H:run=e6dd6aa01ebc29f2e1c0c3b9872a3fcf9bb33a24fd0ac1a64cfc4c0f6d1e3951 lib=9eb45f133ff98bd9b78d56a2ea78a42fa50e2a1e742fa89eb830c93c15cb60ac doc=30a41dd75691a512799700c1f731091a87af43982e3bc160a4918433093fe0ab
+
 P:snappy
 V:1.3.1-1
 U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-1
