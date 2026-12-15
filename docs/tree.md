@@ -65,7 +65,7 @@ flowchart LR
         rclone["rclone<br/>1.76.1-5"]:::harvested
         sqlite["sqlite<br/>3.55.0-5"]:::harvested
         tcl["tcl<br/>9.1.0-7"]:::harvested
-        util_linux["util-linux<br/>2.42.4-6"]:::harvested
+        util_linux["util-linux<br/>2.42.4-7"]:::harvested
         yq["yq<br/>4.55.1-5"]:::harvested
         zstd["zstd<br/>1.6.0-10"]:::harvested
     end
