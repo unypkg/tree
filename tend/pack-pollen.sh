@@ -333,7 +333,7 @@ trap 'rm -rf "$work_src"' EXIT
         --owner=0 --group=0 --numeric-owner \
         --pax-option='exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime' \
         -cf - -C "$stage_root" "${pkgname}-${latest_ver}" \
-        | zstd -T0 -19 -o "$out_tarball"
+        | zstd -T0 "-${UNY_POLLEN_ZSTD_LEVEL:-6}" -o "$out_tarball"
 
     sha256="$(sha256sum "$out_tarball" | awk '{print $1}')"
     size_bytes="$(wc -c <"$out_tarball" | tr -d ' ')"
