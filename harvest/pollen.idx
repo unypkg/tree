@@ -677,6 +677,15 @@ T:1797361834
 U:https://git.savannah.gnu.org/git/m4.git
 M:https://github.com/unysrc/m4.git
 
+P:mariadb
+V:12.3.4
+F:mariadb-12.3.4-pollen.tar.zst
+H:19bf373cec44a26172f3a3f5645e1016737a1ccac51fec2b76422dcba9a70f0a
+Z:162556450
+C:89b15ad180ba4f23b53226af5b0c168b0795c991
+T:1797365027
+U:https://github.com/MariaDB/server.git
+
 P:mercurial
 V:7.2.6
 F:mercurial-7.2.6-pollen.tar.zst
@@ -766,6 +775,15 @@ Z:72085533
 C:7442a87c59402b9e919398717d1c92d0fb4f44f4
 T:1797360814
 U:https://github.com/litespeedtech/openlitespeed.git
+
+P:openresty
+V:1.31.9.1
+F:openresty-1.31.9.1-pollen.tar.zst
+H:119beb7441f79afa24efa1be4b22ab2d7f8ab46c7dbb84ee7a5cd3eeed2e248b
+Z:4420749
+C:fd029bbd07cd4bcf0a152c002063a631db4dfeb7
+T:1797364962
+U:https://github.com/openresty/openresty.git
 
 P:openssl
 V:3.5.10
