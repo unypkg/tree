@@ -208,16 +208,16 @@ Z:run=123420 dev=1874 doc=140391 src=598504
 H:run=da1609ce768cfd03725678779cd2b8fe902cbaec32558826908e0ab48d44fd30 dev=d1b6b2eaa114c9cafefa0cd5c7c717bfdfbb97c10a95f675d274bfe77a632aa6 doc=606a87edfd6bed1b5f49bf8c0d2a2cfb78a3b15107caae7dadaf100f248b430e src=349168d472b3bf1de9be429afc80fecb17593d8ef294467132e51c187e809456
 
 P:dos2unix
-V:7.5.7-5
-U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-5
+V:7.5.7-6
+U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-6
 A:run doc src
-D:glibc/2.44-3
-R:run=glibc/2.44-3:run
-B:glibc/2.44-3 linux-api-headers/7.3.8-2
-T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+D:glibc/2.44-6
+R:run=glibc/2.44-6:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
-Z:run=120370 doc=433788 src=801899
-H:run=5b4c453b8f37b145658822de40024416bc2c50f3624c5d2b0f57c1bfaec7f051 doc=3ee64cae2711a6867f8e5801552a90bbb752091b80f5c1e53ca0ff3819872678 src=a8461d244e296d295bbf6e4a0b83b7abaa08260ca92319b31eae2c3649f4105d
+Z:run=116590 doc=384349 src=718407
+H:run=7c99022dbcc88e563e1497eb6079a8eceeca7103a13854460141ccb80a845622 doc=4325b65cc3a6f95f30c6a121e1981249fd40bb026ee1698e1d4fbc495d062914 src=cc709973abe5eeeae61e1778689ee584f038ce11544c2fe99fbcb07ebd03f80d
 
 P:dovecot
 V:2.4.5-2

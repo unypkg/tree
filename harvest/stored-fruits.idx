@@ -794,6 +794,18 @@ C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
 Z:run=120370 doc=433788 src=801899
 H:run=5b4c453b8f37b145658822de40024416bc2c50f3624c5d2b0f57c1bfaec7f051 doc=3ee64cae2711a6867f8e5801552a90bbb752091b80f5c1e53ca0ff3819872678 src=a8461d244e296d295bbf6e4a0b83b7abaa08260ca92319b31eae2c3649f4105d
 
+P:dos2unix
+V:7.5.7-6
+U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-6
+A:run doc src
+D:glibc/2.44-6
+R:run=glibc/2.44-6:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
+Z:run=116590 doc=384349 src=718407
+H:run=7c99022dbcc88e563e1497eb6079a8eceeca7103a13854460141ccb80a845622 doc=4325b65cc3a6f95f30c6a121e1981249fd40bb026ee1698e1d4fbc495d062914 src=cc709973abe5eeeae61e1778689ee584f038ce11544c2fe99fbcb07ebd03f80d
+
 P:dovecot
 V:2.4.5-1
 U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-1
