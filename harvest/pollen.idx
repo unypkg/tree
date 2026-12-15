@@ -959,8 +959,8 @@ U:https://github.com/ruby/ruby.git
 P:rust
 V:1.100.1
 F:rust-1.100.1-pollen.tar.zst
-H:f8b094cb39de45c8bf40c9b18d7ddea77bc842c7d19270ffafa56908d6c6cfe0
-Z:344558379
+H:ca6e0f2f1289e6819bded7b4403884b28a568f5615a0b3ddb00f09412dc9c780
+Z:344567157
 C:cb66036c61403d002f3e093b9952d660eab7892c
 T:1797360776
 U:https://github.com/rust-lang/rust.git
