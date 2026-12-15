@@ -4980,6 +4980,18 @@ C:a704b7cd95a42cc0cf5f307137bf3aac0285b915
 Z:run=10923835 lib=4290276 dev=317676 doc=9926 src=25397633
 H:run=4c1578aa197bcbc27be409949081f95027c3e7344b3d10ceaaf99f0baf87a5a6 lib=53eaf0cf84a1e8bad318ba06c95024f06cda9d8b47b2ea0a2e2866813dc51069 dev=bb73fe59d6659c8ebc2d92be35049ae88b8ef34141d46cf961b0df7f65353d39 doc=d90fb29fb9ab2954e99a84408cc48afd01f8a341e0cd641fddd48ba45dfeaf2b src=625562af0a4d5c4fb0a24d4733d4f2336259e967b14e8cd50892418157cc1c5d
 
+P:ruby
+V:4.0.10-6
+U:https://github.com/unypkg/fruits/releases/download/ruby-4.0.10-6
+A:run lib dev doc src
+D:glibc/2.44-6 gmp/6.3.0-6 libffi/3.8.3-6 libyaml/0.2.7-6 openssl/4.1.1-6 zlib/1.4-6
+R:lib=glibc/2.44-6:lib,gmp/6.3.0-6:lib,libffi/3.8.3-6:lib,libyaml/0.2.7-6:lib,openssl/4.1.1-6:lib,zlib/1.4-6:lib run=glibc/2.44-6:lib,gmp/6.3.0-6:lib,ruby/4.0.10-6:lib,zlib/1.4-6:lib
+B:glibc/2.44-6 gmp/6.3.0-6 libffi/3.8.3-6 libyaml/0.2.7-6 linux-api-headers/7.3.9-1 openssl/4.1.1-6 zlib/1.4-6
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+C:a704b7cd95a42cc0cf5f307137bf3aac0285b915
+Z:run=10924821 lib=4290240 dev=317757 doc=9925 src=25397633
+H:run=f88bbe9fb686e4c3c84ba0c5c271636d6b40b2fee0c1ebc781892f62b150ba6b lib=10b8e6b99c65920f3301484589ca6ac0c77cdd7de962e30d686114b87acd39fc dev=e8d9fbe45958d296790fe7ff2cab2fd1a0076be2683f027f64da3eb0553e540d doc=d6f3578178e08cff5740a2f7483fbf48402833a4dd31c0754085c41486c3a088 src=6d7145f71b8975e85ac26c340506eea5e553edde40438ed5c15360e554a863bf
+
 P:rust
 V:1.100.1-1
 U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-1
