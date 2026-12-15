@@ -1179,15 +1179,15 @@ Z:run=53351919 lib=4542760 dev=21190704 doc=9396 src=34003557
 H:run=b3e1d9906cb8dabccb5d4e3319bfe09447c94bbb6cf7b6a618c7c3e7447cc459 lib=5d63fa06673cb4cd41a92e3a02b25921afe2269aada974589cea6bc0a8cfa382 dev=28107b7de40fa6c0ea085e28ca3e5e1f7b72779c4934aa9275eb7a09f42d1c35 doc=6006a7d54268b40ec5e657e1e7d6983f86864747119c5261be19c3c4a8d56d79 src=d1c2cef8b1ca1643aaff44b492eb802ef6aedadd66d054607d295745e654daf4
 
 P:rclone
-V:1.76.1-5
-U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.1-5
-A:run src
+V:1.76.1-6
+U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.1-6
+A:run
 R:run=-
 B:glibc/2.44-6 go/1.27.5-5 linux-api-headers/7.3.9-1
-T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:3f37f040b8c8eb13ec633489cf3a44ab60dca308
-Z:run=28336229 src=31626741
-H:run=e8edfb9f569a9243a5c373c3cbfd94bc87fdfb0d0311a07c1b99c2161641027d src=032454acb461945057dbb42815100a1c4c814756d34dadc1ad954c16a839bf59
+Z:run=28338668
+H:run=93bb2133c19052a4024aa41db95b11f77d2b25972ae817bde2fc042b02638d7a
 
 P:re2
 V:2026.12.08-2
