@@ -559,16 +559,16 @@ Z:run=548445 lib=94092 dev=14308 doc=48772 src=906256
 H:run=682d5693fba521b97237da7b475e69a10d9686c8d927c7cf18a860513ebf45e0 lib=04b549279f285de694486587647014e6ce6085000d35a548a6e5e42189493d73 dev=a880043d280ebfd13b2e2292aa81447acb6750a3abfb58bdd6a42e73a917af64 doc=ccf02c9a615306a383a3387fb6250dce113277a375f6e2271580b1b63170e131 src=a305495beb0fbf39caa9d5807aa0cc8336361052efc327e0102c79b9046c9b60
 
 P:libffi
-V:3.8.3-5
-U:https://github.com/unypkg/fruits/releases/download/libffi-3.8.3-5
+V:3.8.3-6
+U:https://github.com/unypkg/fruits/releases/download/libffi-3.8.3-6
 A:run lib dev doc src
-D:glibc/2.44-3
-R:lib=glibc/2.44-3:run run=libffi/3.8.3-5:lib
-B:glibc/2.44-3 linux-api-headers/7.3.8-2
-T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+D:glibc/2.44-6
+R:lib=glibc/2.44-6:lib run=libffi/3.8.3-6:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:423365e0f7db3a8fc7477ab072ad4a1e89681db5
-Z:run=338 lib=32335 dev=7799 doc=17013 src=1292445
-H:run=316b9db5df3a8d7bc414be9244b7049a7fd46397f42d7dad2228ac175a1b5694 lib=6a0c574eea9e1fb1934d17bd8f7b07e5d5c3e60f130ece6d10d572a776c08c18 dev=5c22cf220a5d5bcd95706cb719b02d8eda3ee1587b3edc6258a99906c19dd607 doc=979ee2488d7773b7f54a8d340b41ff861eec5c8d1aa7229e0931d521236a3d72 src=fe3d8101f839d8106a9aa7d8b1e18e8289d64d542ed68ac984d454cf4bbbdb3a
+Z:run=338 lib=32334 dev=7787 doc=17010 src=1388844
+H:run=4ce1e675d2a78200de9a464c58e73a1becd9a32c332463e9e70ef428db769105 lib=2b8b46e3141d1f3ea8e40f5c8c184d7b9cea2c478a6bcbebd1b9c646e4f2b776 dev=b13895f23a7a00166f7cbccda098b5b7f96e19ee365d165287a02fc0ee0681ac doc=b6119163a3cc8cda2b31b32fec500916066e65baed89bfb8f156ff91def10ff5 src=4fbbceedad5324fadce91a8da4aa8ef7a5f2f237f32a63a893881b56e2405cae
 
 P:libgd
 V:2.3.3-2
