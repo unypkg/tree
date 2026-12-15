@@ -23,3 +23,4 @@ luajit	2.1.3093.b82d612f	luajit-2.1.3093.b82d612f-pollen.tar.zst	be03f99edbf6a27
 lz4	1.11.1	lz4-1.11.1-pollen.tar.zst	5007bb8ed44f596ff85d2678bdbf09a5c26370ec3f8e96a0ec3ca2166d6dbd77	394949	https://github.com/lz4/lz4.git	aa4647fad575d01a874aaaadcdbe8e6a40e072f5	1797361029
 mercurial	7.2.6	mercurial-7.2.6-pollen.tar.zst	e19e85aee9ca3d6872be088a85f5d5c325ccdb8e892f1edd7c997511c9780cd7	5806740	-	7.2.6	1797361033
 mpc	1.4.1	mpc-1.4.1-pollen.tar.zst	006b530e8c7fa74e4770cf44d285be3c85fbba54e8c05e4fcf51bfcf526f21df	543366	https://gitlab.inria.fr/mpc/mpc.git	532a18ae8222f928c58f7ffd1b4f0122062172bd	1797361040
+rust	1.100.1	rust-1.100.1-pollen.tar.zst	f8b094cb39de45c8bf40c9b18d7ddea77bc842c7d19270ffafa56908d6c6cfe0	344558379	https://github.com/rust-lang/rust.git	cb66036c61403d002f3e093b9952d660eab7892c	1797360776
