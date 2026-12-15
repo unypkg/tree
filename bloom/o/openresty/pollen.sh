@@ -24,7 +24,7 @@ pkg_fetch() {
     cd openresty || exit
     #wget -O pcre.patch https://patch-diff.githubusercontent.com/raw/openresty/openresty/pull/956.patch
     #git apply pcre.patch
-    if ! command -v wget >/dev/null 2>&1 && command -v curl >/dev/null 2>&1; then
+    if ! type -P wget >/dev/null 2>&1 && command -v curl >/dev/null 2>&1; then
         local shim_dir
         shim_dir="$(mktemp -d)"
         cat >"${shim_dir}/wget" <<'SHIM'

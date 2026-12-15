@@ -2,7 +2,7 @@
 
 # shellcheck disable=SC2034,SC2154
 
-UNY_POLLEN_KEEP_GIT="yes"
+UNY_POLLEN_KEEP_GIT="no"
 
 pkgname="mariadb"
 
@@ -30,6 +30,5 @@ pkg_fetch() {
     #cd "$pkg_git_repo_dir" || exit
     #cd /uny/sources || exit
 
-    keep_git_dir=yes
     archiving_source
 }

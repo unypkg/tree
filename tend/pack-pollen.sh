@@ -316,9 +316,9 @@ trap 'rm -rf "$work_src"' EXIT
         fi
     fi
 
-    # Strip .git unless UNY_POLLEN_KEEP_GIT=yes (e.g. crowdsec)
+    # Strip .git (including nested submodule .git dirs/files) unless UNY_POLLEN_KEEP_GIT=yes (e.g. crowdsec)
     if [[ "${UNY_POLLEN_KEEP_GIT}" != "yes" ]]; then
-        rm -rf "${stage_dir}/.git"
+        find "$stage_dir" -name .git -prune -exec rm -rf {} +
     fi
 
     # Deterministic tarball: <pkg>-<upstream_ver>-pollen.tar.zst
