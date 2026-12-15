@@ -12,7 +12,7 @@ flowchart LR
     end
     subgraph T1["Tier 1 (1)"]
         direction TB
-        glibc["glibc<br/>2.44-5"]:::harvested
+        glibc["glibc<br/>2.44-6"]:::harvested
     end
     subgraph T2["Tier 2 (37)"]
         direction TB
