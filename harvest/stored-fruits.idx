@@ -4427,6 +4427,18 @@ C:79557f836f62fb7814979b9bae4ec16b4bde0c2f
 Z:run=55802 lib=53913 dev=15548 doc=20706 src=665679
 H:run=5699fb7b0738f486fab65475813d60b632be0b95698eebb6edddbfb8ec7c6ca9 lib=8861d13c1a14956ffc20b9e584aaa23e22d982c687ab029993013b11a6499101 dev=18c05d1b39ecb99a391ac76ecebf7cb4d2e6cb84a33cf6fc4765439e71931dbf doc=b4f608a291dbc6b5b0327ae5f277c88d1338953d190b1a8ce5942bdf80838480 src=737c30fb0ede033c0bc2f5ba601803fa9f58b721b657a723e8f816b005541774
 
+P:pkgconf
+V:3.0.11-3
+U:https://github.com/unypkg/fruits/releases/download/pkgconf-3.0.11-3
+A:run lib dev doc src
+D:glibc/2.44-6
+R:lib=glibc/2.44-6:lib run=glibc/2.44-6:lib,pkgconf/3.0.11-3:lib
+B:gcc/16.2.0-4 glibc/2.44-6 linux-api-headers/7.3.9-1
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:79557f836f62fb7814979b9bae4ec16b4bde0c2f
+Z:run=55810 lib=53907 dev=15530 doc=20706 src=675224
+H:run=36af1f00bd92fdf469b46da1c647ce255ee9fd85d35884d22418a11fb7d4b628 lib=72dac8264b69d27168165de831208060108eda546daeb13e1be9808a6050bb5c dev=9243fbad61ce5fc255daaa06bcbdcd63660c4f9e9fd75e3bb007dcd2e9ae6248 doc=632bfb1e8d5351285ed807fbf73fa60ffa43212c4edffcfaed4dc74b91c03ad5 src=1a562c45e2fc925ff988478ad3d854fed7bb8caa6ca7d5ff9785d7b572002b1c
+
 P:postfix
 V:3.11.8-1
 U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-1
