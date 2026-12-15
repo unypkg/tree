@@ -1,0 +1,54 @@
+#!/usr/bin/env bash
+
+# shellcheck disable=SC2034,SC2154
+
+pkgname="tcl"
+
+uny_bdeps=("glibc" "linux-api-headers" "zlib")
+
+pkg_build() {
+    pkgshortver="$(echo "$pkgver" | sed -nre 's|^[^0-9]*(([0-9]+\.){1}[0-9]+).*|\1|p')"
+
+    SRCDIR=$(pwd)
+    cd unix || exit
+    ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+        --mandir=/uny/pkg/"$pkgname"/"$pkgver"/share/man
+
+    make -j"$(nproc)"
+
+    sed -e "s|$SRCDIR/unix|/uny/pkg/$pkgname/$pkgver/lib|" \
+        -e "s|$SRCDIR|/uny/pkg/$pkgname/$pkgver/include|" \
+        -i tclConfig.sh
+
+    tdbcver="$(echo pkgs/tdbc[0-9].* | sed -nre 's/^[^0-9]*(([0-9]+\.)*[0-9]+).*/\1/p')"
+    if [[ -n "$tdbcver" && -f "pkgs/tdbc${tdbcver}/tdbcConfig.sh" ]]; then
+        sed -e "s|$SRCDIR/unix/pkgs/tdbc$tdbcver|/uny/pkg/$pkgname/$pkgver/lib/tdbc$tdbcver|" \
+            -e "s|$SRCDIR/pkgs/tdbc$tdbcver/generic|/uny/pkg/$pkgname/$pkgver/include|" \
+            -e "s|$SRCDIR/pkgs/tdbc$tdbcver/library|/uny/pkg/$pkgname/$pkgver/lib/tcl$pkgshortver|" \
+            -e "s|$SRCDIR/pkgs/tdbc$tdbcver|/uny/pkg/$pkgname/$pkgver/include|" \
+            -i pkgs/tdbc"$tdbcver"/tdbcConfig.sh
+    fi
+
+    itclver="$(echo pkgs/itcl[0-9].* | sed -nre 's/^[^0-9]*(([0-9]+\.)*[0-9]+).*/\1/p')"
+    if [[ -n "$itclver" && -f "pkgs/itcl${itclver}/itclConfig.sh" ]]; then
+        sed -e "s|$SRCDIR/unix/pkgs/itcl$itclver|/uny/pkg/$pkgname/$pkgver/lib/itcl$itclver|" \
+            -e "s|$SRCDIR/pkgs/itcl$itclver/generic|/uny/pkg/$pkgname/$pkgver/include|" \
+            -e "s|$SRCDIR/pkgs/itcl$itclver|/uny/pkg/$pkgname/$pkgver/include|" \
+            -i pkgs/itcl"$itclver"/itclConfig.sh
+    fi
+
+    unset SRCDIR
+
+    if [[ "${UNY_RUN_TESTS:-no}" == "yes" ]]; then
+        LD_LIBRARY_PATH="$build_deps/lib" make -j"$(nproc)" test
+    fi
+    make install
+
+    chmod -v u+w /uny/pkg/"$pkgname"/"$pkgver"/lib/libtcl"$pkgshortver".so
+
+    make install-private-headers
+
+    ln -sfv tclsh"$pkgshortver" /uny/pkg/"$pkgname"/"$pkgver"/bin/tclsh
+
+    ####################################################
+}

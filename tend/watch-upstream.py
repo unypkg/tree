@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check upstream git tags/commits for harvested buds using each bud's own fetch logic."""
+"""Check upstream git tags/commits for harvested bloom packages using each pollen.sh."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from harvest import get_bud_series, load_existing_idx, version_key  # noqa: E402
 
 
 def discover_bud_files(buds_dir: str) -> list[tuple[str, str]]:
-    """Return list of (pkg_name, bud_file_path) for all buds under buds/."""
+    """Return list of (pkg_name, pollen_file_path) for all packages and slots under bloom/."""
     results: list[tuple[str, str]] = []
     if not os.path.isdir(buds_dir):
         return results
@@ -25,18 +25,22 @@ def discover_bud_files(buds_dir: str) -> list[tuple[str, str]]:
         if len(entry) == 1 and os.path.isdir(full):
             for sub in sorted(os.listdir(full)):
                 sub_full = os.path.join(full, sub)
-                if sub.endswith(".sh") and os.path.isfile(sub_full):
-                    results.append((sub[:-3], sub_full))
-                elif os.path.isdir(sub_full):
+                if os.path.isdir(sub_full):
+                    pollen = os.path.join(sub_full, "pollen.sh")
+                    if os.path.isfile(pollen):
+                        results.append((sub, pollen))
                     for fname in sorted(os.listdir(sub_full)):
-                        if fname.endswith(".sh"):
-                            results.append((sub, os.path.join(sub_full, fname)))
-        elif entry.endswith(".sh") and os.path.isfile(full):
-            results.append((entry[:-3], full))
+                        slot_pollen = os.path.join(sub_full, fname, "pollen.sh")
+                        if os.path.isfile(slot_pollen):
+                            results.append((sub, slot_pollen))
         elif os.path.isdir(full):
+            pollen = os.path.join(full, "pollen.sh")
+            if os.path.isfile(pollen):
+                results.append((entry, pollen))
             for fname in sorted(os.listdir(full)):
-                if fname.endswith(".sh"):
-                    results.append((entry, os.path.join(full, fname)))
+                slot_pollen = os.path.join(full, fname, "pollen.sh")
+                if os.path.isfile(slot_pollen):
+                    results.append((entry, slot_pollen))
     return results
 
 
@@ -114,17 +118,17 @@ def check_bud(
         return None
     up_commit, up_ver = upstream
 
-    bname = os.path.basename(bud_path)
+    parent_dir = os.path.basename(os.path.dirname(bud_path))
     series_list = get_bud_series(buds_dir, pkg)
-    if bname != "bud.sh" and bname != f"{pkg}.sh":
-        series = bname[:-3]
+    if parent_dir != pkg and parent_dir in series_list:
+        series = parent_dir
         candidates = [
             (v, st)
             for v, st in harvested_vers.items()
             if v == series or v.startswith(f"{series}.") or v.startswith(f"{series}-")
         ]
     elif series_list:
-        # bud.sh alongside <series>.sh: only compare against versions not belonging to explicit series
+        # base pollen.sh alongside <series>/pollen.sh: only compare against versions not belonging to explicit series
         candidates = [
             (v, st)
             for v, st in harvested_vers.items()
@@ -141,19 +145,19 @@ def check_bud(
     old_commit = best_stanza.get("C", "")
 
     if old_commit and up_commit and up_commit != old_commit:
-        target = f"{pkg}/{bname[:-3]}" if series_list else pkg
+        target = f"{pkg}/{parent_dir}" if (parent_dir != pkg and parent_dir in series_list) else pkg
         return target, f"commit {old_commit[:10]} -> {up_commit[:10]} ({up_ver or base_ver})"
     if up_ver and up_ver != base_ver and version_key(up_ver) > version_key(base_ver):
         # Ignore rolling date-less hash versions when commit already matches or is unavailable
         if not (old_commit and up_commit and up_commit == old_commit):
-            target = f"{pkg}/{bname[:-3]}" if series_list else pkg
+            target = f"{pkg}/{parent_dir}" if (parent_dir != pkg and parent_dir in series_list) else pkg
             return target, f"version {base_ver} -> {up_ver}"
     return None
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Watch upstream git repos for changes vs fresh-fruits.idx.")
-    parser.add_argument("--buds-dir", default="buds")
+    parser.add_argument("--buds-dir", default="bloom")
     parser.add_argument("--index", default="harvest/fresh-fruits.idx")
     parser.add_argument("--workers", type=int, default=16)
     parser.add_argument("--github-output", default="")

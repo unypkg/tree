@@ -11,12 +11,59 @@ jobs:
         steps:
             - uses: actions/checkout@v7
 
-            - name: Lint buds and tend scripts
+            - name: Lint bloom and tend scripts
               run: |
                   shopt -s globstar nullglob
-                  bash -n buds/**/*.sh tend/*.sh
-                  shellcheck -S warning buds/**/*.sh tend/*.sh
+                  bash -n bloom/**/*.sh tend/*.sh
+                  shellcheck -S warning bloom/**/*.sh tend/*.sh
                   python3 -m py_compile tend/*.py
+
+            - name: Validate bloom/ pollen.sh + flower.sh schema
+              run: |
+                  python3 - <<'PYEOF'
+                  import glob, os, re, sys
+
+                  errors = []
+                  if os.path.exists("buds"):
+                      errors.append("Legacy buds/ directory still exists; must be migrated to bloom/.")
+                  if glob.glob("docs/tree*"):
+                      errors.append("Legacy docs/tree* files still exist; must be migrated to branches/branches*.")
+
+                  # Every package dir (and slotted subdir) containing pollen.sh or flower.sh must have both
+                  recipe_dirs = set()
+                  for root, _dirs, files in os.walk("bloom"):
+                      if "pollen.sh" in files or "flower.sh" in files:
+                          recipe_dirs.add(root)
+
+                  if not recipe_dirs:
+                      errors.append("No package directories found under bloom/.")
+
+                  for rdir in sorted(recipe_dirs):
+                      pollen = os.path.join(rdir, "pollen.sh")
+                      flower = os.path.join(rdir, "flower.sh")
+                      if not os.path.isfile(pollen):
+                          errors.append(f"Missing pollen.sh in {rdir}")
+                      else:
+                          ptext = open(pollen, encoding="utf-8").read()
+                          if re.search(r"^\s*pkg_build\s*\(\)", ptext, re.M):
+                              errors.append(f"{pollen}: forbidden pkg_build() definition in pollen.sh")
+                          if re.search(r"^\s*pkg_install\s*\(\)", ptext, re.M):
+                              errors.append(f"{pollen}: forbidden pkg_install() definition in pollen.sh")
+                      if not os.path.isfile(flower):
+                          errors.append(f"Missing flower.sh in {rdir}")
+                      else:
+                          ftext = open(flower, encoding="utf-8").read()
+                          if re.search(r"^\s*pkg_fetch\s*\(\)", ftext, re.M):
+                              errors.append(f"{flower}: forbidden pkg_fetch() definition in flower.sh")
+                          if re.search(r"^\s*uny_fetch_deps=", ftext, re.M):
+                              errors.append(f"{flower}: forbidden uny_fetch_deps in flower.sh")
+
+                  if errors:
+                      for e in errors:
+                          print(f"ERROR: {e}", file=sys.stderr)
+                      sys.exit(1)
+                  print(f"Validated {len(recipe_dirs)} bloom recipe directories (strict pollen.sh/flower.sh split).")
+                  PYEOF
 
             - name: Validate assortments/*.fruits
               run: |
@@ -40,8 +87,8 @@ jobs:
                       pkg="${spec%%[:/]*}"
                       bucket="${pkg:0:1}"
                       bucket="${bucket,,}"
-                      if [ ! -f "buds/${bucket}/${pkg}/bud.sh" ] && [ ! -f "buds/${pkg}/bud.sh" ]; then
-                        echo "ERROR: Missing bud for '$spec' (expected buds/${bucket}/${pkg}/bud.sh) in $af" >&2
+                      if [ ! -f "bloom/${bucket}/${pkg}/flower.sh" ] && [ ! -f "bloom/${pkg}/flower.sh" ]; then
+                        echo "ERROR: Missing flower for '$spec' (expected bloom/${bucket}/${pkg}/flower.sh) in $af" >&2
                         rc=1
                       fi
                     done < <(uny_assortment_specs "$af")
@@ -66,7 +113,7 @@ jobs:
 
             - name: Render left-to-right tree DAG markdown
               run: |
-                  mkdir -p docs
+                  mkdir -p branches
                   {
                     echo "# unypkg/tree Build DAG"
                     echo ""
@@ -75,12 +122,12 @@ jobs:
                     echo '```mermaid'
                     python3 tend/branches.py --format mermaid --buds-only
                     echo '```'
-                  } > docs/tree.md
+                  } > branches/branches.md
                   git config user.name "uny-auto"
                   git config user.email "uny-auto@unyqly.com"
-                  git add docs/tree.md
+                  git add branches/branches.md
                   if ! git diff --cached --quiet; then
-                    git commit -m "docs(dag): update docs/tree.md"
+                    git commit -m "docs(dag): update branches/branches.md"
                     git pull --rebase || true
                     git push
                   fi

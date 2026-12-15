@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+
+# shellcheck disable=SC2034,SC2154
+
+pkgname="ruby"
+
+uny_bdeps=("glibc" "linux-api-headers" "libyaml" "openssl" "libffi" "gmp" "zlib")
+
+pkg_build() {
+    [[ -f configure ]] || ./autogen.sh
+
+    ./configure \
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+        --enable-shared \
+        --without-baseruby \
+        --without-valgrind \
+        ac_cv_func_qsort_r=no \
+        --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/ruby
+
+    make -j"$(nproc)"
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" -k check
+    fi
+    make -j"$(nproc)" install
+
+    ####################################################
+}

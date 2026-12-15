@@ -69,7 +69,7 @@ def main() -> None:
     parser.add_argument("--stored", default="harvest/stored-fruits.idx")
     parser.add_argument("--fresh", default="harvest/fresh-fruits.idx")
     parser.add_argument("--legacy-out", default="harvest/fruits.idx")
-    parser.add_argument("--buds-dir", default="buds")
+    parser.add_argument("--buds-dir", default="bloom")
     parser.add_argument("--keep", type=int, default=2, help="Number of latest versions/revisions to keep per series")
     parser.add_argument("--fruits-repo", default=os.environ.get("UNY_FRUITS_REPO", "unypkg/fruits"))
     parser.add_argument("--delete-releases", action="store_true", help="Also delete pruned GitHub releases via gh")

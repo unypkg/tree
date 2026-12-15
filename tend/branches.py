@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build and visualize the unypkg dependency DAG from buds/ and harvest/fruits.idx."""
+"""Build and visualize the unypkg dependency DAG from bloom/ and harvest/fruits.idx."""
 
 from __future__ import annotations
 
@@ -44,29 +44,30 @@ def parse_bud_bdeps(path: str) -> list[str]:
 
 
 def _load_bud_entry(buds: dict[str, list[str]], entry: str, full: str) -> None:
-    """Load a single bud directory or .sh file into buds."""
+    """Load a single bloom directory or .sh file into buds."""
     if os.path.isdir(full):
-        bud_sh = os.path.join(full, "bud.sh")
-        if os.path.isfile(bud_sh):
-            buds[entry] = parse_bud_bdeps(bud_sh)
+        flower_sh = os.path.join(full, "flower.sh")
+        if os.path.isfile(flower_sh):
+            buds[entry] = parse_bud_bdeps(flower_sh)
             return
-        # Series-only directory without bud.sh: union bdeps across *.sh
+        # Series-only directory without flower.sh: union bdeps across */flower.sh
         merged: list[str] = []
         seen: set[str] = set()
         for fname in sorted(os.listdir(full)):
-            if fname.endswith(".sh"):
-                for dep in parse_bud_bdeps(os.path.join(full, fname)):
+            sub_flower = os.path.join(full, fname, "flower.sh")
+            if os.path.isfile(sub_flower):
+                for dep in parse_bud_bdeps(sub_flower):
                     if dep not in seen:
                         seen.add(dep)
                         merged.append(dep)
-        if merged or any(f.endswith(".sh") for f in os.listdir(full)):
+        if merged:
             buds[entry] = merged
     elif entry.endswith(".sh"):
         buds[entry.removesuffix(".sh")] = parse_bud_bdeps(full)
 
 
 def load_buds(buds_dir: str) -> dict[str, list[str]]:
-    """Load {pkg: [bdep, ...]} for all buds under buds_dir (supports 1-char buckets)."""
+    """Load {pkg: [bdep, ...]} for all flowers under bloom/ (supports 1-char buckets)."""
     buds: dict[str, list[str]] = {}
     if not os.path.isdir(buds_dir):
         return buds
@@ -360,7 +361,7 @@ def render_json(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Analyze and visualize the unypkg bud DAG.")
-    parser.add_argument("--buds-dir", default="buds", help="Path to buds directory (default: buds)")
+    parser.add_argument("--buds-dir", default="bloom", help="Path to bloom directory (default: bloom)")
     parser.add_argument("--idx", default="harvest/fresh-fruits.idx", help="Path to fresh-fruits.idx")
     parser.add_argument(
         "--format",
@@ -378,7 +379,7 @@ def main() -> int:
     parser.add_argument(
         "--buds-only",
         action="store_true",
-        help="Exclude base/external packages that do not have a bud under buds/",
+        help="Exclude base/external packages that do not have a flower under bloom/",
     )
     parser.add_argument("-o", "--output", default="", help="Write output to file instead of stdout")
     args = parser.parse_args()

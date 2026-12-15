@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+
+# shellcheck disable=SC2034,SC2154
+
+pkgname="unzip"
+
+pkggit=""
+
+gitdepth=""
+
+pkg_fetch() {
+
+    ### Get version info from git remote
+    latest_head="no-head"
+    latest_ver="6.0"
+    latest_commit_id="no-commit"
+
+    version_details
+
+
+    wget https://sourceforge.net/projects/infozip/files/UnZip%206.x%20%28latest%29/UnZip%206.0/unzip60.tar.gz
+    tar xf unzip60.tar.gz
+    rm -f unzip60.tar.gz
+    mv unzip60 unzip
+
+    cd /uny/sources/unzip || exit
+    wget https://www.linuxfromscratch.org/patches/blfs/12.2/unzip-6.0-consolidated_fixes-1.patch
+    wget https://www.linuxfromscratch.org/patches/blfs/12.2/unzip-6.0-gcc14-1.patch
+    patch -Np1 -i unzip-6.0-consolidated_fixes-1.patch
+    patch -Np1 -i unzip-6.0-gcc14-1.patch
+    cd /uny/sources || exit
+    archiving_source
+}

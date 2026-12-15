@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+
+# shellcheck disable=SC2034,SC2154
+
+pkgname="libtiff"
+
+uny_bdeps=("glibc" "linux-api-headers" "cmake" "ninja" "libjpeg-turbo")
+
+pkg_build() {
+    ./autogen.sh
+
+    mkdir -p libtiff-build
+    cd libtiff-build || exit
+
+    cmake -DCMAKE_INSTALL_DOCDIR=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/libtiff \
+        -DCMAKE_INSTALL_LIBDIR=/uny/pkg/"$pkgname"/"$pkgver"/lib \
+        -DCMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" -G Ninja ..
+
+    ninja
+    ninja install
+
+    ####################################################
+}

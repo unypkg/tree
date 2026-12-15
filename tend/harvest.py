@@ -198,7 +198,7 @@ def merge_idx_files(
 
 
 def get_bud_series(buds_dir: str, pkg: str) -> list[str]:
-    """Return explicit active series prefixes (e.g. ['7.4', '8.4']) from buds/<bucket>/<pkg>/*.sh."""
+    """Return explicit active series prefixes (e.g. ['7.4', '8.4']) from bloom/<bucket>/<pkg>/<series>/flower.sh."""
     pkg_dir = os.path.join(buds_dir, pkg[0].lower(), pkg) if pkg else ""
     if not pkg_dir or not os.path.isdir(pkg_dir):
         pkg_dir = os.path.join(buds_dir, pkg)
@@ -206,14 +206,15 @@ def get_bud_series(buds_dir: str, pkg: str) -> list[str]:
         return []
     series: list[str] = []
     for fname in sorted(os.listdir(pkg_dir)):
-        if fname.endswith(".sh") and fname != "bud.sh":
-            series.append(fname[:-3])
+        sub_dir = os.path.join(pkg_dir, fname)
+        if os.path.isdir(sub_dir) and os.path.isfile(os.path.join(sub_dir, "flower.sh")):
+            series.append(fname)
     return series
 
 
 def build_fresh_packages(
     packages: dict[str, dict[str, dict[str, str]]],
-    buds_dir: str = "buds",
+    buds_dir: str = "bloom",
 ) -> dict[str, dict[str, dict[str, str]]]:
     """Keep only the latest version/revision per package (or per active bud series)."""
     fresh: dict[str, dict[str, dict[str, str]]] = {}
@@ -231,7 +232,7 @@ def build_fresh_packages(
                 if matches:
                     best = max(matches, key=version_key)
                     selected[best] = vers[best]
-            if os.path.isfile(os.path.join(buds_dir, pkg[0].lower(), pkg, "bud.sh")) or os.path.isfile(os.path.join(buds_dir, pkg, "bud.sh")):
+            if os.path.isfile(os.path.join(buds_dir, pkg[0].lower(), pkg, "flower.sh")) or os.path.isfile(os.path.join(buds_dir, pkg, "flower.sh")):
                 best = max(vers.keys(), key=version_key)
                 selected[best] = vers[best]
         if not selected:
@@ -277,7 +278,7 @@ def main() -> None:
     parser.add_argument("out_file", nargs="?", default="harvest/fruits.idx")
     parser.add_argument("fruits_dir", nargs="?", default="")
     parser.add_argument("--fruits-repo", default=os.environ.get("UNY_FRUITS_REPO", "unypkg/fruits"))
-    parser.add_argument("--buds-dir", default="buds", help="Path to buds directory for active series detection")
+    parser.add_argument("--buds-dir", default="bloom", help="Path to bloom directory for active series detection")
     parser.add_argument(
         "--merge",
         nargs="+",

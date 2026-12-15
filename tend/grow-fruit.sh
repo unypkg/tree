@@ -2,9 +2,9 @@
 # shellcheck disable=SC1091,SC2154
 set -euo pipefail
 
-# Build a bud under buds/<pkg>/, verify ELFs, split runtime/-dev/-doc fruits,
-# and optionally publish to unypkg/fruits.
-# Bud file defines: pkgname, pkggit (or pkg_fetch()), uny_bdeps=(...), and pkg_build()
+# Build a flower under bloom/<x>/<pkg>/flower.sh offline against its verified pollen tarball,
+# verify ELFs, split runtime/-dev/-doc/-src fruits, and optionally publish to unypkg/fruits.
+# Flower file defines: pkgname, uny_bdeps=(...), optional uny_rdeps/uny_lib_splits, and pkg_build()
 
 if [[ $EUID -gt 0 ]]; then
     echo "Not root, exiting..." >&2
@@ -13,7 +13,7 @@ fi
 
 bud_file="${1:-}"
 if [[ -z "$bud_file" || ! -f "$bud_file" ]]; then
-    echo "Usage: grow-fruit.sh <bud-script.sh>" >&2
+    echo "Usage: grow-fruit.sh <flower.sh>" >&2
     exit 1
 fi
 bud_abs="$(readlink -f "$bud_file")"
@@ -272,20 +272,22 @@ mkdir -pv /uny/sources
 cd /uny/sources
 
 if [[ -n "${UNY_PREFETCHED_DIR:-}" && -d "$UNY_PREFETCHED_DIR" ]]; then
-    echo "Using prefetched sources from $UNY_PREFETCHED_DIR..."
+    echo "Using prefetched pollen sources from $UNY_PREFETCHED_DIR..."
     if [[ -f "${UNY_PREFETCHED_DIR}/fetch-meta.env" ]]; then
         # shellcheck source=/dev/null
         source "${UNY_PREFETCHED_DIR}/fetch-meta.env"
-        export latest_ver latest_commit_id UNY_PKG_REV
+        export latest_ver latest_commit_id UNY_PKG_REV UNY_POLLEN_TARBALL
     fi
-    cp -a "${UNY_PREFETCHED_DIR}"/* /uny/sources/
+    if [[ -n "${UNY_POLLEN_TARBALL:-}" && -f "${UNY_PREFETCHED_DIR}/${UNY_POLLEN_TARBALL}" ]]; then
+        cp -a "${UNY_PREFETCHED_DIR}/${UNY_POLLEN_TARBALL}" /uny/sources/
+        tar --auto-compress -xf "/uny/sources/${UNY_POLLEN_TARBALL}" -C /uny/sources/
+    else
+        cp -a "${UNY_PREFETCHED_DIR}"/* /uny/sources/
+    fi
     rm -f /uny/sources/fetch-meta.env
 else
-    if declare -F pkg_fetch >/dev/null 2>&1; then
-        pkg_fetch
-    else
-        uny_fetch_git
-    fi
+    echo "ERROR: UNY_PREFETCHED_DIR is required for offline flower.sh builds. Run tend/fetch-pollen.sh first." >&2
+    exit 1
 fi
 
 # Determine next package revision (-1, -2, ...) from harvest/stored-fruits.idx and existing releases
@@ -316,7 +318,7 @@ if [[ -z "${UNY_PKG_REV:-}" && -n "${latest_ver:-}" ]]; then
     export UNY_PKG_REV
 fi
 
-# Export bud directory inside chroot (so sibling helpers like bud.sh resolve) and run build
+# Export flower directory inside chroot (so sibling helpers resolve) and run offline build
 bud_dir="$(dirname "$bud_abs")"
 bud_base="$(basename "$bud_abs")"
 rm -rf /uny/build/active-bud
@@ -328,9 +330,18 @@ export UNY_BDEPS_STR="${uny_bdeps[*]:-}"
 export UNY_RUN_TESTS="${UNY_RUN_TESTS:-no}"
 export UNY_BUD_BASE="$bud_base"
 export UNY_PKG_REV="${UNY_PKG_REV:-}"
+export UNY_OFFLINE_BUILD="${UNY_OFFLINE_BUILD:-yes}"
 EOF
 
-unyc <<'UNYEOF'
+run_build_cmd=(unyc)
+if [[ "${UNY_OFFLINE_BUILD:-yes}" == "yes" ]] && command -v unshare >/dev/null 2>&1; then
+    if unshare -n true 2>/dev/null; then
+        echo "Running flower.sh pkg_build() inside network-isolated namespace (unshare -n)..."
+        run_build_cmd=(unshare -n unyc)
+    fi
+fi
+
+"${run_build_cmd[@]}" <<'UNYEOF'
 set -evx
 source /uny/git/tree/tend/pollinate.sh
 source /uny/build/active-env.sh

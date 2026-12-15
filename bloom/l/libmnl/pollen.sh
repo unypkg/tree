@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+# shellcheck disable=SC2034,SC2154
+
+pkgname="libmnl"
+
+pkggit="https://git.netfilter.org/libmnl refs/tags/*"
+
+tag_filter="libmnl-[0-9.]+$"
+
+gitdepth="--depth=1"

@@ -5,7 +5,7 @@ on:
     workflow_dispatch:
         inputs:
             mode:
-                description: "Build scope: missing (unharvested), full (all buds), or downstream (pkgs + dependents)"
+                description: "Build scope: missing (unharvested), full (all bloom packages), or downstream (pkgs + dependents)"
                 type: choice
                 options:
                     - missing
@@ -29,9 +29,17 @@ on:
                 type: string
                 default: "0"
             batch_size:
-                description: "Max buds per workflow run (1..200, keeps runs under GitHub's 256-job limit)"
+                description: "Max packages per workflow run (1..200, keeps runs under GitHub's 256-job limit)"
                 type: string
                 default: "100"
+            pollen_strict:
+                description: "Enforce UNY_POLLEN_STRICT=yes (require packed pollen in harvest/pollen.idx)"
+                type: boolean
+                default: true
+            pack_missing_pollen:
+                description: "Pack any missing pollen entries before running parallel grow matrices"
+                type: boolean
+                default: false
             unypkg_ref:
                 description: "Branch/ref of unypkg/unypkg to use"
                 type: string
@@ -118,11 +126,13 @@ jobs:
               id: grow
               env:
                   UNY_PUBLISH_FRUITS: ${{ !inputs.dry_run && 'yes' || 'no' }}
+                  UNY_POLLEN_STRICT: ${{ inputs.pollen_strict && 'yes' || 'no' }}
+                  UNY_OFFLINE_BUILD: "yes"
                   UNY_UNYPKG_DIR: ${{ github.workspace }}/_unypkg
               run: |
                   bud="${{ matrix.bud }}"
                   echo "stanza_name=${bud//\//-}" >> "$GITHUB_OUTPUT"
-                  chmod +x tend/ci-grow-bud.sh
+                  chmod +x tend/ci-grow-bud.sh tend/fetch-pollen.sh tend/pack-pollen.sh
                   ./tend/ci-grow-bud.sh "$bud"
 
             - name: Upload harvest stanza
