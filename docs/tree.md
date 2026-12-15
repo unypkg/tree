@@ -20,7 +20,7 @@ flowchart LR
         bc["bc<br/>7.1.0-6"]:::harvested
         bzip2["bzip2<br/>1.0.8-6"]:::harvested
         crowdsec_openresty_bouncer["crowdsec-openresty-bouncer<br/>1.2.5-5"]:::harvested
-        dos2unix["dos2unix<br/>7.5.7-5"]:::harvested
+        dos2unix["dos2unix<br/>7.5.7-6"]:::harvested
         expat["expat<br/>2.11.0-6"]:::harvested
         gmp["gmp<br/>6.3.0-6"]:::harvested
         go["go<br/>1.27.5-5"]:::harvested
