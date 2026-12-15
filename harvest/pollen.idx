@@ -1,0 +1,5 @@
+pkg	upstream_ver	filename	sha256	size_bytes	upstream_url	git_commit	source_date_epoch
+crowdsec	1.8.3	crowdsec-1.8.3-pollen.tar.zst	a0df27b47d77b6228c9454f22d194ef1dc666efa504098ae5a96413b47c6cc3e	10433414	https://github.com/crowdsecurity/crowdsec.git	8a7a177463d6e2a4505eed6e83a624c68319edd7	1796418461
+m4	1.4.21	m4-1.4.21-pollen.tar.zst	8cc5880156c66e536b5e24ca9dbc79f6782c50d1186fd4806f7dd8412579772c	2170136	https://git.savannah.gnu.org/git/m4.git	d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40	1797359370
+rsign2	0.7.0	rsign2-0.7.0-pollen.tar.zst	a577349962b70264e30d22374a347816ac964d5725c46927388a666f3428f196	8775	https://github.com/jedisct1/rsign2.git	bcf93d6d1f3c8dead6c5f5e87cbb4ee137c452f5	1797359370
+zlib	1.4	zlib-1.4-pollen.tar.zst	54ef1ee6230badea9d3442d5978e947ccaf94d8aa715fcaee8208f3a872cec39	1330025	https://github.com/madler/zlib.git	dd9d5c2d62b52e8acb0e678de5768087eedce914	1797359369
