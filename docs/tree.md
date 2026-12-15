@@ -100,7 +100,7 @@ flowchart LR
         boost["boost<br/>1.93.0-2"]:::harvested
         curl["curl<br/>8.24.0-4"]:::harvested
         gettext["gettext<br/>1.0-3"]:::harvested
-        less["less<br/>714-2"]:::harvested
+        less["less<br/>714-3"]:::harvested
         libarchive["libarchive<br/>3.8.11-4"]:::harvested
         libtool["libtool<br/>2.6.2-2"]:::harvested
         libxslt["libxslt<br/>1.1.45-2"]:::harvested
