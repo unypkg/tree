@@ -68,16 +68,16 @@ Z:run=9587058 lib=1991706 dev=1252090 doc=920044 src=45131566
 H:run=f64f95cd1496cc3cc7b8478847088f004d2c587f8332e01cc36c6dee6e5a54a3 lib=76e2e21e511834e15f968dd2dbb0f7fed77b3f73b428a168812c6e510d465166 dev=356e277fd9c9748f0843355f17a555beb4d4a4cf727e73b87ab73fef13bd08c5 doc=73708d214040e25e301907f906f2df0d0e7d4f43204eb4f712123cf0328dfc00 src=b8571b272b1ce595b65a0d6338b852ab93ec7d7b297638928ae7417ef8061266
 
 P:bison
-V:3.8.2-3
-U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-3
+V:3.8.2-4
+U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-4
 A:run dev doc src
-D:gettext/1.0-1 glibc/2.44-5
-R:run=gettext/1.0-1:run,glibc/2.44-5:lib
-B:gcc/16.2.0-1 gettext/1.0-1 glibc/2.44-5 linux-api-headers/7.3.8-2 m4/1.4.21-6 ncurses/6.6-1
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+D:gettext/1.0-3 glibc/2.44-6
+R:run=gettext/1.0-3:lib,glibc/2.44-6:lib
+B:gcc/16.2.0-4 gettext/1.0-3 glibc/2.44-6 linux-api-headers/7.3.9-1 m4/1.4.21-7 ncurses/6.6-1
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:b52f86cba46eb6fe5f44ccea415f7a143811280b
-Z:run=620832 dev=1987 doc=287629 src=4064810
-H:run=ef4a3701d1f46a2ffb4d2fdd6ac8e174cb386b175e56832717e5426de94a706d dev=4c6e79c238e489a485e003c365a42eebd74e19e15539fb0014763d4179c4fc79 doc=71d74d49ee2ebba25a96af02f5b261174cf995d149238f8fdda31a66e5bd67ce src=09e467ad07c68b3d750369318846e4719896e475b9ccaa0cb9ac0672fc805263
+Z:run=620356 dev=1985 doc=287673 src=4064811
+H:run=d4bafd18df0f72375422227def2b8ff3c50e872fdb8809576ffbd5412337c33a dev=a8a4420b6ce78a41e49bba00871a9394bd1386664abeb6dd0e5259d1bcba7c38 doc=252866cc14df83de78d144d6c8d61df447f6d622b18ff37759cc6fc34d2ac0bb src=cb5e5dd0c746198721a2c2f06ca6695b0432a42784892f2dbe7aca304d45e1a9
 
 P:boost
 V:1.93.0-2
