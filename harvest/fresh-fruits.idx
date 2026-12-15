@@ -481,16 +481,16 @@ Z:run=55090 lib=272767 dev=21337274 doc=248 src=994136
 H:run=85e72fdfea809fc1060fc30bdf7d05bed38c7737000266628cdde4cd4165f8ec lib=274a3706f88312e0099d6a72aa4b7070662e342a8b6cb6c0c5d296b8caff73bc dev=5d445649dada292e55b9ede73ce7dbf9557bf0f08cece1a528a30e9f5836c99f doc=2ec4d228d1509c8e5cf713bbbb8cd4da6b93338b826725cad021165a49e2f805 src=b28a3f090a44eb500bbfed931f4232097f00e23ef258ea78064d18ef7af2ef38
 
 P:less
-V:714-2
-U:https://github.com/unypkg/fruits/releases/download/less-714-2
+V:714-3
+U:https://github.com/unypkg/fruits/releases/download/less-714-3
 A:run doc src
-D:glibc/2.44-3 ncurses/6.6-1
-R:run=glibc/2.44-3:run,ncurses/6.6-1:run
-B:gcc/16.2.0-1 glibc/2.44-3 linux-api-headers/7.3.8-2 ncurses/6.6-1
-T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+D:glibc/2.44-6 ncurses/6.6-1
+R:run=glibc/2.44-6:lib,ncurses/6.6-1:run
+B:gcc/16.2.0-4 glibc/2.44-6 linux-api-headers/7.3.9-1 ncurses/6.6-1
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:470c9667b39e03b7ccf6b70abe4c6b2ba3ac137a
-Z:run=151680 doc=41764 src=1264559
-H:run=bf0f2cf055e604a2d60d7541f32b4c891fca7db7bcbb871193e6f887fd3d3367 doc=7cee580da0448150c09e5ab82b358d6154ce5bf16cf193251310291b94cf9d5c src=2f8f041ccd48ca843f23d68f6b502657e3fb97c7da9f93ee7e18c4e22b1cd1c8
+Z:run=151701 doc=41773 src=1304961
+H:run=542419ec66c75cd1e4814687e3777c226b4952c0538e6b0599022ce85b90fe15 doc=b79c7bfb482e861953bad5b0032cbf84a8f28f7195efa42fd7ef894a7a597caa src=a1f8e46c43fd791d846b85217ad5689fc66cb3067a55295c1c9b81c17c67c9a7
 
 P:libaio
 V:0.3.113-6
