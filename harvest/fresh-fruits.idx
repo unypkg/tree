@@ -505,16 +505,16 @@ Z:run=340 lib=3268 dev=2685 src=48604
 H:run=d26f58b1f3d05503fffa8cbce4cd5ed66aeb31821d5eac990368c9dd5a69ed0c lib=0fdfe5f65c64c0ce490450f5058060cbdd89cd15bb41b208a321bb1aa9f3114d dev=26db31980e5b1cb4ea3fe3c8105393accce68eb3a62a03c6a0eafb89de1187ed src=a3f80a457da6e40e8a30b004e12d64a2735e891004fbe7002b9048efbdeea37c
 
 P:libarchive
-V:3.8.11-3
-U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-3
+V:3.8.11-4
+U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-4
 A:run lib dev doc src
-D:glibc/2.44-6 libxml2/2.15.4-4 xz/5.8.5-3 zlib/1.4-3 zstd/1.6.0-5
-R:lib=glibc/2.44-6:lib,libxml2/2.15.4-4:lib,xz/5.8.5-3:run,zlib/1.4-3:run,zstd/1.6.0-5:run run=glibc/2.44-6:lib,libarchive/3.8.11-3:lib,libxml2/2.15.4-4:lib,xz/5.8.5-3:run,zlib/1.4-3:run,zstd/1.6.0-5:run
-B:glibc/2.44-6 libxml2/2.15.4-4 linux-api-headers/7.3.9-1 pcre2/10.50-2
+D:glibc/2.44-6 libxml2/2.15.4-4 xz/5.8.5-6 zlib/1.4-6 zstd/1.6.0-10
+R:lib=glibc/2.44-6:lib,libxml2/2.15.4-4:lib,xz/5.8.5-6:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib run=glibc/2.44-6:lib,libarchive/3.8.11-4:lib,libxml2/2.15.4-4:lib,xz/5.8.5-6:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib
+B:glibc/2.44-6 libxml2/2.15.4-4 linux-api-headers/7.3.9-1 pcre2/10.50-2 xz/5.8.5-6 zlib/1.4-6 zstd/1.6.0-10
 T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
-Z:run=58439 lib=413616 dev=22796 doc=85678 src=7088648
-H:run=cad5d02bbb7e5a14365704407a2017465127d2c7b307c7953b2510fdc8092f9e lib=3f3d0833332596c3a34fb4b8b5d2a2671b9768e08407052ec0edf4e90cb2d3ae dev=3fbc4ddb567a69ae86237aeec23097a5aef02d95dabeae4d05cd899368af34af doc=3a10d64c6ba3a9753a01f87b3f3f8f34f282bfce602000b60761550bb4bc51e0 src=2e4087dd7d1908f1738461d102ffa755658ddd1e0f87ba275ed7c40f5bb97e76
+Z:run=58466 lib=413611 dev=22797 doc=85670 src=7088862
+H:run=b205bab11dc5da3ee824cada399c9b73d071c510ac5dd881e28209c6f08b0b51 lib=2e015718c3355e0288fd479aefab7957508b5b2bb96cd24f274f44bc57531d3a dev=a5a1dcb93fd76c526383f44a46deafeb99543f3e0504d03752561a6ed2502edc doc=7483a0e17ff5d94e079e1702a2ce6890f2f2dddb5d87a01de52d2be39d707884 src=eb21c155a2f373cc134e041eb701f41d540d99268d1f6e62f613acd2def31aa9
 
 P:libbcrypt
 V:55ff6434-2
