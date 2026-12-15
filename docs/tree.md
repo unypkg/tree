@@ -132,7 +132,7 @@ flowchart LR
         libzip["libzip<br/>1.12.1-2"]:::harvested
         rust["rust<br/>1.100.1-2"]:::harvested
         snappy["snappy<br/>1.3.1-2"]:::harvested
-        texinfo["texinfo<br/>7.3-2"]:::harvested
+        texinfo["texinfo<br/>7.3-3"]:::harvested
         yajl["yajl<br/>2.1.0-2"]:::harvested
     end
     subgraph T9["Tier 9 (6)"]
