@@ -266,16 +266,16 @@ C:f3d4402ecd418794298bbbed5458d4454030a50e
 H:run=67973fd85913f2efa6bb6293f24c62af050cffea19b6a9f75c904889068fed71 dev=bbccf02f35221b8f57e61518148f4fbb153799d88d77a712c892526366bb60fa doc=4746f341cb3e381b713e936e9c34f7a7e559b3186595f68c9f0011f1a06d0d39 src=48b3c597644ef0cf41a1a9c9f812e47ab113379c173132a737e1592076c813ec
 
 P:flex
-V:2.7.20-2
-U:https://github.com/unypkg/fruits/releases/download/flex-2.7.20-2
+V:2.7.21-1
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.21-1
 A:run lib dev doc src
 D:glibc/2.44-5
-R:lib=glibc/2.44-5:lib run=flex/2.7.20-2:lib,glibc/2.44-5:lib
-B:glibc/2.44-5 linux-api-headers/7.3.8-2 m4/1.4.21-6
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
-C:686ec1de077aa669585f3a4c80b9861688a7e5fb
-Z:run=317548 lib=1801 dev=3810 doc=147715 src=1580517
-H:run=d5a07728b97220ff2ecb0d4389ee08fa9efe03687d2d43edfcfc223905fa5faf lib=10b979947368affb09048e858ca387611db8026b4016434d5d9992e7a98ff85d dev=4f4ff42d12ff55a296156c68270381030a42114aac9fef34e8e42611d1650a2f doc=e3d9895f08abef16680d3c771e3f43f18b8c3eee7afb5f4e54d27bb2a9d0f4e6 src=70264e395be058a8150626ef357e54251ccc754f2033df5a42c507340e370424
+R:lib=glibc/2.44-5:lib run=flex/2.7.21-1:lib,glibc/2.44-5:lib
+B:glibc/2.44-5 linux-api-headers/7.3.9-1 m4/1.4.21-6
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+C:32fb224150b90d36475d6f438b0eb296dc1ad24a
+Z:run=317732 lib=1802 dev=3802 doc=147742 src=1577981
+H:run=210e6cc80449c33f0a2cef32e098d036a3f1197862053508e0854bf41334c939 lib=32a4711fa4288f263944870b8b5beb5da96406fe140147d23ac97eb1c37af089 dev=c8c312b4a55e9dd3599e2068aa0e8e2472b701875d689b9678f1538e37e8b2ca doc=124036595dd884737d3181cb70bfec0a082a858a4d14e09bc9360abeee2b37bf src=aa93f5beb5da5aeed0252c6428f84e1f4e36d3bc7debed1d5c6724f499b20324
 
 P:fmt
 V:12.2.1-2
@@ -1047,16 +1047,16 @@ Z:run=454903 lib=3031514 dev=383933 doc=3418128 src=189518745
 H:run=f3dc74ced2e668a1c74cd9ba67984e7162cd7ef376c3a62a015ed142f1820f73 lib=8c913dc66d9c29407aaa4c268b22c80ec18c963615a4afea9504a76d1abed6e0 dev=1175ff659fcb24d57ecb0326381cad4b31e0afa1494b3a8331f699854d730a46 doc=2ddcdbaf8e75fb5036fd2c6961ac71a477f6acededb35f0cf810f8dae09c6e25 src=2a4611233fec8a82f23d28e5576b1a87d3be2d6e9ef1a7d239cca347f491122c
 
 P:pcre2
-V:10.49-6
-U:https://github.com/unypkg/fruits/releases/download/pcre2-10.49-6
+V:10.50-1
+U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-1
 A:run lib dev doc src
-D:bzip2/1.0.8-3 glibc/2.44-3 ncurses/6.6-1 readline/8.3-1 zlib/1.4-3
-R:lib=glibc/2.44-3:run run=bzip2/1.0.8-3:run,glibc/2.44-3:run,ncurses/6.6-1:run,pcre2/10.49-6:lib,readline/8.3-1:run,zlib/1.4-3:run
-B:bzip2/1.0.8-3 glibc/2.44-3 linux-api-headers/7.3.8-2 readline/8.3-1 zlib/1.4-3
-T:glibc/2.44-3 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
-C:388ef3c412ab5269b8f76101a6bef2d416974a15
-Z:run=153910 lib=683469 dev=14785 doc=722978 src=4487336
-H:run=84febe656238a3ec6cec9084783f9efb21af981c8042bd27a6a1197b03176f68 lib=71520240ba2d1b3c909c32113b8b01cd94bc52bb8ce4adfed5a7bbf15499e73a dev=0c9f1de66e5fc0f425516f6feb00d1a2918c7f44ac3af157992efa27ea9e1ebd doc=fa8f2f9c2d2df2e907f72345327d94598966a9864c15e004e560085667561b92 src=2a2443b69083d50175e040fa3ea05938c00df21d82f4619d0bc819e81e44ef87
+D:bzip2/1.0.8-5 glibc/2.44-5 ncurses/6.6-1 readline/8.3-1 zlib/1.4-5
+R:lib=glibc/2.44-5:lib run=bzip2/1.0.8-5:lib,glibc/2.44-5:lib,ncurses/6.6-1:run,pcre2/10.50-1:lib,readline/8.3-1:run,zlib/1.4-5:lib
+B:bzip2/1.0.8-5 glibc/2.44-5 linux-api-headers/7.3.9-1 readline/8.3-1 zlib/1.4-5
+T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+C:3ad38f96b143fb58311bd7cbf54b994a5bd23109
+Z:run=162975 lib=686160 dev=16531 doc=854951 src=7150167
+H:run=ed96e86aa4325808bf7c4b17b71fde5672001e7ce54b286cb9df4d256966a126 lib=e71620618d6121506c2f907bea9300583e3e15266c1ae84e2fa7c9d730e354f4 dev=ddfbdf9e13cca53c9c595537e35c27a1c11202a33bb105263982bc926a7c498a doc=10ad12fa1035cb090467f346225f48abf54bf14effc26858d8cd28df0f487923 src=9f3445637f7a0a57d36c3334793a7ee22e801d0048fcff1f7c73a553cf08a75f
 
 P:perl
 V:5.44.0-3
