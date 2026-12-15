@@ -1893,6 +1893,18 @@ C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
 Z:run=58551 lib=407706 dev=22812 doc=85660 src=7072357
 H:run=886eff1706355ba0f3fd49d91c9aaf3e8b0959228d27e99e4c26780c0ca394c9 lib=e38c8d4a0f35c38b72bbfb10f8f6fe6891082c919a9779895500bf9810cd5487 dev=a41cc7378cc5a9a1a61e92d76faadfbd7f26aece5c5df7f68c7236ad879e8c93 doc=07682ce7b0f5367eb35b8a6bcb4aed84a250f3361e19aaf7905a8e4c5e695dca src=4464488539ea2fb0bbcbafa97bfb0225a468f27f9a433a2980a0fb886a3b0fcd
 
+P:libarchive
+V:3.8.11-3
+U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-3
+A:run lib dev doc src
+D:glibc/2.44-6 libxml2/2.15.4-4 xz/5.8.5-3 zlib/1.4-3 zstd/1.6.0-5
+R:lib=glibc/2.44-6:lib,libxml2/2.15.4-4:lib,xz/5.8.5-3:run,zlib/1.4-3:run,zstd/1.6.0-5:run run=glibc/2.44-6:lib,libarchive/3.8.11-3:lib,libxml2/2.15.4-4:lib,xz/5.8.5-3:run,zlib/1.4-3:run,zstd/1.6.0-5:run
+B:glibc/2.44-6 libxml2/2.15.4-4 linux-api-headers/7.3.9-1 pcre2/10.50-2
+T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
+Z:run=58439 lib=413616 dev=22796 doc=85678 src=7088648
+H:run=cad5d02bbb7e5a14365704407a2017465127d2c7b307c7953b2510fdc8092f9e lib=3f3d0833332596c3a34fb4b8b5d2a2671b9768e08407052ec0edf4e90cb2d3ae dev=3fbc4ddb567a69ae86237aeec23097a5aef02d95dabeae4d05cd899368af34af doc=3a10d64c6ba3a9753a01f87b3f3f8f34f282bfce602000b60761550bb4bc51e0 src=2e4087dd7d1908f1738461d102ffa755658ddd1e0f87ba275ed7c40f5bb97e76
+
 P:libbcrypt
 V:39.55ff6434-1
 U:https://github.com/unypkg/fruits/releases/download/libbcrypt-39.55ff6434-1
