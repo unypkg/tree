@@ -1355,16 +1355,16 @@ Z:run=170128 src=1444149
 H:run=5721728fc6b87c8b02053049e55b5e12a8668dddb4388f6e00b99fccc0255db9 src=5cd526909532e78f19ee9777699155b9fa473322787d41754bd6089feaa20d45
 
 P:util-linux
-V:2.42.4-6
-U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-6
+V:2.42.4-7
+U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-7
 A:run lib dev doc src
-D:glibc/2.44-6 zlib/1.4-3
-R:lib=glibc/2.44-6:lib run=glibc/2.44-6:lib,util-linux/2.42.4-6:lib,zlib/1.4-3:run
-B:glibc/2.44-6 linux-api-headers/7.3.9-1
+D:glibc/2.44-6 zlib/1.4-6
+R:lib=glibc/2.44-6:lib run=glibc/2.44-6:lib,util-linux/2.42.4-7:lib,zlib/1.4-6:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-6
 T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:a1d2b6980b84f38b389a6d6dda4a9623f47d13be
-Z:run=4355803 lib=659783 dev=26097 doc=1784 src=15516926
-H:run=bb333f046b86a7f86bc07b4ba0dd9f84e7fead521be407a87f41352027aded70 lib=ec78b1c21c072e72c29560f70cdc3400e5d55f76130e35934104c7128f0cddd9 dev=26977884d05842b135645c1460c4193e22de12b954d6daa7c24f91a1176879ef doc=93a7f6b166f448a6929012fa227a2f3b60a16220c3e0ede034cc8ed0f5bf087b src=56c9161b0661d27b3e3856dde4f5458895a289a3396b4abe33f73c35d864934e
+Z:run=4449819 lib=661605 dev=26111 doc=1771 src=15256601
+H:run=32c9f587f1ad45e80bc8dc99f29ea724b7afac4275976a3a074ca530f36c62d5 lib=9e0e626cd014e1703b031ec085803c378792f1d1477de51c2cc610a1badaea8b dev=c82f96168e1c0d5fc739f5f154a1b01c4f160f6b826914692cf02701bd2794ce doc=837e40d0246fa7a837b476c3cc7a0e10f3cf21c36b4abb7f349773ef3d1dcea2 src=041272194afd16c5d474d8b2d1e1e142b6ca828138a5cba18d6405f719310f6e
 
 P:valkey
 V:9.2.2-2
