@@ -16,9 +16,5 @@ pkg_fetch() {
     export latest_commit_id
     version_details
 
-    wget -q "https://static.rust-lang.org/dist/rustc-${latest_ver}-src.tar.xz"
-    tar -xf "rustc-${latest_ver}-src.tar.xz"
-    rm -f "rustc-${latest_ver}-src.tar.xz"
-    mv "rustc-${latest_ver}-src" rust
-    archiving_source
+    curl -fsSLO "https://static.rust-lang.org/dist/rustc-${latest_ver}-src.tar.xz"
 }

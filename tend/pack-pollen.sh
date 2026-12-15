@@ -106,7 +106,7 @@ if [[ "${UNY_POLLEN_IN_CHROOT:-yes}" == "yes" ]]; then
 
     {
         printf 'set -euo pipefail\n'
-        printf 'export PATH="/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
+        printf 'export PATH="/uny/pkg/unypkg/bin:/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
         printf '_ld_paths=""\n'
         printf 'for _ld in /uny/pkg/xz/*/lib /uny/pkg/zlib/*/lib /uny/pkg/zstd/*/lib /uny/pkg/lz4/*/lib /pkg/xz/*/lib /pkg/zlib/*/lib /pkg/zstd/*/lib /pkg/lz4/*/lib; do [ -d "$_ld" ] && _ld_paths="${_ld_paths:+${_ld_paths}:}${_ld}"; done\n'
         printf '[ -n "$_ld_paths" ] && export LD_LIBRARY_PATH="${_ld_paths}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"\n'
@@ -161,6 +161,35 @@ curl() {
     fi
 }
 
+# Shim wget -> curl inside minimal unyc environments that do not ship wget
+wget() {
+    if command -v /usr/bin/wget >/dev/null 2>&1; then
+        command wget --tries=4 --waitretry=3 --retry-connrefused --timeout=20 "$@"
+        return
+    fi
+    local out="" url=""
+    while [[ $# -gt 0 ]]; do
+        case "$1" in
+        -q | --quiet | -nv | --no-verbose | -c | --continue) shift ;;
+        -O-) out="-"; shift ;;
+        -O) out="${2:-}"; shift 2 ;;
+        -O*) out="${1#-O}"; shift ;;
+        --output-document=*) out="${1#*=}"; shift ;;
+        -T | --timeout | -t | --tries | --waitretry) shift 2 ;;
+        -*) shift ;;
+        *) url="$1"; shift ;;
+        esac
+    done
+    [[ -n "$url" ]] || { echo "wget shim: missing URL" >&2; return 1; }
+    if [[ "$out" == "-" ]]; then
+        curl -fsSL "$url"
+    elif [[ -n "$out" ]]; then
+        curl -fsSL -o "$out" "$url"
+    else
+        curl -fsSLO "$url"
+    fi
+}
+
 work_src="$(mktemp -d)"
 trap 'rm -rf "$work_src"' EXIT
 
@@ -188,7 +217,9 @@ trap 'rm -rf "$work_src"' EXIT
     source "$pollen_abs"
 
     # Install any pollen fetch/vendor deps inside unyc (e.g. rust, go, perl)
-    if [[ "${#uny_fetch_deps[@]}" -gt 0 ]] && command -v unyp >/dev/null 2>&1; then
+    _unyp_bin="$(command -v unyp || true)"
+    [[ -z "$_unyp_bin" && -x /uny/pkg/unypkg/bin/unyp ]] && _unyp_bin="/uny/pkg/unypkg/bin/unyp"
+    if [[ "${#uny_fetch_deps[@]}" -gt 0 && -n "$_unyp_bin" ]]; then
         declare -a missing_fdeps=()
         for fdep in "${uny_fetch_deps[@]}"; do
             fdep_pkg="${fdep%%[:/]*}"
@@ -198,7 +229,7 @@ trap 'rm -rf "$work_src"' EXIT
         done
         if [[ "${#missing_fdeps[@]}" -gt 0 ]]; then
             echo "Installing fetch deps inside unyc: ${missing_fdeps[*]}"
-            unyp install "${missing_fdeps[@]}"
+            "$_unyp_bin" install "${missing_fdeps[@]}"
         fi
         for fdep in "${uny_fetch_deps[@]}"; do
             fdep_pkg="${fdep%%[:/]*}"
@@ -303,6 +334,11 @@ trap 'rm -rf "$work_src"' EXIT
 
     sha256="$(sha256sum "$out_tarball" | awk '{print $1}')"
     size_bytes="$(wc -c <"$out_tarball" | tr -d ' ')"
+
+    if [[ "$size_bytes" -lt 512 ]]; then
+        echo "ERROR: Packed pollen tarball ${filename} is suspiciously tiny (${size_bytes} bytes) — refusing to publish!" >&2
+        exit 1
+    fi
 
     # Emit single TSV manifest row matching M4.6.2 schema:
     # pkg	upstream_ver	filename	sha256	size_bytes	upstream_url	git_commit	source_date_epoch
