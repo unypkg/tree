@@ -127,6 +127,7 @@ def collect_packages(
                 "B": " ".join(bdeps),
                 "T": " ".join(tchain),
                 "C": commits[0] if commits else "",
+                "t": str(int(time.time())),
             }
 
             split_rdeps: list[str] = []
@@ -167,7 +168,7 @@ def collect_packages(
 
 def write_idx(path: str, packages: dict[str, dict[str, dict[str, str]]]) -> None:
     """Write packages in APKINDEX-style K:V stanzas sorted by pkg and ascending version."""
-    field_order = ("P", "V", "U", "A", "D", "R", "B", "T", "C", "Z", "H")
+    field_order = ("P", "V", "U", "A", "D", "R", "B", "T", "C", "t", "Z", "H")
     with open(path, "w", encoding="utf-8") as fh:
         first = True
         for pkg in sorted(packages):

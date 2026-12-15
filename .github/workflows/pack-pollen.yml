@@ -187,7 +187,7 @@ jobs:
                   import os, sys
 
                   idx_path = "harvest/pollen.idx"
-                  KEY_ORDER = ["P", "V", "F", "H", "Z", "C", "T", "U", "M"]
+                  KEY_ORDER = ["P", "V", "F", "H", "Z", "C", "t", "U", "M"]
 
                   def parse_stanzas(text):
                       out = {}
@@ -201,7 +201,7 @@ jobs:
                                   st = {
                                       "P": parts[0], "V": parts[1], "F": parts[2],
                                       "H": parts[3], "Z": parts[4], "U": parts[5],
-                                      "C": parts[6], "T": parts[7],
+                                      "C": parts[6], "t": parts[7],
                                   }
                                   out[(st["P"], st["V"])] = st
                           return out
@@ -210,7 +210,10 @@ jobs:
                           for line in block.splitlines():
                               if ":" in line:
                                   k, v = line.split(":", 1)
-                                  st[k.strip()] = v.strip()
+                                  k = k.strip()
+                                  if k == "T":
+                                      k = "t"
+                                  st[k] = v.strip()
                           if st.get("P") and st.get("V"):
                               out[(st["P"], st["V"])] = st
                       return out

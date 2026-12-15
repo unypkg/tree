@@ -104,7 +104,7 @@ for pfile in "${pollen_files[@]}"; do
                     else if (substr(line, 1, 2) == "H:") ch = substr(line, 3)
                     else if (substr(line, 1, 2) == "Z:") cz = substr(line, 3)
                     else if (substr(line, 1, 2) == "C:") cc = substr(line, 3)
-                    else if (substr(line, 1, 2) == "T:") ct = substr(line, 3)
+                    else if (substr(line, 1, 2) == "t:") ct = substr(line, 3)
                     else if (substr(line, 1, 2) == "U:") cu = substr(line, 3)
                     else if (substr(line, 1, 2) == "M:") cm = substr(line, 3)
                 }

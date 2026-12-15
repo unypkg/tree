@@ -352,7 +352,7 @@ trap 'rm -rf "$work_src"' EXIT
         printf 'H:%s\n' "$sha256"
         printf 'Z:%s\n' "$size_bytes"
         printf 'C:%s\n' "${git_commit:--}"
-        printf 'T:%s\n' "$source_date_epoch"
+        printf 't:%s\n' "$source_date_epoch"
         printf 'U:%s\n' "${upstream_url:--}"
         if [[ -n "${used_mirror_url:-}" ]]; then
             printf 'M:%s\n' "$used_mirror_url"

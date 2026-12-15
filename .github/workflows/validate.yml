@@ -79,7 +79,7 @@ jobs:
                       print("NOTE: harvest/pollen.idx still in legacy TSV; will be migrated by next pack-pollen sign job.")
                       sys.exit(0)
                   errors = []
-                  req = {"P", "V", "F", "H", "Z", "C", "T", "U"}
+                  req = {"P", "V", "F", "H", "Z", "C", "t", "U"}
                   blocks = [b for b in text.strip().split("\n\n") if b.strip()]
                   for i, b in enumerate(blocks, 1):
                       st = {}
