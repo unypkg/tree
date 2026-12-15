@@ -105,6 +105,7 @@ jobs:
                   sudo chown -R "$(id -u):$(id -g)" _pollen
 
             - name: Upload pollen asset to unypkg/pollen Releases
+              id: upload
               run: |
                   stanza="$(find _pollen -maxdepth 1 -name '*-pollen.idx' | head -n 1)"
                   pkg="$(awk -F: '/^P:/{sub(/^P:/,""); print; exit}' "$stanza")"
@@ -118,12 +119,15 @@ jobs:
                   existing="$(gh release view "$pkg" -R "$UNY_POLLEN_REPO" --json assets --jq "[.assets[] | select(.name == \"${filename}\")] | length")"
                   if [ "$existing" -gt 0 ] && [ "${{ inputs.force }}" != "true" ]; then
                     echo "Asset ${filename} already exists in ${UNY_POLLEN_REPO} release ${pkg}; skipping overwrite (use force=true to replace)."
+                    echo "uploaded=false" >> "$GITHUB_OUTPUT"
                   else
                     gh release upload "$pkg" "$tarball" -R "$UNY_POLLEN_REPO" ${GITHUB_EVENT_NAME:+$([ "${{ inputs.force }}" = "true" ] && echo --clobber || true)}
                     echo "Uploaded ${filename} (${size} bytes, sha256=${sha}) to ${UNY_POLLEN_REPO}@${pkg}"
+                    echo "uploaded=true" >> "$GITHUB_OUTPUT"
                   fi
 
             - name: Upload pollen K:V stanza
+              if: ${{ steps.upload.outputs.uploaded == 'true' }}
               uses: actions/upload-artifact@v7
               with:
                   name: pollen-stanza-${{ strategy.job-index }}
