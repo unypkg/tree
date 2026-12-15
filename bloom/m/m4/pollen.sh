@@ -17,6 +17,6 @@ pkg_fetch() {
     latest_head="$(git ls-remote --refs --sort="v:refname" $pkggit | grep -E "v1\.4\.[0-9]+$" | tail --lines=1)"
     latest_ver="$(echo "$latest_head" | cut --delimiter='/' --fields=3 | sed "s|v||")"
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
-    wget https://ftp.gnu.org/gnu/m4/m4-"$latest_ver".tar.xz
+    curl -fsSLO https://ftp.gnu.org/gnu/m4/m4-"$latest_ver".tar.xz
     version_details
 }

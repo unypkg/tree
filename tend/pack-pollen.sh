@@ -107,6 +107,9 @@ if [[ "${UNY_POLLEN_IN_CHROOT:-yes}" == "yes" ]]; then
     {
         printf 'set -euo pipefail\n'
         printf 'export PATH="/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
+        printf '_ld_paths=""\n'
+        printf 'for _ld in /uny/pkg/xz/*/lib /uny/pkg/zlib/*/lib /uny/pkg/zstd/*/lib /uny/pkg/lz4/*/lib /pkg/xz/*/lib /pkg/zlib/*/lib /pkg/zstd/*/lib /pkg/lz4/*/lib; do [ -d "$_ld" ] && _ld_paths="${_ld_paths:+${_ld_paths}:}${_ld}"; done\n'
+        printf '[ -n "$_ld_paths" ] && export LD_LIBRARY_PATH="${_ld_paths}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"\n'
         printf 'ca_bundle=/etc/ssl/certs/ca-certificates.crt\n'
         printf 'for _c in /uny/pkg/ca-certificates/*/etc/ssl/certs/ca-certificates.crt /pkg/ca-certificates/*/etc/ssl/certs/ca-certificates.crt; do [ -s "$_c" ] && ca_bundle="$_c"; done\n'
         printf 'export SSL_CERT_FILE="$ca_bundle"\n'
