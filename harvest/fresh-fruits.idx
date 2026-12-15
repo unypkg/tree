@@ -1271,16 +1271,16 @@ Z:run=351 dev=699118 doc=68444 src=2133329
 H:run=60ad7268db1b74789117d05bacd4a11e3672b66cc8be0cf3640671117259a7d4 dev=12001c7d85f28d03f20cfd57d39ba4eaa4936778a6d7312312e286fd13fb416d doc=5b5a881f5a0147e410d1e1ed7f511c22a8dc69741b11e471d784257d172aca63 src=6efa7997c9661a1b92cfabb5931736e7f26941e8d762b41005b053d76ed7c92f
 
 P:sqlite
-V:3.55.0-5
-U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-5
+V:3.55.0-6
+U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-6
 A:run lib dev doc src
-D:glibc/2.44-6 zlib/1.4-3
-R:lib=glibc/2.44-6:lib,zlib/1.4-3:run run=glibc/2.44-6:lib,sqlite/3.55.0-5:lib,zlib/1.4-3:run
-B:glibc/2.44-6 linux-api-headers/7.3.9-1
+D:glibc/2.44-6 zlib/1.4-6
+R:lib=glibc/2.44-6:lib,zlib/1.4-6:lib run=glibc/2.44-6:lib,sqlite/3.55.0-6:lib,zlib/1.4-6:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-6
 T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
 C:65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
-Z:run=1213888 lib=983184 dev=190015 doc=2610 src=13074852
-H:run=fd1a45aabd64aaaca58aba55db099b2dc1caa2a928fa5116f541f53a7c98c4cb lib=9c6a01b6bf4936405c4f708c011d4d98c129484f75c65251ba52cd1da4ec62db dev=75faf6bb09f2537cd80eeacdbf583425bf30c517067baddc32492a83f8b6dbf6 doc=bd448d91d9419e5039c5ccd2a4dcabfbff57ab640d00d19051cd60b2faf2969f src=a71ef859461388d76a02d4e8522e5325daa3568b1d68ef4b59e680e14222a8a6
+Z:run=1213886 lib=983182 dev=190015 doc=2607 src=13109179
+H:run=0c47abb8a37c699c98851ac46653a53627cd5578e3e89323cc3f97babcf33125 lib=1b8fa91725cb55a138e8ed8361e67bb52375fb06f3060ab6f9a13753fce3bae7 dev=237db1552db53a7d394e8eabc8523dd1c9bdaf3a455830b38802ce40c44fdca2 doc=c5b2b22062d71fd3ec20c3976eecc06734feb76287b90c76efa091d62bb2cb35 src=98cf6de80a90e0c5c169fcb5c283c4dcc90b447a4d325093014fa094ebe10cfd
 
 P:strace
 V:7.3-6
