@@ -26,6 +26,7 @@ pkg_build() {
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" --sysconfdir=/etc
 
     make -j"$(nproc)"
+    make -f Makefile.aut less.nro lesskey.nro lessecho.nro
 
     make install
 
