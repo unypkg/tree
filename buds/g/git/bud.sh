@@ -12,7 +12,8 @@ pkg_build() {
     make configure
 
     local curl_prefix=""
-    if command -v curl-config >/dev/null 2>&1; then
+    curl_prefix="$(uny_latest_pkg_dir curl 2>/dev/null || true)"
+    if [[ -z "$curl_prefix" ]] && command -v curl-config >/dev/null 2>&1; then
         curl_prefix="$(dirname "$(dirname "$(command -v curl-config)")")"
     fi
 
@@ -29,10 +30,14 @@ pkg_build() {
 
     make -j"$(nproc)" "${make_args[@]}"
 
-    make -j"$(nproc)" "${make_args[@]}" install
+    make "${make_args[@]}" install
 
-    ln /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-remote-https /uny/pkg/"$pkgname"/"$pkgver"/bin/git-remote-https
-    ln /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-imap-send /uny/pkg/"$pkgname"/"$pkgver"/bin/git-imap-send
+    if [[ -e /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-remote-https ]]; then
+        ln -sf /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-remote-https /uny/pkg/"$pkgname"/"$pkgver"/bin/git-remote-https
+    fi
+    if [[ -e /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-imap-send ]]; then
+        ln -sf /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-imap-send /uny/pkg/"$pkgname"/"$pkgver"/bin/git-imap-send
+    fi
 
     ####################################################
 }
