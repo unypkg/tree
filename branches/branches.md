@@ -16,40 +16,40 @@ flowchart LR
     end
     subgraph T2["Tier 2 (34)"]
         direction TB
-        argon2["argon2<br/>20190702-8"]:::harvested
-        bc["bc<br/>7.1.0-8"]:::harvested
-        bzip2["bzip2<br/>1.0.8-8"]:::harvested
-        crowdsec_openresty_bouncer["crowdsec-openresty-bouncer<br/>1.2.5-7"]:::harvested
-        dos2unix["dos2unix<br/>7.5.7-7"]:::harvested
-        expat["expat<br/>2.11.0-7"]:::harvested
-        gmp["gmp<br/>6.3.0-8"]:::harvested
-        go["go<br/>1.27.5-7"]:::harvested
+        argon2["argon2<br/>20190702-9"]:::harvested
+        bc["bc<br/>7.1.0-9"]:::harvested
+        bzip2["bzip2<br/>1.0.8-9"]:::harvested
+        crowdsec_openresty_bouncer["crowdsec-openresty-bouncer<br/>1.2.5-8"]:::harvested
+        dos2unix["dos2unix<br/>7.5.7-8"]:::harvested
+        expat["expat<br/>2.11.0-8"]:::harvested
+        gmp["gmp<br/>6.3.0-9"]:::harvested
+        go["go<br/>1.27.5-8"]:::harvested
         gperf["gperf<br/>3.3-6"]:::harvested
-        ip2location["ip2location<br/>8.7.0-8"]:::harvested
-        jemalloc["jemalloc<br/>5.4.0-8"]:::harvested
-        libaio["libaio<br/>0.3.113-8"]:::harvested
+        ip2location["ip2location<br/>8.7.0-9"]:::harvested
+        jemalloc["jemalloc<br/>5.4.0-9"]:::harvested
+        libaio["libaio<br/>0.3.113-9"]:::harvested
         libbcrypt["libbcrypt<br/>55ff6434-2"]:::harvested
-        libexif["libexif<br/>0.6.26-8"]:::harvested
-        libffi["libffi<br/>3.8.3-6"]:::harvested
-        libmaxminddb["libmaxminddb<br/>1.14.1-7"]:::harvested
-        libmnl["libmnl<br/>1.0.5-6"]:::harvested
-        libtirpc["libtirpc<br/>1.3.8-8"]:::harvested
-        liburing["liburing<br/>2.15-6"]:::harvested
-        libuv["libuv<br/>1.53.0-7"]:::harvested
-        libyaml["libyaml<br/>0.2.7-7"]:::harvested
-        lmdb["lmdb<br/>1.0.4-7"]:::harvested
+        libexif["libexif<br/>0.6.26-9"]:::harvested
+        libffi["libffi<br/>3.8.3-7"]:::harvested
+        libmaxminddb["libmaxminddb<br/>1.14.1-8"]:::harvested
+        libmnl["libmnl<br/>1.0.5-7"]:::harvested
+        libtirpc["libtirpc<br/>1.3.8-9"]:::harvested
+        liburing["liburing<br/>2.15-7"]:::harvested
+        libuv["libuv<br/>1.53.0-8"]:::harvested
+        libyaml["libyaml<br/>0.2.7-8"]:::harvested
+        lmdb["lmdb<br/>1.0.4-8"]:::harvested
         luajit["luajit<br/>2.1.b82d612f-1"]:::harvested
-        lz4["lz4<br/>1.11.1-7"]:::harvested
-        m4["m4<br/>1.4.21-9"]:::harvested
-        nghttp2["nghttp2<br/>1.71.0-7"]:::harvested
-        oniguruma["oniguruma<br/>6.9.10-8"]:::harvested
-        procps["procps<br/>4.0.8-7"]:::harvested
-        strace["strace<br/>7.3-8"]:::harvested
-        udns["udns<br/>0.4-8"]:::harvested
-        unzip["unzip<br/>6.0-8"]:::harvested
-        xz["xz<br/>5.8.5-7"]:::harvested
-        zip["zip<br/>3.0-8"]:::harvested
-        zlib["zlib<br/>1.4-9"]:::harvested
+        lz4["lz4<br/>1.11.1-8"]:::harvested
+        m4["m4<br/>1.4.21-10"]:::harvested
+        nghttp2["nghttp2<br/>1.71.0-8"]:::harvested
+        oniguruma["oniguruma<br/>6.9.10-9"]:::harvested
+        procps["procps<br/>4.0.8-8"]:::harvested
+        strace["strace<br/>7.3-9"]:::harvested
+        udns["udns<br/>0.4-9"]:::harvested
+        unzip["unzip<br/>6.0-9"]:::harvested
+        xz["xz<br/>5.8.5-8"]:::harvested
+        zip["zip<br/>3.0-9"]:::harvested
+        zlib["zlib<br/>1.4-10"]:::harvested
     end
     subgraph T3["Tier 3 (15)"]
         direction TB
