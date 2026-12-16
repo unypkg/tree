@@ -237,10 +237,10 @@ U:https://gitlab.freedesktop.org/fontconfig/fontconfig.git
 P:freetype
 V:2.15.0
 F:freetype-2.15.0-pollen.tar.zst
-H:4f03683832fa8bf06210fe381f95fac10bdb90fedd9a37d5add49bce7f68fe34
-Z:2611920
+H:0b4be2fcea84506d1397a7561ff3cb28f9abc9d8ca83bbbb87c817713dd8ded3
+Z:3302900
 C:631ee12ce7693c9ba9ea33f0235da99218045420
-t:1797360595
+t:1797448590
 U:https://gitlab.freedesktop.org/freetype/freetype.git
 
 P:gcc
@@ -699,10 +699,10 @@ U:-
 P:mpc
 V:1.4.1
 F:mpc-1.4.1-pollen.tar.zst
-H:c27b84db0fb3cf553ece72346a533cc2ab358809da42e2e2bae527a0d14da64a
-Z:543276
+H:424ae71bb13fa82e587ef3291efabd212a086d71cb665a89ceed64924618d12b
+Z:625392
 C:532a18ae8222f928c58f7ffd1b4f0122062172bd
-t:1797361675
+t:1797448587
 U:https://gitlab.inria.fr/mpc/mpc.git
 
 P:mpfr
