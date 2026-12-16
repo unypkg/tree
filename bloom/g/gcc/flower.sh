@@ -45,6 +45,7 @@ pkg_build() {
         --disable-multilib \
         --disable-bootstrap \
         --disable-fixincludes \
+        --disable-nls \
         --with-system-zlib \
         --with-linker-hash-style=gnu
 
