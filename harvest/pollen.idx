@@ -1068,10 +1068,10 @@ U:-
 P:xz
 V:5.8.5
 F:xz-5.8.5-pollen.tar.zst
-H:6208b73d9bc1864bfbb19bd738e8c9c9c0b5aa7195ec19ebdf15c8938636b34d
-Z:1105957
+H:eeb817daa0fbc2738272cc01be56085470231adcc33b0692fb6eef87fe16b282
+Z:1846713
 C:80e7533bc96c65e7918d5ba09bb46c2d2d9e7c77
-t:1797360877
+t:1797443635
 U:https://github.com/tukaani-project/xz.git
 
 P:yajl
