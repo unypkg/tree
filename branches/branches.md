@@ -121,7 +121,7 @@ flowchart LR
     subgraph T8["Tier 8 (14)"]
         direction TB
         abseil_cpp["abseil-cpp<br/>20260817.0-2"]:::harvested
-        autoconf["autoconf<br/>2.73-2"]:::harvested
+        autoconf["autoconf<br/>2.73-3"]:::harvested
         boringssl["boringssl<br/>9e0865b-1"]:::harvested
         brotli["brotli<br/>1.2.1-2"]:::harvested
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-2"]:::harvested
