@@ -67,7 +67,7 @@ flowchart LR
         tcl["tcl<br/>9.1.0-8"]:::harvested
         util_linux["util-linux<br/>2.42.4-7"]:::harvested
         yq["yq<br/>4.55.1-6"]:::harvested
-        zstd["zstd<br/>1.6.0-10"]:::harvested
+        zstd["zstd<br/>1.6.0-11"]:::harvested
     end
     subgraph T4["Tier 4 (10)"]
         direction TB
