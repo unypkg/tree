@@ -339,8 +339,8 @@ EOF
 run_build_cmd=(unyc)
 if [[ "${UNY_OFFLINE_BUILD:-yes}" == "yes" ]] && command -v unshare >/dev/null 2>&1; then
     if unshare -n true 2>/dev/null; then
-        echo "Running flower.sh pkg_build() inside network-isolated namespace (unshare -n)..."
-        run_build_cmd=(unshare -n unyc)
+        echo "Running flower.sh pkg_build() inside network-isolated namespace (unshare -n, lo up)..."
+        run_build_cmd=(unshare -n sh -c 'ip link set lo up 2>/dev/null || ifconfig lo up 2>/dev/null || true; exec unyc')
     fi
 fi
 
