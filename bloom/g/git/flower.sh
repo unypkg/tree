@@ -4,7 +4,7 @@
 
 pkgname="git"
 
-uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl" "curl" "pcre2" "zlib")
+uny_bdeps=("glibc" "linux-api-headers" "autoconf" "python" "expat" "openssl" "curl" "pcre2" "zlib")
 
 pkg_build() {
     make configure
