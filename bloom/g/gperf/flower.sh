@@ -8,6 +8,7 @@ uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_build() {
     sed -i 's/gperf\.pdf//g' doc/Makefile.in
+    touch doc/gperf.info
 
     ./configure MAKEINFO=true \
                 --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
