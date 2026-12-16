@@ -4,7 +4,7 @@
 
 pkgname="curl"
 
-uny_bdeps=("glibc" "linux-api-headers" "autoconf" "libpsl" "libidn2" "libunistring" "nghttp2" "openssl" "zlib" "zstd")
+uny_bdeps=("glibc" "linux-api-headers" "autoconf" "automake" "libtool" "libpsl" "libidn2" "libunistring" "nghttp2" "openssl" "zlib" "zstd")
 
 pkg_build() {
     find /uny/pkg/*/*/lib -maxdepth 1 -name '*.la' -delete 2>/dev/null || true
