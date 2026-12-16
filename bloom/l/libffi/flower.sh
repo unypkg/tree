@@ -7,7 +7,8 @@ pkgname="libffi"
 uny_bdeps=("glibc" "linux-api-headers")
 
 pkg_build() {
-    ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+    ./configure MAKEINFO=true \
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --disable-static \
         --with-gcc-arch=native
 

@@ -9,14 +9,15 @@ uny_bdeps=("glibc" "linux-api-headers")
 pkg_build() {
     sed -i 's/gperf\.pdf//g' doc/Makefile.in
 
-    ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+    ./configure MAKEINFO=true \
+                --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
                 --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/gperf
 
-    make -j"$(nproc)"
+    make -j"$(nproc)" MAKEINFO=true
     if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
         make -j1 check
     fi
-    make -j"$(nproc)" install
+    make -j"$(nproc)" MAKEINFO=true install
 
     ####################################################
 }
