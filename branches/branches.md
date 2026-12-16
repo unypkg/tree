@@ -119,20 +119,23 @@ flowchart LR
         autoconf["autoconf<br/>2.73-3"]:::harvested
         texinfo["texinfo<br/>7.3-3"]:::harvested
     end
-    subgraph T9["Tier 9 (2)"]
+    subgraph T9["Tier 9 (1)"]
         direction TB
         automake["automake<br/>1.20-2"]:::harvested
-        curl["curl<br/>8.24.0-5"]:::harvested
     end
-    subgraph T10["Tier 10 (5)"]
+    subgraph T10["Tier 10 (2)"]
+        direction TB
+        curl["curl<br/>8.24.0-5"]:::harvested
+        fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
+    end
+    subgraph T11["Tier 11 (4)"]
         direction TB
         cmake["cmake<br/>4.5.1-4"]:::harvested
         dovecot["dovecot<br/>2.4.5-2"]:::harvested
         elfutils["elfutils<br/>0.197-2"]:::harvested
-        fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
         git["git<br/>2.56.1-5"]:::harvested
     end
-    subgraph T11["Tier 11 (12)"]
+    subgraph T12["Tier 12 (12)"]
         direction TB
         abseil_cpp["abseil-cpp<br/>20260817.0-2"]:::harvested
         boringssl["boringssl<br/>9e0865b-1"]:::harvested
@@ -147,7 +150,7 @@ flowchart LR
         snappy["snappy<br/>1.3.1-2"]:::harvested
         yajl["yajl<br/>2.1.0-2"]:::harvested
     end
-    subgraph T12["Tier 12 (5)"]
+    subgraph T13["Tier 13 (5)"]
         direction TB
         libtiff["libtiff<br/>4.7.2-2"]:::harvested
         openlitespeed["openlitespeed<br/>1.9.6-3"]:::harvested
@@ -155,7 +158,7 @@ flowchart LR
         rsign2["rsign2<br/>0.7.0-5"]:::harvested
         systemd["systemd<br/>262.2-2"]:::harvested
     end
-    subgraph T13["Tier 13 (5)"]
+    subgraph T14["Tier 14 (5)"]
         direction TB
         crowdsec["crowdsec<br/>1.8.3-4"]:::harvested
         libwebp["libwebp<br/>1.6.0-2"]:::harvested
@@ -163,14 +166,14 @@ flowchart LR
         netpbm["netpbm<br/>10.86.51-4"]:::harvested
         valkey["valkey<br/>9.2.2-2"]:::harvested
     end
-    subgraph T14["Tier 14 (4)"]
+    subgraph T15["Tier 15 (4)"]
         direction TB
         ghostscript["ghostscript<br/>10.08.1-1"]:::harvested
         groff["groff<br/>1.25.0-2"]:::harvested
         imagemagick["imagemagick<br/>7.1.2.38-2"]:::harvested
         libgd["libgd<br/>2.3.3-2"]:::harvested
     end
-    subgraph T15["Tier 15 (2)"]
+    subgraph T16["Tier 16 (2)"]
         direction TB
         openldap["openldap<br/>2.7.2-3"]:::harvested
         php["php<br/>8.6.0-8"]:::harvested
@@ -190,4 +193,5 @@ flowchart LR
     T12 --> T13
     T13 --> T14
     T14 --> T15
+    T15 --> T16
 ```
