@@ -95,10 +95,9 @@ flowchart LR
         re2c["re2c<br/>4.6-5"]:::harvested
         yasm["yasm<br/>1.3.0-5"]:::harvested
     end
-    subgraph T6["Tier 6 (10)"]
+    subgraph T6["Tier 6 (9)"]
         direction TB
         boost["boost<br/>1.93.0-2"]:::harvested
-        curl["curl<br/>8.24.0-5"]:::harvested
         gettext["gettext<br/>1.0-3"]:::harvested
         less["less<br/>714-3"]:::harvested
         libarchive["libarchive<br/>3.8.11-4"]:::harvested
@@ -108,20 +107,34 @@ flowchart LR
         pkgconf["pkgconf<br/>3.0.11-3"]:::harvested
         postfix["postfix<br/>3.11.8-3"]:::harvested
     end
-    subgraph T7["Tier 7 (7)"]
+    subgraph T7["Tier 7 (4)"]
         direction TB
         bison["bison<br/>3.8.2-4"]:::harvested
-        cmake["cmake<br/>4.5.1-4"]:::harvested
-        elfutils["elfutils<br/>0.197-2"]:::harvested
-        git["git<br/>2.56.1-5"]:::harvested
         perl["perl<br/>5.44.0-5"]:::harvested
         postgresql["postgresql<br/>19.0-3"]:::harvested
         xorg["xorg<br/>2.44-7"]:::harvested
     end
-    subgraph T8["Tier 8 (14)"]
+    subgraph T8["Tier 8 (2)"]
+        direction TB
+        autoconf["autoconf<br/>2.73-3"]:::harvested
+        texinfo["texinfo<br/>7.3-3"]:::harvested
+    end
+    subgraph T9["Tier 9 (2)"]
+        direction TB
+        automake["automake<br/>1.20-2"]:::harvested
+        curl["curl<br/>8.24.0-5"]:::harvested
+    end
+    subgraph T10["Tier 10 (5)"]
+        direction TB
+        cmake["cmake<br/>4.5.1-4"]:::harvested
+        dovecot["dovecot<br/>2.4.5-2"]:::harvested
+        elfutils["elfutils<br/>0.197-2"]:::harvested
+        fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
+        git["git<br/>2.56.1-5"]:::harvested
+    end
+    subgraph T11["Tier 11 (12)"]
         direction TB
         abseil_cpp["abseil-cpp<br/>20260817.0-2"]:::harvested
-        autoconf["autoconf<br/>2.73-3"]:::harvested
         boringssl["boringssl<br/>9e0865b-1"]:::harvested
         brotli["brotli<br/>1.2.1-2"]:::harvested
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-2"]:::harvested
@@ -132,36 +145,32 @@ flowchart LR
         libzip["libzip<br/>1.12.1-2"]:::harvested
         rust["rust<br/>1.100.1-3"]:::harvested
         snappy["snappy<br/>1.3.1-2"]:::harvested
-        texinfo["texinfo<br/>7.3-3"]:::harvested
         yajl["yajl<br/>2.1.0-2"]:::harvested
     end
-    subgraph T9["Tier 9 (6)"]
+    subgraph T12["Tier 12 (5)"]
         direction TB
-        automake["automake<br/>1.20-2"]:::harvested
         libtiff["libtiff<br/>4.7.2-2"]:::harvested
         openlitespeed["openlitespeed<br/>1.9.6-3"]:::harvested
         re2["re2<br/>2026.12.08-2"]:::harvested
         rsign2["rsign2<br/>0.7.0-5"]:::harvested
         systemd["systemd<br/>262.2-2"]:::harvested
     end
-    subgraph T10["Tier 10 (7)"]
+    subgraph T13["Tier 13 (5)"]
         direction TB
         crowdsec["crowdsec<br/>1.8.3-4"]:::harvested
-        dovecot["dovecot<br/>2.4.5-2"]:::harvested
-        fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
         libwebp["libwebp<br/>1.6.0-2"]:::harvested
         mariadb["mariadb<br/>12.3.4-5"]:::harvested
         netpbm["netpbm<br/>10.86.51-4"]:::harvested
         valkey["valkey<br/>9.2.2-2"]:::harvested
     end
-    subgraph T11["Tier 11 (4)"]
+    subgraph T14["Tier 14 (4)"]
         direction TB
         ghostscript["ghostscript<br/>10.08.1-1"]:::harvested
         groff["groff<br/>1.25.0-2"]:::harvested
         imagemagick["imagemagick<br/>7.1.2.38-2"]:::harvested
         libgd["libgd<br/>2.3.3-2"]:::harvested
     end
-    subgraph T12["Tier 12 (2)"]
+    subgraph T15["Tier 15 (2)"]
         direction TB
         openldap["openldap<br/>2.7.2-3"]:::harvested
         php["php<br/>8.6.0-8"]:::harvested
@@ -178,4 +187,7 @@ flowchart LR
     T9 --> T10
     T10 --> T11
     T11 --> T12
+    T12 --> T13
+    T13 --> T14
+    T14 --> T15
 ```
