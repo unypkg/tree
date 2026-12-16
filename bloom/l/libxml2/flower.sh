@@ -4,7 +4,7 @@
 
 pkgname="libxml2"
 
-uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl")
+uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl" "readline")
 
 pkg_build() {
     # Link libtool m4 files

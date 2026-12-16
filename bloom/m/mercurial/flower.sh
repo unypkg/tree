@@ -16,7 +16,8 @@ pkg_build() {
         popd || exit
     fi
 
-    python3 -m pip install . --prefix="/uny/pkg/$pkgname/$pkgver" --no-deps --ignore-installed -v
+    PIP_NO_INDEX=1 PIP_FIND_LINKS="$(pwd)/_wheels" \
+        python3 -m pip install . --prefix="/uny/pkg/$pkgname/$pkgver" --no-deps --ignore-installed --no-index --find-links "$(pwd)/_wheels" -v
 
     ####################################################
 }

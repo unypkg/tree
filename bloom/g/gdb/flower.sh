@@ -23,7 +23,7 @@ pkg_build() {
         --with-system-readline \
         --with-python="${python3_dir}/bin/python3" \
         --without-auto-load-safe-path \
-        --disable-binutils --disable-ld --disable-gold --disable-gas --disable-sim --disable-gprof --disable-gprofng --disable-intl
+        --disable-binutils --disable-ld --disable-gold --disable-gas --disable-sim --disable-gprof --disable-gprofng --disable-intl --disable-nls
 
     make -j"$(nproc)" MAKEINFO=true
 

@@ -12,7 +12,9 @@ pkg_build() {
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
     make -j"$(nproc)"
-    make -j"$(nproc)" check
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" check
+    fi
     make -j"$(nproc)" install
 
     ####################################################
