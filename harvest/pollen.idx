@@ -155,10 +155,10 @@ U:https://github.com/cyrusimap/cyrus-sasl
 P:dejagnu
 V:1.6.3
 F:dejagnu-1.6.3-pollen.tar.zst
-H:722aa3d9aab6bd2ea04e7d0920b61df71f783bee8c67f85551b5768421c5266a
-Z:474952
+H:dca71694d551fe76c58ef20522f07b2330f533f82a78e02083d090e8a1eaf94f
+Z:535519
 C:1.6.3
-t:1797361874
+t:1797449327
 U:https://git.savannah.gnu.org/git/dejagnu.git
 M:https://github.com/unysrc/dejagnu.git
 
@@ -526,10 +526,10 @@ U:https://git.code.sf.net/p/libpng/code
 P:libpsl
 V:0.23.3
 F:libpsl-0.23.3-pollen.tar.zst
-H:9680ac693e91ccc797f1422114a989d739c902e3136f4ea0995252fe9a60a0e2
-Z:2344163
+H:c0c07405f7b7d595ac305c3e6c254b410eb26a89761935b536320bda0c6ecc32
+Z:4276891
 C:26444a64593519a815a2bd94ae5486f8cebd084e
-t:1797361618
+t:1797449329
 U:https://github.com/rockdaboot/libpsl.git
 
 P:libtiff
@@ -599,10 +599,10 @@ U:https://chromium.googlesource.com/webm/libwebp
 P:libxml2
 V:2.15.4
 F:libxml2-2.15.4-pollen.tar.zst
-H:932d42a94d70a8adeee96fbe3e83120d383766391bc4c60834a4920e029e6b53
-Z:1842511
+H:670c56682bbfb65cc1baa8f6eedbaff0f43c02ae178245a1da40ea6e22588a6f
+Z:2409636
 C:9fac185ccc0b719eb647db902d5c13c3aaa96263
-t:1797361640
+t:1797449324
 U:https://github.com/GNOME/libxml2.git
 
 P:libxslt
@@ -690,10 +690,10 @@ U:https://github.com/MariaDB/server.git
 P:mercurial
 V:7.2.6
 F:mercurial-7.2.6-pollen.tar.zst
-H:322fa646bad77ca5a64d8384db0bd001fad2b1a907efbda238d1c6d181edc82f
-Z:5806746
+H:3e21a54355c860de1ddafc1e6de68baaba1620e68c995613be2e5728f6ae0c90
+Z:7432317
 C:7.2.6
-t:1797361666
+t:1797449323
 U:-
 
 P:mpc
