@@ -133,6 +133,18 @@ C:310544186f43239ee5aa95ef50ce7cbf7eb1cf69
 Z:run=417823 dev=414 doc=298419 src=2328667
 H:run=1b0b734ed8e0e97de9125d6e5f2ee698c5036b928d5be612a62b058877aeb59a dev=873c1a04148107675d4e170ddaefb500995309ecee6af4bebae8b0eb7c433f64 doc=8fc523b3dacfb5f324cb979104dedf261fe11e5c3dcb412f126eb9c7794ec60f src=f5444ad503b135edc07d7580f791a7e182d6e3741244c7cb8a5f36c29225026a
 
+P:automake
+V:1.20-3
+U:https://github.com/unypkg/fruits/releases/download/automake-1.20-3
+A:run dev doc
+R:run=-
+B:autoconf/2.73-3 gcc/16.2.0-4 glibc/2.44-6 linux-api-headers/7.3.9-1 m4/1.4.21-8 perl/5.44.0-5
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:310544186f43239ee5aa95ef50ce7cbf7eb1cf69
+t:1797435856
+Z:run=416886 dev=418 doc=299194
+H:run=1964e9ed9593f1fa4f96c11da17505c188e393f4d35b84a0ca01972a496127d0 dev=ed99717e2503f2ed1ef3e8ea682cf3b90566fdebdeb3016b69b74ad33c3b5a82 doc=ec3a683f26a619108a8afac87ef1922a8d72f088cfd19c52f490dbf380d696aa
+
 P:bc
 V:7.1.0-1
 U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-1
