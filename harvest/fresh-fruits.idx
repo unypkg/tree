@@ -176,16 +176,17 @@ Z:run=51950 src=1203327
 H:run=69ca8e4cd93e5cdc254e1c746e8c330eac29e66ea5fe65601e506884a55f5188 src=ec6e7734963c95245dd976759d1b0e062042c36385da311b3e157b0e0d4dd8ea
 
 P:curl
-V:8.24.0-5
-U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-5
-A:run lib dev doc src
-D:glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 nghttp2/1.71.0-6 openssl/4.1.1-6 zlib/1.4-6 zstd/1.6.0-10
-R:lib=glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-6:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib run=curl/8.24.0-5:lib,glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-6:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib
-B:glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 linux-api-headers/7.3.9-1 nghttp2/1.71.0-6 openssl/4.1.1-6 zlib/1.4-6 zstd/1.6.0-10
-T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+V:8.24.0-6
+U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-6
+A:run lib dev doc
+D:glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 nghttp2/1.71.0-6 openssl/4.1.1-7 zlib/1.4-7 zstd/1.6.0-11
+R:lib=glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-7:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib run=curl/8.24.0-6:lib,glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-7:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib
+B:autoconf/2.73-3 automake/1.20-3 glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libtool/2.6.2-3 libunistring/1.5-4 linux-api-headers/7.3.9-1 nghttp2/1.71.0-6 openssl/4.1.1-7 zlib/1.4-7 zstd/1.6.0-11
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:c380a273054602bca11c99541e31e14b8570a5e4
-Z:run=213842 lib=508962 dev=61373 doc=1206706 src=3660112
-H:run=5bf93b2c5c42c2cf383029f2ad0903a39fd35ade45e91d136a8fd376a5e253f2 lib=b69dbad1c3079050566351b7fe8873bf62d7f608ff98e6a0b3f1eb2606107790 dev=66398f4291f04cfdd567f8f85c9c417a3e0ffb2533ed87550535d74817189332 doc=21e4519e0a6fb262538f254328fa03c080378f05e6380feb04af6b5bdc3fde88 src=0120e165c2cb98e5dc200149fe6b8116572f865db75638e96ea26ad79543431b
+t:1797436168
+Z:run=213888 lib=508962 dev=61377 doc=1206398
+H:run=7054ac1f6cf5ad6123e3300ac4eae9a52337a2145fc83ba46000376dcd637b74 lib=dc15696e09092ffe961ec0959e3b73fcc710c9d0582ab9b42f977911c685743d dev=2f3f70a3a8a6ba7f2d6908c7a266314063112fdaa0c067edf13c5bb07d9eb74d doc=c6322c72c81ecd5bf30819dcb17085443977aec8416a13e4040cfeb25b55965a
 
 P:cyrus-sasl
 V:2.1.28-6
