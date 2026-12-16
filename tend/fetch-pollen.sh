@@ -79,7 +79,10 @@ verify_pollen_idx && has_idx=1
 for pfile in "${pollen_files[@]}"; do
     pdir="$(dirname "$pfile")"
     flower_path="${pdir}/flower.sh"
-    [[ -f "$flower_path" ]] || { echo "ERROR: Missing ${flower_path}" >&2; exit 1; }
+    [[ -f "$flower_path" ]] || {
+        echo "ERROR: Missing ${flower_path}" >&2
+        exit 1
+    }
 
     # Read pkgname and optional pinned pkg_ver from pollen.sh (without executing pkg_fetch)
     pkgname=""
@@ -89,37 +92,91 @@ for pfile in "${pollen_files[@]}"; do
         printf "pkgname=%q\npkg_ver_pin=%q\n" "${pkgname:-}" "${pkg_ver:-}"
     ' _ "$pfile")"
 
+    # Detect slotted package vs top-level package
+    if [[ -f "$(dirname "$pdir")/pollen.sh" ]]; then
+        slot_series="$(basename "$pdir")"
+        exclude_slots=""
+    else
+        slot_series=""
+        exclude_slots=""
+        for slot_file in "${pdir}"/*/pollen.sh; do
+            [[ -f "$slot_file" ]] || continue
+            slot_name="$(basename "$(dirname "$slot_file")")"
+            exclude_slots="${exclude_slots:+${exclude_slots} }${slot_name}"
+        done
+    fi
+
+    # Derive sub_target for pack-pollen.sh --local
+    sub_target="${pdir#bloom/}"
+    if [[ "$sub_target" == ?/* ]]; then
+        sub_target="${sub_target#*/}"
+    fi
+
     # Look up K:V stanza in harvest/pollen.idx (POSIX awk)
     stanza_env=""
     if [[ "$has_idx" -eq 1 && -n "$pkgname" ]]; then
-        stanza_env="$(awk -v p="$pkgname" -v v="$pkg_ver_pin" '
+        best_ver="$(awk -v p="$pkgname" -v v="$pkg_ver_pin" -v s="$slot_series" -v x="$exclude_slots" '
             BEGIN { RS=""; FS="\n" }
             {
-                cp=""; cv=""; cf=""; ch=""; cz=""; cc=""; ct=""; cu=""; cm=""
+                cp=""; cv=""
                 for (i = 1; i <= NF; i++) {
                     line = $i
                     if (substr(line, 1, 2) == "P:") cp = substr(line, 3)
                     else if (substr(line, 1, 2) == "V:") cv = substr(line, 3)
-                    else if (substr(line, 1, 2) == "F:") cf = substr(line, 3)
-                    else if (substr(line, 1, 2) == "H:") ch = substr(line, 3)
-                    else if (substr(line, 1, 2) == "Z:") cz = substr(line, 3)
-                    else if (substr(line, 1, 2) == "C:") cc = substr(line, 3)
-                    else if (substr(line, 1, 2) == "t:") ct = substr(line, 3)
-                    else if (substr(line, 1, 2) == "U:") cu = substr(line, 3)
-                    else if (substr(line, 1, 2) == "M:") cm = substr(line, 3)
                 }
-                if (cp == p && (v == "" || cv == v)) {
-                    out_v = cv; out_f = cf; out_h = ch; out_c = cc
-                    out_u = cu; out_m = cm; found = 1
+                if (cp != p) next
+                if (v != "") {
+                    if (cv == v) print cv
+                    next
                 }
+                if (s != "") {
+                    if (cv == s || index(cv, s ".") == 1) print cv
+                    next
+                }
+                excluded = 0
+                n = split(x, toks, " ")
+                for (i = 1; i <= n; i++) {
+                    tok = toks[i]
+                    if (tok == "") continue
+                    if (cv == tok || index(cv, tok ".") == 1) {
+                        excluded = 1
+                        break
+                    }
+                }
+                if (!excluded) print cv
             }
-            END {
-                if (found) {
-                    printf "latest_ver=%s\nfilename=%s\nexpected_sha=%s\nlatest_commit_id=%s\nupstream_url=%s\nmirror_url=%s\n",
-                        out_v, out_f, out_h, out_c, out_u, out_m
+        ' "$pollen_idx" | sort -V | tail -n 1)"
+
+        if [[ -n "$best_ver" ]]; then
+            stanza_env="$(awk -v p="$pkgname" -v v="$best_ver" '
+                BEGIN { RS=""; FS="\n" }
+                {
+                    cp=""; cv=""; cf=""; ch=""; cz=""; cc=""; ct=""; cu=""; cm=""
+                    for (i = 1; i <= NF; i++) {
+                        line = $i
+                        if (substr(line, 1, 2) == "P:") cp = substr(line, 3)
+                        else if (substr(line, 1, 2) == "V:") cv = substr(line, 3)
+                        else if (substr(line, 1, 2) == "F:") cf = substr(line, 3)
+                        else if (substr(line, 1, 2) == "H:") ch = substr(line, 3)
+                        else if (substr(line, 1, 2) == "Z:") cz = substr(line, 3)
+                        else if (substr(line, 1, 2) == "C:") cc = substr(line, 3)
+                        else if (substr(line, 1, 2) == "t:") ct = substr(line, 3)
+                        else if (substr(line, 1, 2) == "U:") cu = substr(line, 3)
+                        else if (substr(line, 1, 2) == "M:") cm = substr(line, 3)
+                    }
+                    if (cp == p && cv == v) {
+                        out_v = cv; out_f = cf; out_h = ch; out_c = cc
+                        out_u = cu; out_m = cm; found = 1
+                    }
                 }
-            }
-        ' "$pollen_idx")"
+                END {
+                    if (found) {
+                        printf "latest_ver=%s\nfilename=%s\nexpected_sha=%s\nlatest_commit_id=%s\nupstream_url=%s\nmirror_url=%s\n",
+                            out_v, out_f, out_h, out_c, out_u, out_m
+                    }
+                }
+            ' "$pollen_idx")"
+        fi
     fi
 
     pollen_tar=""
@@ -156,13 +213,13 @@ for pfile in "${pollen_files[@]}"; do
     else
         # Cache MISS
         if [[ "$pollen_strict" == "yes" ]]; then
-            echo "ERROR: Pollen cache miss for '${pkgname}' (ver=${pkg_ver_pin:-latest}) with UNY_POLLEN_STRICT=yes." >&2
-            echo "Run pack-pollen.yml (or tend/pack-pollen.sh ${target}) first." >&2
+            echo "ERROR: Pollen cache miss for '${pkgname}' (ver=${pkg_ver_pin:-${slot_series:-latest}}) with UNY_POLLEN_STRICT=yes." >&2
+            echo "Run pack-pollen.yml (or tend/pack-pollen.sh ${sub_target}) first." >&2
             exit 1
         fi
         echo "Pollen MISS for '${pkgname}' (UNY_POLLEN_STRICT=no): running pack-pollen.sh --local"
         tmp_pollen_out="$(mktemp -d)"
-        "${tree_root}/tend/pack-pollen.sh" "$target" "$tmp_pollen_out" --local
+        "${tree_root}/tend/pack-pollen.sh" "$sub_target" "$tmp_pollen_out" --local
         stanza_file="$(find "$tmp_pollen_out" -maxdepth 1 -name '*-pollen.idx' | head -n 1)"
         while IFS= read -r line; do
             case "$line" in
