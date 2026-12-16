@@ -1416,6 +1416,19 @@ C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
 Z:run=375759735 src=12579675
 H:run=de8c033b78b55955cb5eb929500149e7c5e4d64f6ed7b25adef059ba602078b2 src=5d6430b979e4e0d37778cd13dc41497e7b3ef9aca2a71181269a27499c7456a9
 
+P:git
+V:2.56.1-6
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-6
+A:run
+D:curl/8.24.0-6 expat/2.11.0-6 glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 nghttp2/1.71.0-6 openssl/4.1.1-7 zlib/1.4-7 zstd/1.6.0-11
+R:run=curl/8.24.0-6:lib,expat/2.11.0-6:lib,glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-7:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib
+B:autoconf/2.73-3 curl/8.24.0-6 expat/2.11.0-6 glibc/2.44-6 linux-api-headers/7.3.9-1 openssl/4.1.1-7 pcre2/10.50-2 python/3.15.3-7 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
+t:1797436690
+Z:run=375726313
+H:run=446421d1866a6df70c66c3b179706b0f09cf7b2026340e57e4f687fc01b3d4aa
+
 P:glibc
 V:2.44-1
 U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-1
