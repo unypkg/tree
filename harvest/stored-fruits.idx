@@ -268,6 +268,19 @@ C:5dd0ee8f8a04eedd2b285e5f22d255fcfbcb049b
 Z:run=9587058 lib=1991706 dev=1252090 doc=920044 src=45131566
 H:run=f64f95cd1496cc3cc7b8478847088f004d2c587f8332e01cc36c6dee6e5a54a3 lib=76e2e21e511834e15f968dd2dbb0f7fed77b3f73b428a168812c6e510d465166 dev=356e277fd9c9748f0843355f17a555beb4d4a4cf727e73b87ab73fef13bd08c5 doc=73708d214040e25e301907f906f2df0d0e7d4f43204eb4f712123cf0328dfc00 src=b8571b272b1ce595b65a0d6338b852ab93ec7d7b297638928ae7417ef8061266
 
+P:binutils
+V:2.47-6
+U:https://github.com/unypkg/fruits/releases/download/binutils-2.47-6
+A:run lib dev doc
+D:gcc/16.2.0-4 glibc/2.44-6 zlib/1.4-7 zstd/1.6.0-11
+R:lib=gcc/16.2.0-4:lib,gcc/16.2.0-4:lib-gcc,glibc/2.44-6:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib run=binutils/2.47-6:lib,gcc/16.2.0-4:lib,gcc/16.2.0-4:lib-gcc,glibc/2.44-6:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-7 zstd/1.6.0-11
+T:glibc/2.44-6 binutils/2.47-6 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:-
+t:1797437442
+Z:run=4803382 lib=1866796 dev=1249160 doc=920907
+H:run=edc51a101391492944bf17c3377799d850df0da5edaa9450a2e8486b64c6430b lib=9590349177ee96a84d791859e49a4168235becd7bd6c93a7e0f5b091a524f977 dev=86e8742ada2b242467b4393b41290adf88cf3546c945b7488052a143b2af8f9e doc=a880dac83238cd2536688e4d6c88106bd48194c7fd85ad05f4b0b5e6c3f31c0e
+
 P:bison
 V:3.8.2-1
 U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-1
