@@ -707,10 +707,10 @@ U:https://gitlab.inria.fr/mpc/mpc.git
 P:mpfr
 V:4.2.2
 F:mpfr-4.2.2-pollen.tar.zst
-H:10e10a60d08402920d5eeeb915bb738f722aedab23c43c88648cd0aed1b2b721
-Z:2872979
+H:5692d73d45b8d98724514f1d05c09205d121550ec6357b93410d5f093b56e27d
+Z:2872974
 C:736ef3903ce50fc592268f69b6895c73da6adfb4
-t:1797441059
+t:1797441220
 U:https://gitlab.inria.fr/mpfr/mpfr.git
 
 P:netpbm
