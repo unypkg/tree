@@ -29,6 +29,7 @@ pkg_build() {
         --enable-kernel=5.15 \
         --enable-stack-protector=strong \
         --disable-nscd \
+        ac_cv_prog_MSGFMT=no \
         libc_cv_slibdir=/uny/pkg/"$pkgname"/"$pkgver"/lib
 
     make -j"$(nproc)"
