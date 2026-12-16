@@ -474,6 +474,19 @@ C:7b29ce9925907d4aa7c464f17207b49dd1c02d76
 Z:run=41092 lib=3971267 dev=17639073 src=145159384
 H:run=e9db4043e6f04ce88457a389fa5115f38024f4d93684c6ef9c05b1101e0d9b77 lib=4b756bee94c92af90dcfe9bb56693975eead4d1143a7ed9382256a23f9fd5819 dev=1f1663eff46b616ce04b7cbd713ddabfd0576e822a2fa69e0b43428870640925 src=67e2a687aa3e3de8f466f43a31188bbe25869b4d4edcc33e0e2b0e40c3ece0f2
 
+P:boost
+V:1.93.0-3
+U:https://github.com/unypkg/fruits/releases/download/boost-1.93.0-3
+A:run lib dev
+D:gcc/16.2.0-5 glibc/2.44-7 icu/77.1-9 openssl/4.1.1-12
+R:lib=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,icu/77.1-9:lib,openssl/4.1.1-12:lib run=boost/1.93.0-3:lib
+B:glibc/2.44-7 icu/77.1-9 linux-api-headers/7.3.9-1 python/3.15.3-9
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:7b29ce9925907d4aa7c464f17207b49dd1c02d76
+t:1797461767
+Z:run=41323 lib=3968792 dev=17612397
+H:run=6913a9386ef235e667fd00f1ad0b5beb19c8de465975428a1963fb3684ad29d2 lib=c7e07a941a3cd77940d8d0d30ebe68a3573e3d963fb74ba35a9c4e8394eb7772 dev=e123b3c45f168e4488ec16915eaa6e28af2947ebdc98292ed4568a41e0a148a9
+
 P:boringssl
 V:10817.d6467d0-1
 U:https://github.com/unypkg/fruits/releases/download/boringssl-10817.d6467d0-1
@@ -1882,6 +1895,19 @@ T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.
 C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
 Z:run=3052560 lib=1685665 dev=12148 doc=1091456 src=25758607
 H:run=2da11793650229268434314a6993011f4fc6ae0a79a741ca609b63d9583b90a1 lib=18ca1bf4be4e09528a3ece2d70611457580321c0ab02651f4c9c99b3fef87134 dev=f5597596c68def5952e6a31ef7d634da1e6c8554371b7aa45225f1fd62a491be doc=e857dffb5a5d1b4dd509e0d80c8b271ed262b41b9743fdd95132b53ef79f1b71 src=7f4478b802a9824e7e2c825554564e2350f901bfa5f99d6fe2f5df050d569436
+
+P:gettext
+V:1.0-4
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-4
+A:run lib dev doc
+D:gcc/16.2.0-9 glibc/2.44-7
+R:lib=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib run=gcc/16.2.0-9:lib,gettext/1.0-4:lib,glibc/2.44-7:lib
+B:gcc/16.2.0-9 glibc/2.44-7 linux-api-headers/7.3.9-1 ncurses/6.6-1
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-9 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
+t:1797461364
+Z:run=3052489 lib=1685666 dev=12142 doc=1091522
+H:run=45f321fbc07445df16ac4fa04d5ed0d8ddbc1034e92c95f1ac54735b1f1ec3d6 lib=da397663158750b4cd536664f3db5c9a2d2fb74947a62c421587e475415d4084 dev=bffffbf3bf80e1cc55e42dfe74a38a0c956d16e2d82e82b7ba214bf36de46c7c doc=4208df11f60bb0b1905c2b8c7147caeedcb1f655cd2e2bb0e0f482e3573bf550
 
 P:ghostscript
 V:10.08.0-1
@@ -5812,6 +5838,19 @@ T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.
 C:3441b633c2fe2c494e958780ba0f4227b1327634
 Z:run=176582 src=290544
 H:run=a949baf15c7314a787662153680026fc73f08de598c6e34a1ce402be0a0897ba src=7719126f34cb92512e6e63e284a30c5fecb740791729dc1a3255ae7b4e29f73d
+
+P:ninja
+V:1.13.2-4
+U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-4
+A:run
+D:gcc/16.2.0-5 glibc/2.44-7
+R:run=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-1 python/3.15.3-9 re2c/4.6-9
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:3441b633c2fe2c494e958780ba0f4227b1327634
+t:1797461141
+Z:run=176577
+H:run=30955e5f67544656453acb6e73a8ecfeee019436c37038fc1387c6ff102fe12c
 
 P:oniguruma
 V:6.9.10-1
