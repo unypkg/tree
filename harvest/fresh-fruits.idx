@@ -1057,16 +1057,17 @@ Z:run=454898 lib=3031505 dev=383938 doc=3416003
 H:run=8786661d4ab647059de85960f5be12176fa3450b99f399aa6a63c3ae061283f6 lib=4139993039ace70ea4e98d41c719cd3693a8e46bbb83cec611ef9fa1831144d6 dev=cbf13d630bd3afbdedc52313209568a0d82f10145cb7a5a2cfe5b7b03df9bfa9 doc=a747dee4c370e03343a7cff0d2875ed596b2cc4e7819e31e8810f1445716e5b6
 
 P:pcre2
-V:10.50-2
-U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-2
-A:run lib dev doc src
-D:bzip2/1.0.8-6 glibc/2.44-6 ncurses/6.6-1 readline/8.3-1 zlib/1.4-6
-R:lib=glibc/2.44-6:lib run=bzip2/1.0.8-6:lib,glibc/2.44-6:lib,ncurses/6.6-1:run,pcre2/10.50-2:lib,readline/8.3-1:run,zlib/1.4-6:lib
-B:bzip2/1.0.8-6 glibc/2.44-6 linux-api-headers/7.3.9-1 readline/8.3-1 zlib/1.4-6
-T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+V:10.50-3
+U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-3
+A:run lib dev doc
+D:bzip2/1.0.8-6 glibc/2.44-6 ncurses/6.6-1 readline/8.3-1 zlib/1.4-7
+R:lib=glibc/2.44-6:lib run=bzip2/1.0.8-6:lib,glibc/2.44-6:lib,ncurses/6.6-1:run,pcre2/10.50-3:lib,readline/8.3-1:run,zlib/1.4-7:lib
+B:bzip2/1.0.8-6 glibc/2.44-6 linux-api-headers/7.3.9-1 readline/8.3-1 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:3ad38f96b143fb58311bd7cbf54b994a5bd23109
-Z:run=162983 lib=686143 dev=16517 doc=855267 src=7149736
-H:run=a334cf505bb2f21fa2d62030535d2c4aff26929edbfbcb11ae8a3fc0a91ba32f lib=fbe7d172c89e5ca1f095a55deb2b6090d78b98031fecdac6d08f3049aa8af43e dev=9e8787ce9313d2353cfc178a6cd77ed6f1da9ead24d620ed8fee3d1381cb24e1 doc=bf896adf08a4b34c0e59beb4678838da94ecffb61f9c953b1465eaab52abb365 src=c08773c6ea9f45ac33e18eb09373069d540f916a0ca4b605d93d7eb1dd873e82
+t:1797441293
+Z:run=161853 lib=696285 dev=16562 doc=853881
+H:run=f860178073e3e8659121848c0678b49bd57bac30724cdc99491db92eeab2de5f lib=ad5c8c14e46f0aca5fe3df9b285b4b68ab4c5ff0c64474e7976a0b5e2e96cd14 dev=8baa518f0099de2f7078ea4b2569a7e88d3ef7794d5cd818c85b7be786500e23 doc=93a25dfca9b839e0342fd97cd658d39284841cb20e612e3c5c845bbdf3a625b2
 
 P:perl
 V:5.44.0-5
