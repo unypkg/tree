@@ -16,9 +16,9 @@ pkg_build() {
         --enable-thread-safe \
         --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/mpfr
 
-    make -j"$(nproc)"
+    make -j"$(nproc)" MAKEINFO=true
     if [[ "${UNY_RUN_TESTS:-no}" == "yes" ]]; then
-        make -j"$(nproc)" html
+        make -j"$(nproc)" MAKEINFO=true html
         LD_LIBRARY_PATH="$build_deps/lib" make -j"$(nproc)" check
         make install-html
     fi
