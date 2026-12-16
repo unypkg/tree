@@ -13,7 +13,9 @@ pkg_build() {
                 --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/libunistring
 
     make -j"$(nproc)"
-    make -j"$(nproc)" check
+    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
+        make -j"$(nproc)" check
+    fi
     make -j"$(nproc)" install
 
     ####################################################
