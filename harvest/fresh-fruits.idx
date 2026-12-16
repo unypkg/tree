@@ -1170,16 +1170,17 @@ Z:run=505375 lib=70571 dev=11289 doc=78829 src=1947133
 H:run=c699a90e942c8d531e86a5283a19a7334cfba042c886a16939f3bf28179b07a2 lib=56d03d98cfce96552a0f80f4695b746be26647482d84df55adfe2d208fc57937 dev=33768b3730630618c519d139cdaf2ec0375532adaee59094c8d2af08b9e43ebf doc=55ff0911d20ca02142e4027e62b6727a6fc31a8ada771f2224690ed3a5663975 src=421d22225a004ca250275abcd11eb8d75847c891a15a7d76dcb6cee7d753bf29
 
 P:python
-V:3.15.3-6
-U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-6
-A:run lib dev doc src
-D:bzip2/1.0.8-6 expat/2.11.0-6 glibc/2.44-6 libffi/3.8.3-6 ncurses/6.6-1 openssl/4.1.1-6 readline/8.3-1 sqlite/3.55.0-5 xz/5.8.5-6 zlib/1.4-6 zstd/1.6.0-10
-R:lib=bzip2/1.0.8-6:lib,expat/2.11.0-6:lib,glibc/2.44-6:lib,libffi/3.8.3-6:lib,ncurses/6.6-1:run,openssl/4.1.1-6:lib,readline/8.3-1:run,sqlite/3.55.0-5:lib,xz/5.8.5-6:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib run=glibc/2.44-6:lib,python/3.15.3-6:lib
-B:bzip2/1.0.8-6 expat/2.11.0-6 glibc/2.44-6 libffi/3.8.3-6 linux-api-headers/7.3.9-1 ncurses/6.6-1 openssl/4.1.1-6 readline/8.3-1 sqlite/3.55.0-5 xz/5.8.5-6 zlib/1.4-6 zstd/1.6.0-10
-T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+V:3.15.3-7
+U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-7
+A:run lib dev doc
+D:bzip2/1.0.8-6 expat/2.11.0-6 glibc/2.44-6 libffi/3.8.3-6 ncurses/6.6-1 openssl/4.1.1-7 readline/8.3-1 sqlite/3.55.0-7 xz/5.8.5-6 zlib/1.4-7 zstd/1.6.0-11
+R:lib=bzip2/1.0.8-6:lib,expat/2.11.0-6:lib,glibc/2.44-6:lib,libffi/3.8.3-6:lib,ncurses/6.6-1:run,openssl/4.1.1-7:lib,readline/8.3-1:run,sqlite/3.55.0-7:lib,xz/5.8.5-6:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib run=glibc/2.44-6:lib,python/3.15.3-7:lib
+B:bzip2/1.0.8-6 expat/2.11.0-6 glibc/2.44-6 libffi/3.8.3-6 linux-api-headers/7.3.9-1 ncurses/6.6-1 openssl/4.1.1-7 readline/8.3-1 sqlite/3.55.0-7 xz/5.8.5-6 zlib/1.4-7 zstd/1.6.0-11
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:fc794b278040b2d6dc305aa53c4e02c6981017f0
-Z:run=53351919 lib=4542760 dev=21190704 doc=9396 src=34003557
-H:run=b3e1d9906cb8dabccb5d4e3319bfe09447c94bbb6cf7b6a618c7c3e7447cc459 lib=5d63fa06673cb4cd41a92e3a02b25921afe2269aada974589cea6bc0a8cfa382 dev=28107b7de40fa6c0ea085e28ca3e5e1f7b72779c4934aa9275eb7a09f42d1c35 doc=6006a7d54268b40ec5e657e1e7d6983f86864747119c5261be19c3c4a8d56d79 src=d1c2cef8b1ca1643aaff44b492eb802ef6aedadd66d054607d295745e654daf4
+t:1797435037
+Z:run=53352614 lib=4540806 dev=21202715 doc=9394
+H:run=95529bc0c4043d74f2bbefa7b960b044279383922e8d75c01ee3d96e3fe14a65 lib=d3755b33a3d583d3668768fd4610be9499759d4a2c5cad81a3598b3cefa1e1de dev=d1c1eb7e4c87409205a381570ddb0edcfc02bad8ffa23a1818bb885f4e29a5ab doc=48257934ebdddebe86f2b5a1c46dd06b6ac8b6507062dfc3a7545f9e603b586f
 
 P:rclone
 V:1.76.1-6
