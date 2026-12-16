@@ -366,13 +366,19 @@ uny_finalize_pkg
 uny_finish_build
 UNYEOF
 
+if [[ -n "${latest_ver:-}" && -n "${UNY_PKG_REV:-}" && -d "/uny/pkg/${pkgname}/${latest_ver}-${UNY_PKG_REV}" ]]; then
+    pkg_built_dir="/uny/pkg/${pkgname}/${latest_ver}-${UNY_PKG_REV}"
+else
+    pkg_built_dir="$(find /uny/pkg/"$pkgname" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+fi
+
 # Verify built package inside chroot (symlinks + ldd)
 unyc <<UNYVERIFY
 set -e
 source /uny/git/unypkg/lib/core.sh
-echo "Verifying built ELF binaries for $pkgname..."
+echo "Verifying built ELF binaries for $pkgname (${pkg_built_dir##*/})..."
 checked_elfs=0
-for elf in /uny/pkg/"$pkgname"/*/{bin,lib}/*; do
+for elf in "${pkg_built_dir}"/{bin,lib}/*; do
     uny_is_elf "\$elf" || continue
     checked_elfs=\$((checked_elfs + 1))
     missing="\$(ldd "\$elf" 2>/dev/null | grep 'not found' || true)"
@@ -384,11 +390,6 @@ done
 echo "ELF verification passed for $pkgname (checked \$checked_elfs binaries)."
 UNYVERIFY
 
-if [[ -n "${latest_ver:-}" && -n "${UNY_PKG_REV:-}" && -d "/uny/pkg/${pkgname}/${latest_ver}-${UNY_PKG_REV}" ]]; then
-    pkg_built_dir="/uny/pkg/${pkgname}/${latest_ver}-${UNY_PKG_REV}"
-else
-    pkg_built_dir="$(find /uny/pkg/"$pkgname" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
-fi
 if [[ -n "$pkg_built_dir" ]]; then
     pkg_built_ver="$(basename "$pkg_built_dir")"
     if [[ -f "${tree_root}/tend/check-abi.py" ]]; then
