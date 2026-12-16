@@ -6304,3 +6304,16 @@ T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.
 C:f51e6be603b4a801bff221f18929e93bd8d0eff5
 Z:run=414264 lib=318431 dev=391374 doc=13240 src=2389475
 H:run=241364cc7fe105c4389fdcde944da72546d6e59e36da574d13f1a388d96cc8a5 lib=fb70787c6c388e9e527227c86249c4bcd704638367582b3d938d07d1ab291b71 dev=f3cd308fcdddeaf9fe3d7bdc8107c23b80e2e23a73ab00d3b929b79abb3b1c78 doc=04390f5d7a54c30ef711ea5ce7845a62269a9b7470a871db67feaec98ebe3720 src=ba2af7fb362e19f1a2d6799efac111e742f00e041f5059a798395b0386045d1e
+
+P:zstd
+V:1.6.0-11
+U:https://github.com/unypkg/fruits/releases/download/zstd-1.6.0-11
+A:run lib dev doc
+D:glibc/2.44-6 xz/5.8.5-6 zlib/1.4-7
+R:lib=glibc/2.44-6:lib run=glibc/2.44-6:lib,xz/5.8.5-6:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 xz/5.8.5-6 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:f51e6be603b4a801bff221f18929e93bd8d0eff5
+t:1797433410
+Z:run=414264 lib=318431 dev=391389 doc=13242
+H:run=ce89122b683fbc0575231e880ecaed9bf2e71167a343cfa1e3b76c749ac1f8af lib=b0b675d35aede6e97261c7809fd8a4aaeb5dda2fb494c467e15bd4f23aa1e042 dev=95067331cf6f375e4add5a9fdcf5adcf6509bbcfb9d9bd612be1ce78c9ac75b2 doc=2d3246e07653b31a9f26ad8c0b9d26dc6dc810a941bc7786cf2f4cbaf830c4b1
