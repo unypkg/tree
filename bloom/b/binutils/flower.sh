@@ -22,6 +22,7 @@ pkg_build() {
         --enable-shared \
         --disable-werror \
         --enable-64-bit-bfd \
+        --disable-nls \
         --with-system-zlib
 
     make tooldir=/uny/pkg/"$pkgname"/"$pkgver" -j"$(nproc)"
