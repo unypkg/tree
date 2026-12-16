@@ -17,6 +17,7 @@ pkg_build() {
     CPPFLAGS="${CPPFLAGS:-} -I${ncurses_dir}/include/ncursesw -I${ncurses_dir}/include" \
     CFLAGS="${CFLAGS:-} -O2 -I${ncurses_dir}/include/ncursesw" \
     CXXFLAGS="${CXXFLAGS:-} -O2 -I${ncurses_dir}/include/ncursesw" \
+    MAKEINFO=true \
     ../configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --with-system-readline \
@@ -24,10 +25,10 @@ pkg_build() {
         --without-auto-load-safe-path \
         --disable-binutils --disable-ld --disable-gold --disable-gas --disable-sim --disable-gprof --disable-gprofng --disable-intl
 
-    make -j"$(nproc)"
+    make -j"$(nproc)" MAKEINFO=true
 
-    make -j"$(nproc)" -C gdb install
-    make -j"$(nproc)" -C gdbserver install
+    make -j"$(nproc)" MAKEINFO=true -C gdb install
+    make -j"$(nproc)" MAKEINFO=true -C gdbserver install
 
     ####################################################
 }
