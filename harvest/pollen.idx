@@ -690,10 +690,10 @@ U:https://github.com/MariaDB/server.git
 P:mercurial
 V:7.2.6
 F:mercurial-7.2.6-pollen.tar.zst
-H:3e21a54355c860de1ddafc1e6de68baaba1620e68c995613be2e5728f6ae0c90
-Z:7432317
+H:1024c4b0cce2bc861b3da42578aa76075fbd095f4550185c903c400540afad0d
+Z:8658365
 C:7.2.6
-t:1797449323
+t:1797450654
 U:-
 
 P:mpc
