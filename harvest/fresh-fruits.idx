@@ -320,16 +320,17 @@ Z:run=2097 lib=454498 dev=188478 doc=1401 src=3643798
 H:run=d9f1027b6c2ce6e5c6e73c778cd058a061801f6604843aafb5f12de51a192529 lib=38ee668830ca499fa89236beae15b19d724bfa65fb985dabe8f5869d725cb7bf dev=07e0395411b38e4d464e201b8f21bc4361b73816e6a1c70a72a2a530863624a5 doc=e7de83bf98eeb686ac76a373270b6c329060934b3205e15e5e475828dacbad87 src=c2650c0d962c9768407f784e39d7f3ba718e1db7101b1a2f9692fa3c5de97974
 
 P:gcc
-V:16.2.0-4
-U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-4
-A:run lib lib-atomic lib-gcc lib-gomp lib-stdcxx dev doc src
-D:glibc/2.44-6 gmp/6.3.0-6 mpc/1.4.1-5 mpfr/4.2.2-7 zlib/1.4-6 zstd/1.6.0-10
-R:lib=gcc/16.2.0-4:lib-gcc,gcc/16.2.0-4:lib-stdcxx,glibc/2.44-6:lib lib-atomic=glibc/2.44-6:lib lib-gcc=glibc/2.44-6:lib lib-gomp=glibc/2.44-6:lib lib-stdcxx=gcc/16.2.0-4:lib-gcc,glibc/2.44-6:lib run=gcc/16.2.0-4:lib,gcc/16.2.0-4:lib-atomic,gcc/16.2.0-4:lib-gcc,gcc/16.2.0-4:lib-gomp,gcc/16.2.0-4:lib-stdcxx,glibc/2.44-6:dev,glibc/2.44-6:lib,gmp/6.3.0-6:lib,mpc/1.4.1-5:lib,mpfr/4.2.2-7:lib,zlib/1.4-6:lib,zstd/1.6.0-10:lib
-B:binutils/2.47-5 glibc/2.44-6 gmp/6.3.0-6 linux-api-headers/7.3.9-1 mpc/1.4.1-5 mpfr/4.2.2-7 zlib/1.4-6 zstd/1.6.0-10
-T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+V:16.2.0-5
+U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-5
+A:run lib lib-atomic lib-gcc lib-gomp lib-stdcxx dev doc
+D:glibc/2.44-6 gmp/6.3.0-6 mpc/1.4.1-5 mpfr/4.2.2-7 zlib/1.4-7 zstd/1.6.0-11
+R:lib=gcc/16.2.0-5:lib-gcc,gcc/16.2.0-5:lib-stdcxx,glibc/2.44-6:lib lib-atomic=glibc/2.44-6:lib lib-gcc=glibc/2.44-6:lib lib-gomp=glibc/2.44-6:lib lib-stdcxx=gcc/16.2.0-5:lib-gcc,glibc/2.44-6:lib run=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-atomic,gcc/16.2.0-5:lib-gcc,gcc/16.2.0-5:lib-gomp,gcc/16.2.0-5:lib-stdcxx,glibc/2.44-6:dev,glibc/2.44-6:lib,gmp/6.3.0-6:lib,mpc/1.4.1-5:lib,mpfr/4.2.2-7:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib
+B:binutils/2.47-6 glibc/2.44-6 gmp/6.3.0-6 linux-api-headers/7.3.9-1 mpc/1.4.1-5 mpfr/4.2.2-7 zlib/1.4-7 zstd/1.6.0-11
+T:glibc/2.44-6 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:1831ac03fd08e3400c16b29f21762e6b326a618d
-Z:run=86676327 lib=1641034 lib-atomic=12095 lib-gcc=90284 lib-gomp=176169 lib-stdcxx=1029831 dev=43555191 doc=2298652 src=159434826
-H:run=e7329f89ce29dc9f8c462f0b3cbb0e7c6bf8a49e79ae98dd7a8223563a25d878 lib=89a28fef19803ef02d21812896e72db3653bc7a26d7bf32f6456c9480a1a0360 lib-atomic=4eb428a620264682e447b798c0ccb97bf2e1131b24f6c811a68ccb6c6f694414 lib-gcc=a5738ea8fe722b86282193d78e2c1797753ae2800f77cdc7b7560db09b52c4d3 lib-gomp=e8c9b35af7631092c4f01a83ace8a4d126bdf14992713999127f3c366a000dea lib-stdcxx=e4fa56c624158c772fb504ff1c1f5dc8a93d263f9b4aace4b03fa57b34658c47 dev=ee6c5cf5626eda38f5e3ec0fbf9421794cabdf9050a81663276e974dc2549d3a doc=7da7446614daaa9470c18b74bd32c2bfd01458cb4e3e9ac655c84fecf6558cbf src=568e2fb6b0f4023620512885a285be61d8627a17ee4eacefd45cb6be17a34804
+t:1797438891
+Z:run=82224523 lib=1641051 lib-atomic=12094 lib-gcc=90290 lib-gomp=176179 lib-stdcxx=1031759 dev=43563164 doc=2298696
+H:run=5453009863aea40e51b56c324495cd4036656bcfa7e6fd2ac01852a8ab538bc5 lib=0d928bd80b17ab7feea55c6572958b4ce31f490675225596eea3256851df8eec lib-atomic=bfe55eb1252552f62e5956b03732b3e487d98429bbbc239c8e22a752d50a747d lib-gcc=cd3adfbd43816ced31804232f5a69f81244f38238a90ed6e16ae009119a88947 lib-gomp=80d60eb15d1192b7a1d3a59c15978a52de292d81bbf48c3b6388d6b9aca001a4 lib-stdcxx=b1c28431a50dc5a5adcbbf8edfbaefad50e8fd5783c21d1fcf2336b81f630669 dev=efaf7ec6aad2eebb0374fccad366c974eec3ea36cd9a29708202a8f4ee6a4edf doc=56b36ca4d89faf35d73bdcbdae67ec5ea71d409eeb7e86a19b3926e22e528f94
 
 P:gdb
 V:18.1-2
