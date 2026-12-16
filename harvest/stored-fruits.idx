@@ -4347,6 +4347,19 @@ t:1797434257
 Z:run=454898 lib=3031505 dev=383938 doc=3416003
 H:run=8786661d4ab647059de85960f5be12176fa3450b99f399aa6a63c3ae061283f6 lib=4139993039ace70ea4e98d41c719cd3693a8e46bbb83cec611ef9fa1831144d6 dev=cbf13d630bd3afbdedc52313209568a0d82f10145cb7a5a2cfe5b7b03df9bfa9 doc=a747dee4c370e03343a7cff0d2875ed596b2cc4e7819e31e8810f1445716e5b6
 
+P:openssl
+V:4.1.1-8
+U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-8
+A:run lib dev doc
+D:glibc/2.44-6
+R:lib=glibc/2.44-6:lib run=glibc/2.44-6:lib,openssl/4.1.1-8:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:084cfcafe95b030d95397788996ddcd5a2130e80
+t:1797441473
+Z:run=454900 lib=3031508 dev=383894 doc=3416452
+H:run=4cd01150442c9579b2945871f9d35830a075aa4fb5d477fed7792967864b3965 lib=daba8058fd6d2d1967fc6d363a1162bbedad52566dec2a88c0c7155e3e8a0e06 dev=d32db43780e60f65fb58c8dace91257d5c52a39c5cd3e55003a96176b86c245b doc=f4425eccc958fc651cbdb5e67e1b17b84e3bed2f9e60380f7920614a30c90e08
+
 P:pcre2
 V:10.49-1
 U:https://github.com/unypkg/fruits/releases/download/pcre2-10.49-1
