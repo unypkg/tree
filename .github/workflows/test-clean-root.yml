@@ -1,0 +1,25 @@
+name: Test Clean Root Lifecycle
+
+on:
+    workflow_dispatch:
+    schedule:
+        - cron: "0 4 * * 0"
+
+jobs:
+    clean-root-smoke:
+        name: Clean-root unyp lifecycle smoke test
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Checkout unypkg (release)
+              uses: actions/checkout@v7
+              with:
+                  repository: unypkg/unypkg
+                  ref: release
+                  path: _unypkg
+
+            - name: Run clean-root lifecycle smoke test
+              run: |
+                  chmod +x tend/test-clean-root.sh
+                  sudo UNY_UNYPKG_DIR="${{ github.workspace }}/_unypkg" ./tend/test-clean-root.sh
