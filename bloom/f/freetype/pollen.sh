@@ -8,6 +8,8 @@ pkggit="https://gitlab.freedesktop.org/freetype/freetype.git refs/tags/VER-*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool")
+
 pkg_fetch() {
 
     ### Get version info from git remote
@@ -22,7 +24,7 @@ pkg_fetch() {
     git_clone_source_repo
 
     cd "$pkgname" || exit
-    sh autogen.sh
+    sh autogen.sh || exit 1
     cd /uny/sources || exit
     archiving_source
 }
