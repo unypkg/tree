@@ -21,6 +21,7 @@ pkg_build() {
         --disable-pylibmount \
         --disable-liblastlog2 \
         --disable-eject \
+        --disable-nls \
         --disable-static \
         --without-python \
         --without-systemd \
