@@ -5314,6 +5314,19 @@ C:65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
 Z:run=1213886 lib=983182 dev=190015 doc=2607 src=13109179
 H:run=0c47abb8a37c699c98851ac46653a53627cd5578e3e89323cc3f97babcf33125 lib=1b8fa91725cb55a138e8ed8361e67bb52375fb06f3060ab6f9a13753fce3bae7 dev=237db1552db53a7d394e8eabc8523dd1c9bdaf3a455830b38802ce40c44fdca2 doc=c5b2b22062d71fd3ec20c3976eecc06734feb76287b90c76efa091d62bb2cb35 src=98cf6de80a90e0c5c169fcb5c283c4dcc90b447a4d325093014fa094ebe10cfd
 
+P:sqlite
+V:3.55.0-7
+U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-7
+A:run lib dev doc
+D:glibc/2.44-6 zlib/1.4-7
+R:lib=glibc/2.44-6:lib,zlib/1.4-7:lib run=glibc/2.44-6:lib,sqlite/3.55.0-7:lib,zlib/1.4-7:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
+t:1797433178
+Z:run=1213773 lib=982993 dev=189836 doc=2609
+H:run=ffcbd4f9eeb4f2022d5c19d061c9b765e05b186b92152c05d567e715ec7b3b48 lib=68bace34474845f659d53109c613813503476bf8afa024d25f122ba8a33f525d dev=c3493535ac22942ff7bdafff96e08c79676a84d6e29fccf3735616de341e1acc doc=c2c8b49a2a3baf8467203812b0c2e0329124fd23af45bc04398b562fb7dd2858
+
 P:strace
 V:7.3-1
 U:https://github.com/unypkg/fruits/releases/download/strace-7.3-1
@@ -5479,6 +5492,19 @@ T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.
 C:8cd214142108c3620d23a5bda1d928ddb0e4e7b8
 Z:run=106263 lib=1127429 dev=154899 doc=1132845 src=8538959
 H:run=236b633e31453f727716b88eddd3f4d7946644d5e6663714d6e16e5fec96dc70 lib=6e9adff5a4ba829e791fb4d0cebbe2346b8c594fc69aad61a8be9f95b18733ff dev=4326875a07ad87c66792183cb17a2e8b97306fdaa638e7b65c64b11fc5ec8972 doc=bdfe6b6e59920b3f6c8734b42578c5e374b968d5a7de9d36ce459617eb9acbcb src=71da24b366994a7520d1e8c8d3525cf0926b709a82fa5ce6ba76be9e7b922e58
+
+P:tcl
+V:9.1.0-8
+U:https://github.com/unypkg/fruits/releases/download/tcl-9.1.0-8
+A:run lib dev doc
+D:glibc/2.44-6 zlib/1.4-7
+R:lib=glibc/2.44-6:lib,zlib/1.4-7:lib run=glibc/2.44-6:lib,tcl/9.1.0-8:lib,zlib/1.4-7:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:8cd214142108c3620d23a5bda1d928ddb0e4e7b8
+t:1797433145
+Z:run=106254 lib=1128626 dev=154371 doc=1035751
+H:run=79f32e82c6b1d7e9a88d7dbecf248aa4ad3a54366402af38fef183c7661dac4c lib=7aac9cfb96c4a010c4f4fe67bfb904739321add3258dc5fa9c1676057eacb375 dev=f49027f6dabcb7e7a57bea30c5788d847afbc022e667f92a05f165b99cffac09 doc=6e60970cbdcab8fe9e98f3590b31c1aa071e3c8d6ccea9074dddabff13042463
 
 P:texinfo
 V:7.3-1
