@@ -8,6 +8,8 @@ pkggit="https://github.com/tukaani-project/xz.git refs/tags/v[0-9.]*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool" "gettext")
+
 pkg_fetch() {
     # shellcheck disable=SC2086
     latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "v[0-9]([.0-9]+)+$" | tail -n 1)"
@@ -16,7 +18,7 @@ pkg_fetch() {
     version_details
     git_clone_source_repo
     cd "$pkg_git_repo_dir" || exit 1
-    ./autogen.sh
+    ./autogen.sh || exit 1
     cd /uny/sources || exit 1
     archiving_source
 }

@@ -8,6 +8,8 @@ pkggit="https://github.com/nghttp2/nghttp2.git refs/tags/*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool")
+
 pkg_fetch() {
 
     ### Get version info from git remote
@@ -23,9 +25,7 @@ pkg_fetch() {
 
     cd "$pkgname" || exit
     git submodule update --init
-    autoreconf -i
-    automake
-    autoconf
+    autoreconf -fi || exit 1
     cd /uny/sources || exit
 
     version_details

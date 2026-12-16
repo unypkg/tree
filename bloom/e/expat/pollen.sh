@@ -8,6 +8,8 @@ pkggit="https://github.com/libexpat/libexpat.git refs/tags/R_[0-9.]*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool")
+
 pkg_fetch() {
 
     ### Get version info from git remote
@@ -26,7 +28,7 @@ pkg_fetch() {
     cd /uny/sources || exit
     rm -r "$pkg_git_repo_dir"
     cd expat || exit
-    ./buildconf.sh
+    ./buildconf.sh || exit 1
     cd /uny/sources || exit
     pkg_git_repo_dir=expat
     archiving_source
