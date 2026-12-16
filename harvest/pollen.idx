@@ -291,10 +291,10 @@ U:https://git.kernel.org/pub/scm/git/git.git
 P:glibc
 V:2.44
 F:glibc-2.44-pollen.tar.zst
-H:5f2ae9c43d789cbe4c1b3ba9cf9725033d0023fe3f0d024917ff4e896ade6224
-Z:23256218
-C:30ff431b19ff87d122dcfab5b6f44fca7361f053
-t:1797360823
+H:6ad6ee964cdebcf53b478485141e80916ecbafc76972c48b54553f0426336ede
+Z:31813716
+C:130a7a71ac164a3f1027acd4f0448eb77f903423
+t:1797442477
 U:-
 
 P:gmp
