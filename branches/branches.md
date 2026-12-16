@@ -121,7 +121,7 @@ flowchart LR
     end
     subgraph T9["Tier 9 (1)"]
         direction TB
-        automake["automake<br/>1.20-2"]:::harvested
+        automake["automake<br/>1.20-3"]:::harvested
     end
     subgraph T10["Tier 10 (2)"]
         direction TB
