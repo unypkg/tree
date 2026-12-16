@@ -114,7 +114,7 @@ flowchart LR
         cmake["cmake<br/>4.5.1-4"]:::harvested
         elfutils["elfutils<br/>0.197-2"]:::harvested
         git["git<br/>2.56.1-5"]:::harvested
-        perl["perl<br/>5.44.0-4"]:::harvested
+        perl["perl<br/>5.44.0-5"]:::harvested
         postgresql["postgresql<br/>19.0-3"]:::harvested
         xorg["xorg<br/>2.44-7"]:::harvested
     end
