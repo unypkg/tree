@@ -1045,16 +1045,17 @@ Z:run=5120918 src=6443924
 H:run=6bf2685414861dba4956e26d999f2c76a4e3a9058a6d57bbaa0a6a80e7580011 src=41301b41056f1d9ab95fea6c5248b36653a36a1fe863ac82b3cf833e7f5a20c7
 
 P:openssl
-V:3.5.10-5
-U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-5
-A:run lib dev doc src
+V:3.5.10-6
+U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-6
+A:run lib dev doc
 D:glibc/2.44-6
-R:lib=glibc/2.44-6:lib run=glibc/2.44-6:lib,openssl/3.5.10-5:lib
-B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-6
-T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+R:lib=glibc/2.44-6:lib run=glibc/2.44-6:lib,openssl/3.5.10-6:lib
+B:glibc/2.44-6 linux-api-headers/7.3.9-1 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:777d7e2866af4d21e9b1080c696ba5422b953d4f
-Z:run=440418 lib=2921806 dev=370863 doc=3284829 src=148910078
-H:run=add81a91d18c0481e728e8eebad66abb9bba9f59122f69018308cd109d2e2620 lib=6e83045b2fdbee3105e5f21b5bb360887d4f3e20c3344b1453ce2d5eb07eb5f0 dev=ea23ce4d563d3ed54ce747c6ac9a0a987d5cbb676a29e85786c14e771c875659 doc=cd1c95799f91ea94673c0b9ad4f0a158f203dd071467fd463e34e1bfe3c3ac5e src=28a85b4a4b2bcea1dddb8277f502cecd1dcb8df0be37ab1ad73332c0274361cb
+t:1797443470
+Z:run=440435 lib=2921765 dev=370812 doc=3284343
+H:run=17c3349c8bed642924d2c50ba0ad32c5091fc203898dd8224db42999f3da90bf lib=edfbf88c2c9a99618984dbf2a70da9f2480ffcede079a4a48d914082d931395d dev=cf0e71d9c21950cb3e7944357b3294a9688cb1472a844389f71a8befc7614768 doc=43eb102d26c67df465ea2b92ded1a9364b506769124e50bd79bd05f5cabe2b93
 
 P:openssl
 V:4.1.1-8
