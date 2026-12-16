@@ -97,13 +97,13 @@ flowchart LR
     end
     subgraph T6["Tier 6 (9)"]
         direction TB
-        boost["boost<br/>1.93.0-2"]:::harvested
-        gettext["gettext<br/>1.0-3"]:::harvested
+        boost["boost<br/>1.93.0-3"]:::harvested
+        gettext["gettext<br/>1.0-4"]:::harvested
         less["less<br/>714-3"]:::harvested
         libarchive["libarchive<br/>3.8.11-4"]:::harvested
         libtool["libtool<br/>2.6.2-3"]:::harvested
         libxslt["libxslt<br/>1.1.45-2"]:::harvested
-        ninja["ninja<br/>1.13.2-3"]:::harvested
+        ninja["ninja<br/>1.13.2-4"]:::harvested
         pkgconf["pkgconf<br/>3.0.11-3"]:::harvested
         postfix["postfix<br/>3.11.8-3"]:::harvested
     end
