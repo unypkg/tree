@@ -7,8 +7,6 @@ pkgname="util-linux"
 uny_bdeps=("glibc" "linux-api-headers" "zlib")
 
 pkg_build() {
-    ./autogen.sh
-
     #sed -i '/test_mkfds/s/^/#/' tests/helpers/Makemodule.am
 
     ./configure ADJTIME_PATH=/var/lib/hwclock/adjtime \

@@ -326,7 +326,12 @@ bud_dir="$(dirname "$bud_abs")"
 bud_base="$(basename "$bud_abs")"
 rm -rf /uny/build/active-bud
 mkdir -p /uny/build/active-bud
-cp -a "$bud_dir"/. /uny/build/active-bud/
+if [[ -f "${bud_dir}/../flower.sh" ]]; then
+    cp -a "${bud_dir}/.."/. /uny/build/active-bud/
+    bud_base="$(basename "$bud_dir")/${bud_base}"
+else
+    cp -a "$bud_dir"/. /uny/build/active-bud/
+fi
 cat >/uny/build/active-env.sh <<EOF
 export pkgname="$pkgname"
 export UNY_BDEPS_STR="${uny_bdeps[*]:-}"

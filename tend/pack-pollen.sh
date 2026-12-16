@@ -220,17 +220,9 @@ trap 'rm -rf "$work_src"' EXIT
     _unyp_bin="$(command -v unyp || true)"
     [[ -z "$_unyp_bin" && -x /uny/pkg/unypkg/bin/unyp ]] && _unyp_bin="/uny/pkg/unypkg/bin/unyp"
     if [[ "${#uny_fetch_deps[@]}" -gt 0 && -n "$_unyp_bin" ]]; then
-        declare -a missing_fdeps=()
-        for fdep in "${uny_fetch_deps[@]}"; do
-            fdep_pkg="${fdep%%[:/]*}"
-            if [[ -n "$fdep_pkg" ]] && ! compgen -G "/uny/pkg/${fdep_pkg}/*" >/dev/null && ! compgen -G "/pkg/${fdep_pkg}/*" >/dev/null; then
-                missing_fdeps+=("$fdep")
-            fi
-        done
-        if [[ "${#missing_fdeps[@]}" -gt 0 ]]; then
-            echo "Installing fetch deps inside unyc: ${missing_fdeps[*]}"
-            "$_unyp_bin" install "${missing_fdeps[@]}"
-        fi
+        echo "Ensuring fetch deps inside unyc: ${uny_fetch_deps[*]}"
+        "$_unyp_bin" u || true
+        "$_unyp_bin" install "${uny_fetch_deps[@]}"
         for fdep in "${uny_fetch_deps[@]}"; do
             fdep_pkg="${fdep%%[:/]*}"
             for fbin in /uny/pkg/"${fdep_pkg}"/*/bin /pkg/"${fdep_pkg}"/*/bin; do

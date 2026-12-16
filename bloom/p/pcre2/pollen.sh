@@ -8,6 +8,8 @@ pkggit="https://github.com/PCRE2Project/pcre2.git refs/tags/pcre2-*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool")
+
 pkg_fetch() {
 
     ### Get version info from git remote
@@ -21,8 +23,8 @@ pkg_fetch() {
 
     git_clone_source_repo
 
-    cd pcre2 || exit
-    ./autogen.sh
-    cd /uny/sources || exit
+    cd "$pkg_git_repo_dir" || exit 1
+    ./autogen.sh || exit 1
+    cd /uny/sources || exit 1
     archiving_source
 }

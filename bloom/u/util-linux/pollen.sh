@@ -8,6 +8,8 @@ pkggit="https://github.com/util-linux/util-linux.git refs/tags/v[0-9.]*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool" "gettext" "pkgconf")
+
 pkg_fetch() {
 
     ### Get version info from git remote
@@ -21,7 +23,8 @@ pkg_fetch() {
 
     git_clone_source_repo
 
-    #cd "$pkg_git_repo_dir" || exit
-    #cd /uny/sources || exit
+    cd "$pkg_git_repo_dir" || exit 1
+    ./autogen.sh || exit 1
+    cd /uny/sources || exit 1
     archiving_source
 }
