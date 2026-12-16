@@ -18,7 +18,7 @@ pkg_fetch() {
     version_details
     git_clone_source_repo
     cd "$pkg_git_repo_dir" || exit 1
-    ./autogen.sh || exit 1
+    ./autogen.sh --no-po4a || exit 1
     cd /uny/sources || exit 1
     archiving_source
 }
