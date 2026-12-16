@@ -18,7 +18,10 @@ pkg_fetch() {
     latest_commit_id="$(echo "$latest_head" | cut --fields=1)"
     version_details
     git_clone_source_repo
+    newesttimedatafile="$(curl -fsSL https://data.iana.org/time-zones/releases/ | grep -Eo '"tzdata[0-9]+[a-z]+\.tar\.gz"' | tr -d '"' | sort --version-sort | tail -n 1)"
+    wget "https://data.iana.org/time-zones/releases/${newesttimedatafile}"
+    mkdir -p "${pkg_git_repo_dir}/_tzdata"
+    tar -xf "$newesttimedatafile" -C "${pkg_git_repo_dir}/_tzdata"
+    rm -f "$newesttimedatafile"
     archiving_source
-    newesttimedatafile="$(curl -s https://data.iana.org/time-zones/releases/ | grep -Eo "\"tzdata[0-9]+[a-z]+.tar.gz\"" | sed 's|"||g' | sort --version-sort | tail -n 1)"
-    wget https://data.iana.org/time-zones/releases/"$newesttimedatafile"
 }

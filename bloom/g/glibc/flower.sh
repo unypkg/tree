@@ -108,7 +108,7 @@ rpc: files
 # End /etc/nsswitch.conf
 EOF
 
-    tar -xf ../../tzdata*.tar.gz
+    cd ../_tzdata || exit 1
 
     ZONEINFO=/uny/pkg/$pkgname/$pkgver/share/zoneinfo
     mkdir -pv "$ZONEINFO"/{posix,right}
