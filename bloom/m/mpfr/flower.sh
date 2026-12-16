@@ -11,7 +11,8 @@ pkg_build() {
         -e 's/13.10Pd/13Pd/' \
         -i tests/tsprintf.c
 
-    ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+    ./configure MAKEINFO=true \
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --disable-static \
         --enable-thread-safe \
         --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/mpfr
