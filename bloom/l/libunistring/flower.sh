@@ -7,7 +7,8 @@ pkgname="libunistring"
 uny_bdeps=("glibc" "linux-api-headers" "gperf")
 
 pkg_build() {
-    ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+    ./configure MAKEINFO=true \
+                --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
                 --disable-static \
                 --docdir=/uny/pkg/"$pkgname"/"$pkgver"/share/doc/libunistring
 
