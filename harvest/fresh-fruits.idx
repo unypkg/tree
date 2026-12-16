@@ -1061,16 +1061,17 @@ Z:run=162983 lib=686143 dev=16517 doc=855267 src=7149736
 H:run=a334cf505bb2f21fa2d62030535d2c4aff26929edbfbcb11ae8a3fc0a91ba32f lib=fbe7d172c89e5ca1f095a55deb2b6090d78b98031fecdac6d08f3049aa8af43e dev=9e8787ce9313d2353cfc178a6cd77ed6f1da9ead24d620ed8fee3d1381cb24e1 doc=bf896adf08a4b34c0e59beb4678838da94ecffb61f9c953b1465eaab52abb365 src=c08773c6ea9f45ac33e18eb09373069d540f916a0ca4b605d93d7eb1dd873e82
 
 P:perl
-V:5.44.0-4
-U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-4
-A:run lib doc src
-D:bzip2/1.0.8-6 glibc/2.44-6 libxcrypt/4.5.2-1 zlib/1.4-6
-R:lib=bzip2/1.0.8-6:lib,glibc/2.44-6:lib,libxcrypt/4.5.2-1:run,zlib/1.4-6:lib run=glibc/2.44-6:lib,libxcrypt/4.5.2-1:run,perl/5.44.0-4:lib
-B:bzip2/1.0.8-6 gcc/16.2.0-4 glibc/2.44-6 less/714-2 libxcrypt/4.5.2-1 linux-api-headers/7.3.9-1 zlib/1.4-6
-T:glibc/2.44-6 binutils/2.47-1 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-1
+V:5.44.0-5
+U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-5
+A:run lib doc
+D:bzip2/1.0.8-6 glibc/2.44-6 libxcrypt/4.5.2-1 zlib/1.4-7
+R:lib=bzip2/1.0.8-6:lib,glibc/2.44-6:lib,libxcrypt/4.5.2-1:run,zlib/1.4-7:lib run=glibc/2.44-6:lib,libxcrypt/4.5.2-1:run,perl/5.44.0-5:lib
+B:bzip2/1.0.8-6 gcc/16.2.0-4 glibc/2.44-6 less/714-3 libxcrypt/4.5.2-1 linux-api-headers/7.3.9-1 zlib/1.4-7
+T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:51698a37efd1d012d1c148bc93adfda0147ae6e1
-Z:run=9378282 lib=4410347 doc=5019734 src=21530567
-H:run=9bf5fedb5a68b198107b89387e4e3f2eff39b23ecbc9e3b4a86136c0393dcaaf lib=3f7ead076509f6f90ac8babd5fa3c8b80858f5927f880aeb646c6ef5b3ef3f8a doc=35b4617df1193eb848c84e0fa8ddef586d74a6d5eda5b44238eb2e2cfb5e811b src=fd57c6fd2949109db711f60d672a57a4f68e98b4ce30e2ba3ff96b0c3de75aae
+t:1797434594
+Z:run=9335316 lib=4392755 doc=5074894
+H:run=fb5dd4f21f04309de0125c337400250c81fa3cfb11072243ce9092bd9f7689e5 lib=7ab197bc055541591f688b6adca5c59b1121f54b892edfc0017d2856dc9ec2ec doc=aa5786e5872fb743d3f672557305f43ee777db310e0e062d688045af59c58b7b
 
 P:php
 V:7.4.33.cve1-5
