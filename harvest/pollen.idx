@@ -516,10 +516,10 @@ U:https://github.com/thkukuk/libnsl.git
 P:libpng
 V:1.6.59
 F:libpng-1.6.59-pollen.tar.zst
-H:85872f29b2ac3f827f58acce0221df0a67534c8f5240f58eab451cdcb31b321c
-Z:1105065
+H:17f54bab285aecc08c12d2cba4c1ec0e8a2f36f505bcdbb090c444276b3ecb15
+Z:1323312
 C:a543b51f2de2904f3436830394b1013782f7f9e6
-t:1797361619
+t:1797441052
 U:https://git.code.sf.net/p/libpng/code
 
 P:libpsl
@@ -806,10 +806,10 @@ U:https://github.com/openssl/openssl.git
 P:pcre2
 V:10.50
 F:pcre2-10.50-pollen.tar.zst
-H:d6bb61261298292420beec1eb9ad79be95bdb98501b9ac69851cfcf5de03dc81
-Z:5678772
+H:43c7e7881dbe89f560b4bac0f6a09a5acd894a19f25d6673ec148af5952bc045
+Z:6494083
 C:3ad38f96b143fb58311bd7cbf54b994a5bd23109
-t:1797360840
+t:1797441054
 U:https://github.com/PCRE2Project/pcre2.git
 
 P:perl
@@ -1040,10 +1040,10 @@ U:-
 P:util-linux
 V:2.42.4
 F:util-linux-2.42.4-pollen.tar.zst
-H:d92af82a60aa7b20220712e32174ca838d72d9f1f18584d28a1dde11d580737c
-Z:8169103
+H:cae924e35acf2f59f365c3042078f947fa9b1986b0354f7aa31ab37aed341360
+Z:14100777
 C:a1d2b6980b84f38b389a6d6dda4a9623f47d13be
-t:1797360766
+t:1797441061
 U:https://github.com/util-linux/util-linux.git
 
 P:valkey
