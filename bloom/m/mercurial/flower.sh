@@ -16,8 +16,10 @@ pkg_build() {
         popd || exit
     fi
 
+    local py3_dir
+    py3_dir="$(uny_latest_pkg_dir python)"
     PIP_NO_INDEX=1 PIP_FIND_LINKS="$(pwd)/_wheels" \
-        python3 -m pip install . --prefix="/uny/pkg/$pkgname/$pkgver" --no-deps --ignore-installed --no-index --find-links "$(pwd)/_wheels" -v
+        "${py3_dir}/bin/python3" -m pip install . --prefix="/uny/pkg/$pkgname/$pkgver" --no-deps --ignore-installed --no-index --find-links "$(pwd)/_wheels" -v
 
     ####################################################
 }

@@ -180,7 +180,7 @@ if [[ -n "${uny_bdeps[*]:-}" ]] && command -v unyp >/dev/null 2>&1; then
                             missing_deps+=("${dep}/${fresh_ver}:lib")
                         fi
                         missing_deps+=("${dep}/${fresh_ver}:dev")
-                        if [[ ( "$dep" == "cmake" || "$dep" == "automake" || "$dep" == "tcl" ) && ! -d "/uny/pkg/${dep}/${fresh_ver}/bin" ]]; then
+                        if [[ ( "$dep" == "cmake" || "$dep" == "automake" || "$dep" == "tcl" || "$dep" == "python" ) && ! -d "/uny/pkg/${dep}/${fresh_ver}/bin" ]]; then
                             missing_deps+=("${dep}/${fresh_ver}:run")
                         fi
                     elif [[ ! -d "/uny/pkg/${dep}/${fresh_ver}" ]]; then
