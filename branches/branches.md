@@ -133,7 +133,7 @@ flowchart LR
         cmake["cmake<br/>4.5.1-4"]:::harvested
         dovecot["dovecot<br/>2.4.5-2"]:::harvested
         elfutils["elfutils<br/>0.197-2"]:::harvested
-        git["git<br/>2.56.1-6"]:::harvested
+        git["git<br/>2.56.1-7"]:::harvested
     end
     subgraph T12["Tier 12 (12)"]
         direction TB
