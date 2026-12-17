@@ -135,17 +135,17 @@ Z:run=22294 lib=37490 dev=127509 doc=9497
 H:run=73e03e58ebfa948f296e3938fa64c420e01d87c5f06e42b39cd686452ce34157 lib=a32d0514ab6162ec230346201041444057a211280c9c6156c1125596fd5d2f72 dev=3c4d3d8bc22326067cc9bcdd7eec748dd62583d6cafedc3bcbeeb23c6487c136 doc=6b890b644afec63f3f412e3920af85a1658d8edcf81fe6cb63578eeaec780b44
 
 P:cmake
-V:4.5.1-4
-U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-4
+V:4.5.1-5
+U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-5
 A:run dev
-D:curl/8.24.0-5 expat/2.11.0-6 gcc/16.2.0-4 glibc/2.44-6 libarchive/3.8.11-4 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 libuv/1.53.0-6 libxml2/2.15.4-4 nghttp2/1.71.0-6 openssl/4.1.1-6 xz/5.8.5-6 zlib/1.4-7 zstd/1.6.0-10
-R:run=curl/8.24.0-5:lib,expat/2.11.0-6:lib,gcc/16.2.0-4:lib,gcc/16.2.0-4:lib-gcc,glibc/2.44-6:lib,libarchive/3.8.11-4:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,libuv/1.53.0-6:lib,libxml2/2.15.4-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-6:lib,xz/5.8.5-6:lib,zlib/1.4-7:lib,zstd/1.6.0-10:lib
-B:curl/8.24.0-5 expat/2.11.0-6 glibc/2.44-6 libarchive/3.8.11-4 libuv/1.53.0-6 libxml2/2.15.4-4 linux-api-headers/7.3.9-1 zlib/1.4-7
-T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+D:curl/8.24.0-7 expat/2.11.0-9 gcc/16.2.0-5 glibc/2.44-7 libarchive/3.8.11-5 libidn2/2.3.8-7 libpsl/0.23.3-6 libunistring/1.5-5 libuv/1.53.0-9 libxml2/2.15.4-6 nghttp2/1.71.0-9 openssl/4.1.1-12 xz/5.8.5-9 zlib/1.4-11 zstd/1.6.0-15
+R:run=curl/8.24.0-7:lib,expat/2.11.0-9:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libarchive/3.8.11-5:lib,libidn2/2.3.8-7:lib,libpsl/0.23.3-6:lib,libunistring/1.5-5:lib,libuv/1.53.0-9:lib,libxml2/2.15.4-6:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,xz/5.8.5-9:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
+B:bzip2/1.0.8-10 curl/8.24.0-7 expat/2.11.0-9 glibc/2.44-7 libarchive/3.8.11-5 libidn2/2.3.8-7 libpsl/0.23.3-6 libunistring/1.5-5 libuv/1.53.0-9 libxml2/2.15.4-6 linux-api-headers/7.3.9-1 nghttp2/1.71.0-9 openssl/4.1.1-12 xz/5.8.5-9 zlib/1.4-11 zstd/1.6.0-15
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:a17e0792313e7009699344ae185b3ef88a322f7d
-t:1797368521
-Z:run=23765369 dev=1170
-H:run=96dfba282b5408ecf2f8de3af79f98e1158ee2dc56e608cafed6298900ff6f39 dev=9b87445df07ca1e6b86d314313d0636dcf98c688cca2ba95ed62490e3fdaadc8
+t:1797496795
+Z:run=23742782 dev=1170
+H:run=5cc8b36032238d66e890448cfb2497b8f4919d52b56066837efda79d2b935b51 dev=a81a23c6c5fb216cbdaf8a6dd5cc17cfdad79fe83be5572c28d94156ea2088e5
 
 P:crowdsec
 V:1.8.3-4
@@ -247,16 +247,17 @@ Z:run=1413935 lib=2673319 dev=3962154 doc=59175 src=6162556
 H:run=2e36caa7701db49aaa1d715ffd3661a67ca962f1d473922a38ad763d5e58c38a lib=6e36ecdf83a0b9802b84c5dea729cccdbf7eb39b887e7ced0b00c1f25ce71cc9 dev=403cd5059f686b0a996dea4a68356d415f68982e84c722206a269bba5fae3ee2 doc=128aee73f84f956c32bc519ba95aa6fdff338b9e63cccbf73fd14a6d8e6ff9ad src=bb9b5949c64c8e2df6e99f7f2d908e194455686321ad3827157a7e1b3f85aedd
 
 P:elfutils
-V:0.197-2
-U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-2
-A:run lib dev doc src
-D:gcc/16.2.0-1 glibc/2.44-5 libarchive/3.8.11-2 libxml2/2.15.4-4 xz/5.8.5-5 zlib/1.4-5 zstd/1.6.0-9
-R:lib=glibc/2.44-5:lib,zlib/1.4-5:lib run=elfutils/0.197-2:lib,gcc/16.2.0-1:run,glibc/2.44-5:lib,libarchive/3.8.11-2:lib,libxml2/2.15.4-4:lib,xz/5.8.5-5:lib,zstd/1.6.0-9:lib
-B:curl/8.24.0-2 glibc/2.44-5 libarchive/3.8.11-2 linux-api-headers/7.3.8-2 zlib/1.4-5
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+V:0.197-3
+U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-3
+A:run lib dev doc
+D:gcc/16.2.0-5 glibc/2.44-7 zlib/1.4-11
+R:lib=glibc/2.44-7:lib,zlib/1.4-11:lib run=elfutils/0.197-3:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib
+B:curl/8.24.0-7 glibc/2.44-7 libarchive/3.8.11-5 linux-api-headers/7.3.9-1 zlib/1.4-11
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:9f0a0fd09d338436fb8e8ae243d71a438981104c
-Z:run=857698 lib=363856 dev=537407 doc=62334 src=11865126
-H:run=244e5bc20c9c385e1db0fd05f4f8d346f8a0738271bdb96dcd7300a4c615a9c6 lib=6eaf467f6acb93ad19f271891e763ef78823f97dc67a4d14297366095bef34e4 dev=4dbf4db4d7da67ad69c2d2cf2264684566be4830f8d66b8374132b2bea9acee2 doc=ab0fb8ed4b9a65f8c3f1a9690984261e51f17ed05757be37e355c1d07a3bcaa8 src=80d1072f7ffbf542d92eb13894e87fac40ba844daa1a5e729552a0e8d0b36db7
+t:1797495855
+Z:run=596441 lib=363871 dev=537489 doc=62359
+H:run=7b8c8cdd0d43ba89b13eb97d55e97c1847a0fed39c5c2d90b58c7af737a924c0 lib=3001fcb4c01a99bc3cb1fdae97f1eb760c3fdb5fff07783b0145c184b3396f9c dev=cbd02d0914268344087c1e21cfe0428745ed2f8447228c70a3ecd81fba48bbce doc=e72a63defde7e946352e99a6d89bef2d3ac58c6678252a9f60d9c2656bb1aacc
 
 P:expat
 V:2.11.0-9
@@ -384,17 +385,17 @@ Z:run=13160346 lib=4060106 dev=663613 doc=11155422 src=92985648
 H:run=31ca8a28220d8f55e112e286a652a0d83510ecade741b52289ffee0660a466b5 lib=7b1107f9aeb169588b066e24561e1be5803ce8e4efe5cca7eb07f9853f15eac4 dev=654c3c3548a3ee84d69ca6b707069842fa5109992e6c0fb0c1102a15f154068d doc=5024ce39b99c0af9fa4bb293353eee5e614615550d5649ab7b80c46d234e7720 src=f5f667d918554b43f1d6a89caae84259930609d0a9a044241506cc6fe5b17fa2
 
 P:git
-V:2.56.1-7
-U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-7
+V:2.56.1-8
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-8
 A:run
 D:curl/8.24.0-7 expat/2.11.0-9 glibc/2.44-7 libidn2/2.3.8-7 libpsl/0.23.3-6 libunistring/1.5-5 nghttp2/1.71.0-9 openssl/4.1.1-12 zlib/1.4-11 zstd/1.6.0-15
 R:run=curl/8.24.0-7:lib,expat/2.11.0-9:lib,glibc/2.44-7:lib,libidn2/2.3.8-7:lib,libpsl/0.23.3-6:lib,libunistring/1.5-5:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
 B:autoconf/2.73-4 curl/8.24.0-7 expat/2.11.0-9 glibc/2.44-7 linux-api-headers/7.3.9-1 openssl/4.1.1-12 pcre2/10.50-7 python/3.15.3-9 zlib/1.4-11
 T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
-t:1797495073
-Z:run=375759991
-H:run=8cea1e8db66b6d473ac9406c6263011170102a8afe068ac21811bd4480d4d773
+t:1797495894
+Z:run=375789288
+H:run=aa60a02d6c7df4ed051c1794da1bad237a2fea2ac58807d975a09049cdea3ff9
 
 P:glibc
 V:2.44-7
