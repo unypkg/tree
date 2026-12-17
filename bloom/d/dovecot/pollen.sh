@@ -21,4 +21,6 @@ pkg_fetch() {
     done < <(grep -oE '\$\(UCD_DIR\)/[A-Za-z0-9._-]+\.txt' src/lib/Makefile.am | sed 's|\$(UCD_DIR)/||' | sort -u)
     [[ -s src/lib/ucd/CaseFolding.txt ]] || exit 1
     cd /uny/sources || exit 1
+    rm -f "${pkgname}-${latest_ver}".tar.*
+    archiving_source
 }
