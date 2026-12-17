@@ -1785,6 +1785,19 @@ Z:run=42849 lib=101086 dev=6521 doc=52747
 H:run=0e23515db6c58fec8fc8734261cb581ce43960dc239dbdac336b4ad18121a194 lib=819800254da61a0f2abf8f0b29bc5437e488cc6fd3ea01b99e7a434a87556908 dev=79169db67a4e6888d852ce55f67aa44e24b3bb183978c8a317072dcd4e55cc07 doc=3778a3dec2f9692ff272e00340e4061cd55726c75a4b4751d2353811b883da22
 
 P:expect
+V:6.0a2.220.f3d4402-5
+U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.220.f3d4402-5
+A:run lib dev doc
+D:glibc/2.44-7 tcl/9.1.0-12 zlib/1.4-11
+R:lib=glibc/2.44-7:lib run=expect/6.0a2.220.f3d4402-5:lib,glibc/2.44-7:lib,tcl/9.1.0-12:lib,zlib/1.4-11:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-1 tcl/9.1.0-12
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:f3d4402ecd418794298bbbed5458d4454030a50e
+t:1797517142
+Z:run=42839 lib=101082 dev=6522 doc=52748
+H:run=50a3fda8a5a6716cddddae624f6fe87a9e8f6db9097c42b20a61b3fff105154d lib=e479484b5dd6cf8ac4100b177d6fa7bc350c3861fc20833ef77c3eeba891bf6a dev=065dec8d8f1b36ca4cec8255c77c133015cddc5e04ff901c3b7b89c5d6e5aeff doc=36187fedfe1b2fd595c92c9469348db5e7a3c8c5a4dd439b27003488e3d76ffb
+
+P:expect
 V:6.0a2.f3d4402-1
 U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.f3d4402-1
 A:run dev doc src
