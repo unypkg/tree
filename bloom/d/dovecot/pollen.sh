@@ -15,8 +15,10 @@ pkg_fetch() {
     pkg_git_repo_dir="${pkgname}-${latest_ver}"
     cd "$pkg_git_repo_dir" || exit 1
     mkdir -p src/lib/ucd
+    # shellcheck disable=SC2016
     while IFS= read -r f; do
         curl -fsSL "https://dovecot.org/res/${f}" -o "src/lib/ucd/${f}" || exit 1
-    done < <(sed -n '/^UCD_FILES =/,/^$/p' src/lib/Makefile.am | grep -oE '[A-Za-z0-9._-]+\.txt')
+    done < <(grep -oE '\$\(UCD_DIR\)/[A-Za-z0-9._-]+\.txt' src/lib/Makefile.am | sed 's|\$(UCD_DIR)/||' | sort -u)
+    [[ -s src/lib/ucd/CaseFolding.txt ]] || exit 1
     cd /uny/sources || exit 1
 }
