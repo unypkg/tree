@@ -101,17 +101,17 @@ Z:run=41169 lib=3973176 dev=17647095
 H:run=4c2c95eaa730df5b78859305026ef4cfe12b858456b55e5e916531994446f0ec lib=a6daf5b58892fe4cc7efdf05f175eb63d61dc2fbef5e8289537405c36360e8ee dev=665866097d741b7db96395575ab540cf2d927a0b8884ca08be9d4ecea3e54df3
 
 P:boringssl
-V:10831.7f17238-4
-U:https://github.com/unypkg/fruits/releases/download/boringssl-10831.7f17238-4
+V:10831.7f17238-5
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10831.7f17238-5
 A:run lib dev
-D:gcc/16.2.0-5 glibc/2.44-7
-R:lib=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib run=boringssl/10831.7f17238-4:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib
+D:gcc/16.2.0-9 glibc/2.44-7
+R:lib=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib run=boringssl/10831.7f17238-5:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib
 B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-2 ninja/1.13.2-5
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-2 pkgconf/3.0.11-3
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:7f17238bd5984d7bfb3b1e63437848f68f43659f
-t:1797518074
-Z:run=86160 lib=1535740 dev=476997
-H:run=13960bf79b59aa61a16b6c3d2862ee0e8db0a94c7e04dfcd17036d5036277ffb lib=ffc037887361b53cabbaa795b7e5afbabdd7e5a976a147e769916717d1f11787 dev=38a13fac72c100547929ea90d01da658d4b9a839e4a10ee72b3b33405622a4a1
+t:1797546407
+Z:run=86180 lib=1529614 dev=477422
+H:run=bf6380c434e58d023b2c85647c89ea5eca6f5f396ff87bf9c97b73e7ad77cdc9 lib=8783386bb6ca222dfccc32791999a3e2840b27e8982f5e05245fe16e4ccefbbe dev=99a26a17dc206e101486ae8561d0b97f66d61f0da5b7a59b05e21144626b565e
 
 P:brotli
 V:1.2.1-3
@@ -591,17 +591,17 @@ Z:run=476838
 H:run=5413e428ecc34a243243e91740108176a447b0738323cf90f76b630271e61488
 
 P:libevent
-V:2.2.2.alpha-3
-U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-3
+V:2.2.2.alpha-4
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-4
 A:run lib dev
 D:glibc/2.44-7 openssl/4.1.1-12
-R:lib=glibc/2.44-7:lib,openssl/4.1.1-12:lib run=libevent/2.2.2.alpha-3:lib
-B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 openssl/4.1.1-12
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+R:lib=glibc/2.44-7:lib,openssl/4.1.1-12:lib run=libevent/2.2.2.alpha-4:lib
+B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-2 openssl/4.1.1-12
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:58bc9c771db13a518362ed5803739d7942ea7650
-t:1797514356
-Z:run=12295 lib=257640 dev=339814
-H:run=23fe47f750ed5104e94381f9053da38bbe3837e7c07f21641d94c45bb42a91aa lib=0cdf0a62e9981a88db87ac057fbdbd48757a4c29571d9b7053de2b020791fc3e dev=6512bcb84ef4b32608c32d72dff630b86668e52ab7d8853c7dbfde41fdb091b1
+t:1797546159
+Z:run=12342 lib=259542 dev=341946
+H:run=4b2d086c985d80e2970e4b86c67b8f1b6ea9058248638da0c84cb8de7aa89dd5 lib=c5ec317d24dc3826e800b9d15fdcafe9e38c54cc7be3b9d3762772005084c181 dev=32643426f37d71d3465728b589d883276b53bee78d6abc3cce75b7fe3a8979a5
 
 P:libexif
 V:0.6.26-10
@@ -669,17 +669,17 @@ Z:run=361 lib=78711 dev=93307
 H:run=3f0705fb2721e0cc451b05ece8bce19f818acc032a432da1f768991dc92282fd lib=309a15b90785158c0d1b46299398ec3c1bab7cb159cf9678dc82a43e433853df dev=dce33f7a68bd1d7615528dd25f0189f7e2afd84eb05bb959b3522ea18d4e8e91
 
 P:libjpeg-turbo
-V:3.2.1-3
-U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-3
+V:3.2.1-4
+U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-4
 A:run lib dev doc
 D:glibc/2.44-7
-R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib
-B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 yasm/1.3.0-9
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libjpeg-turbo/3.2.1-4:lib
+B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-2 yasm/1.3.0-9
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:7b4993786d856cbccabfc0ed2f923ba000e326cc
-t:1797503182
-Z:run=223780 lib=448794 dev=52094 doc=123982
-H:run=8337a4c52fc2f62165790e28b9da51ed252b34415a5877f981c1a0288d9ba2c1 lib=8d9e838a71e9b11051c40a2fc510505b67cc4408e7df5787540d2df4d8dab0e7 dev=4eab9e67b9fd63f6153b75bffa21ce62137be8d1108c1eea3b7394ea8dae145c doc=30ad7911644b066f8efaf198e264c39b2ffb97daf2d718e811e2a77753588cb4
+t:1797546162
+Z:run=224456 lib=483451 dev=52090 doc=124025
+H:run=3f4cd2d177448171c137791a736b166fda79156632e5e9b23797372e0d07b4e3 lib=301b75fde7b040be5581a9e92f61bd70b7677242edc30f8b62dee79e19139e64 dev=a6dbe7a1dd0992f7cb318ae12f57bdec1d6622dcbb7d80a130e1e62d24501727 doc=5680ce29677ab3b913d490356631427f771c42c5f3ea9e62eff0dc2cd5475386
 
 P:libmaxminddb
 V:1.14.1-9
