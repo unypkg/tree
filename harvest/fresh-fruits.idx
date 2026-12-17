@@ -379,17 +379,17 @@ Z:run=3052572 lib=1685682 dev=12140 doc=1091582
 H:run=5df12856ba48bf2195d0d92d0ac24f05d09ebb40ba70b481e88848251b61c3c5 lib=581cdc786a397b5cbe0c0b701cb05de63009c4a76edf0b5ef88c02b58f110d82 dev=3f92f36016d0602c36aaed8fd278b3e53d63149eff109b4e721bf39b88fa7b8d doc=550cb23a3d2eba761878149d0221d7323999d7b6d9bbb6ea2c413e3d3c3ac953
 
 P:ghostscript
-V:10.08.1-4
-U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-4
+V:10.08.1-5
+U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-5
 A:run lib dev doc
 D:expat/2.11.0-9 fontconfig/2.18.4-3 freetype/2.15.0-6 glibc/2.44-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libtiff/4.7.2-4 zlib/1.4-11
-R:lib=expat/2.11.0-9:lib,fontconfig/2.18.4-3:lib,freetype/2.15.0-6:lib,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,zlib/1.4-11:lib run=expat/2.11.0-9:lib,fontconfig/2.18.4-3:lib,freetype/2.15.0-6:lib,ghostscript/10.08.1-4:lib,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,zlib/1.4-11:lib
+R:lib=expat/2.11.0-9:lib,fontconfig/2.18.4-3:lib,freetype/2.15.0-6:lib,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,zlib/1.4-11:lib run=expat/2.11.0-9:lib,fontconfig/2.18.4-3:lib,freetype/2.15.0-6:lib,ghostscript/10.08.1-5:lib,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,zlib/1.4-11:lib
 B:fontconfig/2.18.4-3 freetype/2.15.0-6 glibc/2.44-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libtiff/4.7.2-4 libwebp/1.6.0-3 linux-api-headers/7.3.9-1 zlib/1.4-11
 T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:ac1cf68d3272ab9355959f054668920ec89a3418
-t:1797514553
-Z:run=13162041 lib=4060142 dev=663666 doc=11155417
-H:run=7be912fccbbeb79a9c1822c6d08cdd75694058a40ad699675577ebc2206ef065 lib=ddd0ada9b2611650370338170400f40e82bcce0c72e9987babf728a35c1e2c50 dev=814b76a6dfe425124f5cab549a8687a36a9facd76b615514b5a3e2158f2da4a1 doc=1e5e90d20a63ecd49c8e2e3368cf50db4013d88a5919bc60bc57f8760c86222b
+t:1797515190
+Z:run=13164927 lib=4060133 dev=663633 doc=11155421
+H:run=f547b643403f10a955096c2475adfb3a794849572e3127503a6f806f9aae57de lib=d5e8eb0ff9910cfc5bcd0144062c7851c85f44b8a8618a07af770bcd5cd68663 dev=a21b05464f8db8b1eab259eeb87516c2509a0d2de31cf446b14bfbf1a49dd433 doc=59fe5cd79d864e93a0d956a9f23ed4b49380febeda2e97519b1da8e3107126a4
 
 P:git
 V:2.56.1-14
@@ -481,17 +481,17 @@ Z:run=262310 lib=14181137 dev=16030553 doc=16688
 H:run=54a8754edc3cdfc966946ccdef42ec37d8ef258ee941aa026f416e317968f272 lib=22a998356fcf44cb389926d4455679ab6f48e02f326189c2a9fd494e21dd5de9 dev=0e56c45a5a566ca399e9eadc9cbfbe925fc8d5521494fbba00ee15b154e70c9b doc=e7e19a1ebe3ef72febdd866b4e8ee26834c46c3f310e67e8ac59f2c7d79c1b86
 
 P:imagemagick
-V:7.1.2.38-5
-U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.38-5
+V:7.1.2.38-6
+U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.38-6
 A:run lib dev doc
 D:freetype/2.15.0-6 gcc/16.2.0-5 glibc/2.44-7 libjpeg-turbo/3.2.1-3 libtiff/4.7.2-4 libtool/2.6.2-4 libwebp/1.6.0-3 libxml2/2.15.4-6
-R:lib=freetype/2.15.0-6:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libtiff/4.7.2-4:lib,libtool/2.6.2-4:lib,libwebp/1.6.0-3:lib,libxml2/2.15.4-6:lib run=freetype/2.15.0-6:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,imagemagick/7.1.2.38-5:lib,libtool/2.6.2-4:lib,libxml2/2.15.4-6:lib
+R:lib=freetype/2.15.0-6:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libtiff/4.7.2-4:lib,libtool/2.6.2-4:lib,libwebp/1.6.0-3:lib,libxml2/2.15.4-6:lib run=freetype/2.15.0-6:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,imagemagick/7.1.2.38-6:lib,libtool/2.6.2-4:lib,libxml2/2.15.4-6:lib
 B:curl/8.24.0-7 freetype/2.15.0-6 glibc/2.44-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libtiff/4.7.2-4 libtool/2.6.2-4 libwebp/1.6.0-3 libxml2/2.15.4-6 linux-api-headers/7.3.9-1
 T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:2edec0e20d6cb891cd0daee054ac5a985b807af2
-t:1797514546
-Z:run=24230 lib=2901846 dev=143182 doc=6217798
-H:run=fdc2b481d5ac63947db257932bc59f385be080f1f1306fd6ed2d100695ef35a2 lib=7cb762f110e4ffdae63799b5954bcd86e1f5869c14990fbacd3c40a511cfe3cf dev=c9d47049b553c0845e95960f89c7a35d67991ebc36fb39f1caf8e898d0d839b7 doc=30b41eb981e45cc4501faa66ae9600a5154ebda736964b7b4e8709eed05faab7
+t:1797515183
+Z:run=24222 lib=2902001 dev=143122 doc=6217796
+H:run=559c39ae9f7c5c9ed4504d37d1bde80d03178ef215ae5052d1a75d939a12ebf7 lib=3f59b395303dc8e8adf183fd878cd3217f0f79e8510620ce0f3078c7ac033a45 dev=3bab5b9623891d27c12bfdfa35b1028e9d43c382dcef784343f5256880794bc8 doc=e8177781423732974c77030a3a7a4d239ab0dc94293ecab3f819af242bed4bfd
 
 P:ip2location
 V:8.7.0-10
@@ -620,17 +620,17 @@ Z:run=341 lib=32334 dev=7793 doc=2413
 H:run=4968f717f9652063f771fdf27065188ee3d076903a23acf5145b5013dedb8fbe lib=39e6f29abd290c292477440285ea11ba1dbff642fc4e1f1457033eb8aa77f628 dev=7a3349f9c3596414979bac025bdbcb0a7c6c0598b80732fea1c5fe70b7bf5327 doc=027e5a5376cbbee04ee27680badfdd4e2d7bede58edb60b8994b82900dea2172
 
 P:libgd
-V:2.3.3-5
-U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-5
+V:2.3.3-6
+U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-6
 A:run lib dev doc
 D:freetype/2.15.0-6 gcc/16.2.0-5 glibc/2.44-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libtiff/4.7.2-4 libwebp/1.6.0-3 zlib/1.4-11
-R:lib=freetype/2.15.0-6:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,libwebp/1.6.0-3:lib,zlib/1.4-11:lib run=freetype/2.15.0-6:lib,glibc/2.44-7:lib,libgd/2.3.3-5:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,libwebp/1.6.0-3:lib,zlib/1.4-11:lib
+R:lib=freetype/2.15.0-6:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,libwebp/1.6.0-3:lib,zlib/1.4-11:lib run=freetype/2.15.0-6:lib,glibc/2.44-7:lib,libgd/2.3.3-6:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,libwebp/1.6.0-3:lib,zlib/1.4-11:lib
 B:cmake/4.5.1-10 freetype/2.15.0-6 glibc/2.44-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libtiff/4.7.2-4 libwebp/1.6.0-3 linux-api-headers/7.3.9-1 zlib/1.4-11
 T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:f0ccdacb5ad234654887b24f1d55e2ba2ade40ed
-t:1797514447
-Z:run=15374 lib=156772 dev=29271 doc=60447
-H:run=726219dd4340d3d12af1547c6917550ca61a6d7b5a82303c0b00e31e98a75a50 lib=eb040b76433047bf7f943dd23fa0cd223a9bcdfb3f89b967a4f67fe70fc613c3 dev=279e070a66f1c95da28464fce72134e36eeba846f83fd35cc8e450ca0687415f doc=000ed66782b1f67d45553de4d1937cf3e55d7973440ae9a950d7e8770aa0131e
+t:1797515081
+Z:run=15356 lib=156759 dev=29267 doc=60448
+H:run=69bc18a092097504640acef10daad8fc78812ec4df32d1e427f4941e4583cc6f lib=7643f5e48787ff49be73050b6315cb789c2f587cfeac05ad4fee60259e68fb2d dev=3199a3eaa5fbb736d8f883894c64d4decefd0b566cd1eb9baba58361944574ca doc=742ead1087a080fa20ecebd93c80cbd6cfcdce0dc7aa56e5ab0bcef62337b742
 
 P:libidn2
 V:2.3.8-7
