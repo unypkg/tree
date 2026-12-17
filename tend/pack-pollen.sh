@@ -15,19 +15,19 @@ force_pack="no"
 
 for arg in "$@"; do
     case "$arg" in
-    --local) local_mode="yes" ;;
-    --force) force_pack="yes" ;;
-    -*)
-        echo "Unknown option: $arg" >&2
-        exit 2
-        ;;
-    *)
-        if [[ -z "$target" ]]; then
-            target="$arg"
-        else
-            out_dir="$arg"
-        fi
-        ;;
+        --local) local_mode="yes" ;;
+        --force) force_pack="yes" ;;
+        -*)
+            echo "Unknown option: $arg" >&2
+            exit 2
+            ;;
+        *)
+            if [[ -z "$target" ]]; then
+                target="$arg"
+            else
+                out_dir="$arg"
+            fi
+            ;;
     esac
 done
 
@@ -170,17 +170,35 @@ wget() {
     local out="" url=""
     while [[ $# -gt 0 ]]; do
         case "$1" in
-        -q | --quiet | -nv | --no-verbose | -c | --continue) shift ;;
-        -O-) out="-"; shift ;;
-        -O) out="${2:-}"; shift 2 ;;
-        -O*) out="${1#-O}"; shift ;;
-        --output-document=*) out="${1#*=}"; shift ;;
-        -T | --timeout | -t | --tries | --waitretry) shift 2 ;;
-        -*) shift ;;
-        *) url="$1"; shift ;;
+            -q | --quiet | -nv | --no-verbose | -c | --continue) shift ;;
+            -O-)
+                out="-"
+                shift
+                ;;
+            -O)
+                out="${2:-}"
+                shift 2
+                ;;
+            -O*)
+                out="${1#-O}"
+                shift
+                ;;
+            --output-document=*)
+                out="${1#*=}"
+                shift
+                ;;
+            -T | --timeout | -t | --tries | --waitretry) shift 2 ;;
+            -*) shift ;;
+            *)
+                url="$1"
+                shift
+                ;;
         esac
     done
-    [[ -n "$url" ]] || { echo "wget shim: missing URL" >&2; return 1; }
+    [[ -n "$url" ]] || {
+        echo "wget shim: missing URL" >&2
+        return 1
+    }
     if [[ "$out" == "-" ]]; then
         curl -fsSL "$url"
     elif [[ -n "$out" ]]; then
@@ -283,15 +301,18 @@ trap 'rm -rf "$work_src"' EXIT
 
     # Record git commit and SOURCE_DATE_EPOCH before stripping .git
     git_commit="${latest_commit_id:--}"
-    source_date_epoch="0"
+    source_date_epoch="${UNY_SOURCE_DATE_EPOCH:-0}"
     if [[ -d "${stage_dir}/.git" ]]; then
         if [[ -z "$git_commit" || "$git_commit" == "-" ]]; then
             git_commit="$(git -C "$stage_dir" rev-parse HEAD 2>/dev/null || echo "-")"
         fi
-        source_date_epoch="$(git -C "$stage_dir" log -1 --format=%ct 2>/dev/null || echo "0")"
+        if [[ "$source_date_epoch" == "0" || -z "$source_date_epoch" ]]; then
+            source_date_epoch="$(git -C "$stage_dir" log -1 --format=%ct 2>/dev/null || echo "0")"
+        fi
     fi
     if [[ "$source_date_epoch" == "0" || -z "$source_date_epoch" ]]; then
-        source_date_epoch="$(date -u +%s)"
+        source_date_epoch="$(find "$stage_dir" -printf '%T@\n' 2>/dev/null | sort -n | tail -n 1 | cut -d. -f1)"
+        [[ "$source_date_epoch" =~ ^[0-9]+$ ]] || source_date_epoch="0"
     fi
 
     # Enforce complete offline vendoring for Go/Rust ecosystems
@@ -324,8 +345,8 @@ trap 'rm -rf "$work_src"' EXIT
         --mtime="@${source_date_epoch}" \
         --owner=0 --group=0 --numeric-owner \
         --pax-option='exthdr.name=%d/PaxHeaders/%f,delete=atime,delete=ctime' \
-        -cf - -C "$stage_root" "${pkgname}-${latest_ver}" \
-        | zstd -T0 "-${UNY_POLLEN_ZSTD_LEVEL:-6}" -o "$out_tarball"
+        -cf - -C "$stage_root" "${pkgname}-${latest_ver}" |
+        zstd -T1 "-${UNY_POLLEN_ZSTD_LEVEL:-6}" -o "$out_tarball"
 
     sha256="$(sha256sum "$out_tarball" | awk '{print $1}')"
     size_bytes="$(wc -c <"$out_tarball" | tr -d ' ')"

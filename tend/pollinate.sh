@@ -174,6 +174,10 @@ function version_details {
 
 function archiving_source {
     [[ -z "${pkg_git_repo_dir:-}" ]] && pkg_git_repo_dir="$pkgname"
+    if [[ -d "${pkg_git_repo_dir}/.git" ]]; then
+        UNY_SOURCE_DATE_EPOCH="$(git -C "$pkg_git_repo_dir" log -1 --format=%ct 2>/dev/null || true)"
+        export UNY_SOURCE_DATE_EPOCH
+    fi
     [[ -z "${keep_git_dir:-}" ]] && rm -rf "$pkg_git_repo_dir"/.git "$pkg_git_repo_dir"/.git*
     [[ -d "$pkgname-$latest_ver" ]] && rm -rf "$pkgname-$latest_ver"
     mv -v "$pkg_git_repo_dir" "$pkgname-$latest_ver"
@@ -665,7 +669,7 @@ function uny_register_paths {
     for usrpath in /uny/pkg/"$pkgname"/"$pkgver"/*; do
         pathtype=$(basename "$usrpath")
         case "$pathtype" in
-        dep | meta | vdet | rdep | .uny) continue ;;
+            dep | meta | vdet | rdep | .uny) continue ;;
         esac
         [[ ! -f /uny/paths/$pathtype ]] && touch /uny/paths/"$pathtype"
         if grep -q "/$pkgname/[^/:]*" /uny/paths/"$pathtype"; then
@@ -682,7 +686,7 @@ function uny_unregister_paths {
     if [[ -d /uny/pkg/$pkgname/$pkgver ]]; then
         for usrpath in /uny/pkg/"$pkgname"/"$pkgver"/*; do
             case "$(basename "$usrpath")" in
-            dep | meta | vdet | rdep | .uny) continue ;;
+                dep | meta | vdet | rdep | .uny) continue ;;
             esac
             pathtype=$(basename "$usrpath")
             if [[ -f /uny/paths/$pathtype ]] && grep -q "/$pkgname/[^/:]*" /uny/paths/"$pathtype"; then
@@ -869,42 +873,42 @@ function uny_pack_split_fruits {
     while IFS= read -r -d '' f; do
         rel="${f#"$src_dir/"}"
         case "$rel" in
-        dep/*)
-            dep_symlinks+=("$rel")
-            continue
-            ;;
-        meta/provides | meta/rdep.* | meta/splits)
-            continue
-            ;;
+            dep/*)
+                dep_symlinks+=("$rel")
+                continue
+                ;;
+            meta/provides | meta/rdep.* | meta/splits)
+                continue
+                ;;
         esac
 
         bucket="run"
         case "$rel" in
-        include | include/* | lib/pkgconfig | lib/pkgconfig/* | share/pkgconfig | share/pkgconfig/* | share/aclocal | share/aclocal/* | lib/cmake | lib/cmake/* | lib/*.a | lib/*.la)
-            bucket="dev"
-            ;;
-        lib/*.o)
-            if [[ "$rel" != lib/*/* ]]; then
+            include | include/* | lib/pkgconfig | lib/pkgconfig/* | share/pkgconfig | share/pkgconfig/* | share/aclocal | share/aclocal/* | lib/cmake | lib/cmake/* | lib/*.a | lib/*.la)
                 bucket="dev"
-            fi
-            ;;
-        lib/*.so)
-            if [[ "$rel" != lib/*/* ]]; then
-                if [[ -L "$f" ]]; then
-                    local so_link_tgt
-                    so_link_tgt="$(readlink "$f" 2>/dev/null || true)"
-                    case "$so_link_tgt" in
-                    *.so.*) bucket="dev" ;;
-                    esac
-                elif ! uny_is_elf "$f"; then
-                    # GNU ld linker script (e.g. glibc's lib/libc.so, lib/libm.so)
+                ;;
+            lib/*.o)
+                if [[ "$rel" != lib/*/* ]]; then
                     bucket="dev"
                 fi
-            fi
-            ;;
-        share/man | share/man/* | share/doc | share/doc/* | share/info | share/info/*)
-            bucket="doc"
-            ;;
+                ;;
+            lib/*.so)
+                if [[ "$rel" != lib/*/* ]]; then
+                    if [[ -L "$f" ]]; then
+                        local so_link_tgt
+                        so_link_tgt="$(readlink "$f" 2>/dev/null || true)"
+                        case "$so_link_tgt" in
+                            *.so.*) bucket="dev" ;;
+                        esac
+                    elif ! uny_is_elf "$f"; then
+                        # GNU ld linker script (e.g. glibc's lib/libc.so, lib/libm.so)
+                        bucket="dev"
+                    fi
+                fi
+                ;;
+            share/man | share/man/* | share/doc | share/doc/* | share/info | share/info/*)
+                bucket="doc"
+                ;;
         esac
 
         if [[ "$bucket" == "run" ]]; then
@@ -916,20 +920,20 @@ function uny_pack_split_fruits {
                 for pat in ${named_split_globs[$sname]}; do
                     # shellcheck disable=SC2254
                     case "$rel" in
-                    $pat)
-                        bucket="$sname"
-                        matched=1
-                        break 2
-                        ;;
+                        $pat)
+                            bucket="$sname"
+                            matched=1
+                            break 2
+                            ;;
                     esac
                 done
             done
             [[ "$_had_noglob" -eq 0 ]] && set +f
             if [[ "$matched" -eq 0 ]]; then
                 case "$rel" in
-                lib/*.so | lib/*.so.*)
-                    bucket="lib"
-                    ;;
+                    lib/*.so | lib/*.so.*)
+                        bucket="lib"
+                        ;;
                 esac
             fi
         fi
@@ -945,20 +949,20 @@ function uny_pack_split_fruits {
                 lib_splits_present+=("$bucket")
             fi
             case "$rel" in
-            *.so | *.so.*)
-                if [[ ! -L "$f" ]] && uny_is_elf "$f"; then
-                    local so_name
-                    so_name="$(uny_get_soname "$f")"
-                    soname_to_split["$so_name"]="$bucket"
-                    provides_lines+=("${so_name}	${bucket}")
-                elif [[ -L "$f" ]]; then
-                    local base_so
-                    base_so="$(basename "$f")"
-                    if [[ -z "${soname_to_split[$base_so]:-}" ]]; then
-                        soname_to_split["$base_so"]="$bucket"
+                *.so | *.so.*)
+                    if [[ ! -L "$f" ]] && uny_is_elf "$f"; then
+                        local so_name
+                        so_name="$(uny_get_soname "$f")"
+                        soname_to_split["$so_name"]="$bucket"
+                        provides_lines+=("${so_name}	${bucket}")
+                    elif [[ -L "$f" ]]; then
+                        local base_so
+                        base_so="$(basename "$f")"
+                        if [[ -z "${soname_to_split[$base_so]:-}" ]]; then
+                            soname_to_split["$base_so"]="$bucket"
+                        fi
                     fi
-                fi
-                ;;
+                    ;;
             esac
         fi
     done < <(find "$src_dir" -mindepth 1 \( -type f -o -type l \) -print0)
