@@ -4686,6 +4686,19 @@ C:f1cabd542a228e0e8a8ea1f92e825b0063de86fe
 Z:run=220407 lib=224154 dev=31324 src=2347449
 H:run=4222924094b49103404ab4cd8b3262d02bf392489e3a8da340acc838b0801e8e lib=2a159c9648d34f78a6ce2513d6bf4cba78301538ad4141e33fda624ba6f67b7f dev=166343a8d6ceed734e3e66d7af4b29e92df241719f9ede088b6b632e7bdee92c src=aec409e4a9f7d045ec02bfe309ede02adb4c1389445e590bbd4cfdb78be350a2
 
+P:libtiff
+V:4.7.2-3
+U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-3
+A:run lib dev
+D:gcc/16.2.0-5 glibc/2.44-7 libjpeg-turbo/3.2.1-3
+R:lib=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib run=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libtiff/4.7.2-3:lib
+B:cmake/4.5.1-10 glibc/2.44-7 libjpeg-turbo/3.2.1-3 linux-api-headers/7.3.9-1 ninja/1.13.2-5
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:f1cabd542a228e0e8a8ea1f92e825b0063de86fe
+t:1797508936
+Z:run=220414 lib=224153 dev=31335
+H:run=c7348450aa6b8d41b6eb37cbd720006dd37f52e20a98fa90baefe05e6def4bf3 lib=9aa4771fba59deb58bdaddf8ec620b8440d00b488c87b7faff7fbdb26c68cffa dev=7b97eaf9f84be414f8793b595c50d0eb55238d9016cb53055f90b0485ffd3c48
+
 P:libtirpc
 V:1.3.8-1
 U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-1
@@ -7862,6 +7875,18 @@ t:1797508427
 Z:run=372 dev=354731
 H:run=e7f43046b14423ee1a3b6edc48841d809c1a2a2dc74d35ed3abf4e5a7e01e5c7 dev=6ab3614d5ce2cfe4e729993f6a505bf7566b30baf9c915f9404c0cbbe1c81b3b
 
+P:re2
+V:2026.12.08-4
+U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-4
+A:run dev
+R:run=-
+B:abseil-cpp/20260817.0-3 cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 pcre2/10.50-7 python/3.15.3-9
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:6f8bafe83cf30e708f93e3acb6517fc1818df15b
+t:1797508941
+Z:run=380 dev=354701
+H:run=849d47a74a3c4839badbd2853250bc2adcfa1862a71509c31c323c793bdc66a8 dev=a5bd393634c4cf594647acfee1b66ca22306cd5938ea551e8b75c62869c681c8
+
 P:re2c
 V:4.6-1
 U:https://github.com/unypkg/fruits/releases/download/re2c-4.6-1
@@ -8032,6 +8057,18 @@ C:bcf93d6d1f3c8dead6c5f5e87cbb4ee137c452f5
 t:1797508428
 Z:run=900541
 H:run=ee0f0156ccee2ee037ee4206c1469d014f7c0b584ee5f925aa07cbfeb319769b
+
+P:rsign2
+V:0.7.0-7
+U:https://github.com/unypkg/fruits/releases/download/rsign2-0.7.0-7
+A:run
+R:run=-
+B:glibc/2.44-7 linux-api-headers/7.3.9-1 rust/1.100.1-4
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:bcf93d6d1f3c8dead6c5f5e87cbb4ee137c452f5
+t:1797508933
+Z:run=900540
+H:run=8f95da29b8f49c4f266894a61de61a15c00824be69ad400ce807f59c3e146b6a
 
 P:rsync
 V:3.5.2-1
@@ -8601,6 +8638,19 @@ T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.
 C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
 Z:run=5817397 lib=4518225 dev=56659 doc=445536 src=18576989
 H:run=019fe9b94b45298d1c1fcded33fc25773acbf31d152b06f3f3266415ab2eeabf lib=00bd45e1c29b1ea2f04478ae95a90bd916fe781bd0aa05c2528aa945b080fbf2 dev=70468ff51864858c50d34054f8838d990482c12e597232992c4b64444dbc4f3f doc=9a442537dee6551a028e084ab2c43c9e83f9c3d08dbb22fb7cfe662beadf4d3d src=7ea34208d56fed7048b7db410adbb0373825c7da269daaa974cbf28f4f260bde
+
+P:systemd
+V:262.2-3
+U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-3
+A:run lib dev doc
+D:glibc/2.44-7
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,systemd/262.2-3:lib
+B:cmake/4.5.1-10 curl/8.24.0-7 glibc/2.44-7 gperf/3.3-7 libarchive/3.8.11-5 libbpf/1.8.0-3 libidn2/2.3.8-7 linux-api-headers/7.3.9-1 ninja/1.13.2-5 openssl/4.1.1-12 pcre2/10.50-7 python/3.15.3-9 util-linux/2.42.4-12
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
+t:1797509157
+Z:run=5817527 lib=4518426 dev=56650 doc=445537
+H:run=0a4e68782b6684d44b92830dcef15be28ea234e986c9f310e6106d6dc6bd6c14 lib=47ebb4455d861fedc80da9b519ec145b972a60f6aa75805d234b12ff04245c11 dev=8af85946023551fdb8ab0d4da40d2f7be6533399b9ae75a51cd37e8b546f69d2 doc=e41c8d3029318ca94a5a155d7d75d5f3e4c078f792bfe9dda1a2895587d09387
 
 P:tcl
 V:9.1.0-1
