@@ -89,7 +89,7 @@ unshare -m sh -eu -c '
     update_out=$(/uny/pkg/unypkg/bin/unyp u)
     printf "%s\n" "$update_out"
     [ -s /uny/cache/fruits.idx ] || { echo "ERROR: /uny/cache/fruits.idx missing" >&2; exit 1; }
-    [ -s /uny/cache/fruits.idx.minisig ] || { echo "ERROR: /uny/cache/fruits.idx.minisig missing" >&2; exit 1; }
+    [ -s /uny/cache/fresh-fruits.idx.minisig ] || { echo "ERROR: /uny/cache/fresh-fruits.idx.minisig missing" >&2; exit 1; }
 
     openssl4_ver=$(awk "
         /^P:openssl\$/ { in_oss = 1; next }
