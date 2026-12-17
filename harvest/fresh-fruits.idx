@@ -384,17 +384,17 @@ Z:run=13160346 lib=4060106 dev=663613 doc=11155422 src=92985648
 H:run=31ca8a28220d8f55e112e286a652a0d83510ecade741b52289ffee0660a466b5 lib=7b1107f9aeb169588b066e24561e1be5803ce8e4efe5cca7eb07f9853f15eac4 dev=654c3c3548a3ee84d69ca6b707069842fa5109992e6c0fb0c1102a15f154068d doc=5024ce39b99c0af9fa4bb293353eee5e614615550d5649ab7b80c46d234e7720 src=f5f667d918554b43f1d6a89caae84259930609d0a9a044241506cc6fe5b17fa2
 
 P:git
-V:2.56.1-6
-U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-6
+V:2.56.1-7
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-7
 A:run
-D:curl/8.24.0-6 expat/2.11.0-6 glibc/2.44-6 libidn2/2.3.8-5 libpsl/0.23.3-4 libunistring/1.5-4 nghttp2/1.71.0-6 openssl/4.1.1-7 zlib/1.4-7 zstd/1.6.0-11
-R:run=curl/8.24.0-6:lib,expat/2.11.0-6:lib,glibc/2.44-6:lib,libidn2/2.3.8-5:lib,libpsl/0.23.3-4:lib,libunistring/1.5-4:lib,nghttp2/1.71.0-6:lib,openssl/4.1.1-7:lib,zlib/1.4-7:lib,zstd/1.6.0-11:lib
-B:autoconf/2.73-3 curl/8.24.0-6 expat/2.11.0-6 glibc/2.44-6 linux-api-headers/7.3.9-1 openssl/4.1.1-7 pcre2/10.50-2 python/3.15.3-7 zlib/1.4-7
-T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+D:curl/8.24.0-7 expat/2.11.0-9 glibc/2.44-7 libidn2/2.3.8-7 libpsl/0.23.3-6 libunistring/1.5-5 nghttp2/1.71.0-9 openssl/4.1.1-12 zlib/1.4-11 zstd/1.6.0-15
+R:run=curl/8.24.0-7:lib,expat/2.11.0-9:lib,glibc/2.44-7:lib,libidn2/2.3.8-7:lib,libpsl/0.23.3-6:lib,libunistring/1.5-5:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
+B:autoconf/2.73-4 curl/8.24.0-7 expat/2.11.0-9 glibc/2.44-7 linux-api-headers/7.3.9-1 openssl/4.1.1-12 pcre2/10.50-7 python/3.15.3-9 zlib/1.4-11
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
-t:1797436690
-Z:run=375726313
-H:run=446421d1866a6df70c66c3b179706b0f09cf7b2026340e57e4f687fc01b3d4aa
+t:1797495073
+Z:run=375759991
+H:run=8cea1e8db66b6d473ac9406c6263011170102a8afe068ac21811bd4480d4d773
 
 P:glibc
 V:2.44-7
