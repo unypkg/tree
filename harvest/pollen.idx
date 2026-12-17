@@ -328,11 +328,12 @@ M:https://github.com/unysrc/gperf.git
 P:groff
 V:1.25.0
 F:groff-1.25.0-pollen.tar.zst
-H:9db0657a9cb344db67de43b768b82f156b052ce57b1e06a0b8192dba91c848a1
-Z:9553210
+H:8db02016879ec105354d6475645e4de5717d3ed4106f5278b0b9ad5d98e49cf4
+Z:12958607
 C:5aa1e69248ba822ae285b3f3f3106ac331e7ddb0
-t:1797360921
+t:1797514074
 U:https://git.savannah.gnu.org/git/groff.git
+M:https://github.com/unysrc/groff.git
 
 P:icu
 V:77.1
