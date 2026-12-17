@@ -1275,15 +1275,16 @@ Z:run=28336225
 H:run=d2a837017ab6eabbb7a1e6106aff523c5c33ff50f6dccc6e85b9bd622d550651
 
 P:re2
-V:2026.12.08-2
-U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-2
-A:run dev src
+V:2026.12.08-3
+U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-3
+A:run dev
 R:run=-
-B:abseil-cpp/20260817.0-2 cmake/4.5.1-3 glibc/2.44-5 linux-api-headers/7.3.8-2 pcre2/10.49-6 python/3.15.3-4
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+B:abseil-cpp/20260817.0-3 cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 pcre2/10.50-7 python/3.15.3-9
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:6f8bafe83cf30e708f93e3acb6517fc1818df15b
-Z:run=365 dev=353773 src=385599
-H:run=fe2939f9c9c3b6c8af1b595f5ee625f2d1127ebca8d0da0b635c8bba6ab619bf dev=35cee3c6d4f7d8e43df658796771bcb421ceb71ab24134a4de80aa2fc05c1ea1 src=9c0492092f94840e95a09dbebb51ff12ba4ab419cb1dcbdd125e71c86c6d01ad
+t:1797508427
+Z:run=372 dev=354731
+H:run=e7f43046b14423ee1a3b6edc48841d809c1a2a2dc74d35ed3abf4e5a7e01e5c7 dev=6ab3614d5ce2cfe4e729993f6a505bf7566b30baf9c915f9404c0cbbe1c81b3b
 
 P:re2c
 V:4.6-9
@@ -1299,16 +1300,16 @@ Z:run=1203529 lib=274765 dev=328283 doc=104732
 H:run=755c6387b655917fc33ccfa658ff76bb5f6ba116cbf6f1a7dded16a7cb376a74 lib=b07d1e58aeb5232de4c83beceb6466d5001e6dd85fb7b23d76e23cc2641307fe dev=6e13d3db7d4b4861db8a67e316dd1d34d363a166c537f54960ce7afb4385b98a doc=524f4a58cd2e0bb146e728e860b0129f61c049e5948aee199c9872220a212a30
 
 P:rsign2
-V:0.7.0-5
-U:https://github.com/unypkg/fruits/releases/download/rsign2-0.7.0-5
+V:0.7.0-6
+U:https://github.com/unypkg/fruits/releases/download/rsign2-0.7.0-6
 A:run
 R:run=-
-B:glibc/2.44-6 linux-api-headers/7.3.9-1 rust/1.100.1-3
-T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+B:glibc/2.44-7 linux-api-headers/7.3.9-1 rust/1.100.1-4
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:bcf93d6d1f3c8dead6c5f5e87cbb4ee137c452f5
-t:1797375275
-Z:run=899632
-H:run=d3b460a3ce87506cfc59b3013d07f01c94122a63f61a2feb2ebcd6bbbc10139d
+t:1797508428
+Z:run=900541
+H:run=ee0f0156ccee2ee037ee4206c1469d014f7c0b584ee5f925aa07cbfeb319769b
 
 P:rsync
 V:3.5.2-10
