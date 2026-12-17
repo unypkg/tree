@@ -11,8 +11,10 @@ pkg_build() {
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
+    # shellcheck disable=SC2016
+    sed -i 's/rm -f \$(UCD_FILES)/true/' src/lib/Makefile
     local ucd_ver
-    ucd_ver="$(sed -n 's/^UCD_VERSION[[:space:]]*=[[:space:]]*//p' src/lib/Makefile.am | tr -d '[:space:]')"
+    ucd_ver="$(sed -n 's/^UCD_VERSION[[:space:]]*=[[:space:]]*//p' src/lib/Makefile | head -n 1 | tr -d '[:space:]')"
     [[ -n "$ucd_ver" ]] && touch "src/lib/ucd-${ucd_ver}.stamp"
 
     make -j"$(nproc)" WGET=false
