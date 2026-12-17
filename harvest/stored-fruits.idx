@@ -599,6 +599,19 @@ Z:run=86185 lib=1529613 dev=477418
 H:run=25ba2fa72ef780e6f56c72d592f10d790aa0ab53e30a9f414880e470ea23e6aa lib=34f1f091d9568e9171c1d2dbf3354961a0d52ac41db09a7a4dc8a8053f846053 dev=4c3a537f2ddcedb2519bdd45297f9cac69ac78bb3c4c394d6479aa13c5c3dbc3
 
 P:boringssl
+V:10831.7f17238-3
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10831.7f17238-3
+A:run lib dev
+D:gcc/16.2.0-5 glibc/2.44-7
+R:lib=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib run=boringssl/10831.7f17238-3:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib
+B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 ninja/1.13.2-5
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:7f17238bd5984d7bfb3b1e63437848f68f43659f
+t:1797517342
+Z:run=86172 lib=1529613 dev=477417
+H:run=e3cefc908ace451f77cdaad75fcc1577bc0a93fae7fa0a74be379300255cd592 lib=c14ddf8c30efe180d0921f634bc6a9788a5d061d1d22ad4a24efe1ae70e53287 dev=a7b59d291183dd6172ded4478130003078613dead93436d8b2633c0a952725ba
+
+P:boringssl
 V:22d5994-1
 U:https://github.com/unypkg/fruits/releases/download/boringssl-22d5994-1
 A:run dev src
