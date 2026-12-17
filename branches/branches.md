@@ -143,7 +143,7 @@ flowchart LR
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-3"]:::harvested
         fmt["fmt<br/>12.2.1-3"]:::harvested
         libbpf["libbpf<br/>1.8.0-3"]:::harvested
-        libevent["libevent<br/>2.2.2.alpha-2"]:::harvested
+        libevent["libevent<br/>2.2.2.alpha-3"]:::harvested
         libjpeg_turbo["libjpeg-turbo<br/>3.2.1-3"]:::harvested
         libzip["libzip<br/>1.12.1-3"]:::harvested
         rust["rust<br/>1.100.1-4"]:::harvested
