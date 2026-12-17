@@ -5909,6 +5909,19 @@ Z:run=385477 lib=329554 dev=395183 doc=1419
 H:run=49abbead877993544e8d8b5704d500eecf318b764425030c5f0c337c21997b0e lib=71ddd090fc0c747b31fef7dbad402a2f627199e8909c06ce994cf66df504f9ea dev=925d1335e2af81df9df5f5d0e37459a5fbd1968db383ae33ce6a5b4693245eb2 doc=e56aa20903e6592057506f74e94e8aa822bd492f48365e2dc3213c053d07a9e8
 
 P:luajit
+V:2.1.3093.b82d612f-8
+U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-8
+A:run lib dev doc
+D:gcc/16.2.0-5 glibc/2.44-7
+R:lib=gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib run=gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,luajit/2.1.3093.b82d612f-8:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-1
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
+t:1797517156
+Z:run=385454 lib=329572 dev=395202 doc=1419
+H:run=7cc6f2ecd4e3c51791a688048a3be23d487352733ca8b054a7ed457a3fae4e1b lib=adccdb988c8a2286b91f00abb3eab3a9ecfe8647718c4dcd96ec6cc4effc6304 dev=6d79b30e96d21237564e2038f4d93ff29c638d9274f23f5049e5d1e521930e82 doc=fb1f729ec8403c2e8db2d7bbb6d8e20f48254758e67abc972b8e9a690a709ca6
+
+P:luajit
 V:2.1.20261128.b82d612f-1
 U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.20261128.b82d612f-1
 A:run dev doc src
