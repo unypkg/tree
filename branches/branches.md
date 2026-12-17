@@ -144,7 +144,7 @@ flowchart LR
         fmt["fmt<br/>12.2.1-2"]:::harvested
         libbpf["libbpf<br/>1.8.0-2"]:::harvested
         libevent["libevent<br/>2.2.2-alpha-1"]:::harvested
-        libjpeg_turbo["libjpeg-turbo<br/>3.2.1-2"]:::harvested
+        libjpeg_turbo["libjpeg-turbo<br/>3.2.1-3"]:::harvested
         libzip["libzip<br/>1.12.1-3"]:::harvested
         rust["rust<br/>1.100.1-3"]:::harvested
         snappy["snappy<br/>1.3.1-2"]:::harvested
