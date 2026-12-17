@@ -11,6 +11,10 @@ pkg_build() {
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver"
 
+    local ucd_ver
+    ucd_ver="$(sed -n 's/^UCD_VERSION[[:space:]]*=[[:space:]]*//p' src/lib/Makefile.am | tr -d '[:space:]')"
+    [[ -n "$ucd_ver" ]] && touch "src/lib/ucd-${ucd_ver}.stamp"
+
     make -j"$(nproc)" WGET=false
     if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
         make -j"$(nproc)" check
