@@ -150,16 +150,17 @@ Z:run=23765469 dev=1171
 H:run=ef4cff511e6fded18798391983de2f9c66a267b7be4d67f526e94f90a6e31f1a dev=5b0e22cfebdc18b78e971e272c1f180a28ac41f89fb472a6833e5724026a56c7
 
 P:crowdsec
-V:1.8.3-4
-U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-4
+V:1.8.3-5
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-5
 A:run
-D:gcc/16.2.0-4 glibc/2.44-6
-R:run=gcc/16.2.0-4:lib,gcc/16.2.0-4:lib-gcc,glibc/2.44-6:lib
-B:abseil-cpp/20260817.0-2 git/2.56.1-5 glibc/2.44-6 go/1.27.5-5 linux-api-headers/7.3.9-1 re2/2026.12.08-2 sqlite/3.55.0-6
-T:glibc/2.44-6 binutils/2.47-5 gcc/16.2.0-4 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+D:gcc/16.2.0-5 glibc/2.44-7
+R:run=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib
+B:abseil-cpp/20260817.0-3 git/2.56.1-14 glibc/2.44-7 go/1.27.5-9 linux-api-headers/7.3.9-1 re2/2026.12.08-5 sqlite/3.55.0-11
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:8a7a177463d6e2a4505eed6e83a624c68319edd7
-Z:run=117254646
-H:run=69a6f7c52ed5b17ea6c02ef57bfb9d7dce84e43ee59bfeb62edec674d54d0fd7
+t:1797509922
+Z:run=117254673
+H:run=de51e90fa2b0050eb9c287daab3e85f66809e5b9013b1f86e4591670f2e20d62
 
 P:crowdsec-firewall-bouncer
 V:0.0.38-3
@@ -998,16 +999,17 @@ Z:run=347 lib=376584 dev=16026 doc=52018
 H:run=1a832d7dd1aba1e3b511c7547b2c9a9cbe58840de6ae1e7f41590bee101caffb lib=b05f54723ad0fb38672bb5e24908d818abf8b3148b7f1f5bd101017d13a407cd dev=c7f432298a271b3421db181bc277e13d5e65bfffe46f43df140bf1c2fd324aed doc=473d9f018d410e61caac805aa01ac59b301988f696249371eab1776853c8fb95
 
 P:netpbm
-V:10.86.51-4
-U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-4
-A:run lib dev src
-D:glibc/2.44-5 libjpeg-turbo/3.2.1-2 libpng/1.6.59-5 libtiff/4.7.2-2 libxml2/2.15.4-4 xorg/2.44-7 zlib/1.4-5
-R:lib=glibc/2.44-5:lib run=glibc/2.44-5:lib,libjpeg-turbo/3.2.1-2:lib,libpng/1.6.59-5:lib,libtiff/4.7.2-2:lib,libxml2/2.15.4-4:lib,netpbm/10.86.51-4:lib,xorg/2.44-7:lib,zlib/1.4-5:lib
-B:glibc/2.44-5 libjpeg-turbo/3.2.1-2 libpng/1.6.59-5 libtiff/4.7.2-2 libxml2/2.15.4-4 linux-api-headers/7.3.8-2 xorg/2.44-7 zlib/1.4-5
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+V:10.86.51-5
+U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-5
+A:run lib dev
+D:glibc/2.44-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libtiff/4.7.2-4 libxml2/2.15.4-6 xorg/2.44-8 zlib/1.4-11
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-4:lib,libxml2/2.15.4-6:lib,netpbm/10.86.51-5:lib,xorg/2.44-8:lib,zlib/1.4-11:lib
+B:glibc/2.44-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libtiff/4.7.2-4 libxml2/2.15.4-6 linux-api-headers/7.3.9-1 xorg/2.44-8 zlib/1.4-11
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:10.86.51
-Z:run=2244660 lib=132847 dev=34860 src=2799118
-H:run=e38bf6a07f4ec0f6bfd849f45d0266c04bf3fa45540f86ed5c26566b5db70159 lib=c554362d67441655b21e7f64d5cda03a18792c18136f3ca162649543d7f46269 dev=2515724ef83b48cb2aa8edac000b736ca38c192ddb97f0eece963840f1a11b67 src=39cb0ba8a16df69b623e4a1c67157134eb87e705ba88e8428a1f98538d4cbe30
+t:1797509955
+Z:run=2201338 lib=132753 dev=34880
+H:run=143eb7286f89f0baf07a27e4fc12d2d7b55ab996b5a66e11b101cc5331c071bf lib=ab47cdd1ff9aeb0865efe37f658a12acfad1f386de39f577c0daf9a070e4d2ca dev=6be1e1eaf60152f5c37324e49700bacdfe88f53e3ef47bc455b7a6433bafe22d
 
 P:nftables
 V:1.1.7-8
@@ -1469,16 +1471,17 @@ Z:run=1514050 lib=657824 dev=26103 doc=1772
 H:run=28a43ffef6974353c2bd9a9b0e166ebda63f390abf6be76c65b8513d0174d082 lib=148e5103ce85670b01900d4cec831611e12ef362ba5c15e012f5b112858b36c0 dev=e0d91c8c6d9951bb7497c50590190e880a4fd40abe289e12a0c151a8b6323a06 doc=7baf07258a7d28730a6ca90ed7a6a3e148fcbeffc8f9e4b011f7d1a2647abb1f
 
 P:valkey
-V:9.2.2-2
-U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-2
-A:run src
-D:glibc/2.44-5 openssl/4.1.1-5 systemd/262.2-2
-R:run=glibc/2.44-5:lib,openssl/4.1.1-5:lib,systemd/262.2-2:lib
-B:glibc/2.44-5 linux-api-headers/7.3.8-2 openssl/4.1.1-5 systemd/262.2-2
-T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-1 linux-api-headers/7.3.8-2 pkgconf/3.0.11-1
+V:9.2.2-3
+U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-3
+A:run
+D:glibc/2.44-7 openssl/4.1.1-12 systemd/262.2-4
+R:run=glibc/2.44-7:lib,openssl/4.1.1-12:lib,systemd/262.2-4:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-1 openssl/4.1.1-12 systemd/262.2-4
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
 C:c949477343c6fcdd984530d905f8b73f35951da8
-Z:run=3581760 src=5294827
-H:run=feab8e0510f4c15ee1d9371fabbc05f2c28d514b56bf5fb9fc1a23e617868b62 src=002a438ae07b8542903f3f539fe357fc7f2223dff391bd835a4c0f9643239361
+t:1797509866
+Z:run=3581942
+H:run=c960892073fe9345e383d424c7b74c09def9b88da061245592723269309bd624
 
 P:xorg
 V:2.44-8
