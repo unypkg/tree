@@ -12,7 +12,8 @@ gitdepth="--depth=1"
 
 pkg_fetch() {
     uny_fetch_git
-    cd "${pkg_git_repo_dir}" || exit 1
+    pkg_git_repo_dir="${pkgname}-${latest_ver}"
+    cd "$pkg_git_repo_dir" || exit 1
     mkdir -p src/lib/ucd
     while IFS= read -r f; do
         curl -fsSL "https://dovecot.org/res/${f}" -o "src/lib/ucd/${f}" || exit 1
