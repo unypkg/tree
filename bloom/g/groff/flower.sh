@@ -4,7 +4,7 @@
 
 pkgname="groff"
 
-uny_bdeps=("glibc" "linux-api-headers" "netpbm" "texinfo")
+uny_bdeps=("glibc" "linux-api-headers" "netpbm" "texinfo" "perl")
 
 pkg_build() {
     mkdir -p doc
