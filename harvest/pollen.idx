@@ -590,10 +590,10 @@ U:https://github.com/libuv/libuv.git
 P:libwebp
 V:1.6.0
 F:libwebp-1.6.0-pollen.tar.zst
-H:b8556a5ae2bb917536f840ec5117a28a416c2551923214cf3f968b9b7edf28f9
-Z:2224393
+H:e3bf43b8a75ae9bf9ffa6f5d6ddcdcd22dc5393050a0d838a58192f440abcdb7
+Z:2385097
 C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
-t:1797361641
+t:1797509891
 U:https://chromium.googlesource.com/webm/libwebp
 
 P:libxml2
