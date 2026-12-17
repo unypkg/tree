@@ -672,10 +672,10 @@ U:https://github.com/lz4/lz4.git
 P:m4
 V:1.4.21
 F:m4-1.4.21-pollen.tar.zst
-H:e2079c1befca1838035d3105ad3de434bb035031db0686a3e5f9fd72f9c7c955
-Z:2658233
+H:a8a46595af901b2f96017161ac795c79cc4a391da0752dc0a0d11e22cbc208e0
+Z:2658556
 C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
-t:1797443398
+t:1797517161
 U:https://git.savannah.gnu.org/git/m4.git
 M:https://github.com/unysrc/m4.git
 
@@ -934,10 +934,10 @@ U:https://github.com/skvadrik/re2c.git
 P:rsign2
 V:0.7.0
 F:rsign2-0.7.0-pollen.tar.zst
-H:55c0937d53921e5d0e6d35341a8aeb94d0f0c5069e0f15fc1a88e56a772f9028
-Z:7903380
+H:cb0b78c91e8335941c8906f0c8f310e02cfc12abab391fc16eccc6dd42b079e2
+Z:7903100
 C:bcf93d6d1f3c8dead6c5f5e87cbb4ee137c452f5
-t:1797375150
+t:1797517184
 U:https://github.com/jedisct1/rsign2.git
 
 P:rsync
@@ -1114,10 +1114,10 @@ U:-
 P:zlib
 V:1.4
 F:zlib-1.4-pollen.tar.zst
-H:54ef1ee6230badea9d3442d5978e947ccaf94d8aa715fcaee8208f3a872cec39
-Z:1330025
+H:1b177804b59ffc86a8c3e4cf53e88b31c38a38a70b428c5f6776bbfe246cf363
+Z:1432751
 C:dd9d5c2d62b52e8acb0e678de5768087eedce914
-t:1797359369
+t:1797517179
 U:https://github.com/madler/zlib.git
 
 P:zstd
