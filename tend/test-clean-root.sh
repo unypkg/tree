@@ -41,6 +41,7 @@ bootstrap_root() {
     else
         git clone --depth 1 --branch "$UNYPKG_REF" https://github.com/unypkg/unypkg.git "${target_root}/pkg/unypkg"
     fi
+    chmod +x "${target_root}/pkg/unypkg/bin/"*
 
     mkdir -p /uny
     unshare -m sh -eu -c '
