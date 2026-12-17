@@ -472,10 +472,10 @@ U:https://github.com/libinjection/libinjection.git
 P:libjpeg-turbo
 V:3.2.1
 F:libjpeg-turbo-3.2.1-pollen.tar.zst
-H:fa6715105cf0dcaa698926d9ae5d0008f0246c5c80acab97b33f5a8c45dbeb35
-Z:1953252
+H:961b6cfdacc5c580d7caa40780fb6edc281c360be9deb6216a886e3edad714bb
+Z:2196753
 C:7b4993786d856cbccabfc0ed2f923ba000e326cc
-t:1797361617
+t:1797503001
 U:https://github.com/libjpeg-turbo/libjpeg-turbo.git
 
 P:libmaxminddb
@@ -626,10 +626,10 @@ U:https://github.com/yaml/libyaml.git
 P:libzip
 V:1.12.1
 F:libzip-1.12.1-pollen.tar.zst
-H:cbe03ef3dce0460309f752a521a73ea9f6da59208c72c47c53b4dadc1f092abc
-Z:836937
+H:d5689646883da4de60a184c612b8fc0d99b03b771217128fc0117222b056b03a
+Z:966256
 C:8e037534ccd62f444abbe4ce265443ee74bbfeb3
-t:1797361644
+t:1797503019
 U:https://github.com/nih-at/libzip.git
 
 P:linux-api-headers
