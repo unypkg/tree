@@ -231,13 +231,13 @@ def build_fresh_packages(
                     if v == s or v.startswith(f"{s}.") or v.startswith(f"{s}-")
                 ]
                 if matches:
-                    best = max(matches, key=version_key)
+                    best = max(matches, key=lambda v: (1 if vers[v].get("t", "").isdigit() else 0, version_key(v)))
                     selected[best] = vers[best]
             if os.path.isfile(os.path.join(buds_dir, pkg[0].lower(), pkg, "flower.sh")) or os.path.isfile(os.path.join(buds_dir, pkg, "flower.sh")):
-                best = max(vers.keys(), key=version_key)
+                best = max(vers.keys(), key=lambda v: (1 if vers[v].get("t", "").isdigit() else 0, version_key(v)))
                 selected[best] = vers[best]
         if not selected:
-            best = max(vers.keys(), key=version_key)
+            best = max(vers.keys(), key=lambda v: (1 if vers[v].get("t", "").isdigit() else 0, version_key(v)))
             selected[best] = vers[best]
         fresh[pkg] = selected
     return fresh

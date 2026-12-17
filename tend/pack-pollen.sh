@@ -311,7 +311,7 @@ trap 'rm -rf "$work_src"' EXIT
         fi
     fi
     if [[ "$source_date_epoch" == "0" || -z "$source_date_epoch" ]]; then
-        source_date_epoch="$(find "$stage_dir" -printf '%T@\n' 2>/dev/null | sort -n | tail -n 1 | cut -d. -f1)"
+        source_date_epoch="$(find "$stage_dir" -mindepth 1 -printf '%T@\n' 2>/dev/null | sort -n | tail -n 1 | cut -d. -f1)"
         [[ "$source_date_epoch" =~ ^[0-9]+$ ]] || source_date_epoch="0"
     fi
 
