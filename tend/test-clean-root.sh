@@ -42,6 +42,10 @@ bootstrap_root() {
         git clone --depth 1 --branch "$UNYPKG_REF" https://github.com/unypkg/unypkg.git "${target_root}/pkg/unypkg"
     fi
     chmod +x "${target_root}/pkg/unypkg/bin/"*
+    if [ -d "${target_root}/pkg/unypkg/keys" ]; then
+        mkdir -p "${target_root}/etc/unypkg/keys"
+        cp -a "${target_root}/pkg/unypkg/keys/." "${target_root}/etc/unypkg/keys/"
+    fi
 
     mkdir -p /uny
     unshare -m sh -eu -c '
@@ -86,7 +90,7 @@ unshare -m sh -eu -c '
     mount --bind "$target" /uny
     export PATH="/uny/nux/bin:/uny/pkg/unypkg/bin:${PATH}"
 
-    update_out=$(/uny/pkg/unypkg/bin/unyp u)
+    update_out=$(UNY_REQUIRE_SIG=1 /uny/pkg/unypkg/bin/unyp u)
     printf "%s\n" "$update_out"
     [ -s /uny/cache/fruits.idx ] || { echo "ERROR: /uny/cache/fruits.idx missing" >&2; exit 1; }
     [ -s /uny/cache/fresh-fruits.idx.minisig ] || { echo "ERROR: /uny/cache/fresh-fruits.idx.minisig missing" >&2; exit 1; }
