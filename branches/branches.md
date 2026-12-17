@@ -28,7 +28,7 @@ flowchart LR
         ip2location["ip2location<br/>8.7.0-10"]:::harvested
         jemalloc["jemalloc<br/>5.4.0-10"]:::harvested
         libaio["libaio<br/>0.3.113-10"]:::harvested
-        libbcrypt["libbcrypt<br/>55ff6434-2"]:::harvested
+        libbcrypt["libbcrypt<br/>39.55ff6434-8"]:::harvested
         libexif["libexif<br/>0.6.26-10"]:::harvested
         libffi["libffi<br/>3.8.3-8"]:::harvested
         libmaxminddb["libmaxminddb<br/>1.14.1-9"]:::harvested
@@ -38,7 +38,7 @@ flowchart LR
         libuv["libuv<br/>1.53.0-9"]:::harvested
         libyaml["libyaml<br/>0.2.7-9"]:::harvested
         lmdb["lmdb<br/>1.0.4-9"]:::harvested
-        luajit["luajit<br/>2.1.b82d612f-1"]:::harvested
+        luajit["luajit<br/>2.1.3093.b82d612f-8"]:::harvested
         lz4["lz4<br/>1.11.1-9"]:::harvested
         m4["m4<br/>1.4.21-11"]:::harvested
         nghttp2["nghttp2<br/>1.71.0-9"]:::harvested
@@ -72,7 +72,7 @@ flowchart LR
     subgraph T4["Tier 4 (10)"]
         direction TB
         binutils["binutils<br/>2.47-7"]:::harvested
-        expect["expect<br/>6.0a2.f3d4402-1"]:::harvested
+        expect["expect<br/>6.0a2.220.f3d4402-5"]:::harvested
         freetype["freetype<br/>2.15.0-6"]:::harvested
         libidn2["libidn2<br/>2.3.8-7"]:::harvested
         mpc["mpc<br/>1.4.1-6"]:::harvested
@@ -138,7 +138,7 @@ flowchart LR
     subgraph T12["Tier 12 (12)"]
         direction TB
         abseil_cpp["abseil-cpp<br/>20260817.0-3"]:::harvested
-        boringssl["boringssl<br/>9e0865b-1"]:::harvested
+        boringssl["boringssl<br/>10831.7f17238-4"]:::harvested
         brotli["brotli<br/>1.2.1-3"]:::harvested
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-3"]:::harvested
         fmt["fmt<br/>12.2.1-3"]:::harvested
