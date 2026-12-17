@@ -391,10 +391,10 @@ U:https://pagure.io/libaio.git
 P:libarchive
 V:3.8.11
 F:libarchive-3.8.11-pollen.tar.zst
-H:c6487f3db40ac169059f4aaf59aa892bf8c441cff03d1b5e969a8d3a4eae3ed6
-Z:5140960
+H:f497c40c25750a1f7e9e8a2c7efb1b7b9eb47e68a685ab3288640d89e2ac9308
+Z:6214260
 C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
-t:1797360965
+t:1797493581
 U:https://github.com/libarchive/libarchive.git
 
 P:libbcrypt
@@ -553,10 +553,10 @@ U:git://git.linux-nfs.org/projects/steved/libtirpc.git
 P:libtool
 V:2.6.2
 F:libtool-2.6.2-pollen.tar.zst
-H:09a872beed3aa973872adbcf957a45581aa83108af0e10c66a95ef64081cfa6b
-Z:1123596
+H:0a6456f3b9e84f7c172cf1c15ad459888359c741ec4a2eff07cebd936657e61d
+Z:1461262
 C:88eac65736853fe5298cb8498ce8ee0857826960
-t:1797361625
+t:1797493572
 U:https://git.savannah.gnu.org/git/libtool.git
 
 P:libunistring
@@ -608,10 +608,10 @@ U:https://github.com/GNOME/libxml2.git
 P:libxslt
 V:1.1.45
 F:libxslt-1.1.45-pollen.tar.zst
-H:a5624edda1738d924296946fb3ad0e3ad1eb52882375a6f7cc27554d4dc89f9e
-Z:1354928
+H:674517ccb0c14fae896d1fb71006e71dc26d128288a9157831d7777521a74735
+Z:1631237
 C:db97b93e62c6f29961b4989d3705d483bc147920
-t:1797361643
+t:1797493572
 U:https://gitlab.gnome.org/GNOME/libxslt.git
 
 P:libyaml
@@ -861,10 +861,10 @@ U:https://github.com/php/php-src.git
 P:pkgconf
 V:3.0.11
 F:pkgconf-3.0.11-pollen.tar.zst
-H:d91081d958309125cb93941cf69203c8274966b5c0d7c5120f73fb3116c51ed1
-Z:202109
+H:14a0c009df618d47462f7af68e99574d5bd1881eb5e10a742b39fd38999b6a0d
+Z:620021
 C:79557f836f62fb7814979b9bae4ec16b4bde0c2f
-t:1797360886
+t:1797493578
 U:https://github.com/pkgconf/pkgconf
 
 P:postfix
@@ -1059,10 +1059,10 @@ U:https://github.com/valkey-io/valkey.git
 P:xorg
 V:2.44
 F:xorg-2.44-pollen.tar.zst
-H:92e9fea29db585a0665105d6a1b93a89ea59161e73e152e44a9b4bd53ceb4723
-Z:6888094
+H:c8f8bf1715fb2e023b9648fc4de3342add3cc8b64a48a1509f6e7d330c5e329d
+Z:4129109
 C:2.44
-t:1797360886
+t:1797493588
 U:-
 
 P:xz
