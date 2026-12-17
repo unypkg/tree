@@ -62,6 +62,7 @@ pkg_build() {
         -D PLUGIN_AUTH_PAM=NO \
         -D PLUGIN_AWS_KEY_MANAGEMENT=NO \
         -D WITH_SYSTEMD=yes \
+        -D WITH_SBOM=OFF \
         ..
 
     #    -D WITHOUT_CLIENTLIBS=YES \
@@ -89,6 +90,7 @@ pkg_post_install() {
         cp -a support-files/systemd/mariadb.service /etc/systemd/system/uny-mariadb.service
         # shellcheck disable=SC1003
         sed -e '/\[Install\]/a\' -e 'Alias=mariadb.service mysqld.service mysql.service mdb.service' -i /etc/systemd/system/uny-mariadb.service
+        # shellcheck disable=SC1003
         sed -e '/ExecStart=/a\' -e 'RuntimeDirectory=mysqld' -i /etc/systemd/system/uny-mariadb.service
         if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
             systemctl daemon-reload || true
