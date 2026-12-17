@@ -6921,6 +6921,19 @@ C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
 Z:run=118906 lib=169343 dev=226780 doc=204206 src=5856489
 H:run=dfc197e22dcf09dac3a5d5223cf6aa1d1f2ba8d8a22878bf2d2420b96fbea9ae lib=b51d2361e12203be0324109f3975bd0c8bc0ba793db5ce55ec283cd47949d08e dev=a7c9f4ec76b9e04fd8b29104a4a10db56210e3435e78dc12338a3d1012e9ad1e doc=9d220ba2557def7597ccdb1f7d59724c553c39a1d68197ad5b579805a402240c src=ca7eb1729e2f1566a759493872e1ac5ca47bdc833b267e0e06337fb070f5f4ea
 
+P:openldap
+V:2.7.2-4
+U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-4
+A:run lib dev doc
+D:glibc/2.44-7
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,openldap/2.7.2-4:lib
+B:glibc/2.44-7 groff/1.25.0-3 linux-api-headers/7.3.9-1
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
+t:1797515628
+Z:run=118913 lib=169340 dev=226808 doc=204101
+H:run=eac830f9dd9a4fa7dd001ecf9c8b949d1a6c79e2ffde6fd905a719ff9c15865d lib=add8392205275e3d7f93c7cd7716e88bf72f4f577d161ba8c8b3e751af366c4c dev=2ea26f7e0626708a8768ed8de706dbc078fdb80c392f5e248db150f5c58d6549 doc=ce83bcd3268264e5cffe0ab1ff16debf3ab8a6266b116465a96b804de8c933a9
+
 P:openlitespeed
 V:1.9.5-1
 U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.5-1
@@ -7703,6 +7716,19 @@ T:glibc/2.44-5 binutils/2.47-1 gcc/16.2.0-3 linux-api-headers/7.3.8-2 pkgconf/3.
 C:48a5ee8a311db69103a6fa25b330e5ff3847af3d
 Z:run=14621474 lib=7079819 dev=922325 src=23527086
 H:run=b35b5e6fe2e37e0d077322e0c75b48edd03ede507b8d7034125811e0bcfc8deb lib=6d660cf6c89969a03b782dbd386b0722ea880634d3736603868d354936e5f6b6 dev=32e2e7e8ccbbaa85325543efa8cffa6c496cdf9cf78cf57aa09d27625deb3cd7 src=0709699febeee3df3b3e4b46e7a7e3b6e1fd7ea687f5c7834a57e0009992b34d
+
+P:php
+V:8.6.0-9
+U:https://github.com/unypkg/fruits/releases/download/php-8.6.0-9
+A:run lib dev
+D:argon2/20190702-10 bzip2/1.0.8-10 curl/8.24.0-7 freetype/2.15.0-6 gcc/16.2.0-9 glibc/2.44-7 gmp/6.3.0-10 icu/77.1-9 imagemagick/7.1.2.38-7 libidn2/2.3.8-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libpsl/0.23.3-6 libtool/2.6.2-4 libunistring/1.5-5 libwebp/1.6.0-3 libxml2/2.15.4-6 libzip/1.12.1-3 ncurses/6.6-1 nghttp2/1.71.0-9 oniguruma/6.9.10-10 openssl/4.1.1-12 readline/8.3-1 sqlite/3.55.0-11 zlib/1.4-11 zstd/1.6.0-15
+R:lib=argon2/20190702-10:lib,bzip2/1.0.8-10:lib,curl/8.24.0-7:lib,freetype/2.15.0-6:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,gmp/6.3.0-10:lib,icu/77.1-9:lib,imagemagick/7.1.2.38-7:lib,libidn2/2.3.8-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libpsl/0.23.3-6:lib,libtool/2.6.2-4:lib,libunistring/1.5-5:lib,libwebp/1.6.0-3:lib,libxml2/2.15.4-6:lib,libzip/1.12.1-3:lib,ncurses/6.6-1:run,nghttp2/1.71.0-9:lib,oniguruma/6.9.10-10:lib,openssl/4.1.1-12:lib,readline/8.3-1:run,sqlite/3.55.0-11:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib run=argon2/20190702-10:lib,bzip2/1.0.8-10:lib,curl/8.24.0-7:lib,freetype/2.15.0-6:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,gmp/6.3.0-10:lib,icu/77.1-9:lib,imagemagick/7.1.2.38-7:lib,libidn2/2.3.8-7:lib,libjpeg-turbo/3.2.1-3:lib,libpng/1.6.59-12:lib,libpsl/0.23.3-6:lib,libtool/2.6.2-4:lib,libunistring/1.5-5:lib,libwebp/1.6.0-3:lib,libxml2/2.15.4-6:lib,libzip/1.12.1-3:lib,ncurses/6.6-1:run,nghttp2/1.71.0-9:lib,oniguruma/6.9.10-10:lib,openssl/4.1.1-12:lib,php/8.6.0-9:lib,readline/8.3-1:run,sqlite/3.55.0-11:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
+B:argon2/20190702-10 autoconf/2.73-4 bison/3.8.2-5 bzip2/1.0.8-10 curl/8.24.0-7 freetype/2.15.0-6 gcc/16.2.0-9 gettext/1.0-5 glibc/2.44-7 gmp/6.3.0-10 icu/77.1-9 imagemagick/7.1.2.38-7 libexif/0.6.26-10 libgd/2.3.3-7 libjpeg-turbo/3.2.1-3 libpng/1.6.59-12 libwebp/1.6.0-3 libxml2/2.15.4-6 libxslt/1.1.45-3 libzip/1.12.1-3 linux-api-headers/7.3.9-1 ncurses/6.6-1 oniguruma/6.9.10-10 openssl/4.1.1-12 pcre2/10.50-7 perl/5.44.0-6 pkgconf/3.0.11-4 re2c/4.6-9 readline/8.3-1 sqlite/3.55.0-11 zlib/1.4-11 zstd/1.6.0-15
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-9 linux-api-headers/7.3.9-1 pkgconf/3.0.11-4
+C:48a5ee8a311db69103a6fa25b330e5ff3847af3d
+t:1797516964
+Z:run=14906131 lib=7482727 dev=939845
+H:run=01e1ec13459debea88ead4ac30deba03f290130b6bd267c87b3ab3619b7f6724 lib=8b0ad130fb98cbb3fec933c4dbd02909a2714b23a6de6f31fabe1875d3e943e4 dev=03d57120ed6de9a5388021627dcca957df2e4d2914c5d03d373a95d60861395f
 
 P:pkgconf
 V:3.0.11-1
