@@ -160,11 +160,11 @@ flowchart LR
     end
     subgraph T14["Tier 14 (5)"]
         direction TB
-        crowdsec["crowdsec<br/>1.8.3-5"]:::harvested
-        libwebp["libwebp<br/>1.6.0-2"]:::harvested
-        mariadb["mariadb<br/>12.3.4-5"]:::harvested
-        netpbm["netpbm<br/>10.86.51-5"]:::harvested
-        valkey["valkey<br/>9.2.2-3"]:::harvested
+        crowdsec["crowdsec<br/>1.8.3-6"]:::harvested
+        libwebp["libwebp<br/>1.6.0-3"]:::harvested
+        mariadb["mariadb<br/>12.3.4-6"]:::harvested
+        netpbm["netpbm<br/>10.86.51-6"]:::harvested
+        valkey["valkey<br/>9.2.2-4"]:::harvested
     end
     subgraph T15["Tier 15 (4)"]
         direction TB
