@@ -143,10 +143,12 @@ if [ -z "$hist_spec" ]; then
         /^P:/ { p = substr($0, 3); v = "" }
         /^V:/ { v = substr($0, 3) }
         /^A:/ {
-            if (p == "curl" && v != "" && v != fresh_curl && $0 ~ /(^|[[:space:]])run([[:space:]]|$)/) {
-                print "curl/" v ":run"
-                exit
+            if (p == "curl" && v != "" && v != fresh_curl && $0 ~ /(^|[[:space:]]|:)run([[:space:]]|$)/) {
+                hist = "curl/" v ":run"
             }
+        }
+        END {
+            if (hist != "") print hist
         }
     ' "${TREE_ROOT}/harvest/fresh-fruits.idx" "${TREE_ROOT}/harvest/stored-fruits.idx")
 fi
