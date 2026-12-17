@@ -373,10 +373,10 @@ U:https://github.com/jemalloc/jemalloc.git
 P:less
 V:714
 F:less-714-pollen.tar.zst
-H:527f587381694510149b569bab39d75d9ddbba7ca30fd012f009cd98fb276bf0
-Z:861925
+H:8a32e65c188fafbe58951049756dd337f7775c99a0563c6b48be1cd2a36131e2
+Z:1107980
 C:470c9667b39e03b7ccf6b70abe4c6b2ba3ac137a
-t:1797360943
+t:1797493733
 U:https://github.com/gwsw/less.git
 
 P:libaio
