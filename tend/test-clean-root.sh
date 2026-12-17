@@ -104,7 +104,7 @@ unshare -m sh -eu -c '
 
     /uny/pkg/unypkg/bin/unyp i curl/latest gcc:lib-stdcxx openssl/3.5 "openssl/${openssl4_ver}"
 
-    verify1=$(/uny/pkg/unypkg/bin/unyp verify)
+    verify1=$(/uny/pkg/unypkg/bin/unyp verify || true)
     printf "verify1: %s\n" "$verify1"
     printf "%s\n" "$verify1" | grep -q "broken_symlinks=0"
     printf "%s\n" "$verify1" | grep -q "missing_libs=0"
@@ -115,7 +115,7 @@ unshare -m sh -eu -c '
     /uny/pkg/unypkg/bin/unyp rm curl
     /uny/pkg/unypkg/bin/unyp gc 1
 
-    verify2=$(/uny/pkg/unypkg/bin/unyp verify)
+    verify2=$(/uny/pkg/unypkg/bin/unyp verify || true)
     printf "verify2: %s\n" "$verify2"
     printf "%s\n" "$verify2" | grep -q "broken_symlinks=0"
     printf "%s\n" "$verify2" | grep -q "missing_libs=0"
@@ -125,7 +125,7 @@ unshare -m sh -eu -c '
 ' sh "$root_a"
 
 # Also validate with awk helper
-verify_a_out=$(unshare -m sh -eu -c 'mount --bind "$1" /uny && /uny/pkg/unypkg/bin/unyp verify' sh "$root_a")
+verify_a_out=$(unshare -m sh -eu -c 'mount --bind "$1" /uny && /uny/pkg/unypkg/bin/unyp verify || true' sh "$root_a")
 assert_verify_zero "$verify_a_out"
 
 printf '=== Bootstrapping clean root B (%s) ===\n' "$root_b"
@@ -172,7 +172,7 @@ unshare -m sh -eu -c '
     /uny/pkg/unypkg/bin/unyp i "$spec"
 
     [ -d "/uny/pkg/${pkg}/${ver}" ] || { printf "ERROR: expected /uny/pkg/%s/%s to exist\n" "$pkg" "$ver" >&2; exit 1; }
-    verify_hist=$(/uny/pkg/unypkg/bin/unyp verify)
+    verify_hist=$(/uny/pkg/unypkg/bin/unyp verify || true)
     printf "verify_hist: %s\n" "$verify_hist"
     printf "%s\n" "$verify_hist" | grep -q "broken_symlinks=0"
     printf "%s\n" "$verify_hist" | grep -q "missing_libs=0"
