@@ -125,8 +125,8 @@ flowchart LR
     end
     subgraph T10["Tier 10 (2)"]
         direction TB
-        curl["curl<br/>8.24.0-6"]:::harvested
-        fontconfig["fontconfig<br/>2.18.4-2"]:::harvested
+        curl["curl<br/>8.24.0-7"]:::harvested
+        fontconfig["fontconfig<br/>2.18.4-3"]:::harvested
     end
     subgraph T11["Tier 11 (4)"]
         direction TB
