@@ -174,10 +174,10 @@ U:https://git.code.sf.net/p/dos2unix/dos2unix
 P:dovecot
 V:2.4.5
 F:dovecot-2.4.5-pollen.tar.zst
-H:7cfe726098baa6452dcbaf807f5b5490333e9b0b7fdb1954cefac8275f68bded
-Z:5422361
+H:171e35a50d9b2c75ecd112ca2a704569e9e2d17ab09ca54e994aff99c1f137a9
+Z:6691129
 C:0df514df79c52c4e03c557e4b0570213ad2ec344
-t:1797499254
+t:1797501162
 U:https://github.com/dovecot/core.git
 
 P:elfutils
