@@ -8,6 +8,8 @@ pkggit="https://github.com/pkgconf/pkgconf refs/tags/pkgconf-[0-9.]*"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool")
+
 pkg_fetch() {
     # shellcheck disable=SC2086
     latest_head="$(git ls-remote --refs --tags --sort="v:refname" $pkggit | grep -E "pkgconf-[0-9]([.0-9]+)+$" | tail -n 1)"
@@ -16,7 +18,7 @@ pkg_fetch() {
     version_details
     git_clone_source_repo
     cd "$pkg_git_repo_dir" || exit 1
-    autoreconf -i
+    autoreconf -fi || exit 1
     cd /uny/sources || exit 1
     archiving_source
 }

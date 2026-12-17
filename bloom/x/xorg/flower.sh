@@ -29,7 +29,7 @@ gitdepth="--depth=1"
     cd ../.. || exit
 
     cd proto/xorgproto || exit
-    command -v meson >/dev/null 2>&1 || { python3 -m venv /tmp/meson && /tmp/meson/bin/pip install -q meson && export PATH="/tmp/meson/bin:$PATH"; }
+    command -v meson >/dev/null 2>&1 || { "$(uny_latest_pkg_dir python)/bin/python3" -m venv /tmp/meson && /tmp/meson/bin/pip install --no-index --find-links ../../_wheels -q meson && export PATH="/tmp/meson/bin:$PATH"; }
     autoreconf -v --install || exit 1
     ./configure "${xorg_config[@]}"
     mkdir build

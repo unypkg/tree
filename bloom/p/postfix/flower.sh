@@ -56,7 +56,11 @@ pkg_build() {
 
     pcre2_dir=(/uny/pkg/pcre2/*)
     CCARGS="$CCARGS -DHAS_PCRE=2 -I${pcre2_dir[0]}/include"
-    AUXLIBS_PCRE=$(pcre2-config --libs8)
+    if [[ -x "${pcre2_dir[0]}/bin/pcre2-config" ]]; then
+        AUXLIBS_PCRE=$("${pcre2_dir[0]}/bin/pcre2-config" --libs8)
+    else
+        AUXLIBS_PCRE="-L${pcre2_dir[0]}/lib -lpcre2-8"
+    fi
 
     uny_install_root=/uny/pkg/"$pkgname"/"$pkgver"
 

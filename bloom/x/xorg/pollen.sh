@@ -6,6 +6,8 @@ pkgname="xorg"
 
 gitdepth="--depth=1"
 
+uny_fetch_deps=("python")
+
 pkg_fetch() {
     #pkggit="https://github.com/xorg/xorg.git refs/tags/*"
 
@@ -77,5 +79,7 @@ pkg_fetch() {
     # shellcheck disable=SC2086
     git clone $gitdepth --recurse-submodules -j8 --single-branch -b "$git_tag" "$git_repo"
     cd /uny/sources || exit
+    mkdir -p xorg/_wheels
+    python3 -m pip download meson -d xorg/_wheels || exit 1
     archiving_source
 }

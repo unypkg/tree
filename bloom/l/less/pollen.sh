@@ -19,7 +19,7 @@ pkg_fetch() {
     version_details
     git_clone_source_repo
     cd "$pkg_git_repo_dir" || exit 1
-    make -f Makefile.aut all distfiles
+    make -f Makefile.aut all distfiles || exit 1
     cd /uny/sources || exit 1
     archiving_source
 }
