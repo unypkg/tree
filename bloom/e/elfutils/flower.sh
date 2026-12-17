@@ -13,6 +13,7 @@ pkg_build() {
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --enable-maintainer-mode \
         --disable-debuginfod \
+        --disable-nls \
         --program-prefix="eu-"
 
     make -j"$(nproc)"
