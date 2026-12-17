@@ -11,7 +11,7 @@ pkggit="https://git.savannah.gnu.org/git/groff.git refs/tags/*"
 
 gitdepth="--depth=1"
 
-uny_fetch_deps=("perl" "m4" "autoconf" "automake" "libtool" "texinfo" "gettext" "pkgconf")
+uny_fetch_deps=("perl" "m4" "autoconf" "automake" "automake/latest:dev" "libtool" "libtool/latest:dev" "texinfo" "gettext" "gettext/latest:dev" "pkgconf" "pkgconf/latest:dev")
 
 pkg_fetch() {
     # shellcheck disable=SC2086
