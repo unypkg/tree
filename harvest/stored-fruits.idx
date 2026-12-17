@@ -586,6 +586,19 @@ Z:run=86155 lib=1535741 dev=476997
 H:run=b355c91091ddb9358bf03b9f17971c0cf7d6746e21c4cf4bfd166b25a8f11149 lib=8f4d0f5340b4ef5c9e18abc3ccefbae2cb8e99ecf1117c4abcb404c42427186e dev=51f7acd226bd70ef5a9999fdbbf9745f23805e9048707ecb7bb2ab2b81c8033c
 
 P:boringssl
+V:10831.7f17238-2
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10831.7f17238-2
+A:run lib dev
+D:gcc/16.2.0-5 glibc/2.44-7
+R:lib=gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib run=boringssl/10831.7f17238-2:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib
+B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 ninja/1.13.2-5
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:7f17238bd5984d7bfb3b1e63437848f68f43659f
+t:1797514491
+Z:run=86185 lib=1529613 dev=477418
+H:run=25ba2fa72ef780e6f56c72d592f10d790aa0ab53e30a9f414880e470ea23e6aa lib=34f1f091d9568e9171c1d2dbf3354961a0d52ac41db09a7a4dc8a8053f846053 dev=4c3a537f2ddcedb2519bdd45297f9cac69ac78bb3c4c394d6479aa13c5c3dbc3
+
+P:boringssl
 V:22d5994-1
 U:https://github.com/unypkg/fruits/releases/download/boringssl-22d5994-1
 A:run dev src
@@ -3704,6 +3717,19 @@ C:58bc9c771db13a518362ed5803739d7942ea7650
 t:1797502413
 Z:run=12355 lib=259559 dev=341944
 H:run=3144751cc5b1f82b96365a70163fbda9c654c50bd02dae129d823f5863e34445 lib=1c8010965db388c8a33e7f7865dfb5b454115d2da1ede06ad0261782395ecc06 dev=8bbd471422a97cf9967b0d7d1d8b869a7fb20ccd81fb5edc9e3bcbc8de2dd7e8
+
+P:libevent
+V:2.2.2.alpha-3
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-3
+A:run lib dev
+D:glibc/2.44-7 openssl/4.1.1-12
+R:lib=glibc/2.44-7:lib,openssl/4.1.1-12:lib run=libevent/2.2.2.alpha-3:lib
+B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 openssl/4.1.1-12
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:58bc9c771db13a518362ed5803739d7942ea7650
+t:1797514356
+Z:run=12295 lib=257640 dev=339814
+H:run=23fe47f750ed5104e94381f9053da38bbe3837e7c07f21641d94c45bb42a91aa lib=0cdf0a62e9981a88db87ac057fbdbd48757a4c29571d9b7053de2b020791fc3e dev=6512bcb84ef4b32608c32d72dff630b86668e52ab7d8853c7dbfde41fdb091b1
 
 P:libexif
 V:0.6.26-1
