@@ -3956,6 +3956,19 @@ C:7b4993786d856cbccabfc0ed2f923ba000e326cc
 Z:run=223789 lib=487364 dev=52092 doc=123981 src=2384018
 H:run=fd54eb26680abd3d2541496636f6e591fbce0195fc330d540900b90aff3b3b52 lib=7c13fe026d5406558ef2c209776f34e16dca8ba254ba4ddc9ce6305aa5767442 dev=0f2fdca5214922dff73f602a67a24dfb9f93e3a0cf4185bef6419d0cf06e2c73 doc=acdb89e98f76a00c607948d779d2ed9748d829fb2e0026dcb393a00609f4fb03 src=bfda7a2e5126940235c37b4efffeb6961e22aff6e389ed7b6804c8dd1c741a53
 
+P:libjpeg-turbo
+V:3.2.1-3
+U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-3
+A:run lib dev doc
+D:glibc/2.44-7
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libjpeg-turbo/3.2.1-3:lib
+B:cmake/4.5.1-10 glibc/2.44-7 linux-api-headers/7.3.9-1 yasm/1.3.0-9
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:7b4993786d856cbccabfc0ed2f923ba000e326cc
+t:1797503182
+Z:run=223780 lib=448794 dev=52094 doc=123982
+H:run=8337a4c52fc2f62165790e28b9da51ed252b34415a5877f981c1a0288d9ba2c1 lib=8d9e838a71e9b11051c40a2fc510505b67cc4408e7df5787540d2df4d8dab0e7 dev=4eab9e67b9fd63f6153b75bffa21ce62137be8d1108c1eea3b7394ea8dae145c doc=30ad7911644b066f8efaf198e264c39b2ffb97daf2d718e811e2a77753588cb4
+
 P:libmaxminddb
 V:1.14.1-1
 U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-1
