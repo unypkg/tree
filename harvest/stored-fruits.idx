@@ -3725,6 +3725,18 @@ Z:run=325 dev=16215
 H:run=b103831cd8637684a363701990a3f33a0778d1cd0e6f1b76f1084b6161e858b2 dev=8c87ed5e683b5e5424728beb2cc1a3a8b9830068f1172f7a41ca3850e6ec45f2
 
 P:libbcrypt
+V:39.55ff6434-8
+U:https://github.com/unypkg/fruits/releases/download/libbcrypt-39.55ff6434-8
+A:run dev
+R:run=-
+B:glibc/2.44-7 linux-api-headers/7.3.9-1
+T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+C:55ff64349dec3012cfbbb1c4f92d4dbd46920213
+t:1797517134
+Z:run=328 dev=16216
+H:run=ed08114260aea1e5afef18e7919b3eab9be2e9dd0d2f6948c5d6612495e69bc2 dev=a2bb9cd495da48a5532e9505144309ceb863c4fc1486f0f8f79429db938a6e81
+
+P:libbcrypt
 V:55ff6434-1
 U:https://github.com/unypkg/fruits/releases/download/libbcrypt-55ff6434-1
 A:runtime dev src
