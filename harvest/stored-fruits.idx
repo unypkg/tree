@@ -2006,6 +2006,19 @@ t:1797513947
 Z:run=317779 lib=1796 dev=3800 doc=147760
 H:run=e735f92f32b555d1719ee51b300ac7029f195c6b7339d7bdba18203a74157440 lib=6797f7f55859f431af5e1d853f93721514c4f762ca327633e7310203b98506cc dev=d73f049d9f63eba38c0684579ffcd5db887cbb6559c416f87c60ff077dd71d91 doc=2fac3b15d449a322f9a0530cb05843a070d5a214dcf0846e520393f98a16404a
 
+P:flex
+V:2.7.21-9
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.21-9
+A:run lib dev doc
+D:glibc/2.44-7
+R:lib=glibc/2.44-7:lib run=flex/2.7.21-9:lib,glibc/2.44-7:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-2 m4/1.4.21-11
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:32fb224150b90d36475d6f438b0eb296dc1ad24a
+t:1797545772
+Z:run=317068 lib=1791 dev=3839 doc=147572
+H:run=0dd8c34585c6bf095c3cb18e9d80aa1cbf0627f6986d7853df8f45f9a09e5b31 lib=d616d1b1ed22d1b46f217a64d2c364484b219a911948374325e55f99d2e42699 dev=6d3a6b48d784f178145e2292d1d3b73115829d1e6a7773568c4e021f4f1afb41 doc=f730f6928e70e114f04162492027192feaea5f2f93c4ba5deb324ba8b70629d4
+
 P:fmt
 V:12.2.1-1
 U:https://github.com/unypkg/fruits/releases/download/fmt-12.2.1-1
