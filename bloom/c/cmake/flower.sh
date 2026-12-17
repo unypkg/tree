@@ -4,7 +4,7 @@
 
 pkgname="cmake"
 
-uny_bdeps=("glibc" "linux-api-headers" "expat" "curl" "libarchive" "libuv" "libxml2" "zlib")
+uny_bdeps=("glibc" "linux-api-headers" "expat" "curl" "libarchive" "libuv" "libxml2" "zlib" "bzip2" "xz" "zstd" "nghttp2" "openssl" "libpsl" "libidn2" "libunistring")
 
 pkg_build() {
     ./bootstrap --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
