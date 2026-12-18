@@ -5918,6 +5918,19 @@ t:1797599760
 Z:run=70497 lib=329769 dev=30685 doc=10386
 H:run=22c128ccfb81765576906164086566932d2525a67147003b76f386e497dc8fcd lib=2871fa1c6b338eb746748bbc4cb02235b95101e8937563d3a2810256acd01843 dev=277a61a447663e81e939ba2277f4ad8e87930b556973306cd38ded43a69aa1b7 doc=465a512eb4dab345799c2393a02dcb800f4e2273e284e41f1cd5837791edb73d
 
+P:libwebp
+V:1.6.0-7
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-7
+A:run lib dev doc
+D:glibc/2.44-7 libjpeg-turbo/3.2.1-6 libpng/1.6.59-12 libtiff/4.7.2-7 xz/5.8.5-9 zlib/1.4-11 zstd/1.6.0-15
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libjpeg-turbo/3.2.1-6:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-7:lib,libwebp/1.6.0-7:lib,xz/5.8.5-9:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
+B:glibc/2.44-7 libjpeg-turbo/3.2.1-6 libpng/1.6.59-12 libtiff/4.7.2-7 linux-api-headers/7.3.9-2 zlib/1.4-11
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
+t:1797630083
+Z:run=69999 lib=329525 dev=30741 doc=10427
+H:run=1f5919722429531a89942ae90e70d6ece869077ddde4ac67a9343cd05bc21bcb lib=195761ac0f74b69d8b4fa892497011b277935af52942cd40f0a589fe26158597 dev=e5aaa41de9b98846545f85dc00cc19f2d322fa738076573c7c8d830ef7d7f5de doc=7531c0d9c50d256a8d73ecb9438cbdc71b64a57b7484d9ab2707e07ca2843825
+
 P:libxml2
 V:2.15.4-1
 U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-1
