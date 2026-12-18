@@ -6873,6 +6873,19 @@ t:1797448835
 Z:run=359 lib=68275 dev=4926 doc=35487
 H:run=12b85cc068910371302fa4396bc49b226837f224c14e3704c502a4df4d7566f0 lib=8f46f947c49fd6a154982867b76ec137ff32dcbc64ef84076696a3be4cbfad0f dev=d04b2f92e6ee4074273396bee0c470f18d5f229084e60e3f9d32e3b6526ef20e doc=ab56006562ff8f7ae9dd352d0db4c8f281aa68a36156ea7c5a9fa4eb25164948
 
+P:mpc
+V:1.4.1-7
+U:https://github.com/unypkg/fruits/releases/download/mpc-1.4.1-7
+A:run lib dev doc
+D:glibc/2.44-7 gmp/6.3.0-10 mpfr/4.2.2-12
+R:lib=glibc/2.44-7:lib,gmp/6.3.0-10:lib,mpfr/4.2.2-12:lib run=mpc/1.4.1-7:lib
+B:glibc/2.44-7 gmp/6.3.0-10 linux-api-headers/7.3.9-2 mpfr/4.2.2-12
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:532a18ae8222f928c58f7ffd1b4f0122062172bd
+t:1797630079
+Z:run=354 lib=68206 dev=4959 doc=35494
+H:run=38c3b96541d739409c5c8c5589e34bbc63a2ac944853b6858bfc614a5bd0ca55 lib=0ebec6fcd47f709c6b1d3efa00574b01e8b15fda6c3afd361f37a9ca85bfe5f1 dev=501c679c34494463cd1706feb0a3cc781f108635393051eff1276ddfaf4b8c11 doc=0ae54c6c795277558e52b4214911932067bb9f9811ba39c7e9984f5aa89b5c61
+
 P:mpfr
 V:4.2.2-1
 U:https://github.com/unypkg/fruits/releases/download/mpfr-4.2.2-1
