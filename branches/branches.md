@@ -152,11 +152,11 @@ flowchart LR
     end
     subgraph T13["Tier 13 (5)"]
         direction TB
-        libtiff["libtiff<br/>4.7.2-5"]:::harvested
+        libtiff["libtiff<br/>4.7.2-6"]:::harvested
         openlitespeed["openlitespeed<br/>1.9.6-4"]:::harvested
         re2["re2<br/>2026.12.08-5"]:::harvested
         rsign2["rsign2<br/>0.7.0-8"]:::harvested
-        systemd["systemd<br/>262.2-5"]:::harvested
+        systemd["systemd<br/>262.2-6"]:::harvested
     end
     subgraph T14["Tier 14 (5)"]
         direction TB
