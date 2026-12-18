@@ -488,17 +488,17 @@ Z:run=262310 lib=14181137 dev=16030553 doc=16688
 H:run=54a8754edc3cdfc966946ccdef42ec37d8ef258ee941aa026f416e317968f272 lib=22a998356fcf44cb389926d4455679ab6f48e02f326189c2a9fd494e21dd5de9 dev=0e56c45a5a566ca399e9eadc9cbfbe925fc8d5521494fbba00ee15b154e70c9b doc=e7e19a1ebe3ef72febdd866b4e8ee26834c46c3f310e67e8ac59f2c7d79c1b86
 
 P:imagemagick
-V:7.1.2.38-10
-U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.38-10
+V:7.1.2.38-11
+U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.38-11
 A:run lib dev doc
 D:freetype/2.15.0-6 gcc/16.2.0-9 glibc/2.44-7 libjpeg-turbo/3.2.1-6 libpng/1.6.59-12 libtiff/4.7.2-7 libtool/2.6.2-4 libwebp/1.6.0-6 libxml2/2.15.4-6 xz/5.8.5-9 zlib/1.4-11 zstd/1.6.0-15
-R:lib=freetype/2.15.0-6:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-6:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-7:lib,libtool/2.6.2-4:lib,libwebp/1.6.0-6:lib,libxml2/2.15.4-6:lib,xz/5.8.5-9:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib run=freetype/2.15.0-6:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,imagemagick/7.1.2.38-10:lib,libtool/2.6.2-4:lib,libxml2/2.15.4-6:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
+R:lib=freetype/2.15.0-6:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,libjpeg-turbo/3.2.1-6:lib,libpng/1.6.59-12:lib,libtiff/4.7.2-7:lib,libtool/2.6.2-4:lib,libwebp/1.6.0-6:lib,libxml2/2.15.4-6:lib,xz/5.8.5-9:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib run=freetype/2.15.0-6:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,imagemagick/7.1.2.38-11:lib,libtool/2.6.2-4:lib,libxml2/2.15.4-6:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
 B:curl/8.24.0-7 freetype/2.15.0-6 glibc/2.44-7 libjpeg-turbo/3.2.1-6 libpng/1.6.59-12 libtiff/4.7.2-7 libtool/2.6.2-4 libwebp/1.6.0-6 libxml2/2.15.4-6 linux-api-headers/7.3.9-2
 T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:2edec0e20d6cb891cd0daee054ac5a985b807af2
-t:1797602489
-Z:run=24349 lib=3007258 dev=144256 doc=6219911
-H:run=e7fa1e7deaa5dccbc02aa9a21a88ff214528424b43a2d4f987257059a592b175 lib=3080b74d30f6e0cce09163be71ee2a44d9247dd3073baf8a5f151b82a33e50cc dev=4c9e21f90e7ae4afcaecb6c0181e3d4f809e89882a29d6fb66ca8f21e7e10e8c doc=cc29ef5726d4b6812704af29a8c51d928150069cd63b7fc42168f46e84bcc42e
+t:1797631994
+Z:run=23722 lib=2987155 dev=143558 doc=6216029
+H:run=39e18b900b08616ab197684bf866c8274dd06c91352910cfa573d6586ed78b6e lib=6d4aaf1a8e39b8647a8ff6d4c7c24bdb202efed45466127f3fb8d5b9c44781dc dev=9ac7b59fa03d3a339c2930fe44d9d3c6915830e4dbcf0b4c43e69070eaae35e2 doc=35b2b09d446b11ccf5762e41e4e17cb65764853f197fe9e010c56bfefda26e53
 
 P:ip2location
 V:8.7.0-10
