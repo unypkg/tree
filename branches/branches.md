@@ -176,7 +176,7 @@ flowchart LR
     subgraph T16["Tier 16 (2)"]
         direction TB
         openldap["openldap<br/>2.7.2-4"]:::harvested
-        php["php<br/>8.6.0-9"]:::harvested
+        php["php<br/>8.6.0-10"]:::harvested
     end
     T0 --> T1
     T1 --> T2
