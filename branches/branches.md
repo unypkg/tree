@@ -104,7 +104,7 @@ flowchart LR
         libtool["libtool<br/>2.6.2-4"]:::harvested
         libxslt["libxslt<br/>1.1.45-3"]:::harvested
         ninja["ninja<br/>1.13.2-5"]:::harvested
-        pkgconf["pkgconf<br/>3.0.11-4"]:::harvested
+        pkgconf["pkgconf<br/>3.0.11-5"]:::harvested
         postfix["postfix<br/>3.11.8-4"]:::harvested
     end
     subgraph T7["Tier 7 (4)"]
