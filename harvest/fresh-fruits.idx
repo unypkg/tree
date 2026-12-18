@@ -850,17 +850,17 @@ Z:run=69999 lib=329525 dev=30741 doc=10427
 H:run=1f5919722429531a89942ae90e70d6ece869077ddde4ac67a9343cd05bc21bcb lib=195761ac0f74b69d8b4fa892497011b277935af52942cd40f0a589fe26158597 dev=e5aaa41de9b98846545f85dc00cc19f2d322fa738076573c7c8d830ef7d7f5de doc=7531c0d9c50d256a8d73ecb9438cbdc71b64a57b7484d9ab2707e07ca2843825
 
 P:libxml2
-V:2.15.4-6
-U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-6
+V:2.15.4-7
+U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-7
 A:run lib dev
 D:glibc/2.44-7 ncurses/6.6-1 readline/8.3-1
-R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libxml2/2.15.4-6:lib,ncurses/6.6-1:run,readline/8.3-1:run
-B:expat/2.11.0-9 glibc/2.44-7 linux-api-headers/7.3.9-1 openssl/4.1.1-12 python/3.15.3-9 readline/8.3-1
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libxml2/2.15.4-7:lib,ncurses/6.6-1:run,readline/8.3-1:run
+B:expat/2.11.0-9 glibc/2.44-7 linux-api-headers/7.3.9-2 openssl/4.1.1-12 python/3.15.3-9 readline/8.3-1
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:9fac185ccc0b719eb647db902d5c13c3aaa96263
-t:1797459628
-Z:run=38487 lib=651818 dev=818954
-H:run=f061ba356b8ab687403d5b1b9e3b4989979c1dbfb21b2604f9448211933bd123 lib=420dbaf616954c2bab3eae7fa1ef307cfa98ddd24f2092a2ec51467f4b91baf0 dev=110b7260251200cb457fda5280d4947aa559009cb73a03fbf5d9fc36ddec7f3e
+t:1797630967
+Z:run=38425 lib=652286 dev=820570
+H:run=b911837ec0a088769ab2bf09f02741cfaa37eed171c8141a670d35c207448253 lib=2c56502834671c2364e3e09fe9d1c64591a39d69c43b0b17c723814f5e11bd9d dev=27c2fca9da606f3d3e441b651852987195227d7696b2ad4ec8da90b12eebb1db
 
 P:libxslt
 V:1.1.45-3
