@@ -10112,6 +10112,19 @@ t:1797494608
 Z:run=1862654 lib=83277 dev=802 doc=471514
 H:run=d59da53c58977cab9890eb3a5caedb4eef60cac557bb447d3712aeb2c4362db8 lib=023fcdd3c739ce24986e76f762a41e407280940696bbc1a53feb8ec93a1fdcc6 dev=4ca185e6948ebad8e00237fdda70619a4434569bcf16ada98339955fe5d3d7ab doc=6e42f14c5dd0b9d6b46b4e6d7e0d700ec6729387e391d8f5ec15b5ff063410a7
 
+P:texinfo
+V:7.3-5
+U:https://github.com/unypkg/fruits/releases/download/texinfo-7.3-5
+A:run lib dev doc
+D:glibc/2.44-7 ncurses/6.6-1
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,ncurses/6.6-1:run,texinfo/7.3-5:lib
+B:gcc/16.2.0-9 gettext/1.0-5 glibc/2.44-7 linux-api-headers/7.3.9-2 ncurses/6.6-1 perl/5.44.0-6
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
+t:1797630147
+Z:run=1874190 lib=644421 dev=1830 doc=470854
+H:run=b4513cb5e80dacf03c056844b7291b99200e152c283c9fb3090200c529060c87 lib=b62462ddc187ea8d7686bbd6598dc54ee079d70dce07581e3d536215fd60dd8f dev=9258545ac37f63cf840a761e4cf9f15712104b654272a8663f71db92f78ab3f7 doc=355b1398f0dd898105f984b4c0beb740004a59eed5ba1c07f0fc4d26f06cc167
+
 P:udns
 V:0.4-1
 U:https://github.com/unypkg/fruits/releases/download/udns-0.4-1
