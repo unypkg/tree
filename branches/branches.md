@@ -112,7 +112,7 @@ flowchart LR
         bison["bison<br/>3.8.2-5"]:::harvested
         perl["perl<br/>5.44.0-6"]:::harvested
         postgresql["postgresql<br/>19.0-4"]:::harvested
-        xorg["xorg<br/>2.44-10"]:::harvested
+        xorg["xorg<br/>2.44-11"]:::harvested
     end
     subgraph T8["Tier 8 (2)"]
         direction TB
