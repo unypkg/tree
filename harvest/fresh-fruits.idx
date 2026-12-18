@@ -190,17 +190,17 @@ Z:run=51966
 H:run=7190c36bcf28adef27a69e4c2fc6e366463fe49c322ff1d4837cdd543f1d982a
 
 P:curl
-V:8.24.0-7
-U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-7
+V:8.24.0-8
+U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-8
 A:run lib dev doc
 D:glibc/2.44-7 libidn2/2.3.8-7 libpsl/0.23.3-6 libunistring/1.5-5 nghttp2/1.71.0-9 openssl/4.1.1-12 zlib/1.4-11 zstd/1.6.0-15
-R:lib=glibc/2.44-7:lib,libidn2/2.3.8-7:lib,libpsl/0.23.3-6:lib,libunistring/1.5-5:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib run=curl/8.24.0-7:lib,glibc/2.44-7:lib,libidn2/2.3.8-7:lib,libpsl/0.23.3-6:lib,libunistring/1.5-5:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
-B:autoconf/2.73-4 automake/1.20-4 glibc/2.44-7 libidn2/2.3.8-7 libpsl/0.23.3-6 libtool/2.6.2-4 libunistring/1.5-5 linux-api-headers/7.3.9-1 nghttp2/1.71.0-9 openssl/4.1.1-12 zlib/1.4-11 zstd/1.6.0-15
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+R:lib=glibc/2.44-7:lib,libidn2/2.3.8-7:lib,libpsl/0.23.3-6:lib,libunistring/1.5-5:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib run=curl/8.24.0-8:lib,glibc/2.44-7:lib,libidn2/2.3.8-7:lib,libpsl/0.23.3-6:lib,libunistring/1.5-5:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
+B:autoconf/2.73-4 automake/1.20-4 glibc/2.44-7 libidn2/2.3.8-7 libpsl/0.23.3-6 libtool/2.6.2-4 libunistring/1.5-5 linux-api-headers/7.3.9-2 nghttp2/1.71.0-9 openssl/4.1.1-12 zlib/1.4-11 zstd/1.6.0-15
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:c380a273054602bca11c99541e31e14b8570a5e4
-t:1797494858
-Z:run=213904 lib=508975 dev=61398 doc=1206640
-H:run=36dff502a2bd72bdfaa15f8006644f28f9d7ddce92406f89d82defbd47fc06ec lib=48a1e5886561385df44052b573d5e4f3f78ff4b4695fa206ba872fce96b2e6ee dev=645155b39174e4dce6c6954aeddadd43ae62b4252cd54e454808902da8d83ab8 doc=c17055b8df0d9ad09f0b537b7e7a3195d101e20eb2f842c527ca4ba2247f8f48
+t:1797630056
+Z:run=213285 lib=508941 dev=61443 doc=1244669
+H:run=b69daca7b04e13c2f849144446d6f93dc1f0459ac88c7473d4c8dd5a2b2b7d85 lib=7b3923ebd15ea83380b20026acfa6fb9e88c457f81c887135299338c25e4b2dc dev=bc4aaa5d8791e1ff8a4f8f94653ecc4e3999e9763a05cd3182f5342996f2d70c doc=50dc17613dd01a3368021f1ab3d8163fbad2a694b50a4f3a9e1cf6c25b80c501
 
 P:cyrus-sasl
 V:2.1.28-10
