@@ -734,17 +734,17 @@ Z:run=352 lib=12161 dev=10847
 H:run=d6eb335e0b68bbb53740e891e71d61a62bea937b19c3d6c921bcd1d1e916cfe3 lib=c25cc198eb7a58f8ff8750c2719666dfc52f7fbea57f9278e74e98abcc830404 dev=cb28309f6117b630f7c98a09526f42ce46aa853b73cd22629009ee7533f3c4ea
 
 P:libpng
-V:1.6.59-12
-U:https://github.com/unypkg/fruits/releases/download/libpng-1.6.59-12
+V:1.6.59-13
+U:https://github.com/unypkg/fruits/releases/download/libpng-1.6.59-13
 A:run lib dev doc
 D:glibc/2.44-7 zlib/1.4-11
-R:lib=glibc/2.44-7:lib,zlib/1.4-11:lib run=glibc/2.44-7:lib,libpng/1.6.59-12:lib,zlib/1.4-11:lib
-B:glibc/2.44-7 linux-api-headers/7.3.9-1 zlib/1.4-11
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+R:lib=glibc/2.44-7:lib,zlib/1.4-11:lib run=glibc/2.44-7:lib,libpng/1.6.59-13:lib,zlib/1.4-11:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-2 zlib/1.4-11
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:a543b51f2de2904f3436830394b1013782f7f9e6
-t:1797447142
-Z:run=28636 lib=132173 dev=51711 doc=76175
-H:run=a78d7b24658bc58090c614cf6bc121d409632158afd73b1d0c3b6659a390f377 lib=0b36df623348871bb0aed4a9b171355ed427e36ad44881af474dd7d83923cba0 dev=3ccba1121331049b16bdbfb170f7f8bd20fc7d90119b9e6da1c73e83b7a03fc7 doc=b531bb30b439bf3f16304716c52e17cd6b675f401616ebcc5c9e348c46dec98c
+t:1797630029
+Z:run=28629 lib=132184 dev=51714 doc=76176
+H:run=3d5945f00a1f1281a4bebe8ac5c12de8ddff4e855f71aab781aed444052a5d93 lib=f00bc7cd7ec96d9be6a29011da89ce4e6d82c1972e1215224c465daeb53d4b06 dev=8ce579532eb3b1535f723676b928c5e89d693f2256faa2cabd0352eaa961213f doc=a3b71ea45735043e0b993767bb8385a4586a656de268549fc94d3340741c3e41
 
 P:libpsl
 V:0.23.3-6
