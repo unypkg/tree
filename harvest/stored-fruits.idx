@@ -4497,6 +4497,19 @@ t:1797448727
 Z:run=52464 lib=106680 dev=5191 doc=16236
 H:run=3fe95a94b37c1ec73db8feed3fb2a4aef251a2d2ea90b54aaec5da7a4ed71469 lib=671ff6f688c17cb89599b593d5724f5fd40b5dde87c72ba192bc1d76a2fd76e4 dev=6b671398988b4f576b2b4cd2422e0b7d148deecdf4ebe0f4efe32e156ed9fc56 doc=12b325d68d654e65297fe2f2c83dd593e9820f33ae6bc2c739f0d512df0cf64b
 
+P:libidn2
+V:2.3.8-8
+U:https://github.com/unypkg/fruits/releases/download/libidn2-2.3.8-8
+A:run lib dev doc
+D:glibc/2.44-7 libunistring/1.5-5
+R:lib=glibc/2.44-7:lib,libunistring/1.5-5:lib run=glibc/2.44-7:lib,libidn2/2.3.8-8:lib,libunistring/1.5-5:lib
+B:glibc/2.44-7 gperf/3.3-7 libunistring/1.5-5 linux-api-headers/7.3.9-2
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:7ad6bb7b463e540ee98e6ce570018e536d746db5
+t:1797630010
+Z:run=52298 lib=112042 dev=5222 doc=16212
+H:run=b112b83f9f90f4e02b097053d3b4a3c74f0b9a1d996c70dbc3f4efc5bbdec361 lib=b2c1578254e208e49413fdafef0a57c74853af81f63f84cecf5adaea6f50265f dev=5d93c10435a4b23b93fd40924982a7894f95592ed5e34e1cb3f582719ad6041b doc=af6c1376678c1db9362ffd22882afe79de90703e8afa89a7f6640019f111ff93
+
 P:libinjection
 V:4.0.3-1
 U:https://github.com/unypkg/fruits/releases/download/libinjection-4.0.3-1
