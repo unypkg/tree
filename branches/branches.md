@@ -138,13 +138,13 @@ flowchart LR
     subgraph T12["Tier 12 (12)"]
         direction TB
         abseil_cpp["abseil-cpp<br/>20260817.0-3"]:::harvested
-        boringssl["boringssl<br/>10831.7f17238-5"]:::harvested
+        boringssl["boringssl<br/>10831.7f17238-6"]:::harvested
         brotli["brotli<br/>1.2.1-3"]:::harvested
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-3"]:::harvested
         fmt["fmt<br/>12.2.1-3"]:::harvested
         libbpf["libbpf<br/>1.8.0-3"]:::harvested
-        libevent["libevent<br/>2.2.2.alpha-4"]:::harvested
-        libjpeg_turbo["libjpeg-turbo<br/>3.2.1-4"]:::harvested
+        libevent["libevent<br/>2.2.2.alpha-5"]:::harvested
+        libjpeg_turbo["libjpeg-turbo<br/>3.2.1-5"]:::harvested
         libzip["libzip<br/>1.12.1-3"]:::harvested
         rust["rust<br/>1.100.1-4"]:::harvested
         snappy["snappy<br/>1.3.1-3"]:::harvested
