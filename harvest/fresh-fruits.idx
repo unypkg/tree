@@ -1508,17 +1508,17 @@ Z:run=3282397
 H:run=c16100c93d4770690fa8110b4244df0c220b9cae30c981ad3833d5f8c152e718
 
 P:xorg
-V:2.44-12
-U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-12
+V:2.44-13
+U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-13
 A:run lib dev doc
 D:glibc/2.44-7
-R:lib=glibc/2.44-7:lib run=xorg/2.44-12:lib
-B:glibc/2.44-7 libxml2/2.15.4-6 libxslt/1.1.45-3 linux-api-headers/7.3.9-2 ninja/1.13.2-5 python/3.15.3-9
+R:lib=glibc/2.44-7:lib run=xorg/2.44-13:lib
+B:glibc/2.44-7 libxml2/2.15.4-7 libxslt/1.1.45-3 linux-api-headers/7.3.9-2 ninja/1.13.2-5 python/3.15.3-9
 T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:2.44
-t:1797599034
-Z:run=311134 lib=993182 dev=530165 doc=1382111
-H:run=bd3f9b457fa04aba7f79a1f3e0132921a071b1cde3e88a2b49551b97b99a9be7 lib=ca073e38a783be519c6e894fb000ca918a1eb72f505f94e8f2191fc28c015b5d dev=07e00a966b341b5d97153cda4a61f1e7450a2d83289e9fcc80922b7bae62c55f doc=02122bfe82df52f3381f4e79ba1d7b7a9c2d87c2adfec9c82f1b1c406deb1b14
+t:1797632078
+Z:run=310302 lib=999661 dev=529320 doc=1393876
+H:run=8dd6a5e451290d001c8b4734a2f2ebfd4355e889d93e6670071663b76782010e lib=d6c348d61c7dd42059fc73f2e62fb4acef76cb5279909a74c0d7aa2828a10887 dev=a31922ddf457d70c1fe987eb6f473eb95f32d5bcecaba4d93250548da699a61d doc=6ec311d07a0a2da5193e3797a15572b2d57ec51f8e501a193ac5c767740a78c2
 
 P:xz
 V:5.8.5-10
