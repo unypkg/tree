@@ -168,10 +168,10 @@ flowchart LR
     end
     subgraph T15["Tier 15 (4)"]
         direction TB
-        ghostscript["ghostscript<br/>10.08.1-8"]:::harvested
+        ghostscript["ghostscript<br/>10.08.1-9"]:::harvested
         groff["groff<br/>1.25.0-3"]:::harvested
-        imagemagick["imagemagick<br/>7.1.2.38-9"]:::harvested
-        libgd["libgd<br/>2.3.3-9"]:::harvested
+        imagemagick["imagemagick<br/>7.1.2.38-10"]:::harvested
+        libgd["libgd<br/>2.3.3-10"]:::harvested
     end
     subgraph T16["Tier 16 (2)"]
         direction TB
