@@ -2465,6 +2465,19 @@ t:1797494068
 Z:run=3052572 lib=1685682 dev=12140 doc=1091582
 H:run=5df12856ba48bf2195d0d92d0ac24f05d09ebb40ba70b481e88848251b61c3c5 lib=581cdc786a397b5cbe0c0b701cb05de63009c4a76edf0b5ef88c02b58f110d82 dev=3f92f36016d0602c36aaed8fd278b3e53d63149eff109b4e721bf39b88fa7b8d doc=550cb23a3d2eba761878149d0221d7323999d7b6d9bbb6ea2c413e3d3c3ac953
 
+P:gettext
+V:1.0-6
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-6
+A:run lib dev doc
+D:gcc/16.2.0-9 glibc/2.44-7
+R:lib=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib run=gcc/16.2.0-9:lib,gettext/1.0-6:lib,glibc/2.44-7:lib
+B:gcc/16.2.0-9 glibc/2.44-7 linux-api-headers/7.3.9-2 ncurses/6.6-1
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
+t:1797630332
+Z:run=3031643 lib=1601186 dev=12173 doc=1092308
+H:run=fa0192609b21ec324189664080492db1444fdba230c89debfa19007f173eb90d lib=871309df39a86bf404001a32a67e8038560699615109e402117b20e04fd5f169 dev=32db1f0aa158941e374e60f1870b9dfa122404150ada4dbea1447626458ed4de doc=f89a52286d96ff11902cdaf5e50789582898eaad4d227fba95a980898d69d7d3
+
 P:ghostscript
 V:10.08.0-1
 U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.0-1
