@@ -63,7 +63,7 @@ flowchart LR
         openssl["openssl<br/>4.1.1-12"]:::harvested
         pcre2["pcre2<br/>10.50-7"]:::harvested
         rclone["rclone<br/>1.76.1-10"]:::harvested
-        sqlite["sqlite<br/>3.55.0-11"]:::harvested
+        sqlite["sqlite<br/>3.55.0-12"]:::harvested
         tcl["tcl<br/>9.1.0-12"]:::harvested
         util_linux["util-linux<br/>2.42.4-12"]:::harvested
         yq["yq<br/>4.55.1-10"]:::harvested
