@@ -437,6 +437,117 @@ function uny_stage_build_deps {
     [[ $had_x -eq 1 ]] && set -x
 }
 
+# Enforce $ORIGIN-only RPATH/RUNPATH on ELF files under <pkgdir>.
+# Strips /uny/pkg/*, /uny/build/*, /uny/sources/*, /usr/*, /lib*, and any
+# other non-$ORIGIN entries using patchelf.
+function uny_sanitize_rpath {
+    local pkgdir="$1"
+    [[ -d "$pkgdir" ]] || return 1
+
+    if ! command -v readelf >/dev/null 2>&1; then
+        echo "WARNING: readelf not found; skipping RPATH sanitization." >&2
+        return 0
+    fi
+    if ! command -v patchelf >/dev/null 2>&1; then
+        echo "WARNING: patchelf not found; deferring RPATH sanitization." >&2
+        return 0
+    fi
+
+    local f rel_f raw clean_rpath rc
+    while IFS= read -r -d '' f; do
+        uny_is_elf "$f" || continue
+
+        raw="$(readelf -d "$f" 2>/dev/null | awk '
+            /\((RPATH|RUNPATH)\)/ {
+                s = $0
+                if (match(s, /\[[^]]*\]/)) {
+                    val = substr(s, RSTART + 1, RLENGTH - 2)
+                    if (out != "") out = out ":"
+                    out = out val
+                }
+            }
+            END { print out }
+        ')"
+        [[ -n "$raw" ]] || continue
+
+        clean_rpath="$(printf '%s\n' "$raw" | awk -F: '
+            {
+                for (i = 1; i <= NF; i++) {
+                    e = $i
+                    if (e == "") continue
+                    if (e ~ /\/uny\/pkg\// || e ~ /\/uny\/build\// || e ~ /\/uny\/sources\//) continue
+                    if (e ~ /^\$ORIGIN($|\/)/) {
+                        if (!seen[e]++) {
+                            out = (out == "" ? e : out ":" e)
+                        }
+                    }
+                }
+            }
+            END { print out }
+        ')"
+
+        if [[ "$clean_rpath" != "$raw" ]]; then
+            rel_f="${f#"$pkgdir/"}"
+            rc=0
+            if [[ -n "$clean_rpath" ]]; then
+                patchelf --set-rpath "$clean_rpath" "$f" || rc=$?
+                echo "Sanitized RPATH in ${rel_f}: ${raw} -> ${clean_rpath}"
+            else
+                patchelf --remove-rpath "$f" || rc=$?
+                echo "Sanitized RPATH in ${rel_f}: ${raw} -> (removed)"
+            fi
+            if [[ "$rc" -ne 0 ]]; then
+                echo "ERROR: patchelf failed on $f" >&2
+                return 1
+            fi
+        fi
+    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -print0)
+    return 0
+}
+
+# Verify every ELF under <pkgdir> has strictly $ORIGIN-relative RPATH/RUNPATH.
+function uny_verify_rpath {
+    local pkgdir="$1"
+    [[ -d "$pkgdir" ]] || return 1
+
+    if ! command -v readelf >/dev/null 2>&1; then
+        echo "ERROR: readelf not found; cannot verify RPATH/RUNPATH." >&2
+        return 1
+    fi
+
+    local f bad_count=0 line_errs
+    while IFS= read -r -d '' f; do
+        uny_is_elf "$f" || continue
+
+        line_errs="$(readelf -d "$f" 2>/dev/null | awk -v file="$f" '
+            /\((RPATH|RUNPATH)\)/ {
+                raw = $0
+                if (match(raw, /\[[^]]*\]/)) {
+                    val = substr(raw, RSTART + 1, RLENGTH - 2)
+                    n = split(val, parts, ":")
+                    for (i = 1; i <= n; i++) {
+                        e = parts[i]
+                        if (e == "") continue
+                        if (e ~ /\/uny\/pkg\// || e ~ /\/uny\/build\// || e ~ /\/uny\/sources\// || e !~ /^\$ORIGIN($|\/)/) {
+                            print "ERROR: Invalid RPATH/RUNPATH in " file ": " e " (full: " val ")"
+                        }
+                    }
+                }
+            }
+        ')"
+        if [[ -n "$line_errs" ]]; then
+            printf '%s\n' "$line_errs" >&2
+            bad_count=$((bad_count + 1))
+        fi
+    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -print0)
+
+    if [[ "$bad_count" -gt 0 ]]; then
+        echo "ERROR: RPATH/RUNPATH hygiene check failed on ${bad_count} ELF file(s) under ${pkgdir}." >&2
+        return 1
+    fi
+    return 0
+}
+
 # Finalize a built package in /uny/pkg/<pkgname>/<pkgver_rev>
 function uny_finalize_pkg {
     local name="${1:-$pkgname}"
@@ -620,6 +731,11 @@ function uny_finalize_pkg {
             echo "unypkg/$tc_pkg/$tc_ver" >>"$pkgdir/meta/tchain"
         fi
     done
+
+    uny_sanitize_rpath "$pkgdir"
+    if command -v patchelf >/dev/null 2>&1; then
+        uny_verify_rpath "$pkgdir" || return 1
+    fi
 
     echo "Packages required by unypkg/$name/$ver_rev:"
     cat "$pkgdir/meta/rdep"

@@ -377,6 +377,21 @@ else
     pkg_built_dir="$(find /uny/pkg/"$pkgname" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
 fi
 
+# Enforce $ORIGIN-only RPATH/RUNPATH hygiene on the host (patchelf is not in /uny)
+# Run before the chroot ldd check so leaked /uny/pkg/* RPATHs cannot mask missing dep/ symlinks.
+if [[ -n "$pkg_built_dir" && -d "$pkg_built_dir" ]]; then
+    if ! command -v patchelf >/dev/null 2>&1 && command -v apt-get >/dev/null 2>&1; then
+        apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 update >/dev/null 2>&1 || true
+        apt-get -o Acquire::http::Timeout=15 -o Acquire::Retries=2 install -y --no-install-recommends patchelf >/dev/null 2>&1 || true
+    fi
+    if ! command -v patchelf >/dev/null 2>&1; then
+        echo "ERROR: patchelf is required to sanitize RPATH/RUNPATH on built fruits." >&2
+        exit 1
+    fi
+    uny_sanitize_rpath "$pkg_built_dir"
+    uny_verify_rpath "$pkg_built_dir"
+fi
+
 # Verify built package inside chroot (symlinks + ldd)
 unyc <<UNYVERIFY
 set -e
