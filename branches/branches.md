@@ -59,7 +59,7 @@ flowchart LR
         libnsl["libnsl<br/>2.0.1-9"]:::harvested
         libpng["libpng<br/>1.6.59-13"]:::harvested
         libunistring["libunistring<br/>1.5-5"]:::harvested
-        mpfr["mpfr<br/>4.2.2-12"]:::harvested
+        mpfr["mpfr<br/>4.2.2-13"]:::harvested
         openssl["openssl<br/>4.1.1-12"]:::harvested
         pcre2["pcre2<br/>10.50-7"]:::harvested
         rclone["rclone<br/>1.76.1-10"]:::harvested
