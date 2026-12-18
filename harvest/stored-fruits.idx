@@ -2924,6 +2924,19 @@ t:1797444396
 Z:run=325 lib=285810 dev=36333 doc=137971
 H:run=a723438a7e0a75e5c8cb23993fcb0b7a9ee6b6ab594b8ac08d32688f7359643f lib=7d758117a3d6cddab677ae70987b208c81ba35874c412ff51c798f58c3c9896d dev=f1a981f3d3c87c721d9b824a7e45f7451295d1059ad89084f36610917274b35d doc=3bcfdaee0552c20c098d91d247441b3c282112e5a1985b761bb766cbfa130b69
 
+P:gmp
+V:6.3.0-11
+U:https://github.com/unypkg/fruits/releases/download/gmp-6.3.0-11
+A:run lib dev doc
+D:gcc/16.2.0-9 glibc/2.44-7
+R:lib=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib run=gmp/6.3.0-11:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-2
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:6.3.0
+t:1797630021
+Z:run=321 lib=286402 dev=36442 doc=138452
+H:run=5c71c8becc7efc439dc1cfb3963edcd8d1760a5969dc409a96e1e554a1560939 lib=fa33a903d91be2004b27708b283f594848c3d5c39d6cc7494f37479b67a44671 dev=d4fb1b941da4a48f1e9dcd9b9cc90e72908bad74d64fc320b62889f056ca5a59 doc=ddc0cca7ca3d0b63906abe695aedfcb807d63e890aa05232a689ab0a88c7a08f
+
 P:go
 V:1.27.4-1
 U:https://github.com/unypkg/fruits/releases/download/go-1.27.4-1
