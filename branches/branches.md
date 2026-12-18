@@ -98,7 +98,7 @@ flowchart LR
     subgraph T6["Tier 6 (9)"]
         direction TB
         boost["boost<br/>1.93.0-4"]:::harvested
-        gettext["gettext<br/>1.0-5"]:::harvested
+        gettext["gettext<br/>1.0-6"]:::harvested
         less["less<br/>714-4"]:::harvested
         libarchive["libarchive<br/>3.8.11-5"]:::harvested
         libtool["libtool<br/>2.6.2-4"]:::harvested
