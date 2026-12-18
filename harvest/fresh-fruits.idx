@@ -333,17 +333,17 @@ Z:run=52829 lib=186121 dev=10794
 H:run=09054bdb3af1b9420d934f03fae50c09829f5c9c1c4c2d13bc95874c5f1606ed lib=124a9866604270bcf8318e8c96d076b7a0ccb256f84f03664138f2a6ee9ba116 dev=4c462a6c4f145898a96a5417963c0c29ce3064599487446de287e93d980c1349
 
 P:freetype
-V:2.15.0-6
-U:https://github.com/unypkg/fruits/releases/download/freetype-2.15.0-6
+V:2.15.0-7
+U:https://github.com/unypkg/fruits/releases/download/freetype-2.15.0-7
 A:run lib dev doc
-D:glibc/2.44-7
-R:lib=glibc/2.44-7:lib run=freetype/2.15.0-6:lib
-B:glibc/2.44-7 libpng/1.6.59-12 linux-api-headers/7.3.9-1
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+D:glibc/2.44-7 libpng/1.6.59-12 zlib/1.4-11
+R:lib=glibc/2.44-7:lib,libpng/1.6.59-12:lib,zlib/1.4-11:lib run=freetype/2.15.0-7:lib
+B:glibc/2.44-7 libpng/1.6.59-12 linux-api-headers/7.3.9-2
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:631ee12ce7693c9ba9ea33f0235da99218045420
-t:1797448727
-Z:run=2110 lib=454461 dev=188443 doc=1400
-H:run=7aabdd3b0dacb104ae1ddc8d3ec0364dde784f265f682ee4b1c20740f7463902 lib=47fe6e500950127756dddeb4465514b4737ca1e3efce74c150ca59479be8f672 dev=d103b26a1f2b1ece2c9a71555169328c332fb8f074ce16ff24059978e1c7fa37 doc=110dfa9addbdebb57b2c8619836687b9a8c9a51831172a12ef13a7c840609c13
+t:1797629987
+Z:run=2157 lib=446513 dev=188833 doc=1399
+H:run=cccfef12fb839107ecab84a39293037b746b3b105963012769f69f3b250f32eb lib=4342bc5c742de890a1171fe36d86a4eb7e7e1264a7f4447ac745e2a0dc94d042 dev=439ad785b7b2086b45d6e4fd0101d886a959576ac2cb9e6bd7e24ddd667a0311 doc=df81ee2180fee95e5da25951905e15e8d7c06a7bcd900a714fdddd04612821d3
 
 P:gcc
 V:16.2.0-9
