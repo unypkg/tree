@@ -71,7 +71,7 @@ flowchart LR
     end
     subgraph T4["Tier 4 (10)"]
         direction TB
-        binutils["binutils<br/>2.47-7"]:::harvested
+        binutils["binutils<br/>2.47-8"]:::harvested
         expect["expect<br/>6.0a2.220.f3d4402-5"]:::harvested
         freetype["freetype<br/>2.15.0-7"]:::harvested
         libidn2["libidn2<br/>2.3.8-8"]:::harvested
