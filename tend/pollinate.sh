@@ -453,7 +453,7 @@ function uny_sanitize_rpath {
         return 0
     fi
 
-    local f rel_f raw clean_rpath rc
+    local f rel_f elf_dir raw clean_rpath rc
     while IFS= read -r -d '' f; do
         uny_is_elf "$f" || continue
 
@@ -470,12 +470,39 @@ function uny_sanitize_rpath {
         ')"
         [[ -n "$raw" ]] || continue
 
-        clean_rpath="$(printf '%s\n' "$raw" | awk -F: '
+        rel_f="${f#"$pkgdir/"}"
+        elf_dir="$(dirname "$rel_f")"
+        clean_rpath="$(printf '%s\n' "$raw" | awk -F: -v pkgdir="$pkgdir" -v elf_dir="$elf_dir" '
+            function rel_to_origin(target_rel,   ne, nt, ea, ta, i, common, up, res) {
+                if (elf_dir == "." || elf_dir == "") {
+                    return "$ORIGIN/" target_rel
+                }
+                ne = split(elf_dir, ea, "/")
+                nt = split(target_rel, ta, "/")
+                common = 0
+                while (common < ne && common < nt && ea[common + 1] == ta[common + 1]) {
+                    common++
+                }
+                res = "$ORIGIN"
+                for (i = common + 1; i <= ne; i++) {
+                    res = res "/.."
+                }
+                for (i = common + 1; i <= nt; i++) {
+                    res = res "/" ta[i]
+                }
+                return res
+            }
             {
                 for (i = 1; i <= NF; i++) {
                     e = $i
                     if (e == "") continue
-                    if (e ~ /\/uny\/pkg\// || e ~ /\/uny\/build\// || e ~ /\/uny\/sources\//) continue
+                    if (index(e, pkgdir "/") == 1) {
+                        e = rel_to_origin(substr(e, length(pkgdir) + 2))
+                    } else if (e == pkgdir) {
+                        e = rel_to_origin("")
+                    } else if (e ~ /\/uny\/pkg\// || e ~ /\/uny\/build\// || e ~ /\/uny\/sources\//) {
+                        continue
+                    }
                     if (e ~ /^\$ORIGIN($|\/)/) {
                         if (!seen[e]++) {
                             out = (out == "" ? e : out ":" e)
