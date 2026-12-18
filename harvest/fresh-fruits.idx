@@ -1005,17 +1005,17 @@ Z:run=354 lib=68206 dev=4959 doc=35494
 H:run=38c3b96541d739409c5c8c5589e34bbc63a2ac944853b6858bfc614a5bd0ca55 lib=0ebec6fcd47f709c6b1d3efa00574b01e8b15fda6c3afd361f37a9ca85bfe5f1 dev=501c679c34494463cd1706feb0a3cc781f108635393051eff1276ddfaf4b8c11 doc=0ae54c6c795277558e52b4214911932067bb9f9811ba39c7e9984f5aa89b5c61
 
 P:mpfr
-V:4.2.2-12
-U:https://github.com/unypkg/fruits/releases/download/mpfr-4.2.2-12
+V:4.2.2-13
+U:https://github.com/unypkg/fruits/releases/download/mpfr-4.2.2-13
 A:run lib dev doc
 D:glibc/2.44-7 gmp/6.3.0-10
-R:lib=glibc/2.44-7:lib,gmp/6.3.0-10:lib run=mpfr/4.2.2-12:lib
-B:glibc/2.44-7 gmp/6.3.0-10 linux-api-headers/7.3.9-1
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+R:lib=glibc/2.44-7:lib,gmp/6.3.0-10:lib run=mpfr/4.2.2-13:lib
+B:glibc/2.44-7 gmp/6.3.0-10 linux-api-headers/7.3.9-2
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:736ef3903ce50fc592268f69b6895c73da6adfb4
-t:1797447162
-Z:run=347 lib=376584 dev=16026 doc=52018
-H:run=1a832d7dd1aba1e3b511c7547b2c9a9cbe58840de6ae1e7f41590bee101caffb lib=b05f54723ad0fb38672bb5e24908d818abf8b3148b7f1f5bd101017d13a407cd dev=c7f432298a271b3421db181bc277e13d5e65bfffe46f43df140bf1c2fd324aed doc=473d9f018d410e61caac805aa01ac59b301988f696249371eab1776853c8fb95
+t:1797630110
+Z:run=354 lib=376658 dev=16092 doc=51947
+H:run=7cc5383560c467547fa319e6c95fa459563d21f0362ef350ccc29eee43617b9e lib=9066684b2a2a99ee80e6e1beede338553f8319168584de9635e90bf62c2b3db8 dev=3d44ad02b7c1557b9f579c4ab96bc4a5a0870bf44667a0e9d8fb5f27e36328e8 doc=d5e9b05890cff1f1312cb6dbf7428e79286f5eeae856da029de12c6553457093
 
 P:netpbm
 V:10.86.51-10
