@@ -1521,17 +1521,17 @@ Z:run=311134 lib=993182 dev=530165 doc=1382111
 H:run=bd3f9b457fa04aba7f79a1f3e0132921a071b1cde3e88a2b49551b97b99a9be7 lib=ca073e38a783be519c6e894fb000ca918a1eb72f505f94e8f2191fc28c015b5d dev=07e00a966b341b5d97153cda4a61f1e7450a2d83289e9fcc80922b7bae62c55f doc=02122bfe82df52f3381f4e79ba1d7b7a9c2d87c2adfec9c82f1b1c406deb1b14
 
 P:xz
-V:5.8.5-9
-U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-9
+V:5.8.5-10
+U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-10
 A:run lib dev doc
 D:glibc/2.44-7
-R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,xz/5.8.5-9:lib
-B:glibc/2.44-7 linux-api-headers/7.3.9-1
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,xz/5.8.5-10:lib
+B:glibc/2.44-7 linux-api-headers/7.3.9-2
+T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:80e7533bc96c65e7918d5ba09bb46c2d2d9e7c77
-t:1797444450
-Z:run=206285 lib=115439 dev=55624 doc=109989
-H:run=f08b378594a2cfacfebcb29c440114c0c5ddba3cb67ee30230911cd78762e845 lib=5a19d16c395f1e23797f432b8c624718ca5d827ca5569ec80639a474b0dc08e7 dev=a6518d613fac1759a780e130e51df83496ae7d25d842150ac8407d14eeb0af92 doc=838ac74b654652e0f7de9629bc8d7228be8b3702e730578f640d28726790e7cf
+t:1797630145
+Z:run=205821 lib=115449 dev=55543 doc=110148
+H:run=767f388e5ece0e991a8e817201417e2addde92af2189dd6cf722386ef4af41f9 lib=44a2d4cc3b54e74bcc4e67e76ef43df80b5b690cdc60e7a589b1bcd7db285ba2 dev=3a4e86b9112ced02d1535b5558db75d92c7b26f353f50fb11ace9567a0bb3a4f doc=0b91f8f40686573c725b897037600170dd7d5a973ea9db8edf189d47cedbfe88
 
 P:yajl
 V:2.1.0-3
