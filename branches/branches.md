@@ -73,7 +73,7 @@ flowchart LR
         direction TB
         binutils["binutils<br/>2.47-7"]:::harvested
         expect["expect<br/>6.0a2.220.f3d4402-5"]:::harvested
-        freetype["freetype<br/>2.15.0-6"]:::harvested
+        freetype["freetype<br/>2.15.0-7"]:::harvested
         libidn2["libidn2<br/>2.3.8-7"]:::harvested
         mpc["mpc<br/>1.4.1-6"]:::harvested
         nftables["nftables<br/>1.1.7-8"]:::harvested
