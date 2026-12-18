@@ -47,7 +47,7 @@ flowchart LR
         strace["strace<br/>7.3-10"]:::harvested
         udns["udns<br/>0.4-10"]:::harvested
         unzip["unzip<br/>6.0-10"]:::harvested
-        xz["xz<br/>5.8.5-9"]:::harvested
+        xz["xz<br/>5.8.5-10"]:::harvested
         zip["zip<br/>3.0-10"]:::harvested
         zlib["zlib<br/>1.4-11"]:::harvested
     end
