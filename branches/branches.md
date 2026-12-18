@@ -22,7 +22,7 @@ flowchart LR
         crowdsec_openresty_bouncer["crowdsec-openresty-bouncer<br/>1.2.5-9"]:::harvested
         dos2unix["dos2unix<br/>7.5.7-9"]:::harvested
         expat["expat<br/>2.11.0-9"]:::harvested
-        gmp["gmp<br/>6.3.0-10"]:::harvested
+        gmp["gmp<br/>6.3.0-11"]:::harvested
         go["go<br/>1.27.5-9"]:::harvested
         gperf["gperf<br/>3.3-7"]:::harvested
         ip2location["ip2location<br/>8.7.0-10"]:::harvested
