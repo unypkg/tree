@@ -346,17 +346,17 @@ Z:run=2157 lib=446513 dev=188833 doc=1399
 H:run=cccfef12fb839107ecab84a39293037b746b3b105963012769f69f3b250f32eb lib=4342bc5c742de890a1171fe36d86a4eb7e7e1264a7f4447ac745e2a0dc94d042 dev=439ad785b7b2086b45d6e4fd0101d886a959576ac2cb9e6bd7e24ddd667a0311 doc=df81ee2180fee95e5da25951905e15e8d7c06a7bcd900a714fdddd04612821d3
 
 P:gcc
-V:16.2.0-9
-U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-9
+V:16.2.0-10
+U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-10
 A:run lib lib-atomic lib-gcc lib-gomp lib-stdcxx dev doc
-D:glibc/2.44-7 gmp/6.3.0-10 mpc/1.4.1-6 mpfr/4.2.2-12 zlib/1.4-11 zstd/1.6.0-15
-R:lib=gcc/16.2.0-9:lib-gcc,gcc/16.2.0-9:lib-stdcxx,glibc/2.44-7:lib lib-atomic=glibc/2.44-7:lib lib-gcc=glibc/2.44-7:lib lib-gomp=glibc/2.44-7:lib lib-stdcxx=gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib run=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-atomic,gcc/16.2.0-9:lib-gcc,gcc/16.2.0-9:lib-gomp,gcc/16.2.0-9:lib-stdcxx,glibc/2.44-7:dev,glibc/2.44-7:lib,gmp/6.3.0-10:lib,mpc/1.4.1-6:lib,mpfr/4.2.2-12:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
-B:binutils/2.47-7 glibc/2.44-7 gmp/6.3.0-10 linux-api-headers/7.3.9-1 mpc/1.4.1-6 mpfr/4.2.2-12 zlib/1.4-11 zstd/1.6.0-15
-T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+D:glibc/2.44-7 gmp/6.3.0-11 mpc/1.4.1-7 mpfr/4.2.2-13 zlib/1.4-11 zstd/1.6.0-15
+R:lib=gcc/16.2.0-10:lib-gcc,gcc/16.2.0-10:lib-stdcxx,glibc/2.44-7:lib lib-atomic=glibc/2.44-7:lib lib-gcc=glibc/2.44-7:lib lib-gomp=glibc/2.44-7:lib lib-stdcxx=gcc/16.2.0-10:lib-gcc,glibc/2.44-7:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-atomic,gcc/16.2.0-10:lib-gcc,gcc/16.2.0-10:lib-gomp,gcc/16.2.0-10:lib-stdcxx,glibc/2.44-7:dev,glibc/2.44-7:lib,gmp/6.3.0-11:lib,mpc/1.4.1-7:lib,mpfr/4.2.2-13:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
+B:binutils/2.47-8 glibc/2.44-7 gmp/6.3.0-11 linux-api-headers/7.3.9-2 mpc/1.4.1-7 mpfr/4.2.2-13 zlib/1.4-11 zstd/1.6.0-15
+T:glibc/2.44-7 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:1831ac03fd08e3400c16b29f21762e6b326a618d
-t:1797461007
-Z:run=82214114 lib=1641066 lib-atomic=12100 lib-gcc=90288 lib-gomp=176178 lib-stdcxx=1030008 dev=43546639 doc=457596
-H:run=ffda090fa13eb8f6c86332458446b3f7db9843298139f719546d17faffc557df lib=c3c4be054f5c2187b7465eaaa00d47a2af5b91675ffc6d9838f9be0adc2505a6 lib-atomic=9785dd5aa897b020c7203e76664a10107796a53e7a5316a8854ac594c7028724 lib-gcc=3859aaf8390d2b5d4aee77da69a3760b458f09b0a90266d2aa4a27bbce429f4e lib-gomp=60c510a32fdbc3647e60af42faa642eec5e86b92bc0f5e2b66c5a43c5511d05e lib-stdcxx=4ae0d32f11c52052ad08addbaa0792e2b44b76940c84e6c3f782dff3525a3881 dev=bb779944804f40d5396a8f15498dea6091a712198036b8cde3f7dc59bcfeb655 doc=a7cc05eecd463efd78ac149607f0c8c736a4ee2a92972cfd1a8760819b032843
+t:1797632333
+Z:run=81443556 lib=1773884 lib-atomic=12067 lib-gcc=90273 lib-gomp=176778 lib-stdcxx=1032169 dev=43342209 doc=2300310
+H:run=b6a18cef0f0bf246232cd38b9f24068d5984f9c0d807e026ff3345c0454ef702 lib=68977cfe64e705b56e288bcfe84c063f0c9a42c5fef7cbbd684ec0d7d68b1504 lib-atomic=25e346b5983628814893cd25bf6d2cdf49b56fa4917a4ae6d7ecea96d0c60b44 lib-gcc=f462f6816ed75def8289c861102068677d273c3c1dea5bc41bd318f7f290ef2a lib-gomp=72c4c07edfd312b85a45c476bd7e75b0ab266d1f2c32842539231eff5da77bad lib-stdcxx=90fb968e6e3fcac1447ccf676167bf7f36322de0b7dd56882587ebfe79e67b4b dev=c8733b03f4589528cc3c969b9ccb62d66518a935ed300554dbea21a22ef23590 doc=587ddb6f2abd04181ab17e7c36da98b62fc5b63e3c14093ef8466b4cd84536c0
 
 P:gdb
 V:18.1-3
