@@ -85,7 +85,7 @@ flowchart LR
     subgraph T5["Tier 5 (10)"]
         direction TB
         dejagnu["dejagnu<br/>1.6.3-5"]:::harvested
-        gcc["gcc<br/>16.2.0-9"]:::harvested
+        gcc["gcc<br/>16.2.0-10"]:::harvested
         gdb["gdb<br/>18.1-3"]:::harvested
         icu["icu<br/>77.1-9"]:::harvested
         libinjection["libinjection<br/>4.0.3-8"]:::harvested
