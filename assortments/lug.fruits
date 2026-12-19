@@ -1,0 +1,10 @@
+# Minimal fruit-transport bootstrap assortment for unypkg/root `lug`.
+# One package spec per line (supports optional /<series> or :<split> suffixes).
+# Blank lines and `#` comments are ignored.
+#
+# Provides zstd, rsign, and curl (plus transitive runtime splits resolved
+# automatically by unyp) so `inst` can bootstrap without host zstd.
+
+zstd/latest
+rsign2/latest
+curl/latest
