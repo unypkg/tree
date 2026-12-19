@@ -5885,6 +5885,19 @@ t:1797630044
 Z:run=13646 lib=61058 dev=63716 doc=1978
 H:run=aed6814889b722969f11161cc22dbfb625c1b18c3b5e164554820f19428711eb lib=1519dcc169305baec45d42902000ecde01f922cced71f59889b76935afd842b5 dev=9fe1737e29b356df6ee6bcb8d233cb2d7a25f5bff6475d42119a8e44b06c3fd7 doc=b798d8bc1320039f9e6aa4c65b2c960b6b36027bed7a1dc531edbf43cf8c020b
 
+P:libpsl
+V:0.23.3-8
+U:https://github.com/unypkg/fruits/releases/download/libpsl-0.23.3-8
+A:run lib dev doc
+D:glibc/2.44-8 libidn2/2.3.8-9 libunistring/1.5-6
+R:lib=glibc/2.44-8:lib,libidn2/2.3.8-9:lib,libunistring/1.5-6:lib run=glibc/2.44-8:lib,libidn2/2.3.8-9:lib,libpsl/0.23.3-8:lib,libunistring/1.5-6:lib
+B:glibc/2.44-8 libidn2/2.3.8-9 libunistring/1.5-6 linux-api-headers/7.3.9-2 python/3.15.3-9
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:26444a64593519a815a2bd94ae5486f8cebd084e
+t:1797693715
+Z:run=13654 lib=61057 dev=63715 doc=1978
+H:run=e960aff59f1586fffbca8d53e09bc7bc80cbeff171ebc90cb99c358da1c49ced lib=ba7feffaac83a9711354dcec92eec8497f228c791258bfd1f7eedf7e15e5cf77 dev=2cad1eca2f28de363c56032c932f8fc40a7f7ba3683e448f7b8f2f239aee1c54 doc=f09148fb25b7aeaa1c979c8295d98e2ccf557014c01ed7df9516e64d04e66ef2
+
 P:libtiff
 V:4.7.2-1
 U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-1
