@@ -1,4 +1,4 @@
-name: Refresh Trunk on Assortment Change
+name: Sort trunk (Build Assortment)
 
 on:
     push:
