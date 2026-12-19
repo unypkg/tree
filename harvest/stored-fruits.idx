@@ -716,6 +716,19 @@ Z:run=86122 lib=1535282 dev=478401
 H:run=745b9214acbab5a00c5a44274ec580a00a0dc4f2e015bd672c21f749ba43e8b1 lib=383f2ff31a7f93005898a49b66e6e1e71cf015a30d09a9539246889601e4e485 dev=4f7b2e2169c3c1b65074f47ffdb9d1eb05d5a08ff2bc3e1763130008358c00d9
 
 P:boringssl
+V:10831.7f17238-9
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10831.7f17238-9
+A:run lib dev
+D:gcc/16.2.0-9 glibc/2.44-8
+R:lib=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-8:lib run=boringssl/10831.7f17238-9:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-8:lib
+B:cmake/4.5.1-12 glibc/2.44-8 linux-api-headers/7.3.9-2 ninja/1.13.2-5
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:7f17238bd5984d7bfb3b1e63437848f68f43659f
+t:1797684832
+Z:run=86116 lib=1535279 dev=478400
+H:run=206f40cfe4e29bde678afb408d5d327068fef206df7b7fd608fe3fbcfbe82452 lib=ce8545d2a68727477abffd5a45ed2c7011b915acc98c14f87866382785099aca dev=1351291230883b52ac8c7d7ecf5330b2b5180067a5576a8e4df27ec73e9508ab
+
+P:boringssl
 V:22d5994-1
 U:https://github.com/unypkg/fruits/releases/download/boringssl-22d5994-1
 A:run dev src
@@ -4431,6 +4444,19 @@ t:1797633012
 Z:run=12294 lib=259355 dev=339751
 H:run=d35e0b77e92ef269e0153035102c06b98ec091e981f9982d1ccf756edc77c659 lib=775d2d373542ed89db5bd63085e496f0da44834ae873c9d73a826359ebed44c0 dev=e6db178fbc3ce844f8fb3ecdc1520a4017cbc8364f2caad3967f7def22bfe45f
 
+P:libevent
+V:2.2.2.alpha-8
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-8
+A:run lib dev
+D:glibc/2.44-8 openssl/4.1.1-13
+R:lib=glibc/2.44-8:lib,openssl/4.1.1-13:lib run=libevent/2.2.2.alpha-8:lib
+B:cmake/4.5.1-12 glibc/2.44-8 linux-api-headers/7.3.9-2 openssl/4.1.1-13
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:58bc9c771db13a518362ed5803739d7942ea7650
+t:1797684598
+Z:run=12290 lib=257642 dev=339707
+H:run=8bb3ed0cd426351f1f5f7e84765e172b5a90ffd685c138351969b5ea16598d3b lib=e30a6abf757cf41cb0779bb24ba0e5f2c708437b19d9bbc1856f0d586929c8c7 dev=7871f9fd35a56824326e4298d9ab660cab83ccab6f7ecc840351d3f18a6a999d
+
 P:libexif
 V:0.6.26-1
 U:https://github.com/unypkg/fruits/releases/download/libexif-0.6.26-1
@@ -5095,6 +5121,19 @@ C:7b4993786d856cbccabfc0ed2f923ba000e326cc
 t:1797633915
 Z:run=224452 lib=483402 dev=52086 doc=124026
 H:run=f791f53d4512c4f9f33a2601e8efc819adb9358291286fcbb886d98c4cf829e7 lib=1f87862e0c2b560429ee1772ef19e96a42205f7295323de50c8fe2052c09b4ac dev=7b93f54221dd81c7e90b0ddfd3d29d1cc6e9468eb8afdd8ae7c6ab781b2bbf32 doc=8a6bd62a88e9a443bd5b4f8cb9b69916664bf129aed7dd2ea94378bf579356db
+
+P:libjpeg-turbo
+V:3.2.1-9
+U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-9
+A:run lib dev doc
+D:glibc/2.44-8
+R:lib=glibc/2.44-8:lib run=glibc/2.44-8:lib,libjpeg-turbo/3.2.1-9:lib
+B:cmake/4.5.1-12 glibc/2.44-8 linux-api-headers/7.3.9-2 yasm/1.3.0-9
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+C:7b4993786d856cbccabfc0ed2f923ba000e326cc
+t:1797684593
+Z:run=224457 lib=483304 dev=52096 doc=124025
+H:run=aae0b67cbb4e0569e001ab5eb5522bec5b8e7d723f1b35eb139ea94879a16fa0 lib=3040b375132a56e46120f3657994ade5b1ef91b605d72ffcffb515e4ec54559c dev=7cd1ea7fbc6fb2f9f70fedff1f79b9cd3c5aef3645e57c706e863cab5c7edb87 doc=7d3d5a42d93ea321025629eedb27909183881a1aad09270143e93c98972f983d
 
 P:libmaxminddb
 V:1.14.1-1
