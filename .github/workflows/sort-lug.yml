@@ -15,7 +15,7 @@ on:
                 default: false
 
 concurrency:
-    group: grow-lug
+    group: sort-lug
     cancel-in-progress: false
 
 env:
@@ -23,7 +23,7 @@ env:
     GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
 
 jobs:
-    grow-lug:
+    sort-lug:
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v7
@@ -47,27 +47,30 @@ jobs:
                   echo "arch=$arch" >> "$GITHUB_OUTPUT"
                   echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
 
-                  # Resolve transitive split closure of assortments/lug.fruits from harvest/fresh-fruits.idx
+                  # Resolve transitive split closure of assortments/lug.fruits from harvest indexes
                   python3 - "$manifest" <<'PYEOF'
-                  import re, sys
+                  import os, re, sys
 
                   out_path = sys.argv[1]
-                  idx_path = "harvest/fresh-fruits.idx"
+                  idx_paths = ["harvest/stored-fruits.idx", "harvest/fresh-fruits.idx"]
                   assort_path = "assortments/lug.fruits"
 
-                  # Parse index stanzas into {pkg: {ver: stanza_dict}}
+                  # Parse index stanzas into {pkg: {ver: stanza_dict}} (fresh overlays stored)
                   pkgs = {}
-                  with open(idx_path, encoding="utf-8") as f:
-                      for block in f.read().strip().split("\n\n"):
-                          st = {}
-                          for line in block.splitlines():
-                              if ":" in line:
-                                  k, v = line.split(":", 1)
-                                  st[k.strip()] = v.strip()
-                          p = st.get("P")
-                          v = st.get("V")
-                          if p and v:
-                              pkgs.setdefault(p, {})[v] = st
+                  for idx_path in idx_paths:
+                      if not os.path.isfile(idx_path):
+                          continue
+                      with open(idx_path, encoding="utf-8") as f:
+                          for block in f.read().strip().split("\n\n"):
+                              st = {}
+                              for line in block.splitlines():
+                                  if ":" in line:
+                                      k, v = line.split(":", 1)
+                                      st[k.strip()] = v.strip()
+                              p = st.get("P")
+                              v = st.get("V")
+                              if p and v:
+                                  pkgs.setdefault(p, {})[v] = st
 
                   def ver_key(v):
                       return [int(x) if x.isdigit() else x for x in re.split(r"([0-9]+)", v)]
@@ -80,16 +83,18 @@ jobs:
 
                   def parse_rdeps(st, split):
                       rfield = st.get("R", "")
-                      if not rfield:
+                      if rfield:
+                          for entry in rfield.split():
+                              if "=" not in entry:
+                                  continue
+                              sp, rhs = entry.split("=", 1)
+                              if sp == split:
+                                  if rhs in ("", "-"):
+                                      return []
+                                  return [d for d in rhs.split(",") if d and d != "-"]
                           return []
-                      for entry in rfield.split():
-                          if "=" not in entry:
-                              continue
-                          sp, rhs = entry.split("=", 1)
-                          if sp == split:
-                              if rhs in ("", "-"):
-                                  return []
-                              return [d for d in rhs.split(",") if d and d != "-"]
+                      if split == "run" and st.get("D"):
+                          return [d for d in st["D"].split() if d and d != "-"]
                       return []
 
                   roots = []
@@ -102,6 +107,7 @@ jobs:
                   visited = set()
                   stack = []
                   for spec in roots:
+                      spec = spec.removeprefix("unypkg/")
                       split = "run"
                       if ":" in spec:
                           spec, split = spec.split(":", 1)
@@ -109,7 +115,7 @@ jobs:
                       pkg = parts[0]
                       ver = parts[1] if len(parts) > 1 and parts[1] != "latest" else newest_ver(pkg)
                       if not ver or ver not in pkgs.get(pkg, {}):
-                          print(f"ERROR: Could not resolve {pkg}/{ver or 'latest'} in {idx_path}", file=sys.stderr)
+                          print(f"ERROR: Could not resolve {pkg}/{ver or 'latest'} in harvest indexes", file=sys.stderr)
                           sys.exit(1)
                       stack.append((pkg, ver, split))
 
@@ -121,6 +127,7 @@ jobs:
                       visited.add(key)
                       st = pkgs.get(pkg, {}).get(ver, {})
                       for dep in parse_rdeps(st, split):
+                          dep = dep.removeprefix("unypkg/")
                           d_split = "run"
                           if ":" in dep:
                               dep, d_split = dep.split(":", 1)
@@ -149,7 +156,7 @@ jobs:
                   fi
                   echo "changed=$changed" >> "$GITHUB_OUTPUT"
 
-            - name: Build, verify, canary-test, pack, and publish lug
+            - name: Sort, verify, canary-test, pack, and publish lug
               if: ${{ steps.closure.outputs.changed == 'true' }}
               run: |
                   set -euo pipefail
@@ -162,9 +169,12 @@ jobs:
                   echo ">>> Installing lug fruits: $specs"
 
                   sudo rm -rf /uny
-                  sudo mkdir -p /uny/pkg/unypkg /uny/etc/ssl/certs /uny/tmp /uny/ver /uny/cache
+                  sudo mkdir -p /uny/pkg/unypkg /uny/etc/unypkg/keys /uny/etc/ssl/certs /uny/tmp /uny/ver /uny/cache
                   sudo chmod 1777 /uny/tmp
                   sudo cp -a _unypkg/* /uny/pkg/unypkg/
+                  if [ -d _unypkg/keys ]; then
+                    sudo cp -f _unypkg/keys/*.pub /uny/etc/unypkg/keys/ 2>/dev/null || true
+                  fi
                   sudo chmod +x /uny/pkg/unypkg/bin/unyp /uny/pkg/unypkg/bin/unyc
                   sudo ln -sf /uny/pkg/unypkg/bin/unyp /usr/local/bin/unyp
                   sudo ln -sf /uny/pkg/unypkg/bin/unyc /usr/local/bin/unyc
@@ -173,8 +183,15 @@ jobs:
                     sudo cp -L /etc/ssl/certs/ca-certificates.crt /uny/etc/ssl/certs/ca-certificates.crt
                   fi
 
+                  # Seed /uny/cache from the local tree checkout so unyp resolves without needing rsign pre-installed
+                  sudo cp -f harvest/fresh-fruits.idx /uny/cache/fresh-fruits.idx
+                  sudo cp -f harvest/fresh-fruits.idx /uny/cache/fruits.idx
+                  if [ -s harvest/stored-fruits.idx ]; then
+                    sudo cp -f harvest/stored-fruits.idx /uny/cache/stored-fruits.idx
+                  fi
+
                   # shellcheck disable=SC2086
-                  sudo env UNY_REQUIRE_SIG=1 /uny/pkg/unypkg/bin/unyp install ${specs}
+                  sudo env UNY_OFFLINE=1 /uny/pkg/unypkg/bin/unyp install ${specs}
 
                   echo ">>> Verifying lug root with unyp verify..."
                   verify_out="$(sudo /uny/pkg/unypkg/bin/unyp verify 2>&1)"
@@ -187,6 +204,7 @@ jobs:
                   done
 
                   echo ">>> Running direct binary canaries..."
+                  rsign_bin=""
                   for spec in "zstd:zstd" "rsign2:rsign" "curl:curl"; do
                     pkg="${spec%%:*}"
                     bin="${spec#*:}"
@@ -195,12 +213,28 @@ jobs:
                       echo "ERROR: Missing executable canary binary ${pkg}/.../bin/${bin}" >&2
                       exit 1
                     fi
+                    [ "$bin" = "rsign" ] && rsign_bin="$bin_path"
                     echo "--- canary: $bin_path --version ---"
                     "$bin_path" --version
                   done
 
-                  echo ">>> Packing pkg/ into $out_gz..."
-                  sudo tar -C /uny -cf - pkg | gzip -9 > "$out_gz"
+                  echo ">>> Verifying harvest/fresh-fruits.idx signature with packaged rsign..."
+                  if [ -s harvest/fresh-fruits.idx.minisig ] && [ -s /uny/etc/unypkg/keys/current.pub ]; then
+                    if ! "$rsign_bin" verify harvest/fresh-fruits.idx -p /uny/etc/unypkg/keys/current.pub -x harvest/fresh-fruits.idx.minisig -q 2>/dev/null; then
+                      if [ -s /uny/etc/unypkg/keys/next.pub ]; then
+                        "$rsign_bin" verify harvest/fresh-fruits.idx -p /uny/etc/unypkg/keys/next.pub -x harvest/fresh-fruits.idx.minisig -q
+                      else
+                        echo "ERROR: harvest/fresh-fruits.idx signature verification failed." >&2
+                        exit 1
+                      fi
+                    fi
+                  else
+                    echo "ERROR: Missing harvest/fresh-fruits.idx.minisig or /uny/etc/unypkg/keys/current.pub." >&2
+                    exit 1
+                  fi
+
+                  echo ">>> Packing pkg/ (excluding pkg/unypkg) into $out_gz..."
+                  sudo tar -C /uny --exclude='pkg/unypkg' -cf - pkg | gzip -9 > "$out_gz"
                   sha256sum "$out_gz" > "$out_sha"
                   ls -lh "$out_gz" "$manifest" "$out_sha"
 
@@ -210,6 +244,6 @@ jobs:
                   else
                     gh release create lug -R unypkg/fruits --latest=false \
                       --title "lug (Minimal Bootstrap Assortment)" \
-                      --notes "Rolling minimal fruit-transport assortment (zstd, rsign2, curl + transitive runtime splits) built from unypkg/tree assortments/lug.fruits." \
+                      --notes "Rolling minimal fruit-transport assortment (zstd, rsign2, curl + transitive runtime splits) sorted from unypkg/tree assortments/lug.fruits." \
                       "$out_gz" "$manifest" "$out_sha"
                   fi
