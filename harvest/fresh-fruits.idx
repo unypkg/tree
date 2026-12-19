@@ -837,17 +837,17 @@ Z:run=347 lib=113577 dev=24169
 H:run=4168b1bc939810e5900769d37f204d2bcd47fd35ab0d2023ce59a72c86731906 lib=7accf67b7976625ec80d059116954546cd976df78ba6a9f2a876374f2ffae8f7 dev=f452d363c8da7add35895bbc2be3a066d5cbc73761be8dd2dfb51c03da9708a5
 
 P:libwebp
-V:1.6.0-8
-U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-8
+V:1.6.0-9
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-9
 A:run lib dev doc
-D:glibc/2.44-7 libjpeg-turbo/3.2.1-8 libpng/1.6.59-13 libtiff/4.7.2-8 zlib/1.4-11 zstd/1.6.0-15
-R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libjpeg-turbo/3.2.1-8:lib,libpng/1.6.59-13:lib,libtiff/4.7.2-8:lib,libwebp/1.6.0-8:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
-B:glibc/2.44-7 libjpeg-turbo/3.2.1-8 libpng/1.6.59-13 libtiff/4.7.2-8 linux-api-headers/7.3.9-2 zlib/1.4-11
-T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 zlib/1.4-12
+R:lib=glibc/2.44-8:lib run=glibc/2.44-8:lib,libjpeg-turbo/3.2.1-9:lib,libpng/1.6.59-14:lib,libtiff/4.7.2-9:lib,libwebp/1.6.0-9:lib,zlib/1.4-12:lib
+B:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 linux-api-headers/7.3.9-2 zlib/1.4-12
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
-t:1797634567
-Z:run=70412 lib=329765 dev=30687 doc=10385
-H:run=9ad7be2c56b5929f92351276fe162a7b9948db83307339a427c55175694cdd2e lib=4b3f1d5713aaa0772e833575b6df7b307bea008c87f9912d56d5e7af6c4b0100 dev=34a3c22d17e5bca9754db4383123b70ce9b36a12960cc2e53e4df0af9bd98374 doc=cf8c68a52604956a9edd73eab6acfb7b13a772c4173199ca2400c278c89797af
+t:1797685208
+Z:run=69920 lib=329529 dev=30717 doc=10429
+H:run=16d122095410e2352d39d573c2ed1653d31cf648faf71a66a0241a6e527bcebc lib=59fbfd5a2f0991a2b579c9a3f44f94bd1b47b17927485487a5045519749088c2 dev=a1752c038b101df9379dad5b373e7a217ba94ca2707f42d87cbb5d4cc34ca335 doc=f1edf1351ddd3037f821a30cc163cf4243afad13fa7e4052ccbb4dc43d17f6ca
 
 P:libxml2
 V:2.15.4-7
@@ -966,17 +966,17 @@ Z:run=219650 doc=109566
 H:run=4936fd5137672b5de4a8088697f2143dd4a769568816e2f122b48a4082f3e115 doc=2b6bdc57748847d95472865180d49a0eef343a62d69f7a317b3ffd2b7c84851d
 
 P:mariadb
-V:12.3.4-11
-U:https://github.com/unypkg/fruits/releases/download/mariadb-12.3.4-11
+V:12.3.4-12
+U:https://github.com/unypkg/fruits/releases/download/mariadb-12.3.4-12
 A:run lib dev
-D:bzip2/1.0.8-10 curl/8.24.0-8 gcc/16.2.0-9 glibc/2.44-7 libidn2/2.3.8-8 libpsl/0.23.3-7 libunistring/1.5-5 liburing/2.15-8 libxml2/2.15.4-7 lz4/1.11.1-9 ncurses/6.6-1 nghttp2/1.71.0-9 openssl/4.1.1-12 pcre2/10.50-7 systemd/262.2-8 zlib/1.4-11 zstd/1.6.0-15
-R:lib=bzip2/1.0.8-10:lib,curl/8.24.0-8:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,libidn2/2.3.8-8:lib,libpsl/0.23.3-7:lib,libunistring/1.5-5:lib,liburing/2.15-8:run,libxml2/2.15.4-7:lib,lz4/1.11.1-9:lib,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,pcre2/10.50-7:lib,systemd/262.2-8:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib run=curl/8.24.0-8:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-7:lib,libidn2/2.3.8-8:lib,libpsl/0.23.3-7:lib,libunistring/1.5-5:lib,liburing/2.15-8:run,mariadb/12.3.4-11:lib,ncurses/6.6-1:run,nghttp2/1.71.0-9:lib,openssl/4.1.1-12:lib,pcre2/10.50-7:lib,systemd/262.2-8:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
-B:boost/1.93.0-4 cmake/4.5.1-11 curl/8.24.0-8 fmt/12.2.1-3 git/2.56.1-14 glibc/2.44-7 jemalloc/5.4.0-10 libevent/2.2.2.alpha-7 liburing/2.15-8 libxml2/2.15.4-7 linux-api-headers/7.3.9-2 lz4/1.11.1-9 ncurses/6.6-1 openssl/4.1.1-12 pcre2/10.50-7 procps/4.0.8-9 systemd/262.2-8
-T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:curl/8.24.0-8 gcc/16.2.0-9 glibc/2.44-8 libidn2/2.3.8-8 libpsl/0.23.3-7 libunistring/1.5-6 liburing/2.15-8 libxml2/2.15.4-7 lz4/1.11.1-10 ncurses/6.6-1 nghttp2/1.71.0-10 openssl/4.1.1-13 pcre2/10.50-8 systemd/262.2-9 zlib/1.4-12 zstd/1.6.0-16
+R:lib=curl/8.24.0-8:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-8:lib,libidn2/2.3.8-8:lib,libpsl/0.23.3-7:lib,libunistring/1.5-6:lib,liburing/2.15-8:run,libxml2/2.15.4-7:lib,lz4/1.11.1-10:lib,nghttp2/1.71.0-10:lib,openssl/4.1.1-13:lib,pcre2/10.50-8:lib,systemd/262.2-9:lib,zlib/1.4-12:lib,zstd/1.6.0-16:lib run=curl/8.24.0-8:lib,gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-8:lib,libidn2/2.3.8-8:lib,libpsl/0.23.3-7:lib,libunistring/1.5-6:lib,liburing/2.15-8:run,mariadb/12.3.4-12:lib,ncurses/6.6-1:run,nghttp2/1.71.0-10:lib,openssl/4.1.1-13:lib,pcre2/10.50-8:lib,systemd/262.2-9:lib,zlib/1.4-12:lib,zstd/1.6.0-16:lib
+B:boost/1.93.0-4 cmake/4.5.1-12 curl/8.24.0-8 fmt/12.2.1-3 git/2.56.1-14 glibc/2.44-8 jemalloc/5.4.0-11 libevent/2.2.2.alpha-8 liburing/2.15-8 libxml2/2.15.4-7 linux-api-headers/7.3.9-2 lz4/1.11.1-10 ncurses/6.6-1 openssl/4.1.1-13 pcre2/10.50-8 procps/4.0.8-10 systemd/262.2-9
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:89b15ad180ba4f23b53226af5b0c168b0795c991
-t:1797637956
-Z:run=101440817 lib=16165704 dev=14472502
-H:run=6558ee5e9b153c58e211a230034f233a51c28d0d0d35b749d917bbb37a1655ed lib=eca51151c58cf096dce7eb053f7f6c1ae36afe9902b7a756b577acdeba790d5d dev=1bfffd45c819d3e7ce5bff30369fd2880fa9eeb35d2c73b0e14bf24dce9fd959
+t:1797687801
+Z:run=102465336 lib=16370089 dev=14550678
+H:run=34fe016df5064e678da37890be3da68188ca2133900813d72a7e02526273328b lib=35ae08816982112261caae71b4bb4285b96f49519f749462b8d32cb87a773db9 dev=e0e32c61b646627e46ecb7b33b89d44a7b94c26dc55c2a6e05db9f1463e915d0
 
 P:mercurial
 V:7.2.6-3
@@ -1018,17 +1018,17 @@ Z:run=351 lib=376599 dev=16117 doc=51970
 H:run=07684267ea82904f94c5c9eb61b3c372900cbd0b73814132bd3b51b819118f13 lib=343c008dacfca55d474b66eb2b1908b58f259269c3ec5aa7460c8f11aa6fadec dev=37071a9922c8f38b9b7ef89dc3ac103df29663fbd66467bab118eba1915de04f doc=743d40e184d2ac380392f60047f8e1038d4a7b1dff29e2597f1071460c49ed34
 
 P:netpbm
-V:10.86.51-11
-U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-11
+V:10.86.51-12
+U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-12
 A:run lib dev
-D:glibc/2.44-7 libjpeg-turbo/3.2.1-8 libpng/1.6.59-13 libtiff/4.7.2-8 libxml2/2.15.4-7 xorg/2.44-13 zlib/1.4-11 zstd/1.6.0-15
-R:lib=glibc/2.44-7:lib run=glibc/2.44-7:lib,libjpeg-turbo/3.2.1-8:lib,libpng/1.6.59-13:lib,libtiff/4.7.2-8:lib,libxml2/2.15.4-7:lib,netpbm/10.86.51-11:lib,xorg/2.44-13:lib,zlib/1.4-11:lib,zstd/1.6.0-15:lib
-B:glibc/2.44-7 libjpeg-turbo/3.2.1-8 libpng/1.6.59-13 libtiff/4.7.2-8 libxml2/2.15.4-7 linux-api-headers/7.3.9-2 xorg/2.44-13 zlib/1.4-11
-T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 libxml2/2.15.4-7 xorg/2.44-14 zlib/1.4-12
+R:lib=glibc/2.44-8:lib run=glibc/2.44-8:lib,libjpeg-turbo/3.2.1-9:lib,libpng/1.6.59-14:lib,libtiff/4.7.2-9:lib,libxml2/2.15.4-7:lib,netpbm/10.86.51-12:lib,xorg/2.44-14:lib,zlib/1.4-12:lib
+B:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 libxml2/2.15.4-7 linux-api-headers/7.3.9-2 xorg/2.44-14 zlib/1.4-12
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:10.86.51
-t:1797635531
-Z:run=2308342 lib=132688 dev=34729
-H:run=8c9c92b9c6ca8d0e8d40928d928c21603c1b6fa5361adc4d0268cb5cf3065746 lib=67ac00f3ba9e008a76db1cbab9b10fa890f789fa362b2dd1a9828bfcaaf08f7a dev=326f16a29443d4ce275b19218b03d9bcd27c526ee52ce0731fa6649ee39330e3
+t:1797685242
+Z:run=2307718 lib=132697 dev=34729
+H:run=6642956971d49b490702a36b5087d45c5d56412eea2c47e6de9ddb8a17dee0b2 lib=1a53382d6cb3d6454cb64e0ab63fab5a732a92f9861cb08efeff82629db0940b dev=967d585d098f82c5763c71ade53bbe960af61e0b0271c30996e501e7cca0cbcc
 
 P:nftables
 V:1.1.7-8
@@ -1495,17 +1495,17 @@ Z:run=1514050 lib=657824 dev=26103 doc=1772
 H:run=28a43ffef6974353c2bd9a9b0e166ebda63f390abf6be76c65b8513d0174d082 lib=148e5103ce85670b01900d4cec831611e12ef362ba5c15e012f5b112858b36c0 dev=e0d91c8c6d9951bb7497c50590190e880a4fd40abe289e12a0c151a8b6323a06 doc=7baf07258a7d28730a6ca90ed7a6a3e148fcbeffc8f9e4b011f7d1a2647abb1f
 
 P:valkey
-V:9.2.2-8
-U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-8
+V:9.2.2-9
+U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-9
 A:run
-D:glibc/2.44-7 openssl/4.1.1-12 systemd/262.2-8
-R:run=glibc/2.44-7:lib,openssl/4.1.1-12:lib,systemd/262.2-8:lib
-B:glibc/2.44-7 linux-api-headers/7.3.9-2 openssl/4.1.1-12 systemd/262.2-8
-T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:glibc/2.44-8 openssl/4.1.1-13 systemd/262.2-9
+R:run=glibc/2.44-8:lib,openssl/4.1.1-13:lib,systemd/262.2-9:lib
+B:glibc/2.44-8 linux-api-headers/7.3.9-2 openssl/4.1.1-13 systemd/262.2-9
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:c949477343c6fcdd984530d905f8b73f35951da8
-t:1797634688
-Z:run=3282470
-H:run=fdaf07cef64b0ae4cce77b432120d0282853ad81d8ca89e6e9d8c207863ae930
+t:1797685278
+Z:run=3282449
+H:run=c033f07e43adc1a19b084c8a6406e6b9523b202119d96d5a73b47ce9fdfca1d9
 
 P:xorg
 V:2.44-14
