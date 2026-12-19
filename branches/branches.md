@@ -74,7 +74,7 @@ flowchart LR
         binutils["binutils<br/>2.47-8"]:::harvested
         expect["expect<br/>6.0a2.220.f3d4402-5"]:::harvested
         freetype["freetype<br/>2.15.0-7"]:::harvested
-        libidn2["libidn2<br/>2.3.8-8"]:::harvested
+        libidn2["libidn2<br/>2.3.8-9"]:::harvested
         mpc["mpc<br/>1.4.1-7"]:::harvested
         nftables["nftables<br/>1.1.7-8"]:::harvested
         openresty["openresty<br/>1.31.9.1-7"]:::harvested
