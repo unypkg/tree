@@ -191,16 +191,21 @@ jobs:
                   fi
 
                   # shellcheck disable=SC2086
-                  sudo env UNY_OFFLINE=1 /uny/pkg/unypkg/bin/unyp install ${specs}
+                  sudo env UNY_OFFLINE=1 /uny/pkg/unypkg/bin/unyp install -v ${specs}
 
                   echo ">>> Verifying lug root with unyp verify..."
-                  verify_out="$(sudo /uny/pkg/unypkg/bin/unyp verify 2>&1)"
+                  verify_rc=0
+                  verify_out="$(sudo /uny/pkg/unypkg/bin/unyp verify 2>&1)" || verify_rc=$?
                   echo "$verify_out"
+                  if [ "$verify_rc" -ne 0 ]; then
+                      echo "ERROR: unyp verify exited with status $verify_rc." >&2
+                     exit 1
+                  fi
                   for counter in broken_symlinks=0 missing_libs=0 missing_interps=0 bad_rpaths=0 missing_splits=0; do
-                    if ! printf '%s\n' "$verify_out" | grep -q "$counter"; then
+                      if ! printf '%s\n' "$verify_out" | grep -q "$counter"; then
                       echo "ERROR: unyp verify missing expected $counter." >&2
                       exit 1
-                    fi
+                      fi
                   done
 
                   echo ">>> Running direct binary canaries..."
