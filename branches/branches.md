@@ -53,21 +53,21 @@ flowchart LR
     end
     subgraph T3["Tier 3 (15)"]
         direction TB
-        cyrus_sasl["cyrus-sasl<br/>2.1.28-10"]:::harvested
-        flex["flex<br/>2.7.21-12"]:::harvested
-        libnftnl["libnftnl<br/>1.3.2-8"]:::harvested
-        libnsl["libnsl<br/>2.0.1-9"]:::harvested
-        libpng["libpng<br/>1.6.59-13"]:::harvested
-        libunistring["libunistring<br/>1.5-5"]:::harvested
-        mpfr["mpfr<br/>4.2.2-13"]:::harvested
-        openssl["openssl<br/>4.1.1-12"]:::harvested
-        pcre2["pcre2<br/>10.50-7"]:::harvested
+        cyrus_sasl["cyrus-sasl<br/>2.1.28-11"]:::harvested
+        flex["flex<br/>2.7.21-13"]:::harvested
+        libnftnl["libnftnl<br/>1.3.2-9"]:::harvested
+        libnsl["libnsl<br/>2.0.1-10"]:::harvested
+        libpng["libpng<br/>1.6.59-14"]:::harvested
+        libunistring["libunistring<br/>1.5-6"]:::harvested
+        mpfr["mpfr<br/>4.2.2-14"]:::harvested
+        openssl["openssl<br/>4.1.1-13"]:::harvested
+        pcre2["pcre2<br/>10.50-8"]:::harvested
         rclone["rclone<br/>1.76.1-10"]:::harvested
-        sqlite["sqlite<br/>3.55.0-12"]:::harvested
-        tcl["tcl<br/>9.1.0-12"]:::harvested
+        sqlite["sqlite<br/>3.55.0-13"]:::harvested
+        tcl["tcl<br/>9.1.0-13"]:::harvested
         util_linux["util-linux<br/>2.42.4-12"]:::harvested
         yq["yq<br/>4.55.1-10"]:::harvested
-        zstd["zstd<br/>1.6.0-15"]:::harvested
+        zstd["zstd<br/>1.6.0-16"]:::harvested
     end
     subgraph T4["Tier 4 (10)"]
         direction TB
