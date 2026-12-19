@@ -54,9 +54,6 @@ pkg_build() {
     if [[ "${pkgver%%.*}" -lt 8 ]]; then
         openssl_flag="--without-openssl"
     fi
-    if grep -q 'php_verror(const char \*docref, int type,' main/php.h 2>/dev/null; then
-        igbinary_flags=()
-    fi
 
     ./configure \
         --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
