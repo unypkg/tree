@@ -159,6 +159,19 @@ t:1797658468
 Z:run=23405 lib=19353 dev=113712
 H:run=69dbd3e60ceea7bbe0f5f54b27cac1b54903894e50e5946ae80563d0ef8cdfcb lib=53a10ae7776665a544bc20d0f5b54d5e0fc4d6c3df84f99ddfa38a976a39c2ac dev=be2307d7fb23b0eba8e128baa686637059680358cb48f18449d1849b29ee855e
 
+P:argon2
+V:20190702-12
+U:https://github.com/unypkg/fruits/releases/download/argon2-20190702-12
+A:run lib dev
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=argon2/20190702-12:lib,glibc/2.44-9:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:62358ba2123abd17fccf2a108a301d4b52c01a7c
+t:1797716367
+Z:run=21981 lib=18019 dev=105058
+H:run=cb27e1cbcccb3992f24215c1b708126e10c48da0d1d88c243d47d679265d069a lib=9e40c5208fa92046466cbefb2de27897c0e030ffbae7129cb092dcb63a788789 dev=7cd1fff85fe511a618fc31c3ac1a66e0dd1e913de13ad19c3048fd5f99dce187
+
 P:autoconf
 V:2.73-1
 U:https://github.com/unypkg/fruits/releases/download/autoconf-2.73-1
@@ -376,6 +389,19 @@ C:6b7ff3149dfd35abaab77f167a1e4b2892ba045d
 t:1797658432
 Z:run=82868 doc=30373
 H:run=7330e04170af43fd59fe64263c337a3b6ab447f0d04419343cc9b2e45bffa538 doc=816e6c8d7394d79df372038d93cdd77fc304e07be7751a00e5ed07141934a419
+
+P:bc
+V:7.1.0-12
+U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-12
+A:run doc
+D:glibc/2.44-9 ncurses/6.6-1 readline/8.3-1
+R:run=glibc/2.44-9:lib,ncurses/6.6-1:run,readline/8.3-1:run
+B:glibc/2.44-9 linux-api-headers/7.3.9-3 readline/8.3-1
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:6b7ff3149dfd35abaab77f167a1e4b2892ba045d
+t:1797716366
+Z:run=82863 doc=30371
+H:run=10ed243e760fbcd1e57aa382556619b7e510987a84be440f5d8f92816f578933 doc=bc74333567189fca038ff16834223023b99266c718b9056db3dad756edd3b13f
 
 P:binutils
 V:2.47-1
@@ -1705,6 +1731,19 @@ t:1797658429
 Z:run=116664 doc=384503
 H:run=d76fe476b49389f4c6d77e1dfbcafa1d4e4e16fabc98c62ec95b0a627a975e5e doc=c9cba8e38e6af450ab80fe7fcb4df3a2b63bf70522a2879d306e639abe56bda8
 
+P:dos2unix
+V:7.5.7-11
+U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-11
+A:run doc
+D:glibc/2.44-9
+R:run=glibc/2.44-9:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
+t:1797716371
+Z:run=116650 doc=384364
+H:run=d0cbbcc8b25fae69e5d80292d0379421e4365d8d8ca6f376962b7f1c23b9b105 doc=b61bf30e40e19c67a2623177b2c8c75696b147a926a42cd1654587d8be16936a
+
 P:dovecot
 V:2.4.5-1
 U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-1
@@ -1968,6 +2007,19 @@ C:7fcb907a10f5adb983ea07bf4329f3e2e4d0bd98
 t:1797658471
 Z:run=16103 lib=93655 dev=129757 doc=41393
 H:run=fb82a3d0f40b53d867788ce1e448647eab9b29c48df1189b819eb05ce0e7c934 lib=809500b6ddc55def93f29cd5ec9c11956bbd9fefcc3301dbde6c755c74b05363 dev=98cd4c0dbdc42ed49843374b5be9a3e42a17efa88c4e6d652157321b1df816c1 doc=b7b5cbc980c7c5929921e522e56efec816fd812892132078b760d2e6728065bb
+
+P:expat
+V:2.11.0-11
+U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-11
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=expat/2.11.0-11:lib,glibc/2.44-9:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:7fcb907a10f5adb983ea07bf4329f3e2e4d0bd98
+t:1797716390
+Z:run=16102 lib=93660 dev=129764 doc=41393
+H:run=93ba8a05a41bd62e4a2adbee89963dbacf98588f93983736e88545a7d1c8df4b lib=f02eff7f6352e37f6d31e00282bb99ddba985add93eca15131bf227b44ca1f27 dev=b977771797362029a5349c2b1d32eb0044b9f1e3ff63a65e5abcf223e6e33103 doc=00d0d533a0b0288653097fbe8eb93c619a64351d65227bb6aaa01f943a207f14
 
 P:expect
 V:6.0a2.220.f3d4402-1
@@ -3364,6 +3416,19 @@ t:1797658742
 Z:run=66486988
 H:run=16aa40b0ceeb557588164d170d945588a235b6b12461f49862adb44fb2336487
 
+P:go
+V:1.27.5-11
+U:https://github.com/unypkg/fruits/releases/download/go-1.27.5-11
+A:run
+D:gcc/16.2.0-9 glibc/2.44-9
+R:run=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-9:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:f5502b774a978526436e7e00b1ddcdd37467d183
+t:1797716713
+Z:run=66486928
+H:run=1a57040a97ea9df3648e364d563d088c4a093c762ebb47eac0c0a52394d13b41
+
 P:gperf
 V:3.3-1
 U:https://github.com/unypkg/fruits/releases/download/gperf-3.3-1
@@ -3888,6 +3953,19 @@ t:1797658434
 Z:run=21238 lib=13541 dev=16038 doc=1227
 H:run=bd0f4101597f101bb135f3e09dadfdcb0617706d919cb7540d209551d823af72 lib=d198d25c94704e26f05a10eea864a6cbd0aead6f2c599fe580278ed2e5a15061 dev=b2f2994e9e9bc9b34277aea3e5e32e7d15470ad6196eaf44ad00af303326885d doc=b8636bb5f188d923dcb12648694fab40e9ecf145d7a346b4627802c3274e3b92
 
+P:ip2location
+V:8.7.0-12
+U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.0-12
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=glibc/2.44-9:lib,ip2location/8.7.0-12:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:e0ecd2216fb8d373fa1b3a687051100379c9f600
+t:1797716372
+Z:run=21235 lib=13537 dev=16037 doc=1227
+H:run=43c520359f98995b9ded8d40322f83335a4a626c576dd0e2e8f52e3d76235038 lib=463de97a37194655eddeca32045faa118fd06edfe04ae2411aa17549ebfe8eb5 dev=5f660e701feaf17f4cab5a213f2f664c144d38581362c1e1bd94ff258778e210 doc=1cacec006d0a75d9a62c72765235e9c77a42a816970e2eca9573d79a80b4445d
+
 P:jemalloc
 V:5.4.0-1
 U:https://github.com/unypkg/fruits/releases/download/jemalloc-5.4.0-1
@@ -4017,6 +4095,19 @@ C:aad5190028cc9a1a391e2ea821032646a5970e70
 t:1797658471
 Z:run=55107 lib=273270 dev=21368487 doc=247
 H:run=4b9d3726a33d6ab3d0236ebf151f976d73843cb7ce97fa68f67255ca3502c057 lib=0ebd56d25ce8043938225395d30f301ca5b8686028fbae8f09d396f7f975aaa0 dev=007d170d17b7ae53ca4edd5c3bb1e77b616ea9be6eaa32654ade3ebc70ee266a doc=48a0a0c535c6d7c4d55bbb29f3315783a7e2a482831a667ecb1eaf2ff091557c
+
+P:jemalloc
+V:5.4.0-12
+U:https://github.com/unypkg/fruits/releases/download/jemalloc-5.4.0-12
+A:run lib dev doc
+D:gcc/16.2.0-9 glibc/2.44-9
+R:lib=gcc/16.2.0-9:lib,gcc/16.2.0-9:lib-gcc,glibc/2.44-9:lib run=jemalloc/5.4.0-12:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:aad5190028cc9a1a391e2ea821032646a5970e70
+t:1797716433
+Z:run=55108 lib=273268 dev=21339322 doc=253
+H:run=eb0c049d81fd7ca9cebc525c0213debee2d6f3a4000390c950496cba4d778134 lib=457eb6f518298530e2c7a4f215bee2ed6882032b49e7247086de49c1cf19cbfa dev=67623aeff83ff29a9704200e896e585a384c52411dd99e4ef6cd7666e000159f doc=a7570590f8a0a9845812c4ba1f37d7518dcc37b49aa84992ff45f92938a3b8b0
 
 P:less
 V:714-1
@@ -4193,6 +4284,19 @@ C:1b18bfafc6a2f7b9fa2c6be77a95afed8b7be448
 t:1797658427
 Z:run=350 lib=3251 dev=2697
 H:run=91079b70994218929c1b83410cebcefc208c1ce062da30c6d3ef7f302545de08 lib=447369ebe7f764164f9221d77f5973e7a725e65ae351e6bc90462100bbf80517 dev=10cff174b43bb38077c4b7dc5ee73f659b1efe33b609d459d68f26f25ec4952e
+
+P:libaio
+V:0.3.113-12
+U:https://github.com/unypkg/fruits/releases/download/libaio-0.3.113-12
+A:run lib dev
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=libaio/0.3.113-12:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:1b18bfafc6a2f7b9fa2c6be77a95afed8b7be448
+t:1797716365
+Z:run=346 lib=3246 dev=2702
+H:run=6c836d86f440fbd1f46dd159cc267bc9f86049249ce69b64fcfe44e4038bae82 lib=bdcd89821ece9b663bbb483560990dedd0b52edeb784d6413a50019f77c8a9be dev=5b59d98877669b15045048380293ebee7aefbc95fd0e3db6e2817fa34b496d0c
 
 P:libarchive
 V:3.8.11-1
@@ -4741,6 +4845,19 @@ C:423365e0f7db3a8fc7477ab072ad4a1e89681db5
 t:1797658433
 Z:run=348 lib=32308 dev=7781 doc=2411
 H:run=e1283e444a5deb1d0bde55c86cd298e76a5f3268fe614b0faf335e20ac918abc lib=ec2394fd2d218ea47969896d61a7edc87606c55a385f3a99e1a72142fc89c7f8 dev=013d4c0f29800f13d0789bc0fce5f06914345c84b9042605acd717f59f1049d5 doc=06b78b5f4c3abc23977114308db65ec9d84bb4cb7b3c0626e07cdd0f963bd7fb
+
+P:libffi
+V:3.8.3-10
+U:https://github.com/unypkg/fruits/releases/download/libffi-3.8.3-10
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=libffi/3.8.3-10:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:423365e0f7db3a8fc7477ab072ad4a1e89681db5
+t:1797716379
+Z:run=345 lib=32306 dev=7777 doc=2409
+H:run=31bdf60fb6482886751b2286c6515a01542e84c488cf079c01073c328cfccda6 lib=bf3c12ca271358b7035b5c77c89c600c39b700cebeb20a4835ec59f3cf4743a7 dev=badf22e43c85c94eabf47a058b233dc89881c34f3518c7570e21066e40706d1b doc=f9a2d8c0ef15e83248c04165b227d01c09265514b445075014d5daf703517bf1
 
 P:libgd
 V:2.3.3-1
@@ -5329,6 +5446,19 @@ t:1797658437
 Z:run=7789 lib=12580 dev=55601 doc=185
 H:run=4de1f20eac1eb68ae2b517456411324b80c9bb3d27171c8b1a6e044ab45f061f lib=3a594bfd8959ee08bdb7da98c42b31bebb9c0d2ac270dc7a35e662e97b2d58c1 dev=266ca398c326cd44b20f74bbf8bfcaf634945cbf9dceb02c2c5de8c8d209d2bd doc=4ded07c1b39abf419d59f7ce7b333be2ed153ff1d2e505c6e27b47913151585e
 
+P:libmaxminddb
+V:1.14.1-11
+U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-11
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=glibc/2.44-9:lib,libmaxminddb/1.14.1-11:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:4a3d17a621c0ebcb81498fd34d313f67fd940ab5
+t:1797716393
+Z:run=7784 lib=12579 dev=55601 doc=186
+H:run=83e6ff80658e3b5b9c86255f7fc40088bafa2a395dacaf01503fd1fedfc4347a lib=6c30dbf54e1a1034906f5c25f1b7e97a3e0adcf66ed91c27f34f347d39d52d8e dev=1fdc9edcc2f5dec5d994dc050a24d3acdcab78c4863a29b5aa934c500a9eff73 doc=ba5df9c0ba16d149e746c2fc682118957f7ecfe20f86b9cc0a3bf65d21236982
+
 P:libmnl
 V:1.0.5-1
 U:https://github.com/unypkg/fruits/releases/download/libmnl-1.0.5-1
@@ -5435,6 +5565,19 @@ C:4ced2846df0d34c5b435bc2a3dda0b8cffe97b23
 t:1797658450
 Z:run=351 lib=8757 dev=2913
 H:run=a858147f11815e2ec46cdda3849df738f6368689b23e54733627ca2ae5425800 lib=72ea611259257724765e6faab62b8dc3062bbee397501cd320ad8578c706094e dev=6a56cb5a3a1b8b070280c74e9234b58da34fcfce94a9ff01f8199b34eeb9a773
+
+P:libmnl
+V:1.0.5-10
+U:https://github.com/unypkg/fruits/releases/download/libmnl-1.0.5-10
+A:run lib dev
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=libmnl/1.0.5-10:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:4ced2846df0d34c5b435bc2a3dda0b8cffe97b23
+t:1797716379
+Z:run=347 lib=8751 dev=2918
+H:run=8dfbddb63ff6a0944d7eb0bc4d92d5353068aaa7036bad589a31ee65e3decf80 lib=85b42b1434fc6c0b08733aa18c7943d98ea9a577b127b02c92350e2717e7b35e dev=e7c808700d3b6c9d7012d2ce39bea386cfdd2046d868a0896e29e849faf1af2d
 
 P:libnftnl
 V:1.3.2-1
@@ -6480,6 +6623,19 @@ t:1797658469
 Z:run=347 lib=113577 dev=24169
 H:run=4168b1bc939810e5900769d37f204d2bcd47fd35ab0d2023ce59a72c86731906 lib=7accf67b7976625ec80d059116954546cd976df78ba6a9f2a876374f2ffae8f7 dev=f452d363c8da7add35895bbc2be3a066d5cbc73761be8dd2dfb51c03da9708a5
 
+P:libuv
+V:1.53.0-11
+U:https://github.com/unypkg/fruits/releases/download/libuv-1.53.0-11
+A:run lib dev
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=libuv/1.53.0-11:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:b2f1760973bfaed11a0b8e76b321b9620f8e76f8
+t:1797716374
+Z:run=346 lib=113550 dev=24164
+H:run=7b906aee750e447989bb607d45f8c56653a8d941627cde63ce5e6b5a01644935 lib=39a1298ba94d007012b9ea2ea3ed5aa08036bde8cb64aae830c2bce5bdb9aa3b dev=b61db8c06977c0e3f74beaf9070f52d8eee725c96d165e82a3064cbc69067197
+
 P:libwebp
 V:1.6.0-1
 U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-1
@@ -6825,6 +6981,19 @@ t:1797658434
 Z:run=356 lib=60894 dev=11290
 H:run=4fc0b96b0732f0fc4a44722fce6575f1a3dab0f789ed459876f85414ee706409 lib=94e03a2fdf4f8d86a64303acb787cb50299c3ee63b0caccb2e6f31b3ed060e0a dev=e1fe7594083fe84961e61770f20b01a0bc63d99091d9ac464d7cfecb549c06f8
 
+P:libyaml
+V:0.2.7-11
+U:https://github.com/unypkg/fruits/releases/download/libyaml-0.2.7-11
+A:run lib dev
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=libyaml/0.2.7-11:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:1ebd83d894d4fc476a23977e85a2164c28aadf6b
+t:1797716371
+Z:run=346 lib=60891 dev=11286
+H:run=21ff67d6d606866e2c9805773c4262ef44229204b650292811b5779bce0cb4b9 lib=719baf75df5f64a0608560679467d959d903f086d52fa299d36d59e220b341fa dev=112aea561ce996a37a42cd8e85843db1174cccb16ab1a32385493f2c5fe01cf4
+
 P:libzip
 V:1.12.1-1
 U:https://github.com/unypkg/fruits/releases/download/libzip-1.12.1-1
@@ -7028,6 +7197,19 @@ t:1797658428
 Z:run=93896 lib=65021 dev=236968 doc=3706
 H:run=1f663c14ab1522bb8c350393593b2a17dd2b65eda1a2985705dd3442de421f34 lib=6480df9e305dd3e84ba85f0436c0a29db12c38748f4462edea9bfccf96ef7608 dev=c510e728884cd67a514ea4d19895d14f3f6216088f0e76779e557a056fa882d1 doc=b6a14b3e566481e8625237a2f1983166c49182d2d276001d4517e4fb5017e5d9
 
+P:lmdb
+V:1.0.4-11
+U:https://github.com/unypkg/fruits/releases/download/lmdb-1.0.4-11
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=glibc/2.44-9:lib,lmdb/1.0.4-11:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:78c43e3680c19fd2d3096ca4d8a79a9788b162e5
+t:1797716370
+Z:run=93890 lib=65023 dev=236927 doc=3708
+H:run=a8b83025cd7cfcd7e72b12cfe19909fa8bef3b4bd6a92bef7815e747381e2466 lib=113740633031a5510df740a0578da96e69e8eecdc2c7b0626e18157a638731ea dev=a96f87253996f56af4ffcae6f845dac19060fa0822fb8e23b68f4be75e8130d5 doc=1631a7d2ac2a903e8e3ffe7e9d0c2eeed76106dba6e083b0bcb4b99eb1b5ad32
+
 P:luajit
 V:2.1.3093.b82d612f-1
 U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-1
@@ -7138,6 +7320,19 @@ C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
 t:1797658445
 Z:run=385507 lib=329446 dev=394606 doc=1418
 H:run=a357a083ce742e08279fa717de6043b8ff692b0e04ffc8f01f50f6e79c1a8a16 lib=25c1ad1f9d187eb3fc02e110bf18f719eb2e8de9942d3132b797d86c9bd91163 dev=389d98d1f082c6c2570b682b0c240ad32fe6131cb5364f42394b3554ea4ecc61 doc=e6fd996225388d6b6de6505167c7fae1af521a3e1feba8ac40944a519b5a5e87
+
+P:luajit
+V:2.1.3093.b82d612f-10
+U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-10
+A:run lib dev doc
+D:gcc/16.2.0-9 glibc/2.44-9
+R:lib=gcc/16.2.0-9:lib-gcc,glibc/2.44-9:lib run=gcc/16.2.0-9:lib-gcc,glibc/2.44-9:lib,luajit/2.1.3093.b82d612f-10:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
+t:1797716385
+Z:run=385514 lib=329437 dev=394593 doc=1419
+H:run=a011a0a51f59e4e5df9a5ef483153c54c12e6aff98d0f6a26c3bde8c2d49ba64 lib=81274ecec9c7c096e7dd5d950b251fa51bee13073efbbb958fb69ccc402d6d10 dev=c9f2deb83da75fe2d4a1b1490cef2f7bc80cd369390a2008c946b212a4470dbc doc=3972e06d0d7539225ab04479e06bcdd355d561713407c31e3c24f01eefe8f302
 
 P:luajit
 V:2.1.20261128.b82d612f-1
@@ -7286,6 +7481,19 @@ t:1797658532
 Z:run=163524 lib=100192 dev=32244 doc=5568
 H:run=42fec02149232ba53784da0455a660719e0b0b43174acfd02c59edba97246372 lib=f6bb4ae24474b263634c410915f28968f72dde6b1fe6588549735c85715e1c48 dev=40bbc411e33b66bba211b25b2a09577ecef0280e75f4dc681073e67b18a15194 doc=da3a3a493c0c7d6d6551befa54a5c9b15ba82fa94f2edd985b6adfed305e4f07
 
+P:lz4
+V:1.11.1-11
+U:https://github.com/unypkg/fruits/releases/download/lz4-1.11.1-11
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=glibc/2.44-9:lib,lz4/1.11.1-11:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:aa4647fad575d01a874aaaadcdbe8e6a40e072f5
+t:1797716432
+Z:run=163519 lib=100200 dev=32244 doc=5570
+H:run=9c5d0dda34691c404b04aebc2501ce404e4549ef3dc811dbb4811de334eabe5e lib=35ee8a8e5d0960a4a9047e97727808469834f1738d4ee5d4207f266c3b8c9461 dev=1ffc6c67b8129a2aaf585a168e4daeee167766073285a61a08a51294a9bb2cff doc=83500c761063e74addfe7cf6f7c139af462939b118f9b458dc1c240d4b6038a4
+
 P:m4
 V:1.4.21-2
 U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-2
@@ -7414,6 +7622,19 @@ C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
 t:1797658499
 Z:run=219650 doc=109566
 H:run=4936fd5137672b5de4a8088697f2143dd4a769568816e2f122b48a4082f3e115 doc=2b6bdc57748847d95472865180d49a0eef343a62d69f7a317b3ffd2b7c84851d
+
+P:m4
+V:1.4.21-13
+U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-13
+A:run doc
+D:glibc/2.44-9
+R:run=glibc/2.44-9:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
+t:1797716432
+Z:run=219659 doc=109572
+H:run=62ee52126ccf60eab0310d97536b558a6e5b4b372fa0c6b9ea120ce574edcb8d doc=bcdd1da8e81a8f5752bc435b3a6fde3ade0ab66780238a389e8db0b76a962805
 
 P:mariadb
 V:12.3.4-1
@@ -8203,6 +8424,19 @@ t:1797658483
 Z:run=351 lib=91116 dev=42801 doc=33250
 H:run=7b6ec5da754beb108423dedd08040c5bda1c5064ee3e03085f66958f2c5b74b5 lib=6f0c53bbfd4e611ef096d8e94d109f0174d66a28b570d6ed4c6e022c6f8d2e96 dev=a606af532e421beb500e43e8e2686f14b4a74d6a7502d4a74c02a7c05a9c067c doc=72162905c9cb447b8dff0b33020f1839d3ed68a794433bab465b1d4224116029
 
+P:nghttp2
+V:1.71.0-11
+U:https://github.com/unypkg/fruits/releases/download/nghttp2-1.71.0-11
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=nghttp2/1.71.0-11:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:2f414c395d02b52042a9435687ae9132a04603a5
+t:1797716408
+Z:run=345 lib=91110 dev=42803 doc=33252
+H:run=8dd79392374c05a35b0c0ee2cc247e722d2c3bbecc93092d4ee878a579b3458e lib=abf7f9b013bada5232a03a782c54b34a9eadb81568a64e91836fa9a1c000c0b5 dev=44c3c3f1b8aea9477605bb72f6de6f15e342906399472e1fb626020cdd90d366 doc=849dd4f8914747e9ccee3ba8f8a1f2ff5b4c69fbf3fa7d52d3ace0e9ac994cae
+
 P:ninja
 V:1.13.2-1
 U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-1
@@ -8391,6 +8625,19 @@ C:4ef89209a239c1aea328cf13c05a2807e5c146d1
 t:1797658489
 Z:run=994 lib=207976 dev=239697
 H:run=812b964140fa9e7f1b10854b1ff19a7a6d973a74bc27768de903f52bf224ca6a lib=f2ff1f8a589fddccede6b488aa27de3e6e2295424de0843805b546bdac401139 dev=f967fc4f44e81c27b6a6913cd043d12c304e94b0af00bb37c86ad1c67abd0c0c
+
+P:oniguruma
+V:6.9.10-12
+U:https://github.com/unypkg/fruits/releases/download/oniguruma-6.9.10-12
+A:run lib dev
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=oniguruma/6.9.10-12:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:4ef89209a239c1aea328cf13c05a2807e5c146d1
+t:1797716412
+Z:run=993 lib=207981 dev=239692
+H:run=88f59ca442ae69164118a46f73b0076f9f508523e16ca9aa7b8b4dd3024b4cc3 lib=78ff0ad0541c86ea0158b7a55e4c7843f24ffc2d714b9900934716dc68da1ef1 dev=835fffecdc26b068e516f37881bbf24e8db51d40348cd6e7a473c03d0f843ae3
 
 P:openldap
 V:2.7.2-1
@@ -9822,6 +10069,19 @@ C:3a0c230c5f78af18ece8eaea404157660f0c8eff
 t:1797658491
 Z:run=504015 lib=70509 dev=11248 doc=78683
 H:run=23f83aeabf93dc68744b6f03f4414eea3e301f883b8893b0fcf3001f65e356a1 lib=b49cb1c3dd5cae81d53187a7b87f7113a375d0075b569e4a45f490b43b60eb4b dev=4dfb7473be1d59cd73a76e0029f4b4258876a3268fc17c7c9e015e37622fd205 doc=d116f19122204ea844b330ac1099e7fa3a6df9d81d5c042e32d204fb5266b796
+
+P:procps
+V:4.0.8-11
+U:https://github.com/unypkg/fruits/releases/download/procps-4.0.8-11
+A:run lib dev doc
+D:glibc/2.44-9 ncurses/6.6-1
+R:lib=glibc/2.44-9:lib run=glibc/2.44-9:lib,ncurses/6.6-1:run,procps/4.0.8-11:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3 ncurses/6.6-1
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:3a0c230c5f78af18ece8eaea404157660f0c8eff
+t:1797716432
+Z:run=503996 lib=70511 dev=11240 doc=78680
+H:run=f5948e93c36e77d314173af2393fb9973ec99c31e454a3a627c1983db67c890e lib=92177ae7276f54ab45297ea387d0a8e3cdf77f2d77840a1e799098dd0e35c5a4 dev=927dfda7895c566e95dc9b3c63cbc1f6f1eeb1251c0885eb4ba2992b87beb9e5 doc=66b44fe46f4982cc4e77929832a46307c38bcb88de23230c1205ccb4fc848436
 
 P:python
 V:3.15.2-1
@@ -11345,6 +11605,19 @@ t:1797658494
 Z:run=345 lib=25670 dev=38505
 H:run=c1a943cd8092cf708409f33b7d30ee9338c860895321f0da7ab0e88ab9d9ad8c lib=f9b89ecebe27d403d9330e95c9f68b4ff0d3c39fcf14ab2d59f9423e0b9fba92 dev=b0e796279c82193dd3b85bee32dcaaa2ab2e6536f30ca0eabb4b07c2f0e83b59
 
+P:udns
+V:0.4-12
+U:https://github.com/unypkg/fruits/releases/download/udns-0.4-12
+A:run lib dev
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=udns/0.4-12:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:ed204b9e56cdc33092d9e20ba2c26d8eaf8480b5
+t:1797716411
+Z:run=344 lib=25672 dev=38592
+H:run=39e3ee904b73e2a5dbbe3716355bf4c1761da99388af01b55c6a12e6a4a1caab lib=cb3d76f7f4454f0ac9ebd720de479799e634b836010d080c2d9ff3d7e64cddf6 dev=878a38fe847e74054f07b7793779da4068dd83c02e5452c5bc455ed5579144ad
+
 P:unzip
 V:6.0-1
 U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-1
@@ -11474,6 +11747,19 @@ C:no-commit
 t:1797658483
 Z:run=170227
 H:run=aea0dc604d1cfedb777381e928064107d9d993fc02d999c0ccb3f129e85f6d7c
+
+P:unzip
+V:6.0-12
+U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-12
+A:run
+D:glibc/2.44-9
+R:run=glibc/2.44-9:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:no-commit
+t:1797716412
+Z:run=170213
+H:run=f6b60312fb40cae823facaf4c6900c18d0f5b10893f43d2cdd0fdc9c739b4fc9
 
 P:util-linux
 V:2.42.4-1
@@ -12025,6 +12311,19 @@ t:1797658493
 Z:run=205262 lib=115418 dev=55546 doc=110188
 H:run=3724f9da8f11b0659afebb283adbafe47b0c089d8979419653f2c08bd5143897 lib=fd4f7d280561a7a01578ad8d816ab7934f12c2e88c0fd13ebb049d9a10af7333 dev=547515b3f8dda76c7a38243804fee0c060f0ee06937a21d9ab69f12473d15764 doc=034136362fa77a7501da0b0d10866cb8a15e99cdfbf2952ee9e412d6acbea726
 
+P:xz
+V:5.8.5-12
+U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-12
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=glibc/2.44-9:lib,xz/5.8.5-12:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:80e7533bc96c65e7918d5ba09bb46c2d2d9e7c77
+t:1797716431
+Z:run=205244 lib=115425 dev=55545 doc=110220
+H:run=935d3a4728b22633945e94f0b546149a640290bd85541dfa5a56ef10afa9c647 lib=2f07978ede771425c3ee7d2fd1bb205f2f3a6e630772a628c72b995655ad0564 dev=97a3820aae1c9aa570f223904020c68389816745395048f3202f8c9d634fff80 doc=0e4758a2570bb0640832872af7a5b3a0ebefd8e102fe8744bda5576a531a1832
+
 P:yajl
 V:2.1.0-1
 U:https://github.com/unypkg/fruits/releases/download/yajl-2.1.0-1
@@ -12417,6 +12716,19 @@ t:1797658480
 Z:run=191925
 H:run=7488b409c0e72bdb2d2d161f56179a4be8fac53778d9879457327f96eb41b9b4
 
+P:zip
+V:3.0-12
+U:https://github.com/unypkg/fruits/releases/download/zip-3.0-12
+A:run
+D:glibc/2.44-9
+R:run=glibc/2.44-9:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:no-commit
+t:1797716413
+Z:run=191918
+H:run=279b437c792efd8f99334d60282254088303b1a6745d46430dd5d1db2cc83659
+
 P:zlib
 V:1.4-1
 U:https://github.com/unypkg/fruits/releases/download/zlib-1.4-1
@@ -12558,6 +12870,19 @@ C:dd9d5c2d62b52e8acb0e678de5768087eedce914
 t:1797658487
 Z:run=346 lib=60355 dev=35080 doc=2307
 H:run=50835b68d27d0b1058236e1a1d64f293a72b3ae23680eb17b1d0fd2e503c3be6 lib=1598ff7f42f158b55df07d8a06a2cdb9864dfe7091bc8f5bb501f82c9f4c8b1e dev=32dc128d28a5738236a134d794e650637306b7071d9ae9a73e834a02acce4447 doc=20b47de532aa5d50ec7ec2680bcdae8c2693f759d127422bad9c09f83b372d5d
+
+P:zlib
+V:1.4-13
+U:https://github.com/unypkg/fruits/releases/download/zlib-1.4-13
+A:run lib dev doc
+D:glibc/2.44-9
+R:lib=glibc/2.44-9:lib run=zlib/1.4-13:lib
+B:glibc/2.44-9 linux-api-headers/7.3.9-3
+T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+C:dd9d5c2d62b52e8acb0e678de5768087eedce914
+t:1797716418
+Z:run=344 lib=60358 dev=35083 doc=2309
+H:run=ddeb439d7df7f8f97672de654b29dcdc7a9d3feb1332ebc2e4c9eb25e7d14a31 lib=96cecd2e8cf75683a0b0c57266de24e2b9768b957b6f7f01f2dfd64e67f9d44c dev=b93ac82a72e70d13f18717d34763d6d65ce06e5233e2273848ec4df6b54f90d0 doc=7c475ff9f3d4ba139923b5ef38e0a9b9390216fcd046e041e1ebe87b21ad9a78
 
 P:zstd
 V:1.6.0-1
