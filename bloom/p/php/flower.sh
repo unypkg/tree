@@ -137,7 +137,9 @@ pkg_post_install() {
     if [[ -f etc/php-fpm.service ]]; then
         mkdir -p /etc/systemd/system
         cp -a etc/php-fpm.service /etc/systemd/system/uny-php"$small_pkgver"-fpm.service
+        # shellcheck disable=SC1003
         sed -e '/\[Install\]/a\' -e 'Alias=php'"$small_pkgver"'-fpm.service' -i /etc/systemd/system/uny-php"$small_pkgver"-fpm.service
+        # shellcheck disable=SC1003
         sed -e '/\[Install\]/a\' -e 'Alias=php'"${small_pkgver//./}"'.service' -i /etc/systemd/system/uny-php"$small_pkgver"-fpm.service
         if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
             systemctl daemon-reload || true
