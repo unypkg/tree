@@ -643,17 +643,17 @@ Z:run=15378 lib=156882 dev=29325 doc=60775
 H:run=bb1c693f947b8101bedbf4e3e1ee4ddb1f87baa7a9f3ca67b24ff841ebfdb71c lib=fa968bf050abe0a3cfb0d77c8f882b99fce2d3292cc9d899005c6a2f9eec2cf1 dev=920bd2a163bddd50703cc4edf0b30fabc14e99bbdc2b2e09d5656ae3fdd5b40a doc=1274a163de7f1bc13bd159d7cec8986fe00d481b893dfea1dc115ac37bfcb49c
 
 P:libidn2
-V:2.3.8-8
-U:https://github.com/unypkg/fruits/releases/download/libidn2-2.3.8-8
+V:2.3.8-9
+U:https://github.com/unypkg/fruits/releases/download/libidn2-2.3.8-9
 A:run lib dev doc
-D:glibc/2.44-7 libunistring/1.5-5
-R:lib=glibc/2.44-7:lib,libunistring/1.5-5:lib run=glibc/2.44-7:lib,libidn2/2.3.8-8:lib,libunistring/1.5-5:lib
-B:glibc/2.44-7 gperf/3.3-7 libunistring/1.5-5 linux-api-headers/7.3.9-2
-T:glibc/2.44-7 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:glibc/2.44-8 libunistring/1.5-6
+R:lib=glibc/2.44-8:lib,libunistring/1.5-6:lib run=glibc/2.44-8:lib,libidn2/2.3.8-9:lib,libunistring/1.5-6:lib
+B:glibc/2.44-8 gperf/3.3-8 libunistring/1.5-6 linux-api-headers/7.3.9-2
+T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
 C:7ad6bb7b463e540ee98e6ce570018e536d746db5
-t:1797630010
-Z:run=52298 lib=112042 dev=5222 doc=16212
-H:run=b112b83f9f90f4e02b097053d3b4a3c74f0b9a1d996c70dbc3f4efc5bbdec361 lib=b2c1578254e208e49413fdafef0a57c74853af81f63f84cecf5adaea6f50265f dev=5d93c10435a4b23b93fd40924982a7894f95592ed5e34e1cb3f582719ad6041b doc=af6c1376678c1db9362ffd22882afe79de90703e8afa89a7f6640019f111ff93
+t:1797693573
+Z:run=52319 lib=106606 dev=5227 doc=16211
+H:run=fe61171c1303a33d96245cc4374343c36c0f27094be2c88a3e1658e7e786f0ff lib=c5645adb756ea1e82044e89edf266419350009848860279cd4e864274024174c dev=e807df9f41aa48868737dd6d834875617192481c7e1f2ce7c021718c837e8d77 doc=678096a9273f83851785bcc62dc7a9c62c31dcdc878d0714cc7d2dc4ea176556
 
 P:libinjection
 V:4.0.3-8
