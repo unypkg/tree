@@ -859,6 +859,15 @@ C:48a5ee8a311db69103a6fa25b330e5ff3847af3d
 t:1797360853
 U:https://github.com/php/php-src.git
 
+P:php
+V:8.6.1
+F:php-8.6.1-pollen.tar.zst
+H:4d7e636e0eab74b494da2cfd93d9a12ec19985613b602e721a786a20b21d8fd1
+Z:21582785
+C:ec05bc8a9fff37e213bfebcd8f207a548d284f68
+t:1797355305
+U:https://github.com/php/php-src.git
+
 P:pkgconf
 V:3.0.11
 F:pkgconf-3.0.11-pollen.tar.zst
