@@ -1,0 +1,215 @@
+name: Grow lug (Minimal Bootstrap Assortment)
+
+on:
+    push:
+        branches:
+            - main
+        paths:
+            - "assortments/lug.fruits"
+            - "harvest/fresh-fruits.idx"
+    workflow_dispatch:
+        inputs:
+            force:
+                description: "Force rebuild and republish even if lug closure manifest is unchanged"
+                type: boolean
+                default: false
+
+concurrency:
+    group: grow-lug
+    cancel-in-progress: false
+
+env:
+    UNY_AUTO_PAT: ${{ secrets.UNY_AUTO_PAT }}
+    GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+
+jobs:
+    grow-lug:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+
+            - name: Checkout unypkg (release)
+              uses: actions/checkout@v7
+              with:
+                  repository: unypkg/unypkg
+                  ref: release
+                  token: ${{ secrets.UNY_AUTO_PAT }}
+                  path: _unypkg
+
+            - name: Compute lug closure manifest and check for changes
+              id: closure
+              env:
+                  FORCE_REBUILD: ${{ inputs.force && 'true' || 'false' }}
+              run: |
+                  set -euo pipefail
+                  arch="$(uname -m)"
+                  manifest="lug-${arch}.manifest"
+                  echo "arch=$arch" >> "$GITHUB_OUTPUT"
+                  echo "manifest=$manifest" >> "$GITHUB_OUTPUT"
+
+                  # Resolve transitive split closure of assortments/lug.fruits from harvest/fresh-fruits.idx
+                  python3 - "$manifest" <<'PYEOF'
+                  import re, sys
+
+                  out_path = sys.argv[1]
+                  idx_path = "harvest/fresh-fruits.idx"
+                  assort_path = "assortments/lug.fruits"
+
+                  # Parse index stanzas into {pkg: {ver: stanza_dict}}
+                  pkgs = {}
+                  with open(idx_path, encoding="utf-8") as f:
+                      for block in f.read().strip().split("\n\n"):
+                          st = {}
+                          for line in block.splitlines():
+                              if ":" in line:
+                                  k, v = line.split(":", 1)
+                                  st[k.strip()] = v.strip()
+                          p = st.get("P")
+                          v = st.get("V")
+                          if p and v:
+                              pkgs.setdefault(p, {})[v] = st
+
+                  def ver_key(v):
+                      return [int(x) if x.isdigit() else x for x in re.split(r"([0-9]+)", v)]
+
+                  def newest_ver(pkg):
+                      vers = list(pkgs.get(pkg, {}).keys())
+                      if not vers:
+                          return None
+                      return max(vers, key=ver_key)
+
+                  def parse_rdeps(st, split):
+                      rfield = st.get("R", "")
+                      if not rfield:
+                          return []
+                      for entry in rfield.split():
+                          if "=" not in entry:
+                              continue
+                          sp, rhs = entry.split("=", 1)
+                          if sp == split:
+                              if rhs in ("", "-"):
+                                  return []
+                              return [d for d in rhs.split(",") if d and d != "-"]
+                      return []
+
+                  roots = []
+                  with open(assort_path, encoding="utf-8") as f:
+                      for line in f:
+                          line = line.split("#", 1)[0].strip()
+                          if line:
+                              roots.append(line)
+
+                  visited = set()
+                  stack = []
+                  for spec in roots:
+                      split = "run"
+                      if ":" in spec:
+                          spec, split = spec.split(":", 1)
+                      parts = spec.split("/")
+                      pkg = parts[0]
+                      ver = parts[1] if len(parts) > 1 and parts[1] != "latest" else newest_ver(pkg)
+                      if not ver or ver not in pkgs.get(pkg, {}):
+                          print(f"ERROR: Could not resolve {pkg}/{ver or 'latest'} in {idx_path}", file=sys.stderr)
+                          sys.exit(1)
+                      stack.append((pkg, ver, split))
+
+                  while stack:
+                      pkg, ver, split = stack.pop()
+                      key = (pkg, ver, split)
+                      if key in visited:
+                          continue
+                      visited.add(key)
+                      st = pkgs.get(pkg, {}).get(ver, {})
+                      for dep in parse_rdeps(st, split):
+                          d_split = "run"
+                          if ":" in dep:
+                              dep, d_split = dep.split(":", 1)
+                          if "/" in dep:
+                              d_pkg, d_ver = dep.split("/", 1)
+                          else:
+                              d_pkg, d_ver = dep, newest_ver(dep)
+                          if d_pkg and d_ver and d_ver in pkgs.get(d_pkg, {}):
+                              stack.append((d_pkg, d_ver, d_split))
+
+                  lines = sorted(f"{p}/{v}:{s}" for p, v, s in visited)
+                  with open(out_path, "w", encoding="utf-8") as f:
+                      f.write("\n".join(lines) + "\n")
+                  print(f"Resolved {len(lines)} lug closure entries:")
+                  for l in lines:
+                      print(f"  {l}")
+                  PYEOF
+
+                  prev_manifest="lug-${arch}.manifest.prev"
+                  changed="true"
+                  if [ "$FORCE_REBUILD" != "true" ] && curl -fsSL "https://github.com/unypkg/fruits/releases/download/lug/${manifest}" -o "$prev_manifest" 2>/dev/null; then
+                    if cmp -s "$manifest" "$prev_manifest"; then
+                      echo "lug closure unchanged; skipping rebuild"
+                      changed="false"
+                    fi
+                  fi
+                  echo "changed=$changed" >> "$GITHUB_OUTPUT"
+
+            - name: Build, verify, canary-test, pack, and publish lug
+              if: ${{ steps.closure.outputs.changed == 'true' }}
+              run: |
+                  set -euo pipefail
+                  arch="${{ steps.closure.outputs.arch }}"
+                  manifest="${{ steps.closure.outputs.manifest }}"
+                  out_gz="lug-${arch}.tar.gz"
+                  out_sha="lug-${arch}.sha256"
+
+                  specs="$(awk '{ sub(/#.*/, ""); gsub(/^[[:space:]]+|[[:space:]]+$/, ""); if ($0 != "") print $0 }' assortments/lug.fruits | tr '\n' ' ' | sed 's/ $//')"
+                  echo ">>> Installing lug fruits: $specs"
+
+                  sudo rm -rf /uny
+                  sudo mkdir -p /uny/pkg/unypkg /uny/etc/ssl/certs /uny/tmp /uny/ver /uny/cache
+                  sudo chmod 1777 /uny/tmp
+                  sudo cp -a _unypkg/* /uny/pkg/unypkg/
+                  sudo chmod +x /uny/pkg/unypkg/bin/unyp /uny/pkg/unypkg/bin/unyc
+                  sudo ln -sf /uny/pkg/unypkg/bin/unyp /usr/local/bin/unyp
+                  sudo ln -sf /uny/pkg/unypkg/bin/unyc /usr/local/bin/unyc
+                  sudo cp -L /etc/resolv.conf /uny/etc/resolv.conf 2>/dev/null || true
+                  if [ -s /etc/ssl/certs/ca-certificates.crt ]; then
+                    sudo cp -L /etc/ssl/certs/ca-certificates.crt /uny/etc/ssl/certs/ca-certificates.crt
+                  fi
+
+                  # shellcheck disable=SC2086
+                  sudo env UNY_REQUIRE_SIG=1 /uny/pkg/unypkg/bin/unyp install ${specs}
+
+                  echo ">>> Verifying lug root with unyp verify..."
+                  verify_out="$(sudo /uny/pkg/unypkg/bin/unyp verify 2>&1)"
+                  echo "$verify_out"
+                  for counter in broken_symlinks=0 missing_libs=0 missing_interps=0 bad_rpaths=0 missing_splits=0; do
+                    if ! printf '%s\n' "$verify_out" | grep -q "$counter"; then
+                      echo "ERROR: unyp verify missing expected $counter." >&2
+                      exit 1
+                    fi
+                  done
+
+                  echo ">>> Running direct binary canaries..."
+                  for spec in "zstd:zstd" "rsign2:rsign" "curl:curl"; do
+                    pkg="${spec%%:*}"
+                    bin="${spec#*:}"
+                    bin_path="$(find "/uny/pkg/${pkg}" -type f -path "*/bin/${bin}" | sort -V | tail -n 1)"
+                    if [ -z "$bin_path" ] || [ ! -x "$bin_path" ]; then
+                      echo "ERROR: Missing executable canary binary ${pkg}/.../bin/${bin}" >&2
+                      exit 1
+                    fi
+                    echo "--- canary: $bin_path --version ---"
+                    "$bin_path" --version
+                  done
+
+                  echo ">>> Packing pkg/ into $out_gz..."
+                  sudo tar -C /uny -cf - pkg | gzip -9 > "$out_gz"
+                  sha256sum "$out_gz" > "$out_sha"
+                  ls -lh "$out_gz" "$manifest" "$out_sha"
+
+                  echo ">>> Publishing to unypkg/fruits rolling release tag 'lug'..."
+                  if gh release view lug -R unypkg/fruits >/dev/null 2>&1; then
+                    gh release upload lug -R unypkg/fruits --clobber "$out_gz" "$manifest" "$out_sha"
+                  else
+                    gh release create lug -R unypkg/fruits --latest=false \
+                      --title "lug (Minimal Bootstrap Assortment)" \
+                      --notes "Rolling minimal fruit-transport assortment (zstd, rsign2, curl + transitive runtime splits) built from unypkg/tree assortments/lug.fruits." \
+                      "$out_gz" "$manifest" "$out_sha"
+                  fi
