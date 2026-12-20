@@ -1161,6 +1161,19 @@ t:1797684471
 Z:run=23742673 dev=1169
 H:run=21143f87e520959dc5aa6249337960311fea55756b0b6d4a4a9a0cc45ed54ad6 dev=5ab948a9a70a71244042d287142d288e46b6f952330ab3fb80b155c14f687df4
 
+P:cmake
+V:4.5.1-13
+U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-13
+A:run dev
+D:curl/8.24.0-9 expat/2.11.0-12 gcc/16.2.0-10 glibc/2.44-11 libarchive/3.8.11-5 libidn2/2.3.8-9 libpsl/0.23.3-8 libunistring/1.5-6 libuv/1.53.0-12 libxml2/2.15.4-7 nghttp2/1.71.0-12 openssl/4.1.1-13 xz/5.8.5-14 zlib/1.4-14 zstd/1.6.0-16
+R:run=curl/8.24.0-9:lib,expat/2.11.0-12:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-11:lib,libarchive/3.8.11-5:lib,libidn2/2.3.8-9:lib,libpsl/0.23.3-8:lib,libunistring/1.5-6:lib,libuv/1.53.0-12:lib,libxml2/2.15.4-7:lib,nghttp2/1.71.0-12:lib,openssl/4.1.1-13:lib,xz/5.8.5-14:lib,zlib/1.4-14:lib,zstd/1.6.0-16:lib
+B:bzip2/1.0.8-12 curl/8.24.0-9 expat/2.11.0-12 glibc/2.44-11 libarchive/3.8.11-5 libidn2/2.3.8-9 libpsl/0.23.3-8 libunistring/1.5-6 libuv/1.53.0-12 libxml2/2.15.4-7 linux-api-headers/7.3.9-6 nghttp2/1.71.0-12 openssl/4.1.1-13 xz/5.8.5-14 zlib/1.4-14 zstd/1.6.0-16
+T:glibc/2.44-11 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-6 pkgconf/3.0.11-5
+C:a17e0792313e7009699344ae185b3ef88a322f7d
+t:1797804651
+Z:run=23742649 dev=1172
+H:run=6b324c0cc4bf6f7a9a0e3f294ca6232fb37e6f2694bfdb36d166bcb9bfd5e6e6 dev=c1e149ce4496d7fcb8ebf8f971ca347518f1e2a18a195e1125cabf93f4fbee7d
+
 P:crowdsec
 V:1.8.3-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-1
