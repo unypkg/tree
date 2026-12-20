@@ -837,17 +837,17 @@ Z:run=351 lib=113580 dev=24171
 H:run=7f2d3ad34156d0743b169506a38fb5a7d5d32fa7e4745409d1bcf3e31fa199f7 lib=d6129a13fb1684b5bb6c821515729a48532fa070624d2d12d108318b1da441db dev=75ca735fe2c7c938a08cc07e450c6a336580db47832d253b8bab20395dae553e
 
 P:libwebp
-V:1.6.0-9
-U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-9
+V:1.6.0-10
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-10
 A:run lib dev doc
-D:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 zlib/1.4-12
-R:lib=glibc/2.44-8:lib run=glibc/2.44-8:lib,libjpeg-turbo/3.2.1-9:lib,libpng/1.6.59-14:lib,libtiff/4.7.2-9:lib,libwebp/1.6.0-9:lib,zlib/1.4-12:lib
-B:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 linux-api-headers/7.3.9-2 zlib/1.4-12
-T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:glibc/2.44-11 libjpeg-turbo/3.2.1-10 libpng/1.6.59-14 libtiff/4.7.2-10 zlib/1.4-14 zstd/1.6.0-16
+R:lib=glibc/2.44-11:lib run=glibc/2.44-11:lib,libjpeg-turbo/3.2.1-10:lib,libpng/1.6.59-14:lib,libtiff/4.7.2-10:lib,libwebp/1.6.0-10:lib,zlib/1.4-14:lib,zstd/1.6.0-16:lib
+B:glibc/2.44-11 libjpeg-turbo/3.2.1-10 libpng/1.6.59-14 libtiff/4.7.2-10 linux-api-headers/7.3.9-6 zlib/1.4-14
+T:glibc/2.44-11 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-6 pkgconf/3.0.11-5
 C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
-t:1797685208
-Z:run=69920 lib=329529 dev=30717 doc=10429
-H:run=16d122095410e2352d39d573c2ed1653d31cf648faf71a66a0241a6e527bcebc lib=59fbfd5a2f0991a2b579c9a3f44f94bd1b47b17927485487a5045519749088c2 dev=a1752c038b101df9379dad5b373e7a217ba94ca2707f42d87cbb5d4cc34ca335 doc=f1edf1351ddd3037f821a30cc163cf4243afad13fa7e4052ccbb4dc43d17f6ca
+t:1797807588
+Z:run=69960 lib=329519 dev=30724 doc=10429
+H:run=f9416d1c03a6ec0ff673c112b2852f9dbfe645264b58894a09fa638dac072d98 lib=f782daeeb7897bd73cb5f676daee42d8f3e3a2c6a019b8c31475a2b4e674c7fb dev=3a6d3d267572fbb3fc34c19807d5294415be33264219ed1da9bc2864c9c0afe7 doc=46eebff1bdfca44d5b46e82cbad60776528509ec9796e4be2a94f32a4abdb886
 
 P:libxml2
 V:2.15.4-7
@@ -1018,17 +1018,17 @@ Z:run=351 lib=376599 dev=16117 doc=51970
 H:run=07684267ea82904f94c5c9eb61b3c372900cbd0b73814132bd3b51b819118f13 lib=343c008dacfca55d474b66eb2b1908b58f259269c3ec5aa7460c8f11aa6fadec dev=37071a9922c8f38b9b7ef89dc3ac103df29663fbd66467bab118eba1915de04f doc=743d40e184d2ac380392f60047f8e1038d4a7b1dff29e2597f1071460c49ed34
 
 P:netpbm
-V:10.86.51-12
-U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-12
+V:10.86.51-13
+U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-13
 A:run lib dev
-D:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 libxml2/2.15.4-7 xorg/2.44-14 zlib/1.4-12
-R:lib=glibc/2.44-8:lib run=glibc/2.44-8:lib,libjpeg-turbo/3.2.1-9:lib,libpng/1.6.59-14:lib,libtiff/4.7.2-9:lib,libxml2/2.15.4-7:lib,netpbm/10.86.51-12:lib,xorg/2.44-14:lib,zlib/1.4-12:lib
-B:glibc/2.44-8 libjpeg-turbo/3.2.1-9 libpng/1.6.59-14 libtiff/4.7.2-9 libxml2/2.15.4-7 linux-api-headers/7.3.9-2 xorg/2.44-14 zlib/1.4-12
-T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:glibc/2.44-11 libjpeg-turbo/3.2.1-10 libpng/1.6.59-14 libtiff/4.7.2-10 libxml2/2.15.4-7 xorg/2.44-15 zlib/1.4-14 zstd/1.6.0-16
+R:lib=glibc/2.44-11:lib run=glibc/2.44-11:lib,libjpeg-turbo/3.2.1-10:lib,libpng/1.6.59-14:lib,libtiff/4.7.2-10:lib,libxml2/2.15.4-7:lib,netpbm/10.86.51-13:lib,xorg/2.44-15:lib,zlib/1.4-14:lib,zstd/1.6.0-16:lib
+B:glibc/2.44-11 libjpeg-turbo/3.2.1-10 libpng/1.6.59-14 libtiff/4.7.2-10 libxml2/2.15.4-7 linux-api-headers/7.3.9-6 xorg/2.44-15 zlib/1.4-14
+T:glibc/2.44-11 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-6 pkgconf/3.0.11-5
 C:10.86.51
-t:1797685242
-Z:run=2307718 lib=132697 dev=34729
-H:run=6642956971d49b490702a36b5087d45c5d56412eea2c47e6de9ddb8a17dee0b2 lib=1a53382d6cb3d6454cb64e0ab63fab5a732a92f9861cb08efeff82629db0940b dev=967d585d098f82c5763c71ade53bbe960af61e0b0271c30996e501e7cca0cbcc
+t:1797807580
+Z:run=2308326 lib=132689 dev=34744
+H:run=189cb6a00022934a48e11567b91c894ea8715f8aac430e7aaacd5d694681ce53 lib=8439d6a583d7ab72d6ffc85a833b9b96d19139da6a57232fd08f356b63224fc7 dev=490ee249e20c6cb1f4de1377b0cfb065f6e2f1339e9f6de5f9f2a4cebff192ce
 
 P:nftables
 V:1.1.7-8
