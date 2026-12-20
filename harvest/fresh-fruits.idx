@@ -411,16 +411,16 @@ Z:run=375714105
 H:run=92160c572445519bde2757b2777393ed48450b8b8deda8b237c7943c9fe69b4d
 
 P:glibc
-V:2.44-9
-U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-9
+V:2.44-10
+U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-10
 A:run lib dev doc
-R:lib=- run=glibc/2.44-9:lib
-B:linux-api-headers/7.3.9-3
-T:glibc/2.44-9 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-3 pkgconf/3.0.11-4
+R:lib=- run=glibc/2.44-10:lib
+B:linux-api-headers/7.3.9-4
+T:glibc/2.44-10 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-4 pkgconf/3.0.11-4
 C:130a7a71ac164a3f1027acd4f0448eb77f903423
-t:1797716288
-Z:run=12390142 lib=4060747 dev=2809014 doc=965323
-H:run=3b7fe5e5fceeb8484212fba05af5cd439a420bc86a87b04c3d1f440635be7f43 lib=60bccf8dca3ae4b5e6e979ea0ef3352852761e45b1c530c2bb86c2b6919b3e34 dev=8b0250ae8fafd980541bb491d98bfefd2eae2d9c6510a9b135f8a08971f14206 doc=16a2fc2a3fb4a18105dba15e1bbdf4aff5b51ff6e94ed42fb8e6ce2aca374bb4
+t:1797744323
+Z:run=12391651 lib=4061574 dev=2809104 doc=965325
+H:run=0a1580eb07f5793b72a5b3f41688036e52c835028ffb57d9c26938012936c672 lib=ca0607aabb72cdca2810a9060cac2c4721ace2e7fd685df495540d8eff42c595 dev=5189a6b5fb6eaa41c73075e5d0c9aa8ea2fcc048f7c1510c7e2b9cbbc01eb80e doc=ad3526de291d450910976c67d0b75c36b140a3bce21f81dbfe92841051369246
 
 P:gmp
 V:6.3.0-12
