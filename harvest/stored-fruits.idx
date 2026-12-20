@@ -6579,6 +6579,19 @@ t:1797684961
 Z:run=220427 lib=224055 dev=31366
 H:run=23512fc9c599c54be54466a0060bbba9e94f2404d3fc5aa43f3210684e8870f1 lib=ae9183246fc1b64548b11ce1b95df1941974c256df0ef9cc69299fbe7745c6ca dev=8e6afa96dd0b53166efc8eaffd01ff97484f453ffd4cca02dbfd2e3f83d521ae
 
+P:libtiff
+V:4.7.2-10
+U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-10
+A:run lib dev
+D:gcc/16.2.0-10 glibc/2.44-11 libjpeg-turbo/3.2.1-10 zlib/1.4-14 zstd/1.6.0-16
+R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-11:lib,libjpeg-turbo/3.2.1-10:lib,zlib/1.4-14:lib,zstd/1.6.0-16:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-11:lib,libtiff/4.7.2-10:lib
+B:cmake/4.5.1-13 glibc/2.44-11 libjpeg-turbo/3.2.1-10 linux-api-headers/7.3.9-6 ninja/1.13.2-5
+T:glibc/2.44-11 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-6 pkgconf/3.0.11-5
+C:f1cabd542a228e0e8a8ea1f92e825b0063de86fe
+t:1797807263
+Z:run=221662 lib=240094 dev=31360
+H:run=de960841dce552962ca9b9080372fad6adf9cc5c162da0adb6e6e13d03e7cfb7 lib=d8de631cb9bd359f1899f7b976c227a452582727fd770d8e850526fa08ba52e6 dev=eb990b733a158a7c1e7c9217b0e9a6c5a5464a6108f2e2a73a00d07359f57efa
+
 P:libtirpc
 V:1.3.8-1
 U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-1
@@ -11889,6 +11902,19 @@ C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
 t:1797685081
 Z:run=5814525 lib=4666585 dev=57075 doc=447389
 H:run=3248c057e0e5bd4bd14bf424dca895f2569f6fcb51378bbb9b2e9a75375eefcd lib=f944ed1df8cb12408a8b3ad2f4cc8999c32d412bb0ca9f89fea08ed4f943e8fa dev=a9a10f2230ac303ac732003c5a9bf5429d72e0d1484f297a9c0f917093e20cc2 doc=91241f7d459a2c60efe2c63d1b023bdd84c6a7a3d5a0280a487297350f70c3ca
+
+P:systemd
+V:262.2-10
+U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-10
+A:run lib dev doc
+D:glibc/2.44-11
+R:lib=glibc/2.44-11:lib run=glibc/2.44-11:lib,systemd/262.2-10:lib
+B:cmake/4.5.1-13 curl/8.24.0-9 glibc/2.44-11 gperf/3.3-9 libarchive/3.8.11-5 libbpf/1.8.0-3 libidn2/2.3.8-9 linux-api-headers/7.3.9-6 ninja/1.13.2-5 openssl/4.1.1-13 pcre2/10.50-8 python/3.15.3-9 util-linux/2.42.4-12
+T:glibc/2.44-11 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-6 pkgconf/3.0.11-5
+C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
+t:1797807428
+Z:run=5900503 lib=4696069 dev=57076 doc=447385
+H:run=94ad5f4ef08a4b580c9110b9e81218b91a5e15f0a25be1c9128999339e2c1da6 lib=bb30298412059f6a4fd637698bf9a0534444aa9479955b270f7145038c4ad178 dev=8b5592e8e08ea6a7d3e4ba54ff281ffa5208737198968bdc3fd2daf126f7560d doc=e67440e20d2bd30f9abec1fbd0d4cba2ae48a792af42741ecc169fe00512423d
 
 P:tcl
 V:9.1.0-1
