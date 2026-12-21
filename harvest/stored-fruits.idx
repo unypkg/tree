@@ -3374,6 +3374,18 @@ t:1797832931
 Z:run=12391491 lib=4061412 dev=2808769 doc=965328
 H:run=1a6357e046e36a92f29fdbc7f41f90e5994709c4b741e18f21d81987cf0b2629 lib=db1c2f5a41ddfbd9d485939bf72801c10248c21bb25f1ef820bd353e06c8d28c dev=56a5adf1ec089519516fccaada28448e87f6b299b72bf4a795aace270ceddf9a doc=5f6beb9f8209fccb5471d572d4af37fac7b5349dfe1c6077269db9045ab6f601
 
+P:glibc
+V:2.44-13
+U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-13
+A:run lib dev doc
+R:lib=- run=glibc/2.44-13:lib
+B:linux-api-headers/7.3.9-8
+T:glibc/2.44-13 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-8 pkgconf/3.0.11-5
+C:130a7a71ac164a3f1027acd4f0448eb77f903423
+t:1797868464
+Z:run=12391113 lib=4061076 dev=2809415 doc=965354
+H:run=9fcddf29ee02fcf088f6b6f2dbf5006c8148d875a111b310a2b33723987d536b lib=69fa3a3aa99b536d6a2f04954a98ed6af7ceb6da499498a158d234417b41d5bc dev=1772abd1167ed8f4fcfbf4e697646cdae07423aae1326f2b23f9a0ac1ecb4212 doc=61f4b8ef7fb155ca01efd497518d3040c4b5f17e3fe240bd30347bc434829f42
+
 P:gmp
 V:6.3.0-1
 U:https://github.com/unypkg/fruits/releases/download/gmp-6.3.0-1
