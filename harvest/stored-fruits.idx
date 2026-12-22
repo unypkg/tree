@@ -8558,6 +8558,18 @@ t:1797964988
 Z:run=334 dev=1980963
 H:run=7afbe581ec5cf5eb362766424734e994a11b9b872e69179ef698190210df53db dev=d4db450adc1e0cfc5797ce9abcfff0436d7d4757af537260c02a77ffec050b1f
 
+P:linux-api-headers
+V:7.3.9-12
+U:https://github.com/unypkg/fruits/releases/download/linux-api-headers-7.3.9-12
+A:run dev
+R:run=-
+B:gcc/16.2.0-10 glibc/2.44-14 linux-api-headers/7.3.9-10
+T:glibc/2.44-14 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-12 pkgconf/3.0.11-5
+C:8ec0f54eb1beeadeef17382b989550d6961d05e3
+t:1797981555
+Z:run=337 dev=1980945
+H:run=56897a42786ed067e6a1e4c684817b4d1e27d37412b306118a204a1a73a8c221 dev=09007932bded7d35fd70a1854e5058a8a8c175f31e92047dda7d30fa422ce3ff
+
 P:lmdb
 V:1.0.4-1
 U:https://github.com/unypkg/fruits/releases/download/lmdb-1.0.4-1
