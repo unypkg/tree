@@ -401,9 +401,9 @@ function uny_stage_build_deps {
     if command -v gcc >/dev/null 2>&1; then
         local extra_link=""
         if [[ -n "$glibc_ld" ]]; then
-            extra_link=" %{!r:%{!static:%{!static-pie:-rpath ${origin_rpath}}}} %{!r:%{!static:%{!static-pie:%{!shared:%{!nostdlib:-dynamic-linker ${glibc_ld}}}}}}"
+            extra_link=" %{!r:%{!static:%{!static-pie:--disable-new-dtags -rpath ${origin_rpath}}}} %{!r:%{!static:%{!static-pie:%{!shared:%{!nostdlib:-dynamic-linker ${glibc_ld}}}}}}"
         else
-            extra_link=" %{!r:%{!static:%{!static-pie:-rpath ${origin_rpath}}}}"
+            extra_link=" %{!r:%{!static:%{!static-pie:--disable-new-dtags -rpath ${origin_rpath}}}}"
         fi
         gcc -dumpspecs | awk -v extra="$extra_link" '
             { print }
@@ -570,6 +570,46 @@ function uny_verify_rpath {
 
     if [[ "$bad_count" -gt 0 ]]; then
         echo "ERROR: RPATH/RUNPATH hygiene check failed on ${bad_count} ELF file(s) under ${pkgdir}." >&2
+        return 1
+    fi
+    return 0
+}
+
+# Verify every ELF under <pkgdir> with a PT_INTERP header uses a /uny/pkg/glibc/* dynamic linker.
+function uny_verify_interp {
+    local pkgdir="$1"
+    [[ -d "$pkgdir" ]] || return 1
+
+    if ! command -v readelf >/dev/null 2>&1; then
+        echo "ERROR: readelf not found; cannot verify PT_INTERP." >&2
+        return 1
+    fi
+
+    local f interp bad_count=0
+    while IFS= read -r -d '' f; do
+        uny_is_elf "$f" || continue
+
+        interp="$(readelf -lW "$f" 2>/dev/null | awk '
+            /Requesting program interpreter:/ {
+                sub(/.*Requesting program interpreter:[[:space:]]*/, "")
+                sub(/\].*/, "")
+                print
+                exit
+            }
+        ' || true)"
+        [[ -n "$interp" ]] || continue
+
+        if [[ "$interp" != /uny/pkg/glibc/*/lib/ld-linux-* ]]; then
+            echo "ERROR: Non-/uny PT_INTERP in ${f}: ${interp}" >&2
+            bad_count=$((bad_count + 1))
+        elif [[ ! -e "$interp" ]]; then
+            echo "ERROR: Missing PT_INTERP target in ${f}: ${interp}" >&2
+            bad_count=$((bad_count + 1))
+        fi
+    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -print0)
+
+    if [[ "$bad_count" -gt 0 ]]; then
+        echo "ERROR: PT_INTERP check failed on ${bad_count} ELF file(s) under ${pkgdir}." >&2
         return 1
     fi
     return 0

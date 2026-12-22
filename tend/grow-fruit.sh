@@ -390,6 +390,7 @@ if [[ -n "$pkg_built_dir" && -d "$pkg_built_dir" ]]; then
     fi
     uny_sanitize_rpath "$pkg_built_dir"
     uny_verify_rpath "$pkg_built_dir"
+    uny_verify_interp "$pkg_built_dir"
 fi
 
 # Verify built package inside chroot (symlinks + ldd)
