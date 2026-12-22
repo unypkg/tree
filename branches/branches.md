@@ -54,7 +54,7 @@ flowchart LR
     subgraph T3["Tier 3 (15)"]
         direction TB
         cyrus_sasl["cyrus-sasl<br/>2.1.28-11"]:::harvested
-        flex["flex<br/>2.7.21-15"]:::harvested
+        flex["flex<br/>2.7.21-16"]:::harvested
         libnftnl["libnftnl<br/>1.3.2-9"]:::harvested
         libnsl["libnsl<br/>2.0.1-10"]:::harvested
         libpng["libpng<br/>1.6.59-14"]:::harvested
