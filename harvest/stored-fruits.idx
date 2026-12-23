@@ -15549,6 +15549,19 @@ t:1797447195
 Z:run=1514050 lib=657824 dev=26103 doc=1772
 H:run=28a43ffef6974353c2bd9a9b0e166ebda63f390abf6be76c65b8513d0174d082 lib=148e5103ce85670b01900d4cec831611e12ef362ba5c15e012f5b112858b36c0 dev=e0d91c8c6d9951bb7497c50590190e880a4fd40abe289e12a0c151a8b6323a06 doc=7baf07258a7d28730a6ca90ed7a6a3e148fcbeffc8f9e4b011f7d1a2647abb1f
 
+P:util-linux
+V:2.42.4-13
+U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-13
+A:run lib dev doc
+D:glibc/2.44-19 zlib/1.4-22
+R:lib=glibc/2.44-19:lib run=glibc/2.44-19:lib,util-linux/2.42.4-13:lib,zlib/1.4-22:lib
+B:glibc/2.44-19 linux-api-headers/7.3.9-16 zlib/1.4-22
+T:glibc/2.44-19 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-16 pkgconf/3.0.11-5
+C:a1d2b6980b84f38b389a6d6dda4a9623f47d13be
+t:1798062186
+Z:run=1512401 lib=656960 dev=26174 doc=1770
+H:run=536c11d5d90b5b08fdfcdf2b81a10a15d3c78173a77d141a73cce35f0a6ace03 lib=0693b03d123b2699d4def86c19ee5dcd69c559f6a8f19bcc876bad1c97baacbe dev=b672047327ddc133694ab7febf2588f14240c9c8dcc12c5fa59de3cf1aaa6345 doc=2ea48b15b6aea0064ceea122bc776a779e8e679a2052432c12f75a1a03bf0872
+
 P:valkey
 V:9.2.2-1
 U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-1
