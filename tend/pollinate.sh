@@ -359,7 +359,7 @@ function uny_stage_build_deps {
     # Drop staged .la symlinks (and legacy .la files in older pre-cleanup fruits)
     # so libtool never chases stale absolute .la dependency paths.
     find "$build_deps/lib" -maxdepth 1 -type l -name '*.la' -delete
-    find /uny/pkg -maxdepth 4 -path '*/lib/*.la' -type f -exec rm -f -- {} + 2>/dev/null || true
+    find /uny/pkg/ -maxdepth 4 -path '*/lib/*.la' \( -type f -o -type l \) -exec rm -f -- {} + 2>/dev/null || true
 
     unset CPATH
     export build_deps
