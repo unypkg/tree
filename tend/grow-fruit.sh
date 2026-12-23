@@ -109,6 +109,19 @@ if [[ ${#uny_bdeps[@]} -eq 0 && ${#UNY_BDEPS[@]} -gt 0 ]]; then
     uny_bdeps=("${UNY_BDEPS[@]}")
 fi
 
+if [[ -d "${tree_root}/harvest" ]]; then
+    mkdir -p /uny/cache
+    if [[ -s "${tree_root}/harvest/fresh-fruits.idx" ]]; then
+        cp -f "${tree_root}/harvest/fresh-fruits.idx" /uny/cache/fresh-fruits.idx
+        cp -f "${tree_root}/harvest/fresh-fruits.idx" /uny/cache/fruits.idx
+        [[ -s "${tree_root}/harvest/fresh-fruits.idx.minisig" ]] && cp -f "${tree_root}/harvest/fresh-fruits.idx.minisig" /uny/cache/fresh-fruits.idx.minisig
+    fi
+    if [[ -s "${tree_root}/harvest/stored-fruits.idx" ]]; then
+        cp -f "${tree_root}/harvest/stored-fruits.idx" /uny/cache/stored-fruits.idx
+        [[ -s "${tree_root}/harvest/stored-fruits.idx.minisig" ]] && cp -f "${tree_root}/harvest/stored-fruits.idx.minisig" /uny/cache/stored-fruits.idx.minisig
+    fi
+fi
+
 if [[ "$pkgname" == "glibc" ]] && [[ ! -d /uny/pkg/python ]] && command -v unyp >/dev/null 2>&1; then
     unyp install python
 fi
