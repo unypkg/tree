@@ -365,12 +365,7 @@ if [[ "${UNY_OFFLINE_BUILD:-yes}" == "yes" ]] && command -v unshare >/dev/null 2
 fi
 
 "${run_build_cmd[@]}" <<'UNYEOF'
-set -evx
-_ld_paths=""
-for _ld in /uny/pkg/xz/*/lib /uny/pkg/zlib/*/lib /uny/pkg/zstd/*/lib /uny/pkg/lz4/*/lib /pkg/xz/*/lib /pkg/zlib/*/lib /pkg/zstd/*/lib /pkg/lz4/*/lib; do
-    [ -d "$_ld" ] && _ld_paths="${_ld_paths:+${_ld_paths}:}${_ld}"
-done
-[ -n "$_ld_paths" ] && export LD_LIBRARY_PATH="${_ld_paths}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+set -e
 source /uny/git/tree/tend/pollinate.sh
 source /uny/build/active-env.sh
 # shellcheck source=/dev/null

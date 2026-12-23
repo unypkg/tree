@@ -107,11 +107,9 @@ if [[ "${UNY_POLLEN_IN_CHROOT:-yes}" == "yes" ]]; then
     {
         printf 'set -euo pipefail\n'
         printf 'export PATH="/uny/pkg/unypkg/bin:/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
-        printf '_ld_paths=""\n'
-        printf 'for _ld in /uny/pkg/xz/*/lib /uny/pkg/zlib/*/lib /uny/pkg/zstd/*/lib /uny/pkg/lz4/*/lib /pkg/xz/*/lib /pkg/zlib/*/lib /pkg/zstd/*/lib /pkg/lz4/*/lib; do [ -d "$_ld" ] && _ld_paths="${_ld_paths:+${_ld_paths}:}${_ld}"; done\n'
-        printf '[ -n "$_ld_paths" ] && export LD_LIBRARY_PATH="${_ld_paths}${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"\n'
+        printf '[ -d /uny/nux/lib ] && export LD_LIBRARY_PATH="/uny/nux/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"\n'
         printf 'ca_bundle=/etc/ssl/certs/ca-certificates.crt\n'
-        printf 'for _c in /uny/pkg/ca-certificates/*/etc/ssl/certs/ca-certificates.crt /pkg/ca-certificates/*/etc/ssl/certs/ca-certificates.crt; do [ -s "$_c" ] && ca_bundle="$_c"; done\n'
+        printf 'if [ -s /uny/etc/ssl/certs/ca-certificates.crt ]; then ca_bundle=/uny/etc/ssl/certs/ca-certificates.crt; else _c=$(find /uny/pkg/ca-certificates -maxdepth 5 -type f -name ca-certificates.crt 2>/dev/null | sort -V | tail -n 1 || true); if [ -n "$_c" ]; then ca_bundle="$_c"; fi; fi\n'
         printf 'export SSL_CERT_FILE="$ca_bundle"\n'
         printf 'export CURL_CA_BUNDLE="$ca_bundle"\n'
         printf 'export GIT_SSL_CAINFO="$ca_bundle"\n'
@@ -243,11 +241,15 @@ trap 'rm -rf "$work_src"' EXIT
         "$_unyp_bin" install "${uny_fetch_deps[@]}"
         for fdep in "${uny_fetch_deps[@]}"; do
             fdep_pkg="${fdep%%[:/]*}"
-            for fbin in /uny/pkg/"${fdep_pkg}"/*/bin /pkg/"${fdep_pkg}"/*/bin; do
-                if [[ -d "$fbin" && ":${PATH}:" != *":${fbin}:"* ]]; then
-                    export PATH="${fbin}:${PATH}"
-                fi
-            done
+            if declare -F uny_latest_pkg_dir >/dev/null 2>&1; then
+                fdep_dir="$(uny_latest_pkg_dir "$fdep_pkg" 2>/dev/null || true)"
+            else
+                fdep_dir="$(find "/uny/pkg/${fdep_pkg}" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1 || true)"
+            fi
+            [[ -n "$fdep_dir" ]] || continue
+            if [[ -d "${fdep_dir}/bin" && ":${PATH}:" != *":${fdep_dir}/bin:"* ]]; then
+                export PATH="${fdep_dir}/bin:${PATH}"
+            fi
         done
     fi
 

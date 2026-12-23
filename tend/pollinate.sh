@@ -361,8 +361,9 @@ function uny_stage_build_deps {
     export C_INCLUDE_PATH="$build_deps/include"
     local cxx_inc_dir=""
     local cxx_arch_dir=""
-    local d sub
-    for d in "$build_deps/include/c++"/* /uny/pkg/gcc/*/include/c++/*; do
+    local d sub gcc_latest_dir=""
+    gcc_latest_dir="$(uny_latest_pkg_dir gcc 2>/dev/null || true)"
+    for d in "$build_deps/include/c++"/* ${gcc_latest_dir:+"$gcc_latest_dir"/include/c++/*}; do
         if [[ -d "$d" ]]; then
             cxx_inc_dir="$d"
             for sub in "$cxx_inc_dir"/*-linux-gnu*; do
@@ -1039,17 +1040,6 @@ function uny_strip_pkg {
         strip --strip-unneeded "$f" 2>/dev/null || true
     done < <(find "$target_dir" -type f -print0)
 }
-
-# Legacy compatibility aliases for older package build scripts
-function add_to_paths_files { uny_register_paths "$@"; }
-function remove_from_paths_files { uny_unregister_paths "$@"; }
-function version_verbose_log_clean_unpack_cd { uny_prepare_build "$@"; }
-function get_env_var_values { uny_stage_build_deps "$pkgname" "$@"; }
-function get_include_paths_temp { uny_use_temp_headers "$@"; }
-function get_include_paths { uny_print_include_paths "$@"; }
-function dependencies_file_and_unset_vars { uny_finalize_pkg "$pkgname" "$pkgver"; }
-function cleanup_verbose_off_timing_end { uny_finish_build "$@"; }
-function binary_stripping { uny_strip_pkg "$@"; }
 
 # Read DT_SONAME from an ELF shared object, falling back to its basename.
 function uny_get_soname {
