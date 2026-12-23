@@ -708,6 +708,7 @@ function uny_finalize_pkg {
         rm -f "$pkgdir/lib64"
     fi
     mkdir -p "$pkgdir/dep" "$pkgdir/meta"
+    find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -name '*.la' -delete
 
     local -A needed_sonames=()
     local -A seen_inodes=()
