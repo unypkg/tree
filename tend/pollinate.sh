@@ -449,7 +449,6 @@ function uny_sanitize_rpath {
         return 0
     fi
     if ! command -v patchelf >/dev/null 2>&1; then
-        echo "WARNING: patchelf not found; deferring RPATH sanitization." >&2
         return 0
     fi
 
