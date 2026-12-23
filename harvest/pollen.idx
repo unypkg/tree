@@ -1051,10 +1051,10 @@ U:-
 P:util-linux
 V:2.42.4
 F:util-linux-2.42.4-pollen.tar.zst
-H:cae924e35acf2f59f365c3042078f947fa9b1986b0354f7aa31ab37aed341360
-Z:14100777
+H:9aa594082fd55a98477150a5453e19fdd0ef6431c1065d2b9d0a6392d122bada
+Z:14100709
 C:a1d2b6980b84f38b389a6d6dda4a9623f47d13be
-t:1797441061
+t:1789986791
 U:https://github.com/util-linux/util-linux.git
 
 P:valkey
