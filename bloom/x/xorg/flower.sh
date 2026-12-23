@@ -7,13 +7,10 @@ pkgname="xorg"
 uny_bdeps=("glibc" "linux-api-headers" "python" "libxml2" "libxslt" "ninja")
 
 pkg_build() {
-    #pkgname="xorg"
-gitdepth="--depth=1"
-    #pkgver=2.39
-    #get_env_var_values
-    #get_include_paths
-
     export XORG_PREFIX=/uny/pkg/"$pkgname"/"$pkgver"
+    local xorg_pkgconfig_dirs="$XORG_PREFIX/share/pkgconfig:$XORG_PREFIX/lib/pkgconfig"
+    export PKG_CONFIG_PATH="$xorg_pkgconfig_dirs${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+    export PKG_CONFIG_LIBDIR="$xorg_pkgconfig_dirs${PKG_CONFIG_LIBDIR:+:$PKG_CONFIG_LIBDIR}"
     local -a xorg_config=(
         --prefix="$XORG_PREFIX"
         --sysconfdir=/uny/etc
@@ -25,7 +22,6 @@ gitdepth="--depth=1"
     autoreconf -v --install || exit 1
     ./configure "${xorg_config[@]}"
     make install
-    get_pkgconfig_paths
     cd ../.. || exit
 
     cd proto/xorgproto || exit
@@ -37,7 +33,6 @@ gitdepth="--depth=1"
     meson setup --prefix="$XORG_PREFIX" ..
     ninja
     ninja install
-    get_pkgconfig_paths
     cd ../../.. || exit
 
     cd lib/libxdmcp || exit
@@ -45,14 +40,12 @@ gitdepth="--depth=1"
     ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
-    get_pkgconfig_paths
     cd ../.. || exit
 
     cd proto/xcbproto || exit
     autoreconf -v --install || exit 1
     PYTHON=python3 ./configure "${xorg_config[@]}"
     make install
-    get_pkgconfig_paths
     cd ../.. || exit
 
     cd lib/libxau || exit
@@ -60,7 +53,6 @@ gitdepth="--depth=1"
     ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
-    get_pkgconfig_paths
     cd ../.. || exit
 
     cd lib/libxcb || exit
@@ -69,7 +61,6 @@ gitdepth="--depth=1"
         --without-doxygen
     LC_ALL=en_US.UTF-8 make -j"$(nproc)"
     make -j"$(nproc)" install
-    get_pkgconfig_paths
     cd ../.. || exit
 
     cd lib/libxtrans || exit
@@ -77,7 +68,6 @@ gitdepth="--depth=1"
     ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
-    get_pkgconfig_paths
     cd ../.. || exit
 
     cd lib/libx11 || exit
@@ -85,8 +75,5 @@ gitdepth="--depth=1"
     ./configure "${xorg_config[@]}"
     make -j"$(nproc)"
     make -j"$(nproc)" install
-    get_pkgconfig_paths
     cd ../.. || exit
-
-    ####################################################
 }

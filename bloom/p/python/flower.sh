@@ -7,7 +7,6 @@ pkgname="python"
 uny_bdeps=("glibc" "linux-api-headers" "openssl" "libffi" "expat" "zlib" "zstd" "bzip2" "xz" "sqlite" "readline" "ncurses")
 
 pkg_build() {
-    get_pkgconfig_paths
     local openssl_dir="" d
     for d in /uny/pkg/openssl/*; do
         if [[ -f "${d}/include/openssl/ssl.h" ]]; then

@@ -889,20 +889,6 @@ function uny_finalize_pkg {
 #############################################################################################################################
 ### Chroot Build Lifecycle Functions
 
-function get_pkgconfig_paths {
-    [[ -n "$PKG_CONFIG_PATH" ]] && unset PKG_CONFIG_PATH
-    [[ -n "$PKG_CONFIG_LIBDIR" ]] && unset PKG_CONFIG_LIBDIR
-    for pc in {/uny/pkg/*/*/*/pkgconfig,/uny/pkg/*/*/*/*/pkgconfig}; do
-        if [[ -z "$PKG_CONFIG_PATH" ]]; then
-            export PKG_CONFIG_PATH="$pc"
-            export PKG_CONFIG_LIBDIR="$pc"
-        else
-            export PKG_CONFIG_PATH="$PKG_CONFIG_PATH:$pc"
-            export PKG_CONFIG_LIBDIR="$PKG_CONFIG_LIBDIR:$pc"
-        fi
-    done
-}
-
 function uny_env_paths {
     set +vx
     if [[ -L /uny/nux && -d /uny/nux/bin ]]; then
