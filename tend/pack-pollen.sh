@@ -105,15 +105,22 @@ if [[ "${UNY_POLLEN_IN_CHROOT:-yes}" == "yes" ]]; then
     [[ "$force_pack" == "yes" ]] && extra_flags+=" --force"
 
     {
-        printf 'set -euo pipefail\n'
-        printf 'export PATH="/uny/pkg/unypkg/bin:/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"\n'
-        printf '[ -d /uny/nux/lib ] && export LD_LIBRARY_PATH="/uny/nux/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"\n'
-        printf 'ca_bundle=/etc/ssl/certs/ca-certificates.crt\n'
-        printf 'if [ -s /uny/etc/ssl/certs/ca-certificates.crt ]; then ca_bundle=/uny/etc/ssl/certs/ca-certificates.crt; else _c=$(find /uny/pkg/ca-certificates -maxdepth 5 -type f -name ca-certificates.crt 2>/dev/null | sort -V | tail -n 1 || true); if [ -n "$_c" ]; then ca_bundle="$_c"; fi; fi\n'
-        printf 'export SSL_CERT_FILE="$ca_bundle"\n'
-        printf 'export CURL_CA_BUNDLE="$ca_bundle"\n'
-        printf 'export GIT_SSL_CAINFO="$ca_bundle"\n'
-        printf 'export UNY_POLLEN_IN_CHROOT=no\n'
+        cat <<'UNYEOF'
+set -euo pipefail
+export PATH="/uny/pkg/unypkg/bin:/uny/nux/bin:/nux/bin:/usr/bin:/bin:/usr/sbin:/sbin"
+[ -d /uny/nux/lib ] && export LD_LIBRARY_PATH="/uny/nux/lib${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}"
+ca_bundle=/etc/ssl/certs/ca-certificates.crt
+if [ -s /uny/etc/ssl/certs/ca-certificates.crt ]; then
+    ca_bundle=/uny/etc/ssl/certs/ca-certificates.crt
+else
+    _c=$(find /uny/pkg/ca-certificates -maxdepth 5 -type f -name ca-certificates.crt 2>/dev/null | sort -V | tail -n 1 || true)
+    [ -n "$_c" ] && ca_bundle="$_c"
+fi
+export SSL_CERT_FILE="$ca_bundle"
+export CURL_CA_BUNDLE="$ca_bundle"
+export GIT_SSL_CAINFO="$ca_bundle"
+export UNY_POLLEN_IN_CHROOT=no
+UNYEOF
         printf 'export UNY_POLLEN_REPO=%q\n' "${UNY_POLLEN_REPO:-unypkg/pollen}"
         printf 'cd /build/tree-pollen\n'
         printf './tend/pack-pollen.sh %q /build/pollen-out%s\n' "$target" "$extra_flags"
