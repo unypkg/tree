@@ -575,6 +575,64 @@ function uny_verify_rpath {
     return 0
 }
 
+# Rewrite any host dynamic linker PT_INTERP (/lib64/ld-linux-* or /lib/ld-linux-*)
+# to the active /uny/pkg/glibc/*/lib/ld-linux-*.
+# Mirrors uny_sanitize_rpath + uny_verify_rpath for binaries built outside GCC specs
+# (e.g. Rust/cargo, Go, direct ld, or build systems overriding LDFLAGS).
+function uny_sanitize_interp {
+    local pkgdir="$1"
+    [[ -d "$pkgdir" ]] || return 1
+
+    if ! command -v patchelf >/dev/null 2>&1; then
+        echo "ERROR: patchelf not found; cannot sanitize PT_INTERP." >&2
+        return 1
+    fi
+    if ! command -v readelf >/dev/null 2>&1; then
+        echo "ERROR: readelf not found; cannot sanitize PT_INTERP." >&2
+        return 1
+    fi
+
+    local glibc_dir uny_ld
+    glibc_dir="$(find /uny/pkg/glibc -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1 || true)"
+    uny_ld=""
+    if [[ -n "$glibc_dir" ]]; then
+        for cand in "$glibc_dir/lib/ld-linux-x86-64.so.2" "$glibc_dir/lib/ld-linux-"*.so.*; do
+            if [[ -e "$cand" ]]; then
+                uny_ld="$cand"
+                break
+            fi
+        done
+    fi
+    if [[ -z "$uny_ld" || ! -e "$uny_ld" ]]; then
+        echo "ERROR: Active /uny/pkg/glibc/*/lib/ld-linux-* not found; cannot sanitize PT_INTERP." >&2
+        return 1
+    fi
+
+    local f interp
+    while IFS= read -r -d '' f; do
+        uny_is_elf "$f" || continue
+
+        interp="$(readelf -lW "$f" 2>/dev/null | awk '
+            /Requesting program interpreter:/ {
+                sub(/.*Requesting program interpreter:[[:space:]]*/, "")
+                sub(/\].*/, "")
+                print
+                exit
+            }
+        ' || true)"
+        [[ -n "$interp" ]] || continue
+
+        if [[ "$interp" == /lib64/ld-linux-* || "$interp" == /lib/ld-linux-* ]]; then
+            patchelf --set-interpreter "$uny_ld" "$f" || {
+                echo "ERROR: patchelf --set-interpreter failed on ${f}" >&2
+                return 1
+            }
+        fi
+    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -print0)
+
+    return 0
+}
+
 # Verify every ELF under <pkgdir> with a PT_INTERP header uses a /uny/pkg/glibc/* dynamic linker.
 function uny_verify_interp {
     local pkgdir="$1"
