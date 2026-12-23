@@ -76,6 +76,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
               with:
+                  ref: ${{ github.ref_type == 'branch' && github.ref_name || github.sha }}
                   token: ${{ secrets.UNY_AUTO_PAT }}
 
             - name: Compute DAG batch
@@ -112,6 +113,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
               with:
+                  ref: ${{ github.ref_type == 'branch' && github.ref_name || github.sha }}
                   token: ${{ secrets.UNY_AUTO_PAT }}
 
             - name: Checkout unypkg (${{ env.UNY_UNYPKG_REF }})
@@ -158,6 +160,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
               with:
+                  ref: ${{ github.ref_type == 'branch' && github.ref_name || github.sha }}
                   token: ${{ secrets.UNY_AUTO_PAT }}
 
             - name: Download tier stanza fragments
@@ -240,6 +243,7 @@ jobs:
         steps:
             - uses: actions/checkout@v7
               with:
+                  ref: ${{ github.ref_type == 'branch' && github.ref_name || github.sha }}
                   token: ${{ secrets.UNY_AUTO_PAT }}
 
             - name: Download harvested stanza fragments

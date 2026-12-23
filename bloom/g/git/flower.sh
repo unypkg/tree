@@ -28,7 +28,7 @@ pkg_build() {
 
     make -j"$(nproc)" "${make_args[@]}"
 
-    make "${make_args[@]}" install
+    make "${make_args[@]}" INSTALL_SYMLINKS=1 install
 
     if [[ -e /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-remote-https ]]; then
         ln -sf /uny/pkg/"$pkgname"/"$pkgver"/libexec/git-core/git-remote-https /uny/pkg/"$pkgname"/"$pkgver"/bin/git-remote-https

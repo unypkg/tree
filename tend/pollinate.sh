@@ -452,8 +452,14 @@ function uny_sanitize_rpath {
         return 0
     fi
 
-    local f rel_f elf_dir raw clean_rpath rc
+    local f rel_f elf_dir raw clean_rpath rc dev_ino
+    local -A seen_inodes=()
     while IFS= read -r -d '' f; do
+        dev_ino="$(stat -c '%d:%i' "$f" 2>/dev/null || true)"
+        if [[ -n "$dev_ino" ]]; then
+            [[ -n "${seen_inodes[$dev_ino]:-}" ]] && continue
+            seen_inodes["$dev_ino"]=1
+        fi
         uny_is_elf "$f" || continue
 
         raw="$(readelf -d "$f" 2>/dev/null | awk '
@@ -607,8 +613,14 @@ function uny_sanitize_interp {
         return 1
     fi
 
-    local f interp
+    local f interp dev_ino
+    local -A seen_inodes=()
     while IFS= read -r -d '' f; do
+        dev_ino="$(stat -c '%d:%i' "$f" 2>/dev/null || true)"
+        if [[ -n "$dev_ino" ]]; then
+            [[ -n "${seen_inodes[$dev_ino]:-}" ]] && continue
+            seen_inodes["$dev_ino"]=1
+        fi
         uny_is_elf "$f" || continue
 
         interp="$(readelf -lW "$f" 2>/dev/null | awk '
@@ -697,16 +709,18 @@ function uny_finalize_pkg {
     mkdir -p "$pkgdir/dep" "$pkgdir/meta"
 
     local -A needed_sonames=()
-    local f soname
+    local -A seen_inodes=()
+    local f soname dev_ino
 
     while IFS= read -r -d '' f; do
+        dev_ino="$(stat -c '%d:%i' "$f" 2>/dev/null || true)"
+        if [[ -n "$dev_ino" ]]; then
+            [[ -n "${seen_inodes[$dev_ino]:-}" ]] && continue
+            seen_inodes["$dev_ino"]=1
+        fi
         uny_is_elf "$f" || continue
 
-        if strip --strip-unneeded -o "${f}.strip.tmp" "$f" 2>/dev/null; then
-            mv -f "${f}.strip.tmp" "$f"
-        else
-            rm -f "${f}.strip.tmp"
-        fi
+        strip --strip-unneeded "$f" 2>/dev/null || true
 
         if command -v readelf >/dev/null 2>&1; then
             while IFS= read -r soname; do
@@ -1013,7 +1027,14 @@ function uny_strip_pkg {
     if [[ "$pkgname" == "*" ]]; then
         target_dir="/uny/pkg"
     fi
+    local f dev_ino
+    local -A seen_inodes=()
     while IFS= read -r -d '' f; do
+        dev_ino="$(stat -c '%d:%i' "$f" 2>/dev/null || true)"
+        if [[ -n "$dev_ino" ]]; then
+            [[ -n "${seen_inodes[$dev_ino]:-}" ]] && continue
+            seen_inodes["$dev_ino"]=1
+        fi
         uny_is_elf "$f" || continue
         strip --strip-unneeded "$f" 2>/dev/null || true
     done < <(find "$target_dir" -type f -print0)
@@ -1180,7 +1201,7 @@ function uny_pack_split_fruits {
 
         dst_root="$work_dir/split/$bucket"
         mkdir -p "$(dirname "$dst_root/$rel")"
-        cp -a "$f" "$dst_root/$rel"
+        cp -al "$f" "$dst_root/$rel" 2>/dev/null || cp -a "$f" "$dst_root/$rel"
         split_has_files["$bucket"]=1
 
         if [[ "$bucket" == "lib" || "$bucket" == lib-* ]]; then
