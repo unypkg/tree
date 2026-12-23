@@ -7,10 +7,14 @@ pkgname="openlitespeed"
 uny_bdeps=("glibc" "linux-api-headers" "curl" "cmake" "libaio" "go" "pcre2" "expat" "libxml2" "brotli" "boringssl" "re2c" "libevent" "libbcrypt" "libinjection" "ip2location" "libmaxminddb" "udns" "lmdb" "yajl" "libcap" "libxcrypt" "zlib")
 
 pkg_build() {
+    local brotli_dir boringssl_dir libxml2_dir expat_dir
+    brotli_dir="$(uny_latest_pkg_dir brotli)"
+    boringssl_dir="$(uny_latest_pkg_dir boringssl)"
+    libxml2_dir="$(uny_latest_pkg_dir libxml2)"
+    expat_dir="$(uny_latest_pkg_dir expat)"
     mkdir -p /sources/third-party/lib
-    #cp /uny/pkg/brotli/*/lib/*.a /sources/third-party/lib/
-    find /uny/pkg/brotli/*/lib/ -name "*.a" -exec bash -c 'subs="$(basename $1)"; cp "$1" "/sources/third-party/lib/${subs%.a}-static.a"' _ {} \;
-    for f in /uny/pkg/boringssl/*/lib/*.a /uny/pkg/libxml2/*/lib/*.a /uny/pkg/expat/*/lib/*.a; do
+    find "${brotli_dir}/lib/" -name "*.a" -exec bash -c 'subs="$(basename $1)"; cp "$1" "/sources/third-party/lib/${subs%.a}-static.a"' _ {} \;
+    for f in "${boringssl_dir}"/lib/*.a "${libxml2_dir}"/lib/*.a "${expat_dir}"/lib/*.a; do
         [[ -e "$f" ]] && cp "$f" /sources/third-party/lib/
     done
 
@@ -67,9 +71,8 @@ pkg_build() {
     cd ../../../
 
     sed -i 's/SSL_add_dir_cert_subjects_to_stack([^)]*)/1/g' src/sslpp/sslutil.cpp
-    boringssl_dir=(/uny/pkg/boringssl/*)
-    sed -i -e "s|libssl\.a|${boringssl_dir[0]}/lib/libssl.so|g" \
-        -e "s|libcrypto\.a|${boringssl_dir[0]}/lib/libcrypto.so|g" \
+    sed -i -e "s|libssl\.a|${boringssl_dir}/lib/libssl.so|g" \
+        -e "s|libcrypto\.a|${boringssl_dir}/lib/libcrypto.so|g" \
         -e "s|libdecrepit\.a||g" \
         -e "s|libpcre2-8\.a|pcre2-8|g" \
         CMakeLists.txt src/CMakeLists.txt
@@ -80,10 +83,9 @@ pkg_build() {
     mkdir build
     cd build || exit
 
-    boringssl_dir=(/uny/pkg/boringssl/*)
     cmake -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_C_FLAGS="-I${boringssl_dir[0]}/include" \
-        -DCMAKE_CXX_FLAGS="-I${boringssl_dir[0]}/include" \
+        -DCMAKE_C_FLAGS="-I${boringssl_dir}/include" \
+        -DCMAKE_CXX_FLAGS="-I${boringssl_dir}/include" \
         -Wno-dev \
         -DMOD_PAGESPEED="OFF" \
         -DMOD_SECURITY="OFF" \
@@ -253,6 +255,7 @@ pkg_post_install() {
         mkdir -p /etc/systemd/system
         cp -a admin/misc/lshttpd.service /etc/systemd/system/uny-openlitespeed.service
         sed "s|.*Alias=.*||g" -i /etc/systemd/system/uny-openlitespeed.service
+        # shellcheck disable=SC1003
         sed -e '/\[Install\]/a\' -e 'Alias=ols.service openlitespeed.service litespeed.service httpd.service apache2.service' -i /etc/systemd/system/uny-openlitespeed.service
         if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
             systemctl daemon-reload || true

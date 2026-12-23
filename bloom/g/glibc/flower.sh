@@ -10,9 +10,11 @@ pkg_build() {
     # glibc's ld.so asserts info[DT_RPATH] == NULL; drop staged GCC specs rpath injection
     rm -f /uny/build/"$pkgname"/deps/lib/specs
 
-    for _pybin in /uny/pkg/python/*/bin; do
-        [[ -d "$_pybin" ]] && PATH="$_pybin:$PATH"
-    done
+    local _pydir
+    _pydir="$(uny_latest_pkg_dir python 2>/dev/null || true)"
+    if [[ -n "$_pydir" && -d "${_pydir}/bin" ]]; then
+        PATH="${_pydir}/bin:$PATH"
+    fi
     export PATH
 
     sed '/width -=/s/workend - string/number_length/' \

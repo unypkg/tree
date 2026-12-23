@@ -11,29 +11,30 @@ pkg_build() {
     mkdir build
     cd build || exit
 
-    ncurses_path=(/uny/pkg/ncurses/*)
-    libxml2_path=(/uny/pkg/libxml2/*)
-    pcre2_path=(/uny/pkg/pcre2/*)
-    liburing_path=(/uny/pkg/liburing/*)
+    local ncurses_path libxml2_path pcre2_path liburing_path
+    ncurses_path="$(uny_latest_pkg_dir ncurses)"
+    libxml2_path="$(uny_latest_pkg_dir libxml2)"
+    pcre2_path="$(uny_latest_pkg_dir pcre2)"
+    liburing_path="$(uny_latest_pkg_dir liburing)"
 
-    export CFLAGS="-I${ncurses_path[0]}/include/ncursesw -I${pcre2_path[0]}/include" #-I${liburing_path[0]}/include
+    export CFLAGS="-I${ncurses_path}/include/ncursesw -I${pcre2_path}/include" #-I${liburing_path}/include
     export CXXFLAGS="${CFLAGS}"
 
     cmake -D CMAKE_BUILD_TYPE=Release \
-        -D CURSES_LIBRARY="${ncurses_path[0]}/lib/libncursesw.so" \
-        -D CURSES_INCLUDE_PATH="${ncurses_path[0]}/include/ncursesw" \
+        -D CURSES_LIBRARY="${ncurses_path}/lib/libncursesw.so" \
+        -D CURSES_INCLUDE_PATH="${ncurses_path}/include/ncursesw" \
         -D BUILD_CONFIG=mysql_release \
         -D WITH_LIBFMT=system \
         -W no-dev \
         -D WITH_PCRE=system \
-        -D PCRE_LIBRARY_DIRS="${pcre2_path[0]}"/lib \
-        -D PCRE_INCLUDE_DIRS="${pcre2_path[0]}"/include \
+        -D PCRE_LIBRARY_DIRS="${pcre2_path}"/lib \
+        -D PCRE_INCLUDE_DIRS="${pcre2_path}"/include \
         -D CMAKE_INSTALL_PREFIX=/uny/pkg/"$pkgname"/"$pkgver" \
-        -D CURSES_INCLUDE_PATH="${ncurses_path[0]}"/include/ncursesw \
-        -D LIBXML2_INCLUDE_DIR="${libxml2_path[0]}"/include \
+        -D CURSES_INCLUDE_PATH="${ncurses_path}"/include/ncursesw \
+        -D LIBXML2_INCLUDE_DIR="${libxml2_path}"/include \
         -D WITH_URING=ON \
-        -D URING_LIBRARIES="${liburing_path[0]}"/lib/liburing.so \
-        -D URING_INCLUDE_DIRS="${liburing_path[0]}"/include \
+        -D URING_LIBRARIES="${liburing_path}"/lib/liburing.so \
+        -D URING_INCLUDE_DIRS="${liburing_path}"/include \
         -D GRN_LOG_PATH=/var/log/groonga.log \
         -D MYSQL_UNIX_ADDR=/run/mysqld/mysqld.sock \
         -D MYSQL_DATADIR=/var/lib/mysql \

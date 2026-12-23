@@ -11,7 +11,11 @@ pkg_build() {
     export CURL_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
     if [[ ! -e /lib64/ld-linux-x86-64.so.2 ]]; then
         local ld_so
-        ld_so="$(echo /uny/pkg/glibc/*/lib/ld-linux-x86-64.so.2 | awk '{print $1}')"
+        if command -v uny_glibc_ld >/dev/null 2>&1; then
+            ld_so="$(uny_glibc_ld 2>/dev/null || true)"
+        else
+            ld_so="$(uny_latest_pkg_dir glibc 2>/dev/null || true)/lib/ld-linux-x86-64.so.2"
+        fi
         if [[ -e "$ld_so" ]]; then
             mkdir -p /lib64
             ln -sfn "$ld_so" /lib64/ld-linux-x86-64.so.2

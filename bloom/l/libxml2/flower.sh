@@ -8,8 +8,9 @@ uny_bdeps=("glibc" "linux-api-headers" "python" "expat" "openssl" "readline")
 
 pkg_build() {
     # Link libtool m4 files
-    automake_aclocal_dir=(/uny/pkg/automake/*/share/aclocal/)
-    echo "/uny/pkg/*/*/share/aclocal" >"${automake_aclocal_dir[0]}"dirlist
+    local automake_aclocal_dir
+    automake_aclocal_dir="$(uny_latest_pkg_dir automake)/share/aclocal/"
+    echo "/uny/pkg/*/*/share/aclocal" >"${automake_aclocal_dir}"dirlist
 
     ./autogen.sh --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         --sysconfdir=/etc \

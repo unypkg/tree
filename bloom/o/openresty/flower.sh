@@ -11,15 +11,22 @@ pkg_build() {
     #    --with-cc-opt="-I${pcre2_path[0]}include" \
     #    --with-ld-opt="-L${pcre2_path[0]}lib" \
 
-    local ssl_cc_opt="" ssl_ld_opt="" d
-    for d in /uny/pkg/openssl/*; do
-        if [[ -f "${d}/include/openssl/ssl.h" ]]; then
-            ssl_cc_opt="-I${d}/include"
-            [[ -d "${d}/lib64" ]] && ssl_ld_opt="-L${d}/lib64"
-            [[ -d "${d}/lib" ]] && ssl_ld_opt="${ssl_ld_opt}${ssl_ld_opt:+ }-L${d}/lib"
-            break
-        fi
-    done
+    local openssl_dir ssl_cc_opt="" ssl_ld_opt="" d
+    openssl_dir="$(uny_latest_pkg_dir openssl 2>/dev/null || true)"
+    if [[ -n "$openssl_dir" && -f "${openssl_dir}/include/openssl/ssl.h" ]]; then
+        ssl_cc_opt="-I${openssl_dir}/include"
+        [[ -d "${openssl_dir}/lib64" ]] && ssl_ld_opt="-L${openssl_dir}/lib64"
+        [[ -d "${openssl_dir}/lib" ]] && ssl_ld_opt="${ssl_ld_opt}${ssl_ld_opt:+ }-L${openssl_dir}/lib"
+    else
+        while IFS= read -r d; do
+            if [[ -f "${d}/include/openssl/ssl.h" ]]; then
+                ssl_cc_opt="-I${d}/include"
+                [[ -d "${d}/lib64" ]] && ssl_ld_opt="-L${d}/lib64"
+                [[ -d "${d}/lib" ]] && ssl_ld_opt="${ssl_ld_opt}${ssl_ld_opt:+ }-L${d}/lib"
+                break
+            fi
+        done < <(find /uny/pkg/openssl -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -Vr)
+    fi
 
     ./configure --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
         ${ssl_cc_opt:+--with-cc-opt="$ssl_cc_opt"} \
@@ -94,6 +101,7 @@ pkg_post_install() {
         mkdir -p /etc/systemd/system
         local svc="/etc/systemd/system/uny-openresty.service"
         cp -a systemd/openresty.service "$svc"
+        # shellcheck disable=SC1003
         sed -e '/\[Install\]/a\' -e 'Alias=openresty.service or.service' -i "$svc"
         if command -v systemctl >/dev/null 2>&1 && [[ -d /run/systemd/system ]]; then
             systemctl daemon-reload || true

@@ -10,7 +10,8 @@ pkg_build() {
     export BUILD_ZLIB=False
     export BUILD_BZIP2=0
 
-    less_bin=(/uny/pkg/less/*/bin/less)
+    local less_bin
+    less_bin="$(uny_latest_pkg_dir less)/bin/less"
 
     sh Configure -des \
         -Dprefix=/uny/pkg/"$pkgname"/"$pkgver" \
@@ -23,7 +24,7 @@ pkg_build() {
         -Dvendorarch=/uny/pkg/"$pkgname"/"$pkgver"/lib/perl5/vendor_perl \
         -Dman1dir=/uny/pkg/"$pkgname"/"$pkgver"/share/man/man1 \
         -Dman3dir=/uny/pkg/"$pkgname"/"$pkgver"/share/man/man3 \
-        -Dpager="${less_bin[*]} -isR" \
+        -Dpager="${less_bin} -isR" \
         -Dldflags="$LDFLAGS" \
         -Duseshrplib \
         -Dusethreads

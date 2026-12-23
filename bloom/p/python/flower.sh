@@ -7,12 +7,17 @@ pkgname="python"
 uny_bdeps=("glibc" "linux-api-headers" "openssl" "libffi" "expat" "zlib" "zstd" "bzip2" "xz" "sqlite" "readline" "ncurses")
 
 pkg_build() {
-    local openssl_dir="" d
-    for d in /uny/pkg/openssl/*; do
-        if [[ -f "${d}/include/openssl/ssl.h" ]]; then
-            openssl_dir="$d"
-        fi
-    done
+    local openssl_dir d
+    openssl_dir="$(uny_latest_pkg_dir openssl 2>/dev/null || true)"
+    if [[ -z "$openssl_dir" || ! -f "${openssl_dir}/include/openssl/ssl.h" ]]; then
+        openssl_dir=""
+        while IFS= read -r d; do
+            if [[ -f "${d}/include/openssl/ssl.h" ]]; then
+                openssl_dir="$d"
+                break
+            fi
+        done < <(find /uny/pkg/openssl -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -Vr)
+    fi
     [[ -n "$openssl_dir" ]] || openssl_dir="$(uny_latest_pkg_dir openssl)"
 
     ./configure \

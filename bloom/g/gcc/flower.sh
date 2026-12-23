@@ -17,14 +17,15 @@ lib-atomic: lib/libatomic.so*
 
 pkg_build() {
     case $(uname -m) in
-    x86_64)
-        sed -e '/m64=/s/lib64/lib/' \
-            -i.orig gcc/config/i386/t-linux64
-        ;;
+        x86_64)
+            sed -e '/m64=/s/lib64/lib/' \
+                -i.orig gcc/config/i386/t-linux64
+            ;;
     esac
 
     # Change dynamic linker definition in source code
-    glibc_dir=(/uny/pkg/glibc/*/lib)
+    local glibc_dir
+    glibc_dir="$(uny_latest_pkg_dir glibc)/lib"
     glibc_dir_fixed="${glibc_dir//\//\\\/}"
     sed -e "s|lib64|lib|" -e "s|libx32|lib|" -e "/GLIBC_DYNAMIC_LINKER/s/\/lib/$glibc_dir_fixed/" -i gcc/config/i386/linux64.h gcc/config/i386/linux.h
     cat gcc/config/i386/linux64.h gcc/config/i386/linux.h
@@ -63,9 +64,11 @@ pkg_build() {
     gcc_upstream="${pkgver%-*}"
     ln -svf gcc /uny/pkg/gcc/"$pkgver"/bin/cc
     ln -svrf /uny/pkg/gcc/"$pkgver"/bin/cpp /uny/pkg/"$pkgname"/"$pkgver"/lib
-    mkdir -pv /uny/pkg/binutils/*/lib/bfd-plugins
+    local binutils_bfd_plugins
+    binutils_bfd_plugins="$(uny_latest_pkg_dir binutils)/lib/bfd-plugins"
+    mkdir -pv "$binutils_bfd_plugins"
     ln -sfv /uny/pkg/gcc/"$pkgver"/libexec/gcc/"$(/uny/pkg/gcc/"$pkgver"/bin/gcc -dumpmachine)"/"$gcc_upstream"/liblto_plugin.so \
-        /uny/pkg/binutils/*/lib/bfd-plugins/
+        "$binutils_bfd_plugins"/
 
     echo -n "/uny/pkg/gcc/$pkgver/include:/uny/pkg/gcc/$pkgver/include/c++/$gcc_upstream" >/uny/paths/include-cplus
 

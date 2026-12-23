@@ -32,34 +32,47 @@ pkg_build() {
     CCARGS="-DNO_NIS -DNO_DB"
     AUXLIBS=""
 
-    cyrus_dir=(/uny/pkg/cyrus-sasl/*)
-    CCARGS="$CCARGS -DUSE_SASL_AUTH -DUSE_CYRUS_SASL -I${cyrus_dir[0]}/include/sasl"
-    AUXLIBS="$AUXLIBS -L${cyrus_dir[0]}/lib -lsasl2"
+    local cyrus_dir
+    cyrus_dir="$(uny_latest_pkg_dir cyrus-sasl)"
+    CCARGS="$CCARGS -DUSE_SASL_AUTH -DUSE_CYRUS_SASL -I${cyrus_dir}/include/sasl"
+    AUXLIBS="$AUXLIBS -L${cyrus_dir}/lib -lsasl2"
 
     CCARGS="$CCARGS -DHAS_LMDB"
     AUXLIBS="$AUXLIBS -llmdb"
 
-    local openssl_inc="" openssl_lib="" d
-    for d in /uny/pkg/openssl/*; do
-        if [[ -d "${d}/include/openssl" ]]; then
-            openssl_inc="${d}/include/openssl"
-            openssl_lib="${d}/lib"
-        fi
-    done
-    [[ -n "$openssl_inc" ]] || { echo "ERROR: OpenSSL headers not found under /uny/pkg/openssl/*" >&2; exit 1; }
+    local openssl_dir openssl_inc="" openssl_lib="" d
+    openssl_dir="$(uny_latest_pkg_dir openssl 2>/dev/null || true)"
+    if [[ -n "$openssl_dir" && -d "${openssl_dir}/include/openssl" ]]; then
+        openssl_inc="${openssl_dir}/include/openssl"
+        openssl_lib="${openssl_dir}/lib"
+    else
+        while IFS= read -r d; do
+            if [[ -d "${d}/include/openssl" ]]; then
+                openssl_inc="${d}/include/openssl"
+                openssl_lib="${d}/lib"
+                break
+            fi
+        done < <(find /uny/pkg/openssl -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -Vr)
+    fi
+    [[ -n "$openssl_inc" ]] || {
+        echo "ERROR: OpenSSL headers not found under /uny/pkg/openssl/*" >&2
+        exit 1
+    }
     CCARGS="$CCARGS -DUSE_TLS -I${openssl_inc}"
     AUXLIBS="$AUXLIBS -L${openssl_lib} -lssl -lcrypto"
 
-    icu_dir=(/uny/pkg/icu/*)
-    CCARGS="$CCARGS -I${icu_dir[0]}/include"
-    AUXLIBS="$AUXLIBS -L${icu_dir[0]}/lib -licui18n -licuuc -licudata"
+    local icu_dir
+    icu_dir="$(uny_latest_pkg_dir icu)"
+    CCARGS="$CCARGS -I${icu_dir}/include"
+    AUXLIBS="$AUXLIBS -L${icu_dir}/lib -licui18n -licuuc -licudata"
 
-    pcre2_dir=(/uny/pkg/pcre2/*)
-    CCARGS="$CCARGS -DHAS_PCRE=2 -I${pcre2_dir[0]}/include"
-    if [[ -x "${pcre2_dir[0]}/bin/pcre2-config" ]]; then
-        AUXLIBS_PCRE=$("${pcre2_dir[0]}/bin/pcre2-config" --libs8)
+    local pcre2_dir
+    pcre2_dir="$(uny_latest_pkg_dir pcre2)"
+    CCARGS="$CCARGS -DHAS_PCRE=2 -I${pcre2_dir}/include"
+    if [[ -x "${pcre2_dir}/bin/pcre2-config" ]]; then
+        AUXLIBS_PCRE=$("${pcre2_dir}/bin/pcre2-config" --libs8)
     else
-        AUXLIBS_PCRE="-L${pcre2_dir[0]}/lib -lpcre2-8"
+        AUXLIBS_PCRE="-L${pcre2_dir}/lib -lpcre2-8"
     fi
 
     uny_install_root=/uny/pkg/"$pkgname"/"$pkgver"
