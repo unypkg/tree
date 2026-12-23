@@ -356,6 +356,9 @@ function uny_stage_build_deps {
         printf '%s\n' "${staged_bdeps[@]}" | sort -u >"$build_root/bdep.tmp"
     fi
 
+    # Drop staged .la symlinks so libtool never follows stale .la dependency paths
+    find "$build_deps/lib" -maxdepth 1 -type l -name '*.la' -delete
+
     unset CPATH
     export build_deps
     export C_INCLUDE_PATH="$build_deps/include"
@@ -708,7 +711,7 @@ function uny_finalize_pkg {
         rm -f "$pkgdir/lib64"
     fi
     mkdir -p "$pkgdir/dep" "$pkgdir/meta"
-    find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -name '*.la' -delete
+    find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -name '*.la' -exec rm -f -- {} +
 
     local -A needed_sonames=()
     local -A seen_inodes=()
