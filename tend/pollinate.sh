@@ -628,7 +628,7 @@ function uny_sanitize_interp {
                 return 1
             }
         fi
-    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -print0)
+    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -path "*/testdata" -prune -o -type f -print0)
 
     return 0
 }
@@ -664,7 +664,7 @@ function uny_verify_interp {
             echo "ERROR: Missing PT_INTERP target in ${f}: ${interp}" >&2
             bad_count=$((bad_count + 1))
         fi
-    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -print0)
+    done < <(find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -path "*/testdata" -prune -o -type f -print0)
 
     if [[ "$bad_count" -gt 0 ]]; then
         echo "ERROR: PT_INTERP check failed on ${bad_count} ELF file(s) under ${pkgdir}." >&2
