@@ -2096,6 +2096,19 @@ t:1798124120
 Z:run=213301 lib=508929 dev=60982 doc=1244772
 H:run=bc1b240491aee7aee5625dc8d9866c5b23fec529435766f4f3e0cf1e972d1b5b lib=8712092fe3f1de72eb947b930c073f982c46512d6f43e765883e71dec05333cf dev=2a5882a876f89ef9406530c0caec48949275e30204ad4acccc7fbb8bbbe83043 doc=79e262333e5cb84d2845352048e8524179bf0ae219f26eea9bc605fe4966a17d
 
+P:curl
+V:8.24.0-11
+U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-11
+A:run lib dev doc
+D:glibc/2.44-23 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 nghttp2/1.71.0-23 openssl/4.1.1-16 zlib/1.4-25 zstd/1.6.0-19
+R:lib=glibc/2.44-23:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib run=curl/8.24.0-11:lib,glibc/2.44-23:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
+B:autoconf/2.73-6 automake/1.20-4 glibc/2.44-23 libidn2/2.3.8-11 libpsl/0.23.3-10 libtool/2.6.2-6 libunistring/1.5-9 linux-api-headers/7.3.9-19 nghttp2/1.71.0-23 openssl/4.1.1-16 zlib/1.4-25 zstd/1.6.0-19
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+C:c380a273054602bca11c99541e31e14b8570a5e4
+t:1798144284
+Z:run=213294 lib=508905 dev=60985 doc=1244733
+H:run=a67a434791a77bc4fa378c50a411f8e9abf8bcf4e28c359f99cafc032cdb957e lib=de2023447dcf219c36e628e68dcda951960d766e355786770206d31337135982 dev=ef4bdf1a7cf40cdb1f90f8eff74a12bf7b4e671297c63faeccb38c5a2620c5d2 doc=6951c5bdfb309966e31cdf90ef9bfe4885363c1bb56853aca220eb58bb0cc290
+
 P:cyrus-sasl
 V:2.1.28-1
 U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-1
@@ -3604,6 +3617,19 @@ C:1e5ede8f0ab27496cbaef2b96de4cd9c6c6ea0fa
 t:1798124073
 Z:run=52985 lib=186075 dev=10295
 H:run=fd5b0f78aa48a9244908bd03ff5e2190ac1ee69cef2d1ee4beb420a80dbddca6 lib=2494bb2611d8021e6ed46a4c6f0f70cef9188c8730a81555e11d5d348a843179 dev=39b9ea6ecdd6dd21ec0c6b9020c9060adaaa9b98521a493daf0a98db78b205b9
+
+P:fontconfig
+V:2.18.4-5
+U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-5
+A:run lib dev
+D:expat/2.11.0-22 freetype/2.15.0-9 glibc/2.44-23
+R:lib=expat/2.11.0-22:lib,freetype/2.15.0-9:lib,glibc/2.44-23:lib run=expat/2.11.0-22:lib,fontconfig/2.18.4-5:lib,freetype/2.15.0-9:lib,glibc/2.44-23:lib
+B:autoconf/2.73-6 automake/1.20-4 expat/2.11.0-22 freetype/2.15.0-9 gettext/1.0-8 glibc/2.44-23 gperf/3.3-19 libtool/2.6.2-6 linux-api-headers/7.3.9-19 perl/5.44.0-9 pkgconf/3.0.11-7 python/3.15.3-11 zlib/1.4-25
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-12 linux-api-headers/7.3.9-19 pkgconf/3.0.11-7
+C:1e5ede8f0ab27496cbaef2b96de4cd9c6c6ea0fa
+t:1798144203
+Z:run=52970 lib=186076 dev=10282
+H:run=e9613eb7244c77aaa9251462e1a47467ede1b387a94410d5a18ea2ab3b38ebd5 lib=57b260b515636ccf4d2ed75aa8eb1febeba2f28e501d1bc5b679156d8374c31e dev=f5f5f0c8daa6dbd1373ae2186322c4d4bd1786ffb71cbdadcf01dcd0121f1414
 
 P:freetype
 V:2.15.0-1
