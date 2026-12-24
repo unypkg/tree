@@ -2,36 +2,48 @@
 
 > *Branches, bloom, pollen, and the harvest index.*
 
-`unypkg/tree` holds the package recipes (**bloom**: online `pollen.sh` + offline `flower.sh`), shared tending and DAG tooling (**tend**), generated dependency graphs (**branches**), and the **harvest** indices for the `unypkg` ecosystem—growing on top of [unypkg/root](https://github.com/unypkg/root), storing vendored source archives in [unypkg/pollen](https://github.com/unypkg/pollen), and publishing compiled packages to [unypkg/fruits](https://github.com/unypkg/fruits).
+`unypkg/tree` holds split package recipes (**bloom**: online `pollen.sh` + offline `flower.sh`), shared tending and DAG tooling (**tend**), package **assortments**, generated dependency graphs (**branches**), and signed **harvest** indices for `unypkg`—building on [unypkg/root](https://github.com/unypkg/root), storing vendored sources in [unypkg/pollen](https://github.com/unypkg/pollen), and publishing compiled packages to [unypkg/fruits](https://github.com/unypkg/fruits).
 
 ## Structure
 
 - **`bloom/<char>/<pkg>/`**: Split package recipes:
   - `pollen.sh` (online): source acquisition, optional `uny_mirror_repo` / `uny_mirror_upstream` / `pkg_mirror()`, and full vendoring (`uny_fetch_deps`).
   - `flower.sh` (offline): build, split, and packaging (`uny_bdeps`, `uny_rdeps`, `uny_lib_splits`, `pkg_build()`).
-  - Slotted series live under `<series>/pollen.sh` + `<series>/flower.sh` (such as `openssl/3.5`, `php/7.4`, `8.4`, `8.5`).
+  - Slotted series live under `<series>/pollen.sh` + `<series>/flower.sh` (e.g., `openssl/3.5`, `php/7.4`, `8.4`, `8.5`).
+- **`assortments/`**: Curated package lists (`trunk.fruits`, `lug.fruits`) validated via `tend/lib-assortment.sh`.
 - **`branches/`**: Generated DAG outputs ([branches/branches.md](branches/branches.md), [branches/branches.svg](branches/branches.svg)).
-- **`tend/pollinate.sh`**: Shared build, source-fetch, dependency-staging, ELF verification, and split-fruit packing library.
-- **`tend/pack-pollen.sh` & `tend/fetch-pollen.sh`**: Packs deterministic, fully vendored `<pkg>-<ver>-pollen.tar.zst` archives into `unypkg/pollen`, signs `harvest/pollen.idx`, and verifies pollen tarballs for offline builds.
-- **`tend/sync-unysrc.sh`**: Selectively mirrors flaky/Savannah/GNU upstreams declared in `pollen.sh` into the `unysrc` GitHub organization.
-- **`tend/grow-fruit.sh`**: Bootstraps `/uny` from `trunk`, executes `flower.sh` offline inside `unyc`, verifies ELFs, splits `run` / `-dev` / `-doc` / `-src` archives, and publishes to `unypkg/fruits`.
-- **`tend/branches.py` & `tend/plan-tree.py`**: Computes topological build tiers, downstream rebuild cones, and batched workflow matrices.
-- **`tend/harvest.py` & `tend/prune-fruits.py`**: Updates `harvest/fresh-fruits.idx` (latest per package/series) and `harvest/stored-fruits.idx` (full history), and prunes superseded revisions.
-- **`tend/watch-upstream.py`**: Polls upstream git tags and commit hashes using each package's `pollen.sh`.
+- **`harvest/`**: Signed K:V indices (`pollen.idx`, `fresh-fruits.idx`, `stored-fruits.idx`) and `.minisig` signatures.
+- **`tend/`**: Shared build, verification, and DAG scripts:
+  - `pollinate.sh`: Staged build dependencies (`uny_stage_build_deps`), `DT_RPATH` (`$ORIGIN`) & `PT_INTERP` sanitization/verification (`uny_verify_rpath`, `uny_verify_interp`), centralized `.la` cleanup in `uny_finalize_pkg`, hardlink preservation (`cp -al`, in-place `strip`, `dev:inode` dedup), `uny_latest_pkg_dir` lookup, and split-fruit packing (`uny_pack_split_fruits`).
+  - `pack-pollen.sh` & `fetch-pollen.sh`: Packs deterministic vendored `<pkg>-<ver>-pollen.tar.zst` archives into `unypkg/pollen`, signs `harvest/pollen.idx`, and verifies pollen tarballs for offline builds.
+  - `grow-fruit.sh`: Bootstraps `/uny` from `trunk`, seeds `/uny/cache` from the checked-out `harvest/` index (preventing stale CDN overwrites), runs `flower.sh` offline inside `unyc`, verifies ELFs, splits fruits, and publishes to `unypkg/fruits`.
+  - `audit-rpath.sh`, `audit-harvest.sh`, `check-abi.py`, `test-clean-root.sh`: Auditing and clean-root verification helpers.
+  - `branches.py`, `plan-tree.py`: Computes topological build tiers, downstream cones, and batched workflow matrices.
+  - `harvest.py`, `prune-fruits.py`: Updates `harvest/fresh-fruits.idx` and `harvest/stored-fruits.idx`, and prunes superseded revisions.
+  - `sync-unysrc.sh`, `watch-upstream.py`: Mirrors flaky upstreams into `unysrc` and polls upstream versions/commits.
 
 ## Workflows
 
 - **Pack Pollen** (`pack-pollen.yml`): Packs deterministic vendored source tarballs into `unypkg/pollen` and signs `harvest/pollen.idx.minisig`.
 - **Sync unysrc Mirrors** (`sync-unysrc.yml`): Daily mirror sync for `pollen.sh` entries declaring `uny_mirror_repo`.
-- **Grow Fruit** (`grow-fruit.yml`): Runs a pollen-first `fetch` → offline `grow` → `harvest` pipeline for any single package or multi-series directory.
-- **Growing all Fruit on the Tree** (`grow-tree.yml`): Builds missing, full, or downstream package cones tier by tier across the dependency DAG (default `UNY_POLLEN_STRICT=yes`).
-- **Watch Upstream Versions** (`watch-upstream.yml`): Runs every 6 hours to detect new upstream versions or commit changes and trigger downstream rebuilds.
-- **Validate** (`validate.yml`): Enforces strict `pollen.sh` / `flower.sh` schema across `bloom/`, lints `tend/` scripts, validates `assortments/*.fruits`, and renders [branches/branches.md](branches/branches.md).
+- **Grow Fruit** (`grow-fruit.yml`): Pollen-first `fetch` → offline `grow` → `harvest` pipeline using live branch checkouts (`github.ref_name || github.sha`).
+- **Growing all Fruit on the Tree** (`grow-tree.yml`): Builds missing, full, or downstream package cones tier by tier across the dependency DAG (default `UNY_POLLEN_STRICT=yes`) using live branch checkouts.
+- **Sort Assortments** (`sort-trunk.yml`, `sort-lug.yml`): Sorts and updates `assortments/trunk.fruits` and `assortments/lug.fruits`.
+- **Watch Upstream Versions** (`watch-upstream.yml`): Polls upstream git tags and commit hashes to trigger downstream rebuilds.
+- **Test Clean Root** (`test-clean-root.yml`): Verifies signed index (`UNY_REQUIRE_SIG=1`) and clean-root installs.
+- **Validate** (`validate.yml`): Lints `bloom/` and `tend/` scripts, enforces strict `pollen.sh` / `flower.sh` split, validates `harvest/pollen.idx` K:V schema and `assortments/*.fruits`, and renders [branches/branches.md](branches/branches.md).
+
+## Documentation
+
+For repository rules, architecture, harvest index schemas, and recipe conventions, see [AGENTS.md](AGENTS.md) and [docs/INDEX.md](docs/INDEX.md).
 
 ## Ecosystem
 
-- **[unypkg/root](https://github.com/unypkg/root)** — *the roots*: bootstrap toolchain and `/uny` base rootfs (`seedling`, `sapling`, `trunk`).
-- **[unypkg/tree](https://github.com/unypkg/tree)** — *the branches & bloom*: split package recipes, build tooling, and signed harvest/pollen indices.
-- **[unypkg/pollen](https://github.com/unypkg/pollen)** — *the pollen*: immutable, reproducible vendored source tarballs.
-- **[unypkg/fruits](https://github.com/unypkg/fruits)** — *the harvest*: centralized split `.tar.zst` binary packages.
-- **[unypkg/unypkg](https://github.com/unypkg/unypkg)** — *the gardener*: `unyp` and `unyc`.
+| Repository | Role |
+| :--- | :--- |
+| [unypkg/root](https://github.com/unypkg/root) | *The roots*: bootstrap toolchain and `/uny` base rootfs (`seedling`, `sapling`, `trunk`). |
+| [unypkg/tree](https://github.com/unypkg/tree) | *The branches & bloom*: split package recipes (`bloom/`), build/DAG tooling (`tend/`), and signed indices (`harvest/`). |
+| [unypkg/pollen](https://github.com/unypkg/pollen) | *The pollen*: immutable, reproducible vendored source tarballs (GitHub Releases archive). |
+| [unypkg/fruits](https://github.com/unypkg/fruits) | *The harvest*: centralized, immutable split `.tar.zst` binary packages and `.sha256` checksums. |
+| [unypkg/unypkg](https://github.com/unypkg/unypkg) | *The gardener*: pure POSIX `sh` package manager (`unyp`) and chroot runner (`unyc`). |
+| [unypkg/.github](https://github.com/unypkg/.github) | *Org profile*: GitHub organization banner and profile README. |

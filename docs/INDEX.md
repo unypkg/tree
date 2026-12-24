@@ -1,0 +1,21 @@
+# Docs Index — unypkg/tree
+
+## Docs Map
+
+| File | Scope / When to Read |
+| :--- | :--- |
+| [architecture.md](architecture.md) | End-to-end build & packaging lifecycle (`pollen` → `bloom` → `unyc` → `pollinate.sh` → split fruits → `harvest/*.idx` → `unypkg/fruits`). |
+| [harvest-format.md](harvest-format.md) | Exact K:V schemas and invariants for `harvest/pollen.idx`, `harvest/fresh-fruits.idx`, and `harvest/stored-fruits.idx`. |
+| [recipe-conventions.md](recipe-conventions.md) | Writing and maintaining `bloom/<char>/<pkg>/pollen.sh` and `flower.sh` (`uny_bdeps`, `uny_latest_pkg_dir`, `$build_deps`, `INSTALL_SYMLINKS=1`, split rules). |
+
+## Context Log (Reverse-Chronological)
+
+- **2026-12-23** — Pinned checked-out `harvest/fresh-fruits.idx` in `tend/grow-fruit.sh` with `_UNY_INDEX_REFRESHED=1` to prevent stale CDN overwrites during builds (`b3daac7`).
+- **2026-12-23** — Followed `/uny/pkg/` symlink and deleted `.la` symlinks in `find` inside `tend/pollinate.sh` (`c49c20c`, `f86bdd5`, `cad410e`).
+- **2026-12-23** — Replaced unsorted `/uny/pkg/<pkg>/*` globs across `bloom/` with `uny_latest_pkg_dir` (`7043dd7`).
+- **2026-12-23** — Removed global `get_pkgconfig_paths` helper (`d7da092`) and legacy `LD_LIBRARY_PATH` glob hack (`fe794e6`).
+- **2026-12-23** — Centralized `.la` cleanup inside `uny_finalize_pkg` in `tend/pollinate.sh` (`b5c756b`).
+- **2026-12-23** — Preserved hardlinks in `tend/pollinate.sh` (`cp -al`, in-place `strip`, `dev:inode` dedup), added `INSTALL_SYMLINKS=1` in `bloom/g/git/flower.sh`, and switched `grow-fruit.yml` / `grow-tree.yml` to live checkout refs (`a53db44`).
+- **2026-12-22** — Added `uny_sanitize_interp` / `uny_verify_interp` (skipping testdata ELF fixtures) and enforced `--disable-new-dtags` in gcc specs (`1d0d7b5`, `d7a2d99`, `3f4ee73`).
+- **2026-12-22** — Added `tend/audit-rpath.sh` and `$ORIGIN`-only RPATH/RUNPATH sanitization & verification (`d6573a4`, `195ca56`, `eca2ee3`).
+- **2026-12-19** — Added `assortments/lug.fruits` and `sort-lug.yml` / `sort-trunk.yml` assortment workflows (`1383437`, `c35f433`).

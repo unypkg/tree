@@ -1,0 +1,34 @@
+# AGENTS.md — unypkg/tree
+
+## Purpose & Boundaries
+- **Owns:** Split package recipes (`bloom/<char>/<pkg>/`), build/packaging/DAG tooling (`tend/`), package assortments (`assortments/*.fruits`), generated dependency graphs (`branches/`), signed indices (`harvest/`), and CI build workflows (`.github/workflows/`).
+- **Does NOT own:** Bootstrap rootfs (`unypkg/root`), vendored source releases (`unypkg/pollen`), binary fruit releases (`unypkg/fruits`), or the runtime package manager CLI (`unypkg/unypkg`).
+
+## Engineering Philosophy
+- KISS: lean Bash/Python scripts, no speculative abstractions, no unbuilt tooling documented as live.
+- Ground truth only: keep docs, workflows, and scripts aligned with what actually exists on `main`.
+
+## Mandatory Verification Commands
+Run before committing changes to scripts or recipes:
+```bash
+shopt -s globstar nullglob
+bash -n bloom/**/*.sh tend/*.sh
+shellcheck -S warning bloom/**/*.sh tend/*.sh
+python3 -m py_compile tend/*.py
+```
+For full CI parity (schema checks for `bloom/`, `harvest/pollen.idx`, `assortments/*.fruits`, and `branches/` DAG generation), mirror `.github/workflows/validate.yml`.
+
+## Core Invariants & Non-Obvious Gotchas
+- **Strict recipe split:** Every recipe directory under `bloom/` must have both `pollen.sh` (online fetch/vendor; **no** `pkg_build()`/`pkg_install()`) and `flower.sh` (offline build; **no** `pkg_fetch()`/`uny_fetch_deps`). Legacy `buds/` and `docs/tree*` are forbidden.
+- **ELF isolation (`DT_RPATH` + `PT_INTERP`):** Build outputs must use `$ORIGIN`-relative `DT_RPATH` (`--disable-new-dtags` in gcc specs) and a `/uny` `PT_INTERP`. Never leak `/uny/pkg/`, `/uny/build/`, or `/uny/sources/` into RPATH/RUNPATH. Enforced by `uny_verify_rpath` and `uny_verify_interp` in `tend/pollinate.sh`.
+- **`unyc` `/uny/pkg -> /pkg` symlink:** Always pass a trailing slash on `find /uny/pkg/` and normalize paths with `readlink -f` so `find` descends into `/uny/pkg`.
+- **Never glob `/uny/pkg/<pkg>/*` unsorted:** Use `uny_latest_pkg_dir <pkg>` instead of unsorted globs or legacy `LD_LIBRARY_PATH` / `get_pkgconfig_paths` helpers.
+- **Centralized `.la` cleanup:** Never delete `.la` files globally inside recipes. `uny_finalize_pkg` removes `.la` files (pruning `dep/` and `meta/`), and `uny_stage_build_deps` drops staged `.la` symlinks.
+- **Hardlink preservation:** `uny_strip_pkg` strips in-place and deduplicates by `stat -c '%d:%i'` (`dev:inode`); `uny_pack_split_fruits` preserves hardlinks with `cp -al` (fallback `cp -a`). In recipes like `bloom/g/git/flower.sh`, use `INSTALL_SYMLINKS=1` where applicable.
+- **Pin checked-out harvest index:** `tend/grow-fruit.sh` seeds `/uny/cache/fresh-fruits.idx` from the checked-out `harvest/` dir and sets `_UNY_INDEX_REFRESHED=1` so `unyp` does not overwrite it with a stale CDN copy.
+- **`pollen.idx` canonical upstream:** `U:` must always be the canonical upstream URL, never `github.com/unysrc/` (use optional `M:` for mirrors).
+- **Live branch checkouts in CI:** `grow-fruit.yml` and `grow-tree.yml` check out `${{ github.ref_type == 'branch' && github.ref_name || github.sha }}` rather than hardcoding `main`.
+
+## Documentation & Context Maintenance
+- Always read [docs/INDEX.md](docs/INDEX.md) first when touching a subsystem, then load only the specific `docs/*.md` file you need.
+- Whenever architecture, harvest schemas, workflows, or invariants change, **update `AGENTS.md`, the relevant `docs/*.md`, and `docs/INDEX.md` in the same commit**.
