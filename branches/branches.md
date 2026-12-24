@@ -116,8 +116,8 @@ flowchart LR
     end
     subgraph T8["Tier 8 (2)"]
         direction TB
-        autoconf["autoconf<br/>2.73-5"]:::harvested
-        texinfo["texinfo<br/>7.3-6"]:::harvested
+        autoconf["autoconf<br/>2.73-6"]:::harvested
+        texinfo["texinfo<br/>7.3-7"]:::harvested
     end
     subgraph T9["Tier 9 (1)"]
         direction TB
