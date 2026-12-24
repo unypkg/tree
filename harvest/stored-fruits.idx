@@ -2031,6 +2031,19 @@ t:1798058544
 Z:run=47639 lib=106951 dev=29426 doc=7113
 H:run=41d954f5dd3a61a31aba3eaabd1845595b52067bc293250f49916901053f813b lib=2575a854f6e79b6d4ee4a3d9edb7e30e1093f8007a7ca866dd894de353b57b34 dev=2c0a463383aeaa6252aff83bbb41b9c7d9fadafb25865e82a6e8b3b5edb8118f doc=d6c5d8b719d872296b3af669f466d28343d5a5a1578cd0ad1fc044662de0abc7
 
+P:cyrus-sasl
+V:2.1.28-13
+U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-13
+A:run lib dev doc
+D:glibc/2.44-22 libxcrypt/4.5.2-1 lmdb/1.0.4-20
+R:lib=glibc/2.44-22:lib,libxcrypt/4.5.2-1:run,lmdb/1.0.4-20:lib run=cyrus-sasl/2.1.28-13:lib,glibc/2.44-22:lib,libxcrypt/4.5.2-1:run,lmdb/1.0.4-20:lib
+B:glibc/2.44-22 libxcrypt/4.5.2-1 linux-api-headers/7.3.9-18 lmdb/1.0.4-20
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:7abb51ce7a3e22f97e05b89273c9afedfe75dfa9
+t:1798119251
+Z:run=47643 lib=106972 dev=28663 doc=7114
+H:run=792bcfa61dca797b538414d6f006f87a13d0606491f5fa387cc07035a40f7f8b lib=823899036e06cc9ba79e2ac4230591663f73da73f9ce00222935b839ed2b97c0 dev=1bf115e7e118083879b11d6d4e27f5b77f2789856df599125defe5c7522d7561 doc=e64c72002d2fbb93bc67a5d2502b66f65e470d7fc769859d137247c1828b6956
+
 P:dejagnu
 V:1.6.3-1
 U:https://github.com/unypkg/fruits/releases/download/dejagnu-1.6.3-1
@@ -8317,6 +8330,19 @@ t:1798058528
 Z:run=349 lib=12121 dev=10904
 H:run=a31de7db0144e4fe53014d22f647f09af769be96f48922365d8e88c44814ee1a lib=f80db06d122d9be2ed23bf01ecf79580269a30da71f778b1853b1d1bf453286c dev=0dbd491086aafa4da0169b2dd61db2c6dde1d5839b149e3a062f40eb84ec9521
 
+P:libnsl
+V:2.0.1-12
+U:https://github.com/unypkg/fruits/releases/download/libnsl-2.0.1-12
+A:run lib dev
+D:glibc/2.44-22 libtirpc/1.3.8-21
+R:lib=glibc/2.44-22:lib,libtirpc/1.3.8-21:lib run=libnsl/2.0.1-12:lib
+B:glibc/2.44-22 libtirpc/1.3.8-21 linux-api-headers/7.3.9-18
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:d4b22e54b5e6637a69b26eab5faad2a326c9b182
+t:1798119230
+Z:run=355 lib=12113 dev=10395
+H:run=ef823a2579e9669504f4ad74fbd2a4ae0d3536c0bd85681a8640d98697f487f0 lib=ed0c01919129876a21d4df058384a7e26e5eacce5081c458f29024402bf5102c dev=1a3746761927133fddb8d33d188092b5aaa4891c86d21ebf8a68765005ac7792
+
 P:libpng
 V:1.6.59-1
 U:https://github.com/unypkg/fruits/releases/download/libpng-1.6.59-1
@@ -13139,6 +13165,19 @@ C:084cfcafe95b030d95397788996ddcd5a2130e80
 t:1798059244
 Z:run=454606 lib=3037561 dev=383041 doc=3404801
 H:run=e49188c125f76a7f263a73da6f366d979b67d2c29ff50b1f810d5eb2393f505f lib=a1ec767a1c616da3b8d1b18522a415e6a9de59090009b050506781e3e3c310df dev=b62bd55470f17ce2e324e1d7827c5aebfd0a5dfd010f98b3742e56d51d44e109 doc=c2112c55c8081d885bc99e59b357c77174317c754ce761a86255b030dfd76308
+
+P:openssl
+V:4.1.1-15
+U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-15
+A:run lib dev doc
+D:glibc/2.44-22
+R:lib=glibc/2.44-22:lib run=glibc/2.44-22:lib,openssl/4.1.1-15:lib
+B:glibc/2.44-22 linux-api-headers/7.3.9-18 zlib/1.4-24
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:084cfcafe95b030d95397788996ddcd5a2130e80
+t:1798120147
+Z:run=454610 lib=3037563 dev=382868 doc=3408546
+H:run=fba502e36150ed7b6a33c13a0dd4e24ecd2762b8a639630578de7b147305aac2 lib=47ea97374c31713abbe01f1bc7632186cf56c4fc5ca60cdc0dd7d796ecf89594 dev=78990852d1be45180e053961d2a08031cc5cdc584bd6986ccaddf08dca39a2a5 doc=dac94f5c1596c4818424807a1efd3b01fca854a9afd0aca5bd1d9dc93ec06d38
 
 P:pcre2
 V:10.49-1
