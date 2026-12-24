@@ -190,17 +190,17 @@ Z:run=52015
 H:run=8231e032c731c571c470ca0b0486a659001365d9fd81d3543d92ad5de0a46f49
 
 P:curl
-V:8.24.0-9
-U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-9
+V:8.24.0-10
+U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-10
 A:run lib dev doc
-D:glibc/2.44-8 libidn2/2.3.8-9 libpsl/0.23.3-8 libunistring/1.5-6 nghttp2/1.71.0-10 openssl/4.1.1-13 zlib/1.4-12 zstd/1.6.0-16
-R:lib=glibc/2.44-8:lib,libidn2/2.3.8-9:lib,libpsl/0.23.3-8:lib,libunistring/1.5-6:lib,nghttp2/1.71.0-10:lib,openssl/4.1.1-13:lib,zlib/1.4-12:lib,zstd/1.6.0-16:lib run=curl/8.24.0-9:lib,glibc/2.44-8:lib,libidn2/2.3.8-9:lib,libpsl/0.23.3-8:lib,libunistring/1.5-6:lib,nghttp2/1.71.0-10:lib,openssl/4.1.1-13:lib,zlib/1.4-12:lib,zstd/1.6.0-16:lib
-B:autoconf/2.73-4 automake/1.20-4 glibc/2.44-8 libidn2/2.3.8-9 libpsl/0.23.3-8 libtool/2.6.2-4 libunistring/1.5-6 linux-api-headers/7.3.9-2 nghttp2/1.71.0-10 openssl/4.1.1-13 zlib/1.4-12 zstd/1.6.0-16
-T:glibc/2.44-8 binutils/2.47-7 gcc/16.2.0-9 linux-api-headers/7.3.9-2 pkgconf/3.0.11-4
+D:glibc/2.44-22 libidn2/2.3.8-10 libpsl/0.23.3-9 libunistring/1.5-8 nghttp2/1.71.0-22 openssl/4.1.1-15 zlib/1.4-24 zstd/1.6.0-18
+R:lib=glibc/2.44-22:lib,libidn2/2.3.8-10:lib,libpsl/0.23.3-9:lib,libunistring/1.5-8:lib,nghttp2/1.71.0-22:lib,openssl/4.1.1-15:lib,zlib/1.4-24:lib,zstd/1.6.0-18:lib run=curl/8.24.0-10:lib,glibc/2.44-22:lib,libidn2/2.3.8-10:lib,libpsl/0.23.3-9:lib,libunistring/1.5-8:lib,nghttp2/1.71.0-22:lib,openssl/4.1.1-15:lib,zlib/1.4-24:lib,zstd/1.6.0-18:lib
+B:autoconf/2.73-5 automake/1.20-4 glibc/2.44-22 libidn2/2.3.8-10 libpsl/0.23.3-9 libtool/2.6.2-5 libunistring/1.5-8 linux-api-headers/7.3.9-18 nghttp2/1.71.0-22 openssl/4.1.1-15 zlib/1.4-24 zstd/1.6.0-18
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
 C:c380a273054602bca11c99541e31e14b8570a5e4
-t:1797694502
-Z:run=213881 lib=508884 dev=61438 doc=1184888
-H:run=c4b52abf6b67bc3e7cd1a3600471a77e6246c45b62afb85b11120e2e65261c34 lib=f3c0a92c9190aab8c561c090e3d0a5b9e30baac4cab3e53f98698739d8375329 dev=e60cd5e60605e310e7bc99d1da2f8ed3aae82060969f9b2dde8ea0f5628ad588 doc=c29f5f0627df6bdee80ba6c78c5ac214d30e15c35503aa08f832a1c8df4bcade
+t:1798124120
+Z:run=213301 lib=508929 dev=60982 doc=1244772
+H:run=bc1b240491aee7aee5625dc8d9866c5b23fec529435766f4f3e0cf1e972d1b5b lib=8712092fe3f1de72eb947b930c073f982c46512d6f43e765883e71dec05333cf dev=2a5882a876f89ef9406530c0caec48949275e30204ad4acccc7fbb8bbbe83043 doc=79e262333e5cb84d2845352048e8524179bf0ae219f26eea9bc605fe4966a17d
 
 P:cyrus-sasl
 V:2.1.28-13
@@ -320,17 +320,17 @@ Z:run=399 lib=87980 dev=154891
 H:run=f45b9afc7eaf9cd7876a1e4f7e90eb6c701531feab2ad9cedf3eac5ae38bba3c lib=dd7cf6598bc221b365797840082afd54b8d599c035c20e59eea913c701d24b90 dev=fa33598eda481ba4f67b89bca1a23f5e8eec8b473aae72a1bc2e7306990705ed
 
 P:fontconfig
-V:2.18.4-3
-U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-3
+V:2.18.4-4
+U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-4
 A:run lib dev
-D:expat/2.11.0-9 freetype/2.15.0-6 glibc/2.44-7
-R:lib=expat/2.11.0-9:lib,freetype/2.15.0-6:lib,glibc/2.44-7:lib run=expat/2.11.0-9:lib,fontconfig/2.18.4-3:lib,freetype/2.15.0-6:lib,glibc/2.44-7:lib
-B:autoconf/2.73-4 automake/1.20-4 expat/2.11.0-9 freetype/2.15.0-6 gettext/1.0-5 glibc/2.44-7 gperf/3.3-7 libtool/2.6.2-4 linux-api-headers/7.3.9-1 perl/5.44.0-6 pkgconf/3.0.11-4 python/3.15.3-9
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-9 linux-api-headers/7.3.9-1 pkgconf/3.0.11-4
+D:expat/2.11.0-21 freetype/2.15.0-8 glibc/2.44-22
+R:lib=expat/2.11.0-21:lib,freetype/2.15.0-8:lib,glibc/2.44-22:lib run=expat/2.11.0-21:lib,fontconfig/2.18.4-4:lib,freetype/2.15.0-8:lib,glibc/2.44-22:lib
+B:autoconf/2.73-5 automake/1.20-4 expat/2.11.0-21 freetype/2.15.0-8 gettext/1.0-7 glibc/2.44-22 gperf/3.3-18 libtool/2.6.2-5 linux-api-headers/7.3.9-18 perl/5.44.0-8 pkgconf/3.0.11-6 python/3.15.3-10 zlib/1.4-24
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-11 linux-api-headers/7.3.9-18 pkgconf/3.0.11-6
 C:1e5ede8f0ab27496cbaef2b96de4cd9c6c6ea0fa
-t:1797494826
-Z:run=52829 lib=186121 dev=10794
-H:run=09054bdb3af1b9420d934f03fae50c09829f5c9c1c4c2d13bc95874c5f1606ed lib=124a9866604270bcf8318e8c96d076b7a0ccb256f84f03664138f2a6ee9ba116 dev=4c462a6c4f145898a96a5417963c0c29ce3064599487446de287e93d980c1349
+t:1798124073
+Z:run=52985 lib=186075 dev=10295
+H:run=fd5b0f78aa48a9244908bd03ff5e2190ac1ee69cef2d1ee4beb420a80dbddca6 lib=2494bb2611d8021e6ed46a4c6f0f70cef9188c8730a81555e11d5d348a843179 dev=39b9ea6ecdd6dd21ec0c6b9020c9060adaaa9b98521a493daf0a98db78b205b9
 
 P:freetype
 V:2.15.0-8
