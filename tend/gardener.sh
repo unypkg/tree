@@ -1,0 +1,637 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Stateless Ready-Frontier Scheduler & Serialized Harvest Manager for unypkg/tree.
+# Zero manual tiers: derives dependency order from uny_bdeps in bloom/**/flower.sh,
+# harvests completed fruit-stanza-* artifacts from Grow Fruit in one atomic commit,
+# and dispatches up to max_concurrent independent grow-fruit.yml runs.
+
+do_harvest=0
+do_schedule=0
+do_status=0
+dry_run=0
+retry_failed=0
+max_concurrent=16
+target_filter=""
+workflow_file="grow-fruit.yml"
+run_limit=100
+
+usage() {
+    cat <<'EOF'
+Usage: tend/gardener.sh [options]
+
+Options:
+  --harvest             Harvest completed fruit-stanza-* artifacts into harvest/*.idx
+  --schedule            Compute Ready Frontier and dispatch grow-fruit.yml runs
+  --status              Show graph and Ready Frontier status (no commits, no dispatches)
+  --dry-run             Simulate harvest and dispatch without pushing or triggering CI
+  --max-concurrent N    Max concurrent in-flight Grow Fruit runs (default: 16)
+  --retry-failed        Ignore anti-loop failure guard and re-dispatch failed packages
+  --filter <csv>        Comma-separated list of buds/packages to consider for scheduling
+  --limit N             Number of recent Grow Fruit runs to inspect (default: 100)
+  -h, --help            Show this help message
+
+If neither --harvest, --schedule, nor --status is given, both --harvest and --schedule run.
+EOF
+}
+
+while [[ $# -gt 0 ]]; do
+    case "$1" in
+        --harvest)
+            do_harvest=1
+            shift
+            ;;
+        --schedule)
+            do_schedule=1
+            shift
+            ;;
+        --status)
+            do_status=1
+            shift
+            ;;
+        --dry-run)
+            dry_run=1
+            shift
+            ;;
+        --retry-failed)
+            retry_failed=1
+            shift
+            ;;
+        --max-concurrent)
+            max_concurrent="${2:-}"
+            if [[ ! $max_concurrent =~ ^[0-9]+$ || $max_concurrent -lt 1 ]]; then
+                echo "ERROR: --max-concurrent requires a positive integer." >&2
+                exit 2
+            fi
+            shift 2
+            ;;
+        --filter)
+            target_filter="${2:-}"
+            shift 2
+            ;;
+        --limit)
+            run_limit="${2:-}"
+            if [[ ! $run_limit =~ ^[0-9]+$ || $run_limit -lt 1 ]]; then
+                echo "ERROR: --limit requires a positive integer." >&2
+                exit 2
+            fi
+            shift 2
+            ;;
+        -h | --help)
+            usage
+            exit 0
+            ;;
+        *)
+            echo "ERROR: Unknown option: $1" >&2
+            usage >&2
+            exit 2
+            ;;
+    esac
+done
+
+if [[ $do_harvest -eq 0 && $do_schedule -eq 0 && $do_status -eq 0 ]]; then
+    do_harvest=1
+    do_schedule=1
+fi
+if [[ $do_status -eq 1 && $do_harvest -eq 0 && $do_schedule -eq 0 ]]; then
+    dry_run=1
+    do_schedule=1
+fi
+
+tmpdir="$(mktemp -d)"
+sign_key_file=""
+cleanup() {
+    rm -rf "$tmpdir"
+    if [[ -n $sign_key_file ]]; then
+        rm -f "$sign_key_file"
+    fi
+}
+trap cleanup EXIT
+
+emit_summary() {
+    local content="$1"
+    printf '%s\n' "$content"
+    if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
+        printf '%s\n' "$content" >>"$GITHUB_STEP_SUMMARY"
+    fi
+}
+
+# Fetch recent Grow Fruit runs if gh is available and authenticated.
+runs_json="${tmpdir}/runs.json"
+if command -v gh >/dev/null 2>&1 && gh run list --workflow "$workflow_file" --limit "$run_limit" \
+    --json databaseId,displayTitle,status,conclusion,createdAt,headSha >"$runs_json" 2>/dev/null; then
+    :
+else
+    echo "[]" >"$runs_json"
+    echo "NOTE: gh run list unavailable; proceeding with empty run history." >&2
+fi
+
+# ---------------------------------------------------------------------------
+# Phase 1: Serialized Harvest (--harvest)
+# ---------------------------------------------------------------------------
+harvest_report="Skipped"
+harvested_count=0
+
+if [[ $do_harvest -eq 1 ]]; then
+    candidate_runs="${tmpdir}/harvest_candidates.tsv"
+    python3 - "$runs_json" >"$candidate_runs" <<'PY'
+import json, re, sys
+
+runs = json.load(open(sys.argv[1], encoding="utf-8"))
+for r in runs:
+    if r.get("status") != "completed" or r.get("conclusion") != "success":
+        continue
+    title = r.get("displayTitle") or ""
+    if "[dry-run]" in title:
+        continue
+    m = re.match(r"^Grow Fruit:\s*(.+?)\s*$", title)
+    if not m:
+        m = re.match(r"^Grow Fruit \((.+?)\)\s*$", title)
+    bud = m.group(1) if m else ""
+    if not bud or bud == "manual":
+        continue
+    print(f"{r['databaseId']}\t{bud}\t{r.get('headSha','')}")
+PY
+
+    stanza_dir="${tmpdir}/stanzas"
+    mkdir -p "$stanza_dir"
+    declare -a merge_stanzas=()
+    declare -a merged_labels=()
+
+    while IFS=$'\t' read -r run_id bud _head_sha; do
+        [[ -n $run_id ]] || continue
+        art_out="${stanza_dir}/${run_id}"
+        mkdir -p "$art_out"
+        if ! gh run download "$run_id" --pattern "fruit-stanza-*" --dir "$art_out" >/dev/null 2>&1; then
+            rm -rf "$art_out"
+            continue
+        fi
+        while IFS= read -r st_file; do
+            [[ -f $st_file ]] || continue
+            need_merge="$(
+                python3 - "$st_file" "harvest/fresh-fruits.idx" <<'PY'
+import sys
+
+def parse_stanzas(path):
+    try:
+        text = open(path, encoding="utf-8").read().strip()
+    except OSError:
+        return []
+    out = []
+    for block in text.split("\n\n"):
+        d = {}
+        for line in block.splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                d[k.strip()] = v.strip()
+        if "P" in d and "V" in d:
+            out.append(d)
+    return out
+
+fresh = {(s["P"], s["V"]): s for s in parse_stanzas(sys.argv[2])}
+incoming = parse_stanzas(sys.argv[1])
+missing = [f"{s['P']}/{s['V']}" for s in incoming if (s["P"], s["V"]) not in fresh]
+if missing:
+    print(" ".join(missing))
+PY
+            )"
+            if [[ -n $need_merge ]]; then
+                merge_stanzas+=("$st_file")
+                merged_labels+=("$need_merge")
+            fi
+        done < <(find "$art_out" -type f -name "stanza.idx" | sort)
+    done <"$candidate_runs"
+
+    if [[ ${#merge_stanzas[@]} -eq 0 ]]; then
+        harvest_report="Up to date (0 new stanzas to merge)"
+    elif [[ $dry_run -eq 1 ]]; then
+        harvested_count="${#merged_labels[@]}"
+        harvest_report="Dry-run: would merge ${harvested_count} stanza(s): ${merged_labels[*]}"
+    else
+        if [[ -n ${UNY_SIGN_SECRET_KEY:-} ]]; then
+            if ! command -v rsign >/dev/null 2>&1; then
+                cargo install rsign2 --locked
+            fi
+            sign_key_file="$(mktemp)"
+            chmod 600 "$sign_key_file"
+            printf '%s\n' "$UNY_SIGN_SECRET_KEY" >"$sign_key_file"
+        fi
+
+        merge_args=(--merge "${merge_stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx)
+        if [[ -n $sign_key_file ]]; then
+            merge_args+=(--sign-key "$sign_key_file")
+        fi
+
+        ./tend/harvest.py "${merge_args[@]}"
+
+        if [[ -f tend/audit-harvest.sh && -n $sign_key_file ]]; then
+            sh tend/audit-harvest.sh
+        fi
+
+        git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
+        if [[ -f harvest/fresh-fruits.idx.minisig ]]; then
+            git add harvest/fresh-fruits.idx.minisig
+        fi
+        if [[ -f harvest/stored-fruits.idx.minisig ]]; then
+            git add harvest/stored-fruits.idx.minisig
+        fi
+
+        if git diff --cached --quiet; then
+            harvest_report="No index diff after merge"
+        else
+            label_list="$(printf '%s\n' "${merged_labels[@]}" | tr ' ' '\n' | sort -u | paste -sd, -)"
+            harvested_count="$(printf '%s\n' "${merged_labels[@]}" | tr ' ' '\n' | sort -u | wc -l | tr -d ' ')"
+            git config user.name "uny-auto"
+            git config user.email "uny-auto@unyqly.com"
+            git commit -m "chore(harvest): merge ${harvested_count} freshly grown fruit(s): ${label_list}"
+            git push origin HEAD:main
+            harvest_report="Merged & pushed ${harvested_count} fruit(s): \`${label_list}\`"
+        fi
+    fi
+fi
+
+if [[ $do_schedule -eq 0 ]]; then
+    emit_summary "## Gardener Harvest
+- ${harvest_report}"
+    exit 0
+fi
+
+# ---------------------------------------------------------------------------
+# Phase 2: Dependency Graph, Ready Frontier & Dispatch (--schedule)
+# ---------------------------------------------------------------------------
+dispatch_file="${tmpdir}/dispatch.tsv"
+report_file="${tmpdir}/report.md"
+
+python3 - "$runs_json" "$max_concurrent" "$retry_failed" "$target_filter" "$dry_run" "$harvest_report" "$dispatch_file" "$report_file" <<'PY'
+import collections
+import datetime
+import glob
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+
+runs_path, max_conc_s, retry_s, filter_raw, dry_run_s, harvest_report, dispatch_out, report_out = sys.argv[1:9]
+max_concurrent = int(max_conc_s)
+retry_failed = retry_s == "1"
+dry_run = dry_run_s == "1"
+filter_set = {tok.strip() for tok in re.split(r"[\s,]+", filter_raw.strip()) if tok.strip()}
+
+
+def parse_stanzas(path):
+    try:
+        text = open(path, encoding="utf-8").read().strip()
+    except OSError:
+        return []
+    out = []
+    for block in text.split("\n\n"):
+        d = {}
+        for line in block.splitlines():
+            if ":" in line:
+                k, v = line.split(":", 1)
+                d[k.strip()] = v.strip()
+        if "P" in d and "V" in d:
+            out.append(d)
+    return out
+
+
+def parse_flower_bdeps(path):
+    text = open(path, encoding="utf-8").read()
+    m_pkg = re.search(r'^\s*pkgname\s*=\s*["\']?([^"\'\s#]+)', text, re.M)
+    pkg = m_pkg.group(1) if m_pkg else ""
+    m_bdeps = re.search(r"^\s*(?:uny_bdeps|UNY_BDEPS)\s*=\s*\((.*?)\)", text, re.M | re.S)
+    bdeps = []
+    if m_bdeps:
+        raw = re.sub(r"#.*", "", m_bdeps.group(1))
+        for tok in re.findall(r'["\']?([^\s"\']+)["\']?', raw):
+            dep = tok.split("/", 1)[0].split(":", 1)[0].strip()
+            if dep:
+                bdeps.append(dep)
+    return pkg, bdeps
+
+
+def upstream_ver(ver_rev):
+    if "-" in ver_rev:
+        return ver_rev.rsplit("-", 1)[0]
+    return ver_rev
+
+
+def matches_series(ver, series, exclude_series):
+    if series:
+        return ver == series or ver.startswith(series + ".")
+    for ex in exclude_series:
+        if ver == ex or ver.startswith(ex + "."):
+            return False
+    return True
+
+
+def git_last_epoch(paths):
+    cmd = ["git", "log", "-n", "1", "--format=%ct", "--"] + paths
+    try:
+        out = subprocess.check_output(cmd, text=True, stderr=subprocess.DEVNULL).strip()
+        return int(out) if out else 0
+    except Exception:
+        return 0
+
+
+# 1. Discover all bloom flowers (top-level and slotted)
+flowers = {}  # bud -> dict
+top_dirs = set()
+all_paths = sorted(glob.glob("bloom/*/*/flower.sh")) + sorted(glob.glob("bloom/*/*/*/flower.sh"))
+for fp in all_paths:
+    rel = fp[len("bloom/"):]
+    parts = rel.split("/")
+    if len(parts) == 3:
+        # bloom/<c>/<pkg>/flower.sh
+        bud = parts[1]
+        top_dirs.add(bud)
+        flowers[bud] = {
+            "bud": bud,
+            "pkg": parts[1],
+            "series": "",
+            "exclude_series": [],
+            "flower_path": fp,
+            "flower_dir": os.path.dirname(fp),
+        }
+    elif len(parts) == 4:
+        # bloom/<c>/<pkg>/<series>/flower.sh
+        bud = f"{parts[1]}/{parts[2]}"
+        flowers[bud] = {
+            "bud": bud,
+            "pkg": parts[1],
+            "series": parts[2],
+            "exclude_series": [],
+            "flower_path": fp,
+            "flower_dir": os.path.dirname(fp),
+        }
+
+for bud, info in flowers.items():
+    if info["series"] and info["pkg"] in flowers:
+        flowers[info["pkg"]]["exclude_series"].append(info["series"])
+
+# Parse pkgname and uny_bdeps (inheriting from parent flower for slotted wrappers)
+for bud, info in flowers.items():
+    pkg, bdeps = parse_flower_bdeps(info["flower_path"])
+    if info["series"] and info["pkg"] in flowers:
+        parent_pkg, parent_bdeps = parse_flower_bdeps(flowers[info["pkg"]]["flower_path"])
+        pkg = pkg or parent_pkg
+        if not bdeps:
+            bdeps = parent_bdeps
+    info["pkg"] = pkg or info["pkg"]
+    # Deduplicate and drop self-references
+    seen = set()
+    norm_deps = []
+    for d in bdeps:
+        if d == info["pkg"] or d == bud or d in seen:
+            continue
+        seen.add(d)
+        norm_deps.append(d)
+    info["bdeps"] = norm_deps
+
+# 2. Load pollen.idx and fresh-fruits.idx
+pollen_by_pkg = collections.defaultdict(list)
+for s in parse_stanzas("harvest/pollen.idx"):
+    pollen_by_pkg[s["P"]].append(s)
+
+fresh_by_pkg = collections.defaultdict(list)
+for s in parse_stanzas("harvest/fresh-fruits.idx"):
+    fresh_by_pkg[s["P"]].append(s)
+
+# Compute shared tend file hashes/epochs once
+shared_tend_files = [p for p in ("tend/pollinate.sh", "tend/grow-fruit.sh") if os.path.isfile(p)]
+shared_tend_bytes = b"".join(open(p, "rb").read() for p in shared_tend_files)
+shared_tend_epoch = git_last_epoch(shared_tend_files)
+
+# 3. Desired vs Actual per bud
+# Build lookup map: bare pkg -> list of buds providing it
+pkg_to_buds = collections.defaultdict(list)
+for bud, info in flowers.items():
+    if not info["series"]:
+        pkg_to_buds[info["pkg"]].append(bud)
+
+external_deps = set()
+outdated = {}
+up_to_date = set()
+
+for bud, info in sorted(flowers.items()):
+    pkg = info["pkg"]
+    series = info["series"]
+    ex = info["exclude_series"]
+
+    p_cands = [s for s in pollen_by_pkg.get(pkg, []) if matches_series(s["V"], series, ex)]
+    f_cands = [s for s in fresh_by_pkg.get(pkg, []) if matches_series(upstream_ver(s["V"]), series, ex)]
+
+    p_entry = p_cands[-1] if p_cands else None
+    f_entry = f_cands[-1] if f_cands else None
+
+    desired_ver = p_entry["V"] if p_entry else ""
+    desired_commit = p_entry.get("C", "") if p_entry else ""
+    pollen_epoch = int(p_entry.get("t", "0")) if (p_entry and p_entry.get("t", "").isdigit()) else 0
+
+    built_ver_rev = f_entry["V"] if f_entry else ""
+    built_ver = upstream_ver(built_ver_rev) if built_ver_rev else ""
+    built_commit = f_entry.get("C", "") if f_entry else ""
+
+    h = hashlib.sha256()
+    h.update(open(info["flower_path"], "rb").read())
+    if p_entry:
+        h.update(json.dumps(p_entry, sort_keys=True).encode("utf-8"))
+    h.update(shared_tend_bytes)
+
+    info["desired_ver"] = desired_ver
+    info["built_ver_rev"] = built_ver_rev
+    info["pollen_epoch"] = pollen_epoch
+    info["input_hash"] = h.hexdigest()[:16]
+
+    is_outdated = False
+    reason = ""
+    if not f_entry:
+        is_outdated = True
+        reason = f"missing (desired {desired_ver or 'unknown'})"
+    elif desired_ver and built_ver != desired_ver:
+        is_outdated = True
+        reason = f"version {built_ver_rev} -> {desired_ver}"
+    elif desired_commit and built_commit and built_commit != desired_commit:
+        is_outdated = True
+        reason = f"commit {built_commit[:7]} -> {desired_commit[:7]}"
+
+    if is_outdated:
+        outdated[bud] = reason
+    else:
+        up_to_date.add(bud)
+
+# 4. Build graph over buds & detect cycles + external deps
+upstream = {}
+downstream = collections.defaultdict(set)
+for bud, info in flowers.items():
+    deps = set()
+    for d in info["bdeps"]:
+        if d in flowers:
+            deps.add(d)
+            downstream[d].add(bud)
+        elif d in pkg_to_buds:
+            for tb in pkg_to_buds[d]:
+                deps.add(tb)
+                downstream[tb].add(bud)
+        else:
+            external_deps.add(d)
+    upstream[bud] = deps
+
+# Cycle detection (Kahn)
+indeg = {b: len(upstream[b]) for b in flowers}
+q = collections.deque(b for b, c in indeg.items() if c == 0)
+visited = 0
+while q:
+    u = q.popleft()
+    visited += 1
+    for v in downstream.get(u, ()):
+        indeg[v] -= 1
+        if indeg[v] == 0:
+            q.append(v)
+cycles = sorted(b for b, c in indeg.items() if c > 0)
+
+# Transitive downstream count per bud
+def trans_downstream(node):
+    seen = set()
+    stack = list(downstream.get(node, ()))
+    while stack:
+        cur = stack.pop()
+        if cur in seen:
+            continue
+        seen.add(cur)
+        stack.extend(downstream.get(cur, ()))
+    return len(seen)
+
+priority = {b: trans_downstream(b) for b in flowers}
+
+# 5. Parse run history for in-flight & anti-loop failure guard
+runs = json.load(open(runs_path, encoding="utf-8"))
+in_flight = set()
+latest_terminal = {}  # bud -> (epoch, conclusion, headSha)
+
+for r in runs:
+    title = r.get("displayTitle") or ""
+    if "[dry-run]" in title:
+        continue
+    m = re.match(r"^Grow Fruit:\s*(.+?)\s*$", title)
+    if not m:
+        m = re.match(r"^Grow Fruit \((.+?)\)\s*$", title)
+    if not m:
+        continue
+    bud = m.group(1)
+    if bud == "manual":
+        continue
+    status = r.get("status") or ""
+    if status in ("queued", "in_progress", "waiting", "requested", "pending"):
+        in_flight.add(bud)
+        continue
+    if status == "completed":
+        created = r.get("createdAt") or ""
+        try:
+            dt = datetime.datetime.fromisoformat(created.replace("Z", "+00:00"))
+            epoch = int(dt.timestamp())
+        except Exception:
+            epoch = 0
+        prev = latest_terminal.get(bud)
+        if prev is None or epoch > prev[0]:
+            latest_terminal[bud] = (epoch, r.get("conclusion") or "", r.get("headSha") or "")
+
+failed_blocked = {}
+for bud in outdated:
+    term = latest_terminal.get(bud)
+    if not term:
+        continue
+    fail_epoch, conclusion, _sha = term
+    if conclusion not in ("failure", "cancelled", "timed_out"):
+        continue
+    fix_epoch = max(
+        git_last_epoch([flowers[bud]["flower_dir"]]),
+        shared_tend_epoch,
+        flowers[bud]["pollen_epoch"],
+    )
+    if fail_epoch >= fix_epoch and not retry_failed:
+        failed_blocked[bud] = conclusion
+
+# 6. Compute Ready Frontier & blocked reasons
+ready = []
+blocked = []
+for bud in sorted(outdated):
+    if filter_set and bud not in filter_set and flowers[bud]["pkg"] not in filter_set:
+        continue
+    if bud in in_flight:
+        continue
+    if bud in failed_blocked:
+        continue
+    unmet = sorted(d for d in upstream[bud] if d in outdated)
+    if unmet:
+        blocked.append((bud, unmet))
+    else:
+        ready.append(bud)
+
+ready.sort(key=lambda b: (-priority[b], b))
+slots = max(0, max_concurrent - len(in_flight))
+to_dispatch = ready[:slots]
+
+with open(dispatch_out, "w", encoding="utf-8") as df:
+    for bud in to_dispatch:
+        df.write(f"{bud}\n")
+
+# 7. Render Markdown summary
+lines = [
+    "## Gardener Status",
+    "",
+    f"- **Harvest:** {harvest_report}",
+    f"- **Packages:** {len(flowers)} total | {len(up_to_date)} up-to-date | {len(outdated)} outdated | {len(in_flight)} in-flight | {len(failed_blocked)} failed (awaiting fix)",
+    f"- **Concurrency:** max={max_concurrent}, in-flight={len(in_flight)}, open slots={slots}",
+]
+if filter_set:
+    lines.append(f"- **Filter:** `{', '.join(sorted(filter_set))}`")
+if external_deps:
+    lines.append(f"- **External (trunk-provided) bdeps:** `{', '.join(sorted(external_deps))}`")
+if cycles:
+    lines.append(f"- **WARNING — Dependency cycles detected:** `{', '.join(cycles)}`")
+
+lines.extend(["", f"### Ready Frontier ({len(ready)})"])
+if ready:
+    lines.append("| Bud | Priority (downstream) | Reason | Action |")
+    lines.append("| :--- | ---: | :--- | :--- |")
+    dispatch_set = set(to_dispatch)
+    for b in ready:
+        act = ("would dispatch" if dry_run else "dispatch") if b in dispatch_set else "queued (slots full)"
+        lines.append(f"| `{b}` | {priority[b]} | {outdated[b]} | {act} |")
+else:
+    lines.append("_Empty — no outdated packages with all build dependencies satisfied._")
+
+if failed_blocked:
+    lines.extend(["", f"### Failed (Awaiting Input Change) ({len(failed_blocked)})"])
+    for b in sorted(failed_blocked):
+        lines.append(f"- `{b}` ({failed_blocked[b]} — {outdated[b]})")
+
+if blocked:
+    lines.extend(["", f"### Blocked on Unmet Dependencies ({len(blocked)})"])
+    for b, unmet in blocked[:30]:
+        lines.append(f"- `{b}` → waiting on `{', '.join(unmet)}`")
+    if len(blocked) > 30:
+        lines.append(f"- _...and {len(blocked) - 30} more_")
+
+with open(report_out, "w", encoding="utf-8") as rf:
+    rf.write("\n".join(lines) + "\n")
+PY
+
+emit_summary "$(cat "$report_file")"
+
+dispatched=0
+if [[ $dry_run -eq 0 ]]; then
+    while IFS= read -r bud; do
+        [[ -n $bud ]] || continue
+        echo "Dispatching grow-fruit.yml for: $bud"
+        gh workflow run "$workflow_file" --ref main -f bud="$bud"
+        dispatched=$((dispatched + 1))
+        sleep 1
+    done <"$dispatch_file"
+    if [[ $dispatched -gt 0 ]]; then
+        emit_summary "- **Dispatched:** ${dispatched} \`grow-fruit.yml\` run(s)."
+    fi
+fi

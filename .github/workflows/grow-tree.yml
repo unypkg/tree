@@ -1,3 +1,5 @@
+# Legacy manual tier-barrier workflow (workflow_dispatch only).
+# Unattended Ready-Frontier scheduling is handled by .github/workflows/gardener.yml.
 name: Growing all Fruit on the Tree
 run-name: "Grow Tree (${{ inputs.mode }}${{ inputs.pkgs && format(' {0}', inputs.pkgs) || '' }}${{ inputs.tier != '0' && format(', tier {0}', inputs.tier) || '' }}${{ inputs.batch != '0' && format(', batch {0}', inputs.batch) || '' }})"
 

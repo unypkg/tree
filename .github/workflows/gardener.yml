@@ -1,0 +1,83 @@
+name: Gardener
+
+on:
+    push:
+        branches: [main]
+        paths:
+            - "bloom/**"
+            - "tend/**"
+            - "harvest/pollen.idx"
+            - ".github/workflows/grow-fruit.yml"
+            - ".github/workflows/gardener.yml"
+    workflow_run:
+        workflows: ["Grow Fruit"]
+        types: [completed]
+    schedule:
+        - cron: "*/15 * * * *"
+    workflow_dispatch:
+        inputs:
+            dry_run:
+                description: "Simulate harvest and dispatch without pushing or triggering Grow Fruit"
+                type: boolean
+                default: false
+            max_concurrent:
+                description: "Max concurrent in-flight Grow Fruit runs"
+                type: string
+                default: "16"
+            retry_failed:
+                description: "Ignore anti-loop failure guard and re-dispatch failed packages"
+                type: boolean
+                default: false
+            target_filter:
+                description: "Optional comma-separated list of buds/packages to schedule"
+                type: string
+                default: ""
+
+concurrency:
+    group: gardener
+    cancel-in-progress: false
+
+permissions:
+    contents: write
+    actions: write
+
+jobs:
+    gardener:
+        name: Harvest & Schedule
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+              with:
+                  ref: main
+                  fetch-depth: 0
+                  token: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Install rsign2 (if signing key configured)
+              if: ${{ secrets.UNY_SIGN_SECRET_KEY != '' && inputs.dry_run != true }}
+              run: |
+                  if ! command -v rsign >/dev/null 2>&1; then
+                    cargo install rsign2 --locked
+                  fi
+
+            - name: Run Gardener
+              env:
+                  # Use UNY_AUTO_PAT for gh workflow run so finished Grow Fruit runs trigger workflow_run back to Gardener.
+                  GH_TOKEN: ${{ secrets.UNY_AUTO_PAT }}
+                  UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
+                  GARDENER_DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+                  GARDENER_MAX_CONCURRENT: ${{ inputs.max_concurrent || '16' }}
+                  GARDENER_RETRY_FAILED: ${{ inputs.retry_failed && 'true' || 'false' }}
+                  GARDENER_FILTER: ${{ inputs.target_filter || '' }}
+              run: |
+                  chmod +x tend/gardener.sh
+                  args=(--max-concurrent "$GARDENER_MAX_CONCURRENT")
+                  if [ "$GARDENER_DRY_RUN" = "true" ]; then
+                    args+=(--dry-run)
+                  fi
+                  if [ "$GARDENER_RETRY_FAILED" = "true" ]; then
+                    args+=(--retry-failed)
+                  fi
+                  if [ -n "$GARDENER_FILTER" ]; then
+                    args+=(--filter "$GARDENER_FILTER")
+                  fi
+                  ./tend/gardener.sh "${args[@]}"
