@@ -115,10 +115,13 @@ if [[ -d "${tree_root}/harvest" ]]; then
         cp -f "${tree_root}/harvest/fresh-fruits.idx" /uny/cache/fresh-fruits.idx
         cp -f "${tree_root}/harvest/fresh-fruits.idx" /uny/cache/fruits.idx
         [[ -s "${tree_root}/harvest/fresh-fruits.idx.minisig" ]] && cp -f "${tree_root}/harvest/fresh-fruits.idx.minisig" /uny/cache/fresh-fruits.idx.minisig
+        # Mark the index fresh so unyp skips uny_refresh_index(), which would clobber the checked-out harvest index with a stale raw.githubusercontent.com CDN copy.
+        export _UNY_INDEX_REFRESHED=1
     fi
     if [[ -s "${tree_root}/harvest/stored-fruits.idx" ]]; then
         cp -f "${tree_root}/harvest/stored-fruits.idx" /uny/cache/stored-fruits.idx
         [[ -s "${tree_root}/harvest/stored-fruits.idx.minisig" ]] && cp -f "${tree_root}/harvest/stored-fruits.idx.minisig" /uny/cache/stored-fruits.idx.minisig
+        export _UNY_STORED_REFRESHED=1
     fi
 fi
 
