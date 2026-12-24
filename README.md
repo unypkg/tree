@@ -17,6 +17,7 @@
     - `pollinate.sh`: Staged build dependencies (`uny_stage_build_deps`), `DT_RPATH` (`$ORIGIN`) & `PT_INTERP` sanitization/verification (`uny_verify_rpath`, `uny_verify_interp`), centralized `.la` cleanup in `uny_finalize_pkg`, hardlink preservation (`cp -al`, in-place `strip`, `dev:inode` dedup), `uny_latest_pkg_dir` lookup, and split-fruit packing (`uny_pack_split_fruits`).
     - `pack-pollen.sh` & `fetch-pollen.sh`: Packs deterministic vendored `<pkg>-<ver>-pollen.tar.zst` archives into `unypkg/pollen`, signs `harvest/pollen.idx`, and verifies pollen tarballs for offline builds.
     - `grow-fruit.sh`: Bootstraps `/uny` from `trunk`, seeds `/uny/cache` from the checked-out `harvest/` index (preventing stale CDN overwrites), runs `flower.sh` offline inside `unyc`, verifies ELFs, splits fruits, and publishes to `unypkg/fruits`.
+    - `gardener.sh`: Stateless Ready-Frontier scheduler and serialized harvest manager (reads `uny_bdeps` from `bloom/`, harvests `fruit-stanza-*` artifacts atomically, and dispatches independent `grow-fruit.yml` runs).
     - `audit-rpath.sh`, `audit-harvest.sh`, `check-abi.py`, `test-clean-root.sh`: Auditing and clean-root verification helpers.
     - `branches.py`, `plan-tree.py`: Computes topological build tiers, downstream cones, and batched workflow matrices.
     - `harvest.py`, `prune-fruits.py`: Updates `harvest/fresh-fruits.idx` and `harvest/stored-fruits.idx`, and prunes superseded revisions.
@@ -26,8 +27,9 @@
 
 - **Pack Pollen** (`pack-pollen.yml`): Packs deterministic vendored source tarballs into `unypkg/pollen` and signs `harvest/pollen.idx.minisig`.
 - **Sync unysrc Mirrors** (`sync-unysrc.yml`): Daily mirror sync for `pollen.sh` entries declaring `uny_mirror_repo`.
-- **Grow Fruit** (`grow-fruit.yml`): Pollen-first `fetch` → offline `grow` → `harvest` pipeline using live branch checkouts (`github.ref_name || github.sha`).
-- **Growing all Fruit on the Tree** (`grow-tree.yml`): Builds missing, full, or downstream package cones tier by tier across the dependency DAG (default `UNY_POLLEN_STRICT=yes`) using live branch checkouts.
+- **Grow Fruit** (`grow-fruit.yml`): Pollen-first `fetch` → offline `grow` pipeline using live branch checkouts (`github.ref_name || github.sha`). Uploads release assets to `unypkg/fruits` and emits a `fruit-stanza-*` artifact (no direct git pushes to `main`).
+- **Gardener** (`gardener.yml`): Concurrency-1 Ready-Frontier scheduler and serialized harvester (triggered by `push`, `Grow Fruit` `workflow_run`, `*/15 * * * *` schedule, or manual dispatch). Merges `fruit-stanza-*` artifacts into `harvest/fresh-fruits.idx` / `stored-fruits.idx` and dispatches ready `grow-fruit.yml` runs.
+- **Growing all Fruit on the Tree** (`grow-tree.yml`): Legacy manual (`workflow_dispatch`) tiered DAG builder.
 - **Sort Assortments** (`sort-trunk.yml`, `sort-lug.yml`): Sorts and updates `assortments/trunk.fruits` and `assortments/lug.fruits`.
 - **Watch Upstream Versions** (`watch-upstream.yml`): Polls upstream git tags and commit hashes to trigger downstream rebuilds.
 - **Test Clean Root** (`test-clean-root.yml`): Verifies signed index (`UNY_REQUIRE_SIG=1`) and clean-root installs.

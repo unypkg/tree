@@ -5,10 +5,13 @@
 | File | Scope / When to Read |
 | :--- | :--- |
 | [architecture.md](architecture.md) | End-to-end build & packaging lifecycle (`pollen` → `bloom` → `unyc` → `pollinate.sh` → split fruits → `harvest/*.idx` → `unypkg/fruits`). |
+| [gardener.md](gardener.md) | Stateless Ready-Frontier scheduler (`tend/gardener.sh` + `gardener.yml`), stanza artifact contract, anti-loop failure guard, and token rules. |
 | [harvest-format.md](harvest-format.md) | Exact K:V schemas and invariants for `harvest/pollen.idx`, `harvest/fresh-fruits.idx`, and `harvest/stored-fruits.idx`. |
 | [recipe-conventions.md](recipe-conventions.md) | Writing and maintaining `bloom/<char>/<pkg>/pollen.sh` and `flower.sh` (`uny_bdeps`, `uny_latest_pkg_dir`, `$build_deps`, `INSTALL_SYMLINKS=1`, split rules). |
 
 ## Context Log (Reverse-Chronological)
+
+- **2026-12-24** — Added stateless Ready-Frontier scheduler (`tend/gardener.sh` + `.github/workflows/gardener.yml`) and decoupled `grow-fruit.yml` from direct git pushes by emitting `fruit-stanza-*` artifacts (`stanza.idx` + `meta.json`). `grow-tree.yml` remains manual-only (`workflow_dispatch`).
 
 - **2026-12-23** — Pinned checked-out `harvest/fresh-fruits.idx` in `tend/grow-fruit.sh` with `_UNY_INDEX_REFRESHED=1` to prevent stale CDN overwrites during builds (`b3daac7`).
 - **2026-12-23** — Followed `/uny/pkg/` symlink and deleted `.la` symlinks in `find` inside `tend/pollinate.sh` (`c49c20c`, `f86bdd5`, `cad410e`).

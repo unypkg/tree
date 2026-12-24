@@ -28,6 +28,8 @@ For full CI parity (schema checks for `bloom/`, `harvest/pollen.idx`, `assortmen
 - **Pin checked-out harvest index:** `tend/grow-fruit.sh` seeds `/uny/cache/fresh-fruits.idx` from the checked-out `harvest/` dir and sets `_UNY_INDEX_REFRESHED=1` so `unyp` does not overwrite it with a stale CDN copy.
 - **`pollen.idx` canonical upstream:** `U:` must always be the canonical upstream URL, never `github.com/unysrc/` (use optional `M:` for mirrors).
 - **Live branch checkouts in CI:** `grow-fruit.yml` and `grow-tree.yml` check out `${{ github.ref_type == 'branch' && github.ref_name || github.sha }}` rather than hardcoding `main`.
+- **Serialized harvest ownership:** `grow-fruit.yml` **never** pushes directly to `main`; it uploads a `fruit-stanza-*` artifact (`stanza.idx` + `meta.json`, 7-day retention) when `dry_run` is false. Only the concurrency-1 `.github/workflows/gardener.yml` job merges stanzas into `harvest/fresh-fruits.idx` / `harvest/stored-fruits.idx` in one atomic commit.
+- **`UNY_AUTO_PAT` vs `GITHUB_TOKEN` in `gardener.yml`:** Use `UNY_AUTO_PAT` for `gh workflow run grow-fruit.yml` (so completed builds trigger `workflow_run` back to `gardener.yml`), and `GITHUB_TOKEN` for `git push` (with `harvest/fresh-fruits.idx` / `stored-fruits.idx` excluded from `push.paths`) to avoid push loops.
 
 ## Documentation & Context Maintenance
 - Always read [docs/INDEX.md](docs/INDEX.md) first when touching a subsystem, then load only the specific `docs/*.md` file you need.

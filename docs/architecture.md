@@ -21,14 +21,17 @@ flower.sh (offline)
        │    ├─ uny_sanitize_interp / uny_verify_interp (/uny PT_INTERP)
        │    └─ uny_pack_split_fruits (cp -al hardlink-preserving split .tar.zst)
        └─ publish release + .sha256 to unypkg/fruits
-  └─ tend/harvest.py ──▶ harvest/fresh-fruits.idx + harvest/stored-fruits.idx (+ .minisig)
+  └─ tend/gardener.sh --harvest (concurrency-1 in gardener.yml)
+       └─ downloads fruit-stanza-* artifacts ──▶ tend/harvest.py --merge
+       └─ harvest/fresh-fruits.idx + harvest/stored-fruits.idx (+ .minisig)
 ```
 
 ## Key Directories & Scripts
 
 - `bloom/<char>/<pkg>/` — Split recipes (`pollen.sh` + `flower.sh`); slotted versions live under `<series>/`.
 - `tend/pollinate.sh` — Core build/isolation/packing library sourced inside `grow-fruit.sh` and `unyc`.
-- `tend/grow-fruit.sh` — Single-package build driver; also invoked across tiers by `grow-tree.yml`.
+- `tend/grow-fruit.sh` — Single-package build driver.
+- `tend/gardener.sh` — Stateless Ready-Frontier scheduler & serialized harvest manager (see [gardener.md](gardener.md)).
 - `tend/pack-pollen.sh` & `tend/fetch-pollen.sh` — Online vendoring and offline pollen verification.
 - `tend/sync-unysrc.sh` — Selective mirroring of `uny_mirror_repo` upstreams to `unysrc`.
 - `tend/branches.py` & `tend/plan-tree.py` — Topological DAG tiering and CI matrix generation (`branches/branches.md`, `branches/branches.svg`).
