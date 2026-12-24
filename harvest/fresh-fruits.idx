@@ -760,17 +760,17 @@ Z:run=13679 lib=61085 dev=63648 doc=1977
 H:run=37bcad08ad98da2545c6e5b437b49c0b0a21c3eef897d1960da654b5dc1cd90c lib=28c9c1b20455ecc3f834e10ef293d9477caa5bf90115bf53fa20f4b1cd86ea85 dev=62bcfdd2ac260d68b43bfe0e1c02f06bd2483af2bb8b80b64e07a5afae55af81 doc=120e676bcce73bdbe5932febcffcfeca35fb20ea3ea1509d1bb38934c40ba39c
 
 P:libtiff
-V:4.7.2-10
-U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-10
+V:4.7.2-11
+U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-11
 A:run lib dev
-D:gcc/16.2.0-10 glibc/2.44-11 libjpeg-turbo/3.2.1-10 zlib/1.4-14 zstd/1.6.0-16
-R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-11:lib,libjpeg-turbo/3.2.1-10:lib,zlib/1.4-14:lib,zstd/1.6.0-16:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-11:lib,libtiff/4.7.2-10:lib
-B:cmake/4.5.1-13 glibc/2.44-11 libjpeg-turbo/3.2.1-10 linux-api-headers/7.3.9-6 ninja/1.13.2-5
-T:glibc/2.44-11 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-6 pkgconf/3.0.11-5
+D:gcc/16.2.0-10 glibc/2.44-22 libjpeg-turbo/3.2.1-12
+R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-22:lib,libjpeg-turbo/3.2.1-12:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-22:lib,libtiff/4.7.2-11:lib
+B:cmake/4.5.1-15 glibc/2.44-22 libjpeg-turbo/3.2.1-12 linux-api-headers/7.3.9-18 ninja/1.13.2-6
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
 C:f1cabd542a228e0e8a8ea1f92e825b0063de86fe
-t:1797807263
-Z:run=221662 lib=240094 dev=31360
-H:run=de960841dce552962ca9b9080372fad6adf9cc5c162da0adb6e6e13d03e7cfb7 lib=d8de631cb9bd359f1899f7b976c227a452582727fd770d8e850526fa08ba52e6 dev=eb990b733a158a7c1e7c9217b0e9a6c5a5464a6108f2e2a73a00d07359f57efa
+t:1798131824
+Z:run=220340 lib=224065 dev=31353
+H:run=1e653f04b865aac3bce0e91be8fc7a43365dd059e5fc1d43640821c8a1d22e74 lib=4b6ae4a7cb7f178daeceb76e190d173bf5d3edc9861420eb48a381ad151b94a5 dev=f31a8721aae863586ed10ac92a65709cf1a8816a22cfa96f6c888d7c7c5a148e
 
 P:libtirpc
 V:1.3.8-21
@@ -1096,17 +1096,17 @@ Z:run=118913 lib=169340 dev=226808 doc=204101
 H:run=eac830f9dd9a4fa7dd001ecf9c8b949d1a6c79e2ffde6fd905a719ff9c15865d lib=add8392205275e3d7f93c7cd7716e88bf72f4f577d161ba8c8b3e751af366c4c dev=2ea26f7e0626708a8768ed8de706dbc078fdb80c392f5e248db150f5c58d6549 doc=ce83bcd3268264e5cffe0ab1ff16debf3ab8a6266b116465a96b804de8c933a9
 
 P:openlitespeed
-V:1.9.6-4
-U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-4
+V:1.9.6-5
+U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-5
 A:run
-D:expat/2.11.0-9 gcc/16.2.0-5 glibc/2.44-7 libaio/0.3.113-10 libmaxminddb/1.14.1-9 libxcrypt/4.5.2-1 openssl/4.1.1-12 pcre2/10.50-7 zlib/1.4-11
-R:run=expat/2.11.0-9:lib,gcc/16.2.0-5:lib,gcc/16.2.0-5:lib-gcc,glibc/2.44-7:lib,libaio/0.3.113-10:lib,libmaxminddb/1.14.1-9:lib,libxcrypt/4.5.2-1:run,openssl/4.1.1-12:lib,pcre2/10.50-7:lib,zlib/1.4-11:lib
-B:boringssl/9e0865b-1 brotli/1.2.1-3 cmake/4.5.1-10 curl/8.24.0-7 expat/2.11.0-9 glibc/2.44-7 go/1.27.5-9 ip2location/8.7.0-10 libaio/0.3.113-10 libbcrypt/55ff6434-2 libcap/2.78-1 libevent/2.2.2.alpha-2 libinjection/4.0.3-8 libmaxminddb/1.14.1-9 libxcrypt/4.5.2-1 libxml2/2.15.4-6 linux-api-headers/7.3.9-1 lmdb/1.0.4-9 pcre2/10.50-7 re2c/4.6-9 udns/0.4-10 yajl/2.1.0-3 zlib/1.4-11
-T:glibc/2.44-7 binutils/2.47-6 gcc/16.2.0-5 linux-api-headers/7.3.9-1 pkgconf/3.0.11-3
+D:expat/2.11.0-21 gcc/16.2.0-10 glibc/2.44-22 libaio/0.3.113-24 libmaxminddb/1.14.1-20 libxcrypt/4.5.2-1 openssl/4.1.1-15 pcre2/10.50-10 zlib/1.4-24
+R:run=expat/2.11.0-21:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-22:lib,libaio/0.3.113-24:lib,libmaxminddb/1.14.1-20:lib,libxcrypt/4.5.2-1:run,openssl/4.1.1-15:lib,pcre2/10.50-10:lib,zlib/1.4-24:lib
+B:boringssl/10831.7f17238-12 brotli/1.2.1-4 cmake/4.5.1-15 curl/8.24.0-10 expat/2.11.0-21 glibc/2.44-22 go/1.27.5-20 ip2location/8.7.0-23 libaio/0.3.113-24 libbcrypt/39.55ff6434-12 libcap/2.78-1 libevent/2.2.2.alpha-10 libinjection/4.0.3-9 libmaxminddb/1.14.1-20 libxcrypt/4.5.2-1 libxml2/2.15.4-8 linux-api-headers/7.3.9-18 lmdb/1.0.4-20 pcre2/10.50-10 re2c/4.6-10 udns/0.4-24 yajl/2.1.0-4 zlib/1.4-24
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
 C:7442a87c59402b9e919398717d1c92d0fb4f44f4
-t:1797509649
-Z:run=13749908
-H:run=3480741c3d8d139ad6e784b5904363682fc54be8a02d6590d78e16777c844da0
+t:1798132157
+Z:run=13740311
+H:run=fb972e6e2e32be36c071db9d3f7d5b0f959f3bf9f3d1b08e420e74333a7a199a
 
 P:openresty
 V:1.31.9.1-8
@@ -1417,17 +1417,17 @@ Z:run=632689 doc=21243
 H:run=fb35a2960eabdf730ef4d6e8ed8786537a81ee3402ee7a0f8da7dcf917b35cf7 doc=c81787089ba20c718443c802cc44d3b1a801ba8a9185672aa696a175fb62e0e2
 
 P:systemd
-V:262.2-10
-U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-10
+V:262.2-11
+U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-11
 A:run lib dev doc
-D:glibc/2.44-11
-R:lib=glibc/2.44-11:lib run=glibc/2.44-11:lib,systemd/262.2-10:lib
-B:cmake/4.5.1-13 curl/8.24.0-9 glibc/2.44-11 gperf/3.3-9 libarchive/3.8.11-5 libbpf/1.8.0-3 libidn2/2.3.8-9 linux-api-headers/7.3.9-6 ninja/1.13.2-5 openssl/4.1.1-13 pcre2/10.50-8 python/3.15.3-9 util-linux/2.42.4-12
-T:glibc/2.44-11 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-6 pkgconf/3.0.11-5
+D:glibc/2.44-22
+R:lib=glibc/2.44-22:lib run=glibc/2.44-22:lib,systemd/262.2-11:lib
+B:cmake/4.5.1-15 curl/8.24.0-10 glibc/2.44-22 gperf/3.3-18 libarchive/3.8.11-6 libbpf/1.8.0-4 libidn2/2.3.8-10 linux-api-headers/7.3.9-18 ninja/1.13.2-6 openssl/4.1.1-15 pcre2/10.50-10 python/3.15.3-10 util-linux/2.42.4-14
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
 C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
-t:1797807428
-Z:run=5900503 lib=4696069 dev=57076 doc=447385
-H:run=94ad5f4ef08a4b580c9110b9e81218b91a5e15f0a25be1c9128999339e2c1da6 lib=bb30298412059f6a4fd637698bf9a0534444aa9479955b270f7145038c4ad178 dev=8b5592e8e08ea6a7d3e4ba54ff281ffa5208737198968bdc3fd2daf126f7560d doc=e67440e20d2bd30f9abec1fbd0d4cba2ae48a792af42741ecc169fe00512423d
+t:1798131980
+Z:run=5814504 lib=4665621 dev=57080 doc=447396
+H:run=403c5ed266bc2e172963dd0ac17a92124ca351a91703a34cd6eab5d76496f529 lib=1ae6795bd1c5993bc325692a639b288a2482635280787e1788720d5cd43b8ed9 dev=163e01813b853f6391e857118551704bf75f30a0657d1b51cebe238779633acb doc=29c1762950aa204e2533c68653974314a390264b62a553c1aca090979ba48f57
 
 P:tcl
 V:9.1.0-15
