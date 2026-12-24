@@ -53,14 +53,14 @@ flowchart LR
     end
     subgraph T3["Tier 3 (15)"]
         direction TB
-        cyrus_sasl["cyrus-sasl<br/>2.1.28-12"]:::harvested
+        cyrus_sasl["cyrus-sasl<br/>2.1.28-13"]:::harvested
         flex["flex<br/>2.7.21-18"]:::harvested
         libnftnl["libnftnl<br/>1.3.2-11"]:::harvested
-        libnsl["libnsl<br/>2.0.1-11"]:::harvested
+        libnsl["libnsl<br/>2.0.1-12"]:::harvested
         libpng["libpng<br/>1.6.59-16"]:::harvested
         libunistring["libunistring<br/>1.5-8"]:::harvested
         mpfr["mpfr<br/>4.2.2-16"]:::harvested
-        openssl["openssl<br/>4.1.1-14"]:::harvested
+        openssl["openssl<br/>4.1.1-15"]:::harvested
         pcre2["pcre2<br/>10.50-10"]:::harvested
         rclone["rclone<br/>1.76.1-11"]:::harvested
         sqlite["sqlite<br/>3.55.0-15"]:::harvested
