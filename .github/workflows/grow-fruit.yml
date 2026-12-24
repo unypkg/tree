@@ -1,5 +1,5 @@
 name: Grow Fruit
-run-name: Grow Fruit (${{ inputs.bud }})
+run-name: "Grow Fruit: ${{ inputs.bud || 'manual' }}${{ inputs.dry_run && ' [dry-run]' || '' }}"
 
 on:
     workflow_dispatch:
@@ -17,7 +17,7 @@ on:
                 type: boolean
                 default: true
             dry_run:
-                description: "Grow and verify only (skip publishing to unypkg/fruits and updating harvest indices)"
+                description: "Grow and verify only (skip publishing to unypkg/fruits and uploading harvest stanza)"
                 type: boolean
                 default: false
             allow_abi_bump:
@@ -85,8 +85,6 @@ jobs:
         name: Grow (${{ matrix.target.pkg_ver }})
         needs: fetch
         runs-on: ubuntu-latest
-        permissions:
-            contents: write
         strategy:
             fail-fast: false
             matrix:
@@ -113,7 +111,7 @@ jobs:
 
             - name: Grow fruit (${{ matrix.target.pkg_ver }})
               run: |
-                  mkdir -p "$PWD/artifacts"
+                  mkdir -p "$PWD/artifacts" "$PWD/stanza-out"
                   sudo mkdir -p /uny/cache
                   for idx_f in fresh-fruits.idx stored-fruits.idx; do
                     [[ -f "harvest/${idx_f}" ]] && sudo cp -f "harvest/${idx_f}" "/uny/cache/${idx_f}"
@@ -135,21 +133,40 @@ jobs:
                     UNY_ARTIFACT_DIR="$PWD/artifacts" \
                     ./tend/grow-fruit.sh "${{ matrix.target.flower_path }}"
 
-                  pkg_name="${{ inputs.bud }}"
-                  pkg_name="${pkg_name%%/*}"
+                  bud_val="${{ inputs.bud }}"
+                  pkg_name="${bud_val%%/*}"
                   tmp_pkg_root="$(mktemp -d)"
                   mkdir -p "${tmp_pkg_root}/${pkg_name}"
                   sudo cp -a "/uny/pkg/${pkg_name}/"* "${tmp_pkg_root}/${pkg_name}/"
                   sudo chown -R "$(id -u):$(id -g)" "$tmp_pkg_root"
-                  ./tend/harvest.py "$tmp_pkg_root" "$PWD/stanza.idx" "$PWD/artifacts"
+                  ./tend/harvest.py "$tmp_pkg_root" "$PWD/stanza-out/stanza.idx" "$PWD/artifacts"
                   rm -rf "$tmp_pkg_root"
+
+                  ver_rev="$(awk -F: '/^V:/{print $2; exit}' "$PWD/stanza-out/stanza.idx" 2>/dev/null || true)"
+                  flower_file="${{ matrix.target.flower_path }}"
+                  input_hash="$({
+                    cat "$flower_file" 2>/dev/null || true
+                    [ -f tend/pollinate.sh ] && cat tend/pollinate.sh
+                    [ -f tend/grow-fruit.sh ] && cat tend/grow-fruit.sh
+                  } | sha256sum | awk '{print $1}')"
+                  jq -n \
+                    --arg bud "$bud_val" \
+                    --arg pkg "$pkg_name" \
+                    --arg ver_rev "$ver_rev" \
+                    --arg flower_path "$flower_file" \
+                    --arg input_hash "$input_hash" \
+                    --arg head_sha "${GITHUB_SHA}" \
+                    --argjson dry_run "${{ inputs.dry_run && 'true' || 'false' }}" \
+                    '{bud:$bud,pkg:$pkg,ver_rev:$ver_rev,flower_path:$flower_path,input_hash:$input_hash,head_sha:$head_sha,dry_run:$dry_run}' \
+                    > "$PWD/stanza-out/meta.json"
 
             - name: Upload harvest stanza
               if: ${{ !inputs.dry_run }}
               uses: actions/upload-artifact@v7
               with:
-                  name: stanza-${{ matrix.target.pkg_ver }}
-                  path: stanza.idx
+                  name: fruit-stanza-${{ matrix.target.pkg_ver }}
+                  path: stanza-out/
+                  retention-days: 7
                   if-no-files-found: ignore
 
             - name: Upload fruit grow outputs
@@ -159,71 +176,3 @@ jobs:
                   name: fruit-outputs-${{ matrix.target.pkg_ver }}
                   path: artifacts/
                   if-no-files-found: ignore
-
-    harvest:
-        name: Harvest (${{ inputs.bud }})
-        needs: [fetch, grow]
-        if: ${{ !cancelled() && !inputs.dry_run && (needs.grow.result == 'success' || needs.grow.result == 'failure') }}
-        runs-on: ubuntu-latest
-        concurrency:
-            group: harvest-index
-            cancel-in-progress: false
-            queue: max
-        permissions:
-            contents: write
-        steps:
-            - uses: actions/checkout@v7
-              with:
-                  ref: ${{ github.ref_type == 'branch' && github.ref_name || github.sha }}
-                  token: ${{ secrets.UNY_AUTO_PAT }}
-
-            - name: Download stanza fragments
-              uses: actions/download-artifact@v7
-              with:
-                  pattern: stanza-*
-                  path: _stanzas
-
-            - name: Merge stanzas into harvest/fresh-fruits.idx and stored-fruits.idx
-              env:
-                  UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
-              run: |
-                  mapfile -t stanzas < <(find _stanzas -type f -name "stanza.idx" | sort)
-                  if [ "${#stanzas[@]}" -eq 0 ]; then
-                    echo "No stanza fragments downloaded; skipping index update."
-                    exit 0
-                  fi
-                  sign_key_file=""
-                  cleanup_sign_key() { [ -n "$sign_key_file" ] && rm -f "$sign_key_file"; }
-                  trap cleanup_sign_key EXIT
-                  if [ -n "${UNY_SIGN_SECRET_KEY:-}" ]; then
-                    if ! command -v rsign >/dev/null 2>&1; then
-                      cargo install rsign2 --locked
-                    fi
-                    sign_key_file="$(mktemp)"
-                    chmod 600 "$sign_key_file"
-                    printf '%s\n' "$UNY_SIGN_SECRET_KEY" > "$sign_key_file"
-                  fi
-                  pkg_name="${{ inputs.bud }}"
-                  pkg_name="${pkg_name%%/*}"
-                  git config user.name "uny-auto"
-                  git config user.email "uny-auto@unyqly.com"
-                  pushed=0
-                  for attempt in 1 2 3 4 5; do
-                    git fetch origin main
-                    git reset --hard origin/main
-                    ./tend/harvest.py --merge "${stanzas[@]}" --out harvest/stored-fruits.idx --fresh-out harvest/fresh-fruits.idx ${sign_key_file:+--sign-key "$sign_key_file"}
-                    git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
-                    [ -f harvest/fresh-fruits.idx.minisig ] && git add harvest/fresh-fruits.idx.minisig
-                    [ -f harvest/stored-fruits.idx.minisig ] && git add harvest/stored-fruits.idx.minisig
-                    if git diff --cached --quiet; then
-                      pushed=1
-                      break
-                    fi
-                    git commit -m "harvest: update ${pkg_name} in fresh-fruits.idx"
-                    if git push origin HEAD:main; then
-                      pushed=1
-                      break
-                    fi
-                    sleep $((attempt * 2))
-                  done
-                  [ "$pushed" -eq 1 ] || exit 1
