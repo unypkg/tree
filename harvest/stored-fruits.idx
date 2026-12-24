@@ -9835,6 +9835,19 @@ t:1798131824
 Z:run=220340 lib=224065 dev=31353
 H:run=1e653f04b865aac3bce0e91be8fc7a43365dd059e5fc1d43640821c8a1d22e74 lib=4b6ae4a7cb7f178daeceb76e190d173bf5d3edc9861420eb48a381ad151b94a5 dev=f31a8721aae863586ed10ac92a65709cf1a8816a22cfa96f6c888d7c7c5a148e
 
+P:libtiff
+V:4.7.2-12
+U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-12
+A:run lib dev
+D:gcc/16.2.0-10 glibc/2.44-23 libjpeg-turbo/3.2.1-13
+R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libjpeg-turbo/3.2.1-13:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libtiff/4.7.2-12:lib
+B:cmake/4.5.1-16 glibc/2.44-23 libjpeg-turbo/3.2.1-13 linux-api-headers/7.3.9-19 ninja/1.13.2-7
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+C:f1cabd542a228e0e8a8ea1f92e825b0063de86fe
+t:1798153780
+Z:run=220337 lib=224082 dev=31339
+H:run=ca22c54ed1d7fb6d46bd61998cfbb663b9229ea7370a51231eb3e23bb024d9ee lib=39f9b3b478a9a275c93e44da778232c37320e9d65378c79dae41b8b8a0153cd7 dev=4e7ddab2e418f1f08af00b1d69e8ac609399ee7433f3e1242a68f0aaa6b5fbc3
+
 P:libtirpc
 V:1.3.8-1
 U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-1
@@ -14339,6 +14352,19 @@ t:1798132157
 Z:run=13740311
 H:run=fb972e6e2e32be36c071db9d3f7d5b0f959f3bf9f3d1b08e420e74333a7a199a
 
+P:openlitespeed
+V:1.9.6-6
+U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-6
+A:run
+D:expat/2.11.0-22 gcc/16.2.0-10 glibc/2.44-23 libaio/0.3.113-25 libmaxminddb/1.14.1-21 libxcrypt/4.5.2-1 openssl/4.1.1-16 pcre2/10.50-11 zlib/1.4-25
+R:run=expat/2.11.0-22:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libaio/0.3.113-25:lib,libmaxminddb/1.14.1-21:lib,libxcrypt/4.5.2-1:run,openssl/4.1.1-16:lib,pcre2/10.50-11:lib,zlib/1.4-25:lib
+B:boringssl/10831.7f17238-13 brotli/1.2.1-5 cmake/4.5.1-16 curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 go/1.27.5-21 ip2location/8.7.0-24 libaio/0.3.113-25 libbcrypt/39.55ff6434-12 libcap/2.78-1 libevent/2.2.2.alpha-11 libinjection/4.0.3-10 libmaxminddb/1.14.1-21 libxcrypt/4.5.2-1 libxml2/2.15.4-9 linux-api-headers/7.3.9-19 lmdb/1.0.4-21 pcre2/10.50-11 re2c/4.6-11 udns/0.4-25 yajl/2.1.0-5 zlib/1.4-25
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+C:7442a87c59402b9e919398717d1c92d0fb4f44f4
+t:1798154043
+Z:run=13740314
+H:run=3ab7a983e39156ec9f6c7da5b4584684fa6a729714e14bff04c1d293071ef99a
+
 P:openresty
 V:1.31.9.1-1
 U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.9.1-1
@@ -17558,6 +17584,19 @@ C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
 t:1798131980
 Z:run=5814504 lib=4665621 dev=57080 doc=447396
 H:run=403c5ed266bc2e172963dd0ac17a92124ca351a91703a34cd6eab5d76496f529 lib=1ae6795bd1c5993bc325692a639b288a2482635280787e1788720d5cd43b8ed9 dev=163e01813b853f6391e857118551704bf75f30a0657d1b51cebe238779633acb doc=29c1762950aa204e2533c68653974314a390264b62a553c1aca090979ba48f57
+
+P:systemd
+V:262.2-12
+U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-12
+A:run lib dev doc
+D:glibc/2.44-23
+R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,systemd/262.2-12:lib
+B:cmake/4.5.1-16 curl/8.24.0-11 glibc/2.44-23 gperf/3.3-19 libarchive/3.8.11-7 libbpf/1.8.0-5 libidn2/2.3.8-11 linux-api-headers/7.3.9-19 ninja/1.13.2-7 openssl/4.1.1-16 pcre2/10.50-11 python/3.15.3-11 util-linux/2.42.4-15
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
+t:1798153932
+Z:run=5814597 lib=4665704 dev=57079 doc=447389
+H:run=c68dddaffd7ac579dede973303e7343226f00afe43cf3883164c1c22f72a14fe lib=b4966de15d49c22e2941b0e339feea2805b72052d9d30de93de2dba3612a1f48 dev=f1508e97ac42af1fc8e8f3c60f834687c459e6151c5cc266747051f6303b0708 doc=8efc06c41d241b1e82896bf6853767f1e95c7df8cc2206095d58fdb7e8cb2a2d
 
 P:tcl
 V:9.1.0-1
