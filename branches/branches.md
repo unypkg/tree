@@ -71,16 +71,16 @@ flowchart LR
     end
     subgraph T4["Tier 4 (10)"]
         direction TB
-        binutils["binutils<br/>2.47-9"]:::harvested
-        expect["expect<br/>6.0a2.220.f3d4402-6"]:::harvested
-        freetype["freetype<br/>2.15.0-8"]:::harvested
-        libidn2["libidn2<br/>2.3.8-10"]:::harvested
-        mpc["mpc<br/>1.4.1-8"]:::harvested
-        nftables["nftables<br/>1.1.7-9"]:::harvested
-        openresty["openresty<br/>1.31.9.1-8"]:::harvested
-        python["python<br/>3.15.3-10"]:::harvested
-        rsync["rsync<br/>3.5.2-11"]:::harvested
-        ruby["ruby<br/>4.0.10-9"]:::harvested
+        binutils["binutils<br/>2.47-10"]:::harvested
+        expect["expect<br/>6.0a2.220.f3d4402-7"]:::harvested
+        freetype["freetype<br/>2.15.0-9"]:::harvested
+        libidn2["libidn2<br/>2.3.8-11"]:::harvested
+        mpc["mpc<br/>1.4.1-9"]:::harvested
+        nftables["nftables<br/>1.1.7-10"]:::harvested
+        openresty["openresty<br/>1.31.9.1-9"]:::harvested
+        python["python<br/>3.15.3-11"]:::harvested
+        rsync["rsync<br/>3.5.2-12"]:::harvested
+        ruby["ruby<br/>4.0.10-10"]:::harvested
     end
     subgraph T5["Tier 5 (10)"]
         direction TB
