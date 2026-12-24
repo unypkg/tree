@@ -1673,6 +1673,19 @@ t:1797510297
 Z:run=117254645
 H:run=f7de4ebef0598d38aad762a72854c9a207be199d5be40e633e6adbb47aa1973d
 
+P:crowdsec
+V:1.8.3-7
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-7
+A:run
+D:gcc/16.2.0-10 glibc/2.44-22
+R:run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-22:lib
+B:abseil-cpp/20260817.0-3 git/2.56.1-17 glibc/2.44-22 go/1.27.5-20 linux-api-headers/7.3.9-18 re2/2026.12.08-5 sqlite/3.55.0-15
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:8a7a177463d6e2a4505eed6e83a624c68319edd7
+t:1798132449
+Z:run=117268684
+H:run=4e09acb17e30eeb0533357a5564ff4d5e5af74efd0ecb95554ed2e605f82d267
+
 P:crowdsec-firewall-bouncer
 V:0.0.38-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-firewall-bouncer-0.0.38-1
@@ -10051,6 +10064,19 @@ t:1797807588
 Z:run=69960 lib=329519 dev=30724 doc=10429
 H:run=f9416d1c03a6ec0ff673c112b2852f9dbfe645264b58894a09fa638dac072d98 lib=f782daeeb7897bd73cb5f676daee42d8f3e3a2c6a019b8c31475a2b4e674c7fb dev=3a6d3d267572fbb3fc34c19807d5294415be33264219ed1da9bc2864c9c0afe7 doc=46eebff1bdfca44d5b46e82cbad60776528509ec9796e4be2a94f32a4abdb886
 
+P:libwebp
+V:1.6.0-11
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-11
+A:run lib dev doc
+D:glibc/2.44-22 libjpeg-turbo/3.2.1-12 libpng/1.6.59-16 libtiff/4.7.2-11 zlib/1.4-24
+R:lib=glibc/2.44-22:lib run=glibc/2.44-22:lib,libjpeg-turbo/3.2.1-12:lib,libpng/1.6.59-16:lib,libtiff/4.7.2-11:lib,libwebp/1.6.0-11:lib,zlib/1.4-24:lib
+B:glibc/2.44-22 libjpeg-turbo/3.2.1-12 libpng/1.6.59-16 libtiff/4.7.2-11 linux-api-headers/7.3.9-18 zlib/1.4-24
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
+t:1798132269
+Z:run=69844 lib=329536 dev=29963 doc=10431
+H:run=7317abfd1773b8ca823065076467847e19013274640d2e76a0ac87959c255596 lib=b10899950483143a9474adecf6a817da8260cf9bc1107d81b4001128d5ef1b3e dev=103a19a17b9807dcbed2a916117778819178dd1811e97f770364fd6ad881edbf doc=4dafe6f8e1108b318471ca1c11121b4a1c46f126e5dd45371746cfc1a6d56965
+
 P:libxml2
 V:2.15.4-1
 U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-1
@@ -11977,6 +12003,19 @@ t:1797687801
 Z:run=102465336 lib=16370089 dev=14550678
 H:run=34fe016df5064e678da37890be3da68188ca2133900813d72a7e02526273328b lib=35ae08816982112261caae71b4bb4285b96f49519f749462b8d32cb87a773db9 dev=e0e32c61b646627e46ecb7b33b89d44a7b94c26dc55c2a6e05db9f1463e915d0
 
+P:mariadb
+V:12.3.4-13
+U:https://github.com/unypkg/fruits/releases/download/mariadb-12.3.4-13
+A:run lib dev
+D:curl/8.24.0-10 gcc/16.2.0-10 glibc/2.44-22 libidn2/2.3.8-10 libpsl/0.23.3-9 libunistring/1.5-8 liburing/2.15-12 libxml2/2.15.4-8 lz4/1.11.1-22 ncurses/6.6-1 nghttp2/1.71.0-22 openssl/4.1.1-15 pcre2/10.50-10 systemd/262.2-11 zlib/1.4-24 zstd/1.6.0-18
+R:lib=curl/8.24.0-10:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-22:lib,libidn2/2.3.8-10:lib,libpsl/0.23.3-9:lib,libunistring/1.5-8:lib,liburing/2.15-12:run,libxml2/2.15.4-8:lib,lz4/1.11.1-22:lib,nghttp2/1.71.0-22:lib,openssl/4.1.1-15:lib,pcre2/10.50-10:lib,systemd/262.2-11:lib,zlib/1.4-24:lib,zstd/1.6.0-18:lib run=curl/8.24.0-10:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-22:lib,libidn2/2.3.8-10:lib,libpsl/0.23.3-9:lib,libunistring/1.5-8:lib,liburing/2.15-12:run,mariadb/12.3.4-13:lib,ncurses/6.6-1:run,nghttp2/1.71.0-22:lib,openssl/4.1.1-15:lib,pcre2/10.50-10:lib,systemd/262.2-11:lib,zlib/1.4-24:lib,zstd/1.6.0-18:lib
+B:boost/1.93.0-5 cmake/4.5.1-15 curl/8.24.0-10 fmt/12.2.1-4 git/2.56.1-17 glibc/2.44-22 jemalloc/5.4.0-24 libevent/2.2.2.alpha-10 liburing/2.15-12 libxml2/2.15.4-8 linux-api-headers/7.3.9-18 lz4/1.11.1-22 ncurses/6.6-1 openssl/4.1.1-15 pcre2/10.50-10 procps/4.0.8-20 systemd/262.2-11
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:89b15ad180ba4f23b53226af5b0c168b0795c991
+t:1798134406
+Z:run=102465251 lib=16370195 dev=14553594
+H:run=14920fa43559ddd93e2b2a11dccf531c8bb8f35bee5ea6f906c3c48d9f743e48 lib=fa7c6638230a5c210fd919fdf30f0bf598202449facf3f34c9f63e7815126638 dev=92bf0bfea31d5cddf4a3182776f0909d70b478b0789b6be56c8d56fee2c47284
+
 P:mercurial
 V:7.2.6-1
 U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-1
@@ -12476,6 +12515,19 @@ C:10.86.51
 t:1797807580
 Z:run=2308326 lib=132689 dev=34744
 H:run=189cb6a00022934a48e11567b91c894ea8715f8aac430e7aaacd5d694681ce53 lib=8439d6a583d7ab72d6ffc85a833b9b96d19139da6a57232fd08f356b63224fc7 dev=490ee249e20c6cb1f4de1377b0cfb065f6e2f1339e9f6de5f9f2a4cebff192ce
+
+P:netpbm
+V:10.86.51-14
+U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-14
+A:run lib dev
+D:glibc/2.44-22 libjpeg-turbo/3.2.1-12 libpng/1.6.59-16 libtiff/4.7.2-11 libxml2/2.15.4-8 xorg/2.44-17 zlib/1.4-24
+R:lib=glibc/2.44-22:lib run=glibc/2.44-22:lib,libjpeg-turbo/3.2.1-12:lib,libpng/1.6.59-16:lib,libtiff/4.7.2-11:lib,libxml2/2.15.4-8:lib,netpbm/10.86.51-14:lib,xorg/2.44-17:lib,zlib/1.4-24:lib
+B:glibc/2.44-22 libjpeg-turbo/3.2.1-12 libpng/1.6.59-16 libtiff/4.7.2-11 libxml2/2.15.4-8 linux-api-headers/7.3.9-18 xorg/2.44-17 zlib/1.4-24
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:10.86.51
+t:1798132323
+Z:run=2307452 lib=132696 dev=34729
+H:run=a78f4397c135b4b9846b3521a2961af042cfaf470ad175fd36618e0f9d75f947 lib=87a29f9aee13d158f339ee7f6f37707f052aeebb22ab9bcb21a3f05816c4c310 dev=e6f404935ba2cea2f2c97caf52b2459aef74c43630ef5c0b0853d17110708ea3
 
 P:nftables
 V:1.1.7-1
@@ -17447,6 +17499,19 @@ C:c949477343c6fcdd984530d905f8b73f35951da8
 t:1797685278
 Z:run=3282449
 H:run=c033f07e43adc1a19b084c8a6406e6b9523b202119d96d5a73b47ce9fdfca1d9
+
+P:valkey
+V:9.2.2-10
+U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-10
+A:run
+D:glibc/2.44-22 openssl/4.1.1-15 systemd/262.2-11
+R:run=glibc/2.44-22:lib,openssl/4.1.1-15:lib,systemd/262.2-11:lib
+B:glibc/2.44-22 linux-api-headers/7.3.9-18 openssl/4.1.1-15 systemd/262.2-11
+T:glibc/2.44-22 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-18 pkgconf/3.0.11-5
+C:c949477343c6fcdd984530d905f8b73f35951da8
+t:1798132404
+Z:run=3558750
+H:run=c98c770e88020a881c2a5e59f87b8ab1c26071927d5e79cbd65550370e44371c
 
 P:xorg
 V:2.44-1
