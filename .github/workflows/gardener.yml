@@ -53,10 +53,14 @@ jobs:
                   token: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Install rsign2 (if signing key configured)
-              if: ${{ secrets.UNY_SIGN_SECRET_KEY != '' && inputs.dry_run != true }}
+              env:
+                  UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
+                  GARDENER_DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
               run: |
-                  if ! command -v rsign >/dev/null 2>&1; then
-                    cargo install rsign2 --locked
+                  if [ -n "${UNY_SIGN_SECRET_KEY:-}" ] && [ "$GARDENER_DRY_RUN" != "true" ]; then
+                    if ! command -v rsign >/dev/null 2>&1; then
+                      cargo install rsign2 --locked
+                    fi
                   fi
 
             - name: Run Gardener
