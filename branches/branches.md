@@ -25,7 +25,7 @@ flowchart LR
         gmp["gmp<br/>6.3.0-25"]:::harvested
         go["go<br/>1.27.5-21"]:::harvested
         gperf["gperf<br/>3.3-19"]:::harvested
-        ip2location["ip2location<br/>8.7.0-24"]:::harvested
+        ip2location["ip2location<br/>8.7.0-25"]:::harvested
         jemalloc["jemalloc<br/>5.4.0-25"]:::harvested
         libaio["libaio<br/>0.3.113-25"]:::harvested
         libbcrypt["libbcrypt<br/>39.55ff6434-12"]:::harvested
@@ -39,12 +39,12 @@ flowchart LR
         libyaml["libyaml<br/>0.2.7-25"]:::harvested
         lmdb["lmdb<br/>1.0.4-21"]:::harvested
         luajit["luajit<br/>2.1.3093.b82d612f-20"]:::harvested
-        lz4["lz4<br/>1.11.1-23"]:::harvested
+        lz4["lz4<br/>1.11.1-24"]:::harvested
         m4["m4<br/>1.4.21-24"]:::harvested
         nghttp2["nghttp2<br/>1.71.0-23"]:::harvested
         oniguruma["oniguruma<br/>6.9.10-24"]:::harvested
         procps["procps<br/>4.0.8-21"]:::harvested
-        strace["strace<br/>7.3-21"]:::harvested
+        strace["strace<br/>7.3-22"]:::harvested
         udns["udns<br/>0.4-25"]:::harvested
         unzip["unzip<br/>6.0-24"]:::harvested
         xz["xz<br/>5.8.5-25"]:::harvested
