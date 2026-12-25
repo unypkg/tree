@@ -281,17 +281,17 @@ Z:run=16097 lib=93660 dev=129193 doc=41393
 H:run=6b7a55f1c2a75bd841510a7778bfbab9452778dbe1d4c481539b9c56b5b72751 lib=14bb5646dfdbd92ad6c5c735d48119e3a7275a7f03fa38cf0bc648b4ed281e1c dev=bff806d720eca9b80682bc4be6347fac8a7ee132bcf69fcd31bfb0d30af96b4a doc=53c43bdfe95a96aab496fa7ed19740b5a7a370ac8538ff39a9f877ca79c441ec
 
 P:expect
-V:6.0a2.220.f3d4402-7
-U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.220.f3d4402-7
+V:6.0a2.220.f3d4402-8
+U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.220.f3d4402-8
 A:run lib dev doc
 D:glibc/2.44-23 tcl/9.1.0-16 zlib/1.4-25
-R:lib=glibc/2.44-23:lib run=expect/6.0a2.220.f3d4402-7:lib,glibc/2.44-23:lib,tcl/9.1.0-16:lib,zlib/1.4-25:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19 tcl/9.1.0-16
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=glibc/2.44-23:lib run=expect/6.0a2.220.f3d4402-8:lib,glibc/2.44-23:lib,tcl/9.1.0-16:lib,zlib/1.4-25:lib
+B:glibc/2.44-23 linux-api-headers/7.3.9-20 tcl/9.1.0-16
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:f3d4402ecd418794298bbbed5458d4454030a50e
-t:1798140819
-Z:run=43361 lib=101042 dev=6528 doc=52828
-H:run=e9c2dfda85173f765f764d401929c459868dec1927a3ac1973b189fb25609992 lib=e736b92315c4225ce7fe6e1e1a8432111681382ac190cf43c21f8da7e5825e53 dev=a4755527af924480e52f426c036bef6fb03bdcff8ae41b61f97051686117f8ff doc=094eacba91a12643200a768dfd35f2d3ed3473eee77af92bafe9285ca7e2b1e6
+t:1798180351
+Z:run=43353 lib=101050 dev=6529 doc=52832
+H:run=2f774c2ec97a414eeb8a969286feafd2c186f98aaed4bdae546d81b3e8a86423 lib=88ab2b8854349b653cdcecd0e84201afebd8dab2e4d1f69541764f9d4eb2cb21 dev=8a2cbeb1efa3e56dbe49c11c44ce6691c4536b0669bd36efb669e278953f4f31 doc=18e5311e8b9746a69ed5cbd7267ef1c760622e22cef4ebc2cd11877adbaaa134
 
 P:flex
 V:2.7.21-20
@@ -1353,17 +1353,17 @@ Z:run=344113
 H:run=33a99aae5c320fc100ea33f3ddf229a11237b29e69842fa807a1de89683f7d21
 
 P:ruby
-V:4.0.10-10
-U:https://github.com/unypkg/fruits/releases/download/ruby-4.0.10-10
+V:4.0.10-11
+U:https://github.com/unypkg/fruits/releases/download/ruby-4.0.10-11
 A:run lib dev doc
 D:glibc/2.44-23 gmp/6.3.0-25 libffi/3.8.3-21 libyaml/0.2.7-25 openssl/4.1.1-16 zlib/1.4-25
-R:lib=glibc/2.44-23:lib,gmp/6.3.0-25:lib,libffi/3.8.3-21:lib,libyaml/0.2.7-25:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib run=glibc/2.44-23:lib,gmp/6.3.0-25:lib,ruby/4.0.10-10:lib,zlib/1.4-25:lib
-B:glibc/2.44-23 gmp/6.3.0-25 libffi/3.8.3-21 libyaml/0.2.7-25 linux-api-headers/7.3.9-19 openssl/4.1.1-16 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=glibc/2.44-23:lib,gmp/6.3.0-25:lib,libffi/3.8.3-21:lib,libyaml/0.2.7-25:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib run=glibc/2.44-23:lib,gmp/6.3.0-25:lib,ruby/4.0.10-11:lib,zlib/1.4-25:lib
+B:glibc/2.44-23 gmp/6.3.0-25 libffi/3.8.3-21 libyaml/0.2.7-25 linux-api-headers/7.3.9-20 openssl/4.1.1-16 zlib/1.4-25
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:a704b7cd95a42cc0cf5f307137bf3aac0285b915
-t:1798141617
-Z:run=10950766 lib=4317820 dev=317027 doc=9927
-H:run=8796c5e7043fbff4f477a09230ada0d49464a1096195e153304f821c1610af88 lib=932c468a36bca781a121adb7f34b04a54daf1e9dae28fecb115fc2a79b139b4d dev=9a2d6b1d344f35d965344ad8dda3fd822ab6e87c4b9b082620792ca96d947348 doc=fa5b7095486f71b1eb597f13aa43d336de9bed8d2f5c8cf17fdc391021db2d8c
+t:1798181000
+Z:run=10950982 lib=4317836 dev=317015 doc=9928
+H:run=e2207c52f5e6c5105b89bfe015b56c5b0d22aac8f471e639b90f99f8d19a62c8 lib=803a0d83cdcc440fa852f81b3d45361ede1f9b1f4fff5dc6ef9b3bcab5354a51 dev=3a3bdd6875893459d50a36f920da829d47a74ca8f447d89404a323beda41e33b doc=9369195884c90696d2b2942b01bf3f4d7963790b7d47dbe963dc3f3dff4d6ee1
 
 P:rust
 V:1.100.1-6
