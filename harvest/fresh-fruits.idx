@@ -1417,17 +1417,17 @@ Z:run=685398 doc=22310
 H:run=29eeebb0c558c69fa7fc8d73b3b4ddee5ea2f61ac6c0438750d56678fac89231 doc=238e3fe077bcea7e1bc1cdd224e7fd0377e913eef51f92047b81d4c8d5547c5f
 
 P:systemd
-V:262.2-13
-U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-13
+V:263-1
+U:https://github.com/unypkg/fruits/releases/download/systemd-263-1
 A:run lib dev doc
 D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,systemd/262.2-13:lib
-B:cmake/4.5.1-17 curl/8.24.0-11 glibc/2.44-23 gperf/3.3-19 libarchive/3.8.11-7 libbpf/1.8.0-5 libidn2/2.3.8-11 linux-api-headers/7.3.9-20 ninja/1.13.2-7 openssl/4.1.1-16 pcre2/10.50-11 python/3.15.3-11 util-linux/2.42.4-15
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
-C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
-t:1798189561
-Z:run=5814574 lib=4665671 dev=57078 doc=447390
-H:run=079888771f5da82534d64513bf05f6b9d19ee434685ce84fa2fa02b6f7c84b57 lib=0581c8eaab885846073083f76c76b22f6556de580c8cc2953fa0ac2f0239149e dev=fbaaf5fa08313e26cacadab7d8e165fc4f69a4448b6b9ddf2a81d95d5ac0b307 doc=0bf833701138e837ae8365f7a4f178d00e46def1538177cfbf16ab2a64bc8408
+R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,systemd/263-1:lib
+B:cmake/4.5.2-1 curl/8.24.0-11 glibc/2.44-23 gperf/3.3-19 libarchive/3.8.11-7 libbpf/1.8.0-5 libidn2/2.3.8-11 linux-api-headers/7.4-1 ninja/1.13.2-7 openssl/4.1.1-16 pcre2/10.50-11 python/3.15.3-11 util-linux/2.42.4-15
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.4-1 pkgconf/3.0.11-5
+C:c01fc432079fd11d80c7bc1f942dcb833db37fbb
+t:1798226659
+Z:run=6043399 lib=5109374 dev=58798 doc=474698
+H:run=30ee124761ba7c3a653ee85ee4d61e043bc19e4a45b7a5c6bc114421d33eb78a lib=a09ba9421b8e8e13594df1cd800c3a268697e93daaa4e12e8d4f1b5818885c3a dev=c9a3feb20cfe2b42570a4fd12c37161c5280ee1e494a4909291b63228b04c41b doc=daad7aa6114b9033f6ea124b9314f27c8466df703e78a04437b46b41f053dffd
 
 P:tcl
 V:9.1.0-16
