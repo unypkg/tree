@@ -101,17 +101,17 @@ Z:run=41313 lib=3968829 dev=17606973
 H:run=c874ea87ef15cde0c8dd643adc865c389602bfeec2e9432b7f2966ca78023019 lib=cd3e989ae1aa04cbd78b741a991c784d9703f2da8eed64b03ac5f4e5c2918281 dev=a16e0fcfcff18591120db4a5fd51001219df590efbea2d93a4274f545a074410
 
 P:boringssl
-V:10831.7f17238-13
-U:https://github.com/unypkg/fruits/releases/download/boringssl-10831.7f17238-13
+V:10831.7f17238-14
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10831.7f17238-14
 A:run lib dev
 D:gcc/16.2.0-10 glibc/2.44-23
-R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib run=boringssl/10831.7f17238-13:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib
-B:cmake/4.5.1-16 glibc/2.44-23 linux-api-headers/7.3.9-19 ninja/1.13.2-7
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib run=boringssl/10831.7f17238-14:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib
+B:cmake/4.5.1-17 glibc/2.44-23 linux-api-headers/7.3.9-20 ninja/1.13.2-7
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:7f17238bd5984d7bfb3b1e63437848f68f43659f
-t:1798145336
-Z:run=86108 lib=1535279 dev=478405
-H:run=5887c4c3d0f44528671d9f0fa6e732f2ed2757705afb7c0247d6b7c72297bc7b lib=d40b1c94971f93473ec37e72d971e08b779e9b2548b69a82d44c657d1391fcad dev=c6122991118eb2f6d2e1ef3a7cb9f3723fafc2159316c84ce7f89177f58c1ee3
+t:1798182427
+Z:run=86112 lib=1535278 dev=478400
+H:run=22904cc047f085833e8926851e69d15b486025fd76a50f4eb204b74138fe377d lib=1f8cc18b90de2d826a489e3367ea435a3a995ee67ab247a28c73698965796d62 dev=e728545b340359b4cf3f5cf09da2e1723e177957bc9091f20e4f417fcf9558c9
 
 P:brotli
 V:1.2.1-5
@@ -591,17 +591,17 @@ Z:run=476859
 H:run=524d4157a193b420c6a398332598a9d602d4bfa9a7967ed7d606babb5265f82d
 
 P:libevent
-V:2.2.2.alpha-11
-U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-11
+V:2.2.2.alpha-12
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-12
 A:run lib dev
 D:glibc/2.44-23 openssl/4.1.1-16
-R:lib=glibc/2.44-23:lib,openssl/4.1.1-16:lib run=libevent/2.2.2.alpha-11:lib
-B:cmake/4.5.1-16 glibc/2.44-23 linux-api-headers/7.3.9-19 openssl/4.1.1-16
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=glibc/2.44-23:lib,openssl/4.1.1-16:lib run=libevent/2.2.2.alpha-12:lib
+B:cmake/4.5.1-17 glibc/2.44-23 linux-api-headers/7.3.9-20 openssl/4.1.1-16
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:58bc9c771db13a518362ed5803739d7942ea7650
-t:1798145254
-Z:run=12305 lib=257645 dev=339724
-H:run=28959bd5ef70fae616be4edf685310d8de3ead79ac2696adaf3d0f6e2e73503f lib=0eae7dc07f7e9e825aecefa0bd62863a6d20bd0e5ea122741c627d7d58252a9c dev=6a3f7c84cbb1dae895fb4f92545bef6aa4ff654899c7142835b4a223616b7f0b
+t:1798182395
+Z:run=12306 lib=257661 dev=339713
+H:run=4ae2a93e12e3043a2f9d8dbb466eac82a71e0eacfe32d94659ac31b3ddd0c2b4 lib=516976d85b3dc3af1aa8c428b1fed8025198916676216ee1dc594199dba41a57 dev=14937af5fe467b25448c68590fd2ca463bc406005d76d6d13f77593b30b01215
 
 P:libexif
 V:0.6.26-23
@@ -669,17 +669,17 @@ Z:run=364 lib=78565 dev=92304
 H:run=60b1e88d7b41c2f4038b358fec8c41110b40b2e6885c705897a028e916a2a5bf lib=c66fe3bc85897184be383ba72acb4fbf1cc37cf886ff02fe72893aed688f3805 dev=bcb2a36abfe37d0a3615193724730fbca028c610ef38fb8c172715a7f5b35e16
 
 P:libjpeg-turbo
-V:3.2.1-13
-U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-13
+V:3.2.1-14
+U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-14
 A:run lib dev doc
 D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,libjpeg-turbo/3.2.1-13:lib
-B:cmake/4.5.1-16 glibc/2.44-23 linux-api-headers/7.3.9-19 yasm/1.3.0-11
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,libjpeg-turbo/3.2.1-14:lib
+B:cmake/4.5.1-17 glibc/2.44-23 linux-api-headers/7.3.9-20 yasm/1.3.0-11
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:7b4993786d856cbccabfc0ed2f923ba000e326cc
-t:1798145234
-Z:run=224447 lib=483382 dev=52087 doc=124026
-H:run=4da5f37fbf29e4d4b754d15494c616e3f13d1017100162dffa02d503ee053c84 lib=37e11eaa0150442a200a550d9303d526a808b1a3f0d097ed116c46dd4efab468 dev=9f40e0593805144172734c18ab719490d04fbd3759698aa1b6688466da8e04fc doc=96a404010d77c98a2f95ed9bddc6e41535ab65c7a9a31e8770c9c9124698eb81
+t:1798182313
+Z:run=223913 lib=486809 dev=52248 doc=124043
+H:run=6ab3770660305c9d1409f876f9c30db73ded2dcf4a32f6967f540d190abe3e3f lib=627b67bbd39d9f8da2a2f79ca2ae81d01b34ae1742fd0c3b55bd8d71d7634817 dev=e2948f2a7c069c00330b7ae54d281c54c80610c343d45ce468923c8445958d13 doc=69199e0051baf6f60fd55b5724a22b3594eb98a1dd20007ca1349564622df014
 
 P:libmaxminddb
 V:1.14.1-21
@@ -1366,17 +1366,17 @@ Z:run=10950982 lib=4317836 dev=317015 doc=9928
 H:run=e2207c52f5e6c5105b89bfe015b56c5b0d22aac8f471e639b90f99f8d19a62c8 lib=803a0d83cdcc440fa852f81b3d45361ede1f9b1f4fff5dc6ef9b3bcab5354a51 dev=3a3bdd6875893459d50a36f920da829d47a74ca8f447d89404a323beda41e33b doc=9369195884c90696d2b2942b01bf3f4d7963790b7d47dbe963dc3f3dff4d6ee1
 
 P:rust
-V:1.100.1-6
-U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-6
+V:1.100.1-7
+U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-7
 A:run lib doc
 D:gcc/16.2.0-10 glibc/2.44-23 openssl/4.1.1-16 zlib/1.4-25
-R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,zlib/1.4-25:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,openssl/4.1.1-16:lib,rust/1.100.1-6:lib,zlib/1.4-25:lib
-B:cmake/4.5.1-16 curl/8.24.0-11 glibc/2.44-23 linux-api-headers/7.3.9-19 ninja/1.13.2-7 openssl/4.1.1-16 python/3.15.3-11 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,zlib/1.4-25:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,openssl/4.1.1-16:lib,rust/1.100.1-7:lib,zlib/1.4-25:lib
+B:cmake/4.5.1-17 curl/8.24.0-11 glibc/2.44-23 linux-api-headers/7.3.9-20 ninja/1.13.2-7 openssl/4.1.1-16 python/3.15.3-11 zlib/1.4-25
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:cb66036c61403d002f3e093b9952d660eab7892c
-t:1798153646
-Z:run=277526948 lib=82895628 doc=100835
-H:run=f4a9f5a889e81d78d17ada885de6009a86ff6f0f59ffe428c710ebc1801b2e9c lib=2a827e5e584e5b4a8420dfcb99ed51f36f18efa2ca3d4fcd78b0db749d8d9cee doc=e8a735d6a1237e765e149b6136920d4b20977d020479aef64aaeb02792fe05e2
+t:1798189292
+Z:run=277526951 lib=82895622 doc=100814
+H:run=1c607f016ab808ee48476e709dbac6548c1a430b5d47f4aee7c4b31ebca4a6db lib=fb96e8802ff207a2719f19e4ab76ae8d477a3135b9d584c51ce9380c54b3c74a doc=a8a3a76664fe33e0a9dcbc12ab2ee8f7d0d35ab4edd0c3ba8092ac38b1f9694b
 
 P:snappy
 V:1.3.1-3
