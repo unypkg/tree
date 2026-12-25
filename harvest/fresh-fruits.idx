@@ -11,17 +11,17 @@ Z:run=356 dev=1731271
 H:run=5989d8fe96b24dd8899b01591683ffd2788a81f97a23a82164126b1cf0dc7ac9 dev=592ccaaf33c992a1c11b8068028a4728ef7670f306a0b3570fb19f617594c0e3
 
 P:argon2
-V:20190702-22
-U:https://github.com/unypkg/fruits/releases/download/argon2-20190702-22
+V:20190702-23
+U:https://github.com/unypkg/fruits/releases/download/argon2-20190702-23
 A:run lib dev
 D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=argon2/20190702-22:lib,glibc/2.44-23:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=glibc/2.44-23:lib run=argon2/20190702-23:lib,glibc/2.44-23:lib
+B:glibc/2.44-23 linux-api-headers/7.3.9-20
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:62358ba2123abd17fccf2a108a301d4b52c01a7c
-t:1798139165
-Z:run=23058 lib=18998 dev=113294
-H:run=5368cf0eefb50d40ed4fe48c9730c159b306357682a81e999daff053ed682fda lib=c649582c4782757e07baeaf16a5c621626adf67bc18b6e0aabe33ae2178c94d4 dev=7509bc2f1f57e02671ec7b134146014a58a49cc4c4e9281f9ad41227dd1e800a
+t:1798197280
+Z:run=23059 lib=19002 dev=113305
+H:run=d7fd4e8fd573fda6baf3a2531d862a671b04889f071d49c25fd0d2dfe9c16e0b lib=6835b0f4cfa0d92d8d06d7ca434be5b0bf083302e9ec68a8d1fd69d7a80d2b74 dev=0a8fefbd830168f5497197939dd874d3ed6f34985fe8d16c881176efadadc79f
 
 P:autoconf
 V:2.73-6
