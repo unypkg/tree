@@ -13,6 +13,7 @@ dry_run=0
 retry_failed=0
 max_concurrent=16
 target_filter=""
+status_json=""
 workflow_file="grow-fruit.yml"
 run_limit=100
 
@@ -24,6 +25,7 @@ Options:
   --harvest             Harvest completed fruit-stanza-* artifacts into harvest/*.idx
   --schedule            Compute Ready Frontier and dispatch grow-fruit.yml runs
   --status              Show graph and Ready Frontier status (no commits, no dispatches)
+  --status-json <path>  Write compact DAG status snapshot JSON for the static web dashboard
   --dry-run             Simulate harvest and dispatch without pushing or triggering CI
   --max-concurrent N    Max concurrent in-flight Grow Fruit runs (default: 16)
   --retry-failed        Ignore anti-loop failure guard and re-dispatch failed packages
@@ -48,6 +50,14 @@ while [[ $# -gt 0 ]]; do
         --status)
             do_status=1
             shift
+            ;;
+        --status-json)
+            status_json="${2:-}"
+            if [[ -z $status_json ]]; then
+                echo "ERROR: --status-json requires an output path." >&2
+                exit 2
+            fi
+            shift 2
             ;;
         --dry-run)
             dry_run=1
@@ -131,6 +141,8 @@ fi
 # ---------------------------------------------------------------------------
 harvest_report="Skipped"
 harvested_count=0
+recent_harvests_file="${tmpdir}/recent_harvests.txt"
+: >"$recent_harvests_file"
 
 if [[ $do_harvest -eq 1 ]]; then
     candidate_runs="${tmpdir}/harvest_candidates.tsv"
@@ -251,7 +263,8 @@ PY
             harvest_report="No index diff after merge"
         else
             label_list="$(printf '%s\n' "${merged_labels[@]}" | tr ' ' '\n' | sort -u | paste -sd, -)"
-            harvested_count="$(printf '%s\n' "${merged_labels[@]}" | tr ' ' '\n' | sort -u | wc -l | tr -d ' ')"
+            printf '%s\n' "${merged_labels[@]}" | tr ' ' '\n' | sort -u >"$recent_harvests_file"
+            harvested_count="$(wc -l <"$recent_harvests_file" | tr -d ' ')"
             git config user.name "uny-auto"
             git config user.email "uny-auto@unyqly.com"
             git commit -m "chore(harvest): merge ${harvested_count} freshly grown fruit(s): ${label_list}"
@@ -309,8 +322,10 @@ fi
 # ---------------------------------------------------------------------------
 dispatch_file="${tmpdir}/dispatch.tsv"
 report_file="${tmpdir}/report.md"
+status_json_tmp="${tmpdir}/status.json"
+head_sha="$(git rev-parse HEAD 2>/dev/null || echo "")"
 
-python3 - "$runs_json" "$max_concurrent" "$retry_failed" "$target_filter" "$dry_run" "$harvest_report" "$dispatch_file" "$report_file" <<'PY'
+python3 - "$runs_json" "$max_concurrent" "$retry_failed" "$target_filter" "$dry_run" "$harvest_report" "$dispatch_file" "$report_file" "$status_json_tmp" "$head_sha" "$recent_harvests_file" <<'PY'
 import collections
 import datetime
 import glob
@@ -321,7 +336,19 @@ import re
 import subprocess
 import sys
 
-runs_path, max_conc_s, retry_s, filter_raw, dry_run_s, harvest_report, dispatch_out, report_out = sys.argv[1:9]
+(
+    runs_path,
+    max_conc_s,
+    retry_s,
+    filter_raw,
+    dry_run_s,
+    harvest_report,
+    dispatch_out,
+    report_out,
+    status_json_out,
+    head_sha,
+    recent_harvests_path,
+) = sys.argv[1:12]
 max_concurrent = int(max_conc_s)
 retry_failed = retry_s == "1"
 dry_run = dry_run_s == "1"
@@ -557,7 +584,8 @@ priority = {b: trans_downstream(b) for b in flowers}
 # 5. Parse run history for in-flight & anti-loop failure guard
 runs = json.load(open(runs_path, encoding="utf-8"))
 in_flight = set()
-latest_terminal = {}  # bud -> (epoch, conclusion, headSha)
+latest_in_flight_run = {}  # bud -> run_id
+latest_terminal = {}  # bud -> (epoch, conclusion, headSha, run_id)
 
 for r in runs:
     title = r.get("displayTitle") or ""
@@ -572,8 +600,11 @@ for r in runs:
     if bud == "manual":
         continue
     status = r.get("status") or ""
+    rid = r.get("databaseId")
     if status in ("queued", "in_progress", "waiting", "requested", "pending"):
         in_flight.add(bud)
+        if bud not in latest_in_flight_run and rid is not None:
+            latest_in_flight_run[bud] = int(rid)
         continue
     if status == "completed":
         created = r.get("createdAt") or ""
@@ -584,14 +615,14 @@ for r in runs:
             epoch = 0
         prev = latest_terminal.get(bud)
         if prev is None or epoch > prev[0]:
-            latest_terminal[bud] = (epoch, r.get("conclusion") or "", r.get("headSha") or "")
+            latest_terminal[bud] = (epoch, r.get("conclusion") or "", r.get("headSha") or "", int(rid) if rid is not None else None)
 
 failed_blocked = {}
 for bud in outdated:
     term = latest_terminal.get(bud)
     if not term:
         continue
-    fail_epoch, conclusion, _sha = term
+    fail_epoch, conclusion, _sha, _rid = term
     if conclusion not in ("failure", "cancelled", "timed_out"):
         continue
     fix_epoch = max(
@@ -605,18 +636,20 @@ for bud in outdated:
 # 6. Compute Ready Frontier & blocked reasons
 ready = []
 blocked = []
+blocked_map = {}
 for bud in sorted(outdated):
-    if filter_set and bud not in filter_set and flowers[bud]["pkg"] not in filter_set:
-        continue
     if bud in in_flight:
         continue
     if bud in failed_blocked:
         continue
     unmet = sorted(d for d in upstream[bud] if d in outdated)
     if unmet:
-        blocked.append((bud, unmet))
+        blocked_map[bud] = unmet
+        if not filter_set or bud in filter_set or flowers[bud]["pkg"] in filter_set:
+            blocked.append((bud, unmet))
     else:
-        ready.append(bud)
+        if not filter_set or bud in filter_set or flowers[bud]["pkg"] in filter_set:
+            ready.append(bud)
 
 ready.sort(key=lambda b: (-priority[b], b))
 slots = max(0, max_concurrent - len(in_flight))
@@ -626,10 +659,75 @@ with open(dispatch_out, "w", encoding="utf-8") as df:
     for bud in to_dispatch:
         df.write(f"{bud}\n")
 
+# 6b. Build compact status.json snapshot
+recent_harvests = []
+try:
+    with open(recent_harvests_path, encoding="utf-8") as rhf:
+        recent_harvests = [ln.strip() for ln in rhf if ln.strip()]
+except OSError:
+    pass
+
+packages_json = []
+counts = {
+    "total": len(flowers),
+    "up_to_date": 0,
+    "in_flight": 0,
+    "ready": 0,
+    "failed": 0,
+    "blocked": 0,
+}
+for bud in sorted(flowers):
+    info = flowers[bud]
+    if bud in in_flight:
+        st = "in_flight"
+    elif bud in failed_blocked:
+        st = "failed"
+    elif bud in blocked_map:
+        st = "blocked"
+    elif bud in outdated:
+        st = "ready"
+    else:
+        st = "up_to_date"
+    counts[st] += 1
+
+    run_id = latest_in_flight_run.get(bud)
+    if run_id is None and bud in latest_terminal:
+        run_id = latest_terminal[bud][3]
+    run_url = f"https://github.com/unypkg/tree/actions/runs/{run_id}" if run_id is not None else None
+
+    packages_json.append({
+        "name": bud,
+        "desired_ver": info["desired_ver"] or None,
+        "built_ver": info["built_ver_rev"] or None,
+        "status": st,
+        "priority": priority[bud],
+        "bdeps": sorted(upstream[bud]),
+        "rdeps": sorted(downstream.get(bud, ())),
+        "blocking_deps": blocked_map.get(bud, []),
+        "run_id": run_id,
+        "run_url": run_url,
+        "dispatched_now": False,
+    })
+
+snapshot = {
+    "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    "repo": "unypkg/tree",
+    "head_sha": head_sha,
+    "dry_run": dry_run,
+    "max_concurrent": max_concurrent,
+    "summary": counts,
+    "recent_harvests": recent_harvests,
+    "packages": packages_json,
+}
+with open(status_json_out, "w", encoding="utf-8") as sf:
+    json.dump(snapshot, sf, separators=(",", ":"))
+    sf.write("\n")
+
 # 7. Render Markdown summary
 lines = [
     "## Gardener Status",
     "",
+    "- **Dashboard:** https://unypkg.github.io/tree/",
     f"- **Harvest:** {harvest_report}",
     f"- **Packages:** {len(flowers)} total | {len(up_to_date)} up-to-date | {len(outdated)} outdated | {len(in_flight)} in-flight | {len(failed_blocked)} failed (awaiting fix)",
     f"- **Concurrency:** max={max_concurrent}, in-flight={len(in_flight)}, open slots={slots}",
@@ -671,15 +769,45 @@ PY
 emit_summary "$(cat "$report_file")"
 
 dispatched=0
+dispatched_file="${tmpdir}/dispatched.txt"
+: >"$dispatched_file"
 if [[ $dry_run -eq 0 ]]; then
     while IFS= read -r bud; do
         [[ -n $bud ]] || continue
         echo "Dispatching grow-fruit.yml for: $bud"
         gh workflow run "$workflow_file" --ref main -f bud="$bud"
+        printf '%s\n' "$bud" >>"$dispatched_file"
         dispatched=$((dispatched + 1))
         sleep 1
     done <"$dispatch_file"
     if [[ $dispatched -gt 0 ]]; then
         emit_summary "- **Dispatched:** ${dispatched} \`grow-fruit.yml\` run(s)."
     fi
+fi
+
+# Persist status.json, immediately marking dispatched packages as in_flight/dispatched_now.
+if [[ -n $status_json ]]; then
+    mkdir -p "$(dirname "$status_json")"
+    if [[ $dispatched -gt 0 ]]; then
+        python3 - "$status_json_tmp" "$dispatched_file" "$status_json" <<'PY'
+import json, sys
+
+snap = json.load(open(sys.argv[1], encoding="utf-8"))
+dispatched = {ln.strip() for ln in open(sys.argv[2], encoding="utf-8") if ln.strip()}
+for pkg in snap["packages"]:
+    if pkg["name"] in dispatched:
+        old = pkg["status"]
+        if old != "in_flight":
+            snap["summary"][old] = max(0, snap["summary"].get(old, 0) - 1)
+            snap["summary"]["in_flight"] = snap["summary"].get("in_flight", 0) + 1
+        pkg["status"] = "in_flight"
+        pkg["dispatched_now"] = True
+with open(sys.argv[3], "w", encoding="utf-8") as out:
+    json.dump(snap, out, separators=(",", ":"))
+    out.write("\n")
+PY
+    else
+        cp "$status_json_tmp" "$status_json"
+    fi
+    echo "Wrote status snapshot: ${status_json}"
 fi
