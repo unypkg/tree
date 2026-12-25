@@ -15820,6 +15820,19 @@ Z:run=12272274 lib=6752301 dev=792076
 H:run=27fe1f6ce0f93b03bad7a0b193c715a04044bce70f5a692178a8da8a48223512 lib=7635e2c68832482969e3bedb272d9cc21cdb7ab0c919291d50ec1c95746c58de dev=efdeccf8524535be19b0624bd61b44677bfd2295817df66379ef893f4a8a81d9
 
 P:php
+V:8.4.29-1
+U:https://github.com/unypkg/fruits/releases/download/php-8.4.29-1
+A:run lib dev
+D:argon2/20190702-23 bzip2/1.0.8-19 curl/8.24.0-11 freetype/2.15.0-9 gcc/16.2.0-12 glibc/2.44-23 gmp/6.3.0-25 icu/77.1-11 imagemagick/7.1.2.38-15 libidn2/2.3.8-11 libjpeg-turbo/3.2.2-1 libpng/1.6.59-17 libpsl/0.23.3-10 libtool/2.6.2-6 libunistring/1.5-9 libwebp/1.6.0-13 libxml2/2.15.4-9 libzip/1.12.1-5 ncurses/6.6-1 nghttp2/1.71.0-23 oniguruma/6.9.10-24 openssl/4.1.1-16 readline/8.3-1 sqlite/3.55.0-16 zlib/1.4-25 zstd/1.6.0-19
+R:lib=argon2/20190702-23:lib,bzip2/1.0.8-19:lib,curl/8.24.0-11:lib,freetype/2.15.0-9:lib,gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-23:lib,gmp/6.3.0-25:lib,icu/77.1-11:lib,imagemagick/7.1.2.38-15:lib,libidn2/2.3.8-11:lib,libjpeg-turbo/3.2.2-1:lib,libpng/1.6.59-17:lib,libpsl/0.23.3-10:lib,libtool/2.6.2-6:lib,libunistring/1.5-9:lib,libwebp/1.6.0-13:lib,libxml2/2.15.4-9:lib,libzip/1.12.1-5:lib,ncurses/6.6-1:run,nghttp2/1.71.0-23:lib,oniguruma/6.9.10-24:lib,openssl/4.1.1-16:lib,readline/8.3-1:run,sqlite/3.55.0-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib run=argon2/20190702-23:lib,bzip2/1.0.8-19:lib,curl/8.24.0-11:lib,freetype/2.15.0-9:lib,gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-23:lib,gmp/6.3.0-25:lib,icu/77.1-11:lib,imagemagick/7.1.2.38-15:lib,libidn2/2.3.8-11:lib,libjpeg-turbo/3.2.2-1:lib,libpng/1.6.59-17:lib,libpsl/0.23.3-10:lib,libtool/2.6.2-6:lib,libunistring/1.5-9:lib,libwebp/1.6.0-13:lib,libxml2/2.15.4-9:lib,libzip/1.12.1-5:lib,ncurses/6.6-1:run,nghttp2/1.71.0-23:lib,oniguruma/6.9.10-24:lib,openssl/4.1.1-16:lib,php/8.4.29-1:lib,readline/8.3-1:run,sqlite/3.55.0-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
+B:argon2/20190702-23 autoconf/2.73-6 bison/3.8.2-7 bzip2/1.0.8-19 curl/8.24.0-11 freetype/2.15.0-9 gcc/16.2.0-12 gettext/1.0-8 glibc/2.44-23 gmp/6.3.0-25 icu/77.1-11 imagemagick/7.1.2.38-15 libexif/0.6.26-23 libgd/2.3.3-15 libjpeg-turbo/3.2.2-1 libpng/1.6.59-17 libwebp/1.6.0-13 libxml2/2.15.4-9 libxslt/1.1.45-5 libzip/1.12.1-5 linux-api-headers/7.4-1 ncurses/6.6-1 oniguruma/6.9.10-24 openssl/4.1.1-16 pcre2/10.50-11 perl/5.44.0-9 pkgconf/3.0.11-7 re2c/4.6-11 readline/8.3-1 sqlite/3.55.0-16 zlib/1.4-25 zstd/1.6.0-19
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-12 linux-api-headers/7.4-1 pkgconf/3.0.11-7
+C:9878e0fad7d6baa83de668ea18704e98d96de4bb
+t:1798227073
+Z:run=12316327 lib=6782536 dev=792741
+H:run=ab60ce0217336e837a568348f322b923db6dc6d8480e8349a861c7ccec1c1e35 lib=35782604dcb0b25d9f4750f48745a261934640e5de6cd09fa5b5c9af33cf96bd dev=936125cfad9aaf8d2a9cbc3322e8c44f28ec7afb193f9e8b8cf68cab23fa8092
+
+P:php
 V:8.5.13-1
 U:https://github.com/unypkg/fruits/releases/download/php-8.5.13-1
 A:run dev src
