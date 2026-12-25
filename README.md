@@ -31,7 +31,7 @@
 - **Gardener** (`gardener.yml`): Concurrency-1 Ready-Frontier scheduler and serialized harvester (triggered by `push`, `Grow Fruit` `workflow_run`, `*/15 * * * *` schedule, or manual dispatch). Merges `fruit-stanza-*` artifacts into `harvest/fresh-fruits.idx` / `stored-fruits.idx` and dispatches ready `grow-fruit.yml` runs.
 - **Growing all Fruit on the Tree** (`grow-tree.yml`): Legacy manual (`workflow_dispatch`) tiered DAG builder.
 - **Sort Assortments** (`sort-trunk.yml`, `sort-lug.yml`): Sorts and updates `assortments/trunk.fruits` and `assortments/lug.fruits`.
-- **Watch Upstream Versions** (`watch-upstream.yml`): Polls upstream git tags and commit hashes to trigger downstream rebuilds.
+- **Watch Upstream Versions** (`watch-upstream.yml`): Polls upstream git tags and commit hashes and dispatches `pack-pollen.yml` (whose `harvest/pollen.idx` update wakes `gardener.yml`).
 - **Test Clean Root** (`test-clean-root.yml`): Verifies signed index (`UNY_REQUIRE_SIG=1`) and clean-root installs.
 - **Validate** (`validate.yml`): Lints `bloom/` and `tend/` scripts, enforces strict `pollen.sh` / `flower.sh` split, validates `harvest/pollen.idx` K:V schema and `assortments/*.fruits`, and renders [branches/branches.md](branches/branches.md).
 

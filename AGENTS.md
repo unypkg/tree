@@ -27,8 +27,10 @@ For full CI parity (schema checks for `bloom/`, `harvest/pollen.idx`, `assortmen
 - **Hardlink preservation:** `uny_strip_pkg` strips in-place and deduplicates by `stat -c '%d:%i'` (`dev:inode`); `uny_pack_split_fruits` preserves hardlinks with `cp -al` (fallback `cp -a`). In recipes like `bloom/g/git/flower.sh`, use `INSTALL_SYMLINKS=1` where applicable.
 - **Pin checked-out harvest index:** `tend/grow-fruit.sh` seeds `/uny/cache/fresh-fruits.idx` from the checked-out `harvest/` dir and sets `_UNY_INDEX_REFRESHED=1` so `unyp` does not overwrite it with a stale CDN copy.
 - **`pollen.idx` canonical upstream:** `U:` must always be the canonical upstream URL, never `github.com/unysrc/` (use optional `M:` for mirrors).
-- **Live branch checkouts in CI:** `grow-fruit.yml` and `grow-tree.yml` check out `${{ github.ref_type == 'branch' && github.ref_name || github.sha }}` rather than hardcoding `main`.
+- **Live branch checkouts in CI:** `grow-fruit.yml` checks out `${{ github.ref_type == 'branch' && github.ref_name || github.sha }}` rather than hardcoding `main`.
 - **Serialized harvest ownership:** `grow-fruit.yml` **never** pushes directly to `main`; it uploads a `fruit-stanza-*` artifact (`stanza.idx` + `meta.json`, 7-day retention) when `dry_run` is false. Only the concurrency-1 `.github/workflows/gardener.yml` job merges stanzas into `harvest/fresh-fruits.idx` / `harvest/stored-fruits.idx` in one atomic commit.
+- **`gardener` is the sole automated scheduler:** `watch-upstream.yml` dispatches `pack-pollen.yml` (whose `UNY_AUTO_PAT` push to `harvest/pollen.idx` triggers `gardener.yml`). `grow-tree.yml` is manual-only (`workflow_dispatch`) fallback.
+- **One-way `tree` → `root` trunk refresh:** After `tend/gardener.sh` pushes a harvest commit, it dispatches `unypkg-root-grow-trunk.yml` in `unypkg/root` (via `UNY_AUTO_PAT`) **only** when a newly harvested package is in `assortments/trunk.fruits`. `unypkg/root` never dispatches `unypkg/tree`.
 - **`UNY_AUTO_PAT` vs `GITHUB_TOKEN` in `gardener.yml`:** Use `UNY_AUTO_PAT` for `gh workflow run grow-fruit.yml` (so completed builds trigger `workflow_run` back to `gardener.yml`), and `GITHUB_TOKEN` for `git push` (with `harvest/fresh-fruits.idx` / `stored-fruits.idx` excluded from `push.paths`) to avoid push loops.
 
 ## Documentation & Context Maintenance

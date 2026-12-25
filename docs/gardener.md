@@ -4,7 +4,7 @@
 
 ## Flow
 
-1. **Harvest (`--harvest`):** Queries recent successful, non-`[dry-run]` `Grow Fruit` runs, downloads `fruit-stanza-*` artifacts whose `(P, V)` is missing from `harvest/fresh-fruits.idx`, merges them in one batch via `tend/harvest.py --merge`, signs with `UNY_SIGN_SECRET_KEY` (if set), runs `tend/audit-harvest.sh`, and commits/pushes once.
+1. **Harvest (`--harvest`):** Queries recent successful, non-`[dry-run]` `Grow Fruit` runs, downloads `fruit-stanza-*` artifacts whose `(P, V)` is missing from `harvest/fresh-fruits.idx`, merges them in one batch via `tend/harvest.py --merge`, signs with `UNY_SIGN_SECRET_KEY` (if set), runs `tend/audit-harvest.sh`, and commits/pushes once. If any newly harvested package is in `assortments/trunk.fruits`, it dispatches `unypkg-root-grow-trunk.yml` in `unypkg/root` one-way via `UNY_AUTO_PAT`.
 2. **Schedule (`--schedule`):**
    - Builds the dependency graph directly from `uny_bdeps` in `bloom/*/*/flower.sh` and slotted `bloom/*/*/*/flower.sh`.
    - Treats non-`bloom/` deps provided by `unypkg/root` (`libcap`, `libxcrypt`, `ncurses`, `readline`) as external/satisfied.

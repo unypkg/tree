@@ -11,6 +11,7 @@
 
 ## Context Log (Reverse-Chronological)
 
+- **2026-12-25** — Completed full cutover to `gardener`: rewired `watch-upstream.yml` to dispatch `pack-pollen.yml` (whose `harvest/pollen.idx` push wakes `gardener.yml`), added one-way `assortments/trunk.fruits` → `unypkg-root-grow-trunk.yml` refresh hook in `tend/gardener.sh`, and removed `grow-tree.yml` callback from `unypkg/root`.
 - **2026-12-24** — Added stateless Ready-Frontier scheduler (`tend/gardener.sh` + `.github/workflows/gardener.yml`) and decoupled `grow-fruit.yml` from direct git pushes by emitting `fruit-stanza-*` artifacts (`stanza.idx` + `meta.json`). `grow-tree.yml` remains manual-only (`workflow_dispatch`).
 
 - **2026-12-23** — Pinned checked-out `harvest/fresh-fruits.idx` in `tend/grow-fruit.sh` with `_UNY_INDEX_REFRESHED=1` to prevent stale CDN overwrites during builds (`b3daac7`).

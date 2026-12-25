@@ -6,7 +6,7 @@ on:
     workflow_dispatch:
         inputs:
             dry_run:
-                description: "Check only (do not dispatch grow-tree.yml)"
+                description: "Check only (do not dispatch pack-pollen.yml)"
                 type: boolean
                 default: false
 
@@ -28,13 +28,10 @@ jobs:
               run: |
                   python3 tend/watch-upstream.py --github-output "$GITHUB_OUTPUT"
 
-            - name: Trigger downstream rebuild for changed packages
+            - name: Pack pollen for changed packages (triggers gardener)
               if: ${{ !inputs.dry_run && steps.watch.outputs.has_changes == 'true' }}
               run: |
-                  gh workflow run grow-tree.yml \
-                    -f mode=downstream \
-                    -f pkgs="${{ steps.watch.outputs.changed }}" \
-                    -f tier=0 \
-                    -f batch=0 \
-                    -f auto_chain=true
-                  echo "Dispatched grow-tree.yml (downstream) for: ${{ steps.watch.outputs.changed }}" >> "$GITHUB_STEP_SUMMARY"
+                  gh workflow run pack-pollen.yml \
+                    --ref main \
+                    -f targets="${{ steps.watch.outputs.changed }}"
+                  echo "Dispatched pack-pollen.yml for: ${{ steps.watch.outputs.changed }} (sign-index push to harvest/pollen.idx triggers gardener.yml)" >> "$GITHUB_STEP_SUMMARY"

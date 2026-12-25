@@ -43,9 +43,10 @@ flower.sh (offline)
 
 - `pack-pollen.yml` — Packs vendored source tarballs into `unypkg/pollen` and signs `harvest/pollen.idx.minisig`.
 - `sync-unysrc.yml` — Daily mirror sync for `pollen.sh` entries declaring `uny_mirror_repo`.
-- `grow-fruit.yml` — Pollen-first `fetch` → offline `grow` → `harvest` pipeline (uses live checkout ref).
-- `grow-tree.yml` — Tiered DAG rebuild pipeline (default `UNY_POLLEN_STRICT=yes`, live checkout ref).
+- `grow-fruit.yml` — Pollen-first `fetch` → offline `grow` pipeline (uses live checkout ref, emits `fruit-stanza-*` artifact, zero direct pushes).
+- `gardener.yml` — Concurrency-1 Ready-Frontier scheduler, serialized harvester, and one-way `assortments/trunk.fruits` → `unypkg/root` trunk refresh trigger.
 - `sort-trunk.yml`, `sort-lug.yml` — Maintains sorted `assortments/*.fruits`.
-- `watch-upstream.yml` — Polls upstream versions/commits and dispatches downstream rebuilds.
+- `watch-upstream.yml` — Polls upstream versions/commits and dispatches `pack-pollen.yml` (whose `harvest/pollen.idx` push wakes `gardener.yml`).
+- `grow-tree.yml` — Legacy manual-only (`workflow_dispatch`) tiered DAG builder fallback.
 - `test-clean-root.yml` — Clean-root install check with `UNY_REQUIRE_SIG=1`.
 - `validate.yml` — Shell/Python lint, strict `pollen.sh`/`flower.sh` split check, `harvest/pollen.idx` schema check, `assortments/*.fruits` validation, and DAG rendering.

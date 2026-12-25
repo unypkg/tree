@@ -246,6 +246,43 @@ PY
             git commit -m "chore(harvest): merge ${harvested_count} freshly grown fruit(s): ${label_list}"
             git push origin HEAD:main
             harvest_report="Merged & pushed ${harvested_count} fruit(s): \`${label_list}\`"
+
+            # One-way tree -> root trunk refresh if any newly harvested package is in assortments/trunk.fruits
+            if [[ -f assortments/trunk.fruits && -f tend/lib-assortment.sh ]]; then
+                trunk_pkgs="$(
+                    # shellcheck disable=SC1091
+                    . tend/lib-assortment.sh
+                    uny_assortment_pkgs assortments/trunk.fruits
+                )"
+                trunk_changed="$(
+                    printf '%s\n' "${merged_labels[@]}" |
+                        tr ' ' '\n' |
+                        awk -v tp="$trunk_pkgs" '
+                            BEGIN {
+                                n = split(tp, arr, "\n")
+                                for (i = 1; i <= n; i++) {
+                                    if (arr[i] != "") want[arr[i]] = 1
+                                }
+                            }
+                            {
+                                sub(/[:\/].*/, "")
+                                if ($0 != "" && ($0 in want) && !seen[$0]++) print $0
+                            }
+                        ' | sort | paste -sd' ' -
+                )"
+                if [[ -n $trunk_changed ]]; then
+                    if [[ -n ${GH_TOKEN:-} ]]; then
+                        gh workflow run unypkg-root-grow-trunk.yml --repo unypkg/root --ref main
+                        echo "Dispatched unypkg-root-grow-trunk.yml on unypkg/root@main for: ${trunk_changed}"
+                        harvest_report="${harvest_report}; dispatched \`unypkg-root-grow-trunk.yml\` for \`${trunk_changed}\`"
+                    else
+                        echo "WARNING: GH_TOKEN not set; skipping unypkg-root-grow-trunk.yml dispatch for: ${trunk_changed}" >&2
+                        harvest_report="${harvest_report}; skipped trunk refresh (GH_TOKEN unset) for \`${trunk_changed}\`"
+                    fi
+                else
+                    echo "No assortments/trunk.fruits packages harvested; skipping trunk refresh."
+                fi
+            fi
         fi
     fi
 fi
