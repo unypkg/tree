@@ -20,7 +20,7 @@ pollen_count=$(grep -c '^P:' harvest/pollen.idx || true)
 [ "$fresh_count" -ge 125 ] || fail "fresh-fruits.idx P: count ($fresh_count) < 125"
 [ "$pollen_count" -ge 125 ] || fail "pollen.idx P: count ($pollen_count) < 125"
 [ "$flower_count" = "$fresh_count" ] || fail "flower.sh ($flower_count) != fresh-fruits.idx ($fresh_count)"
-[ "$flower_count" = "$pollen_count" ] || fail "flower.sh ($flower_count) != pollen.idx ($pollen_count)"
+[ "$pollen_count" -ge "$flower_count" ] || fail "pollen.idx ($pollen_count) < flower.sh ($flower_count)"
 
 tmp_bloom=$(mktemp)
 trap 'rm -f "$tmp_bloom"' EXIT

@@ -52,6 +52,14 @@ jobs:
                   fetch-depth: 0
                   token: ${{ secrets.GITHUB_TOKEN }}
 
+            - name: Checkout unypkg keys (for audit-harvest SLH-DSA verification)
+              uses: actions/checkout@v7
+              with:
+                  repository: unypkg/unypkg
+                  ref: release
+                  sparse-checkout: keys
+                  path: _unypkg
+
             - name: Install rsign2 (if signing key configured)
               env:
                   UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
