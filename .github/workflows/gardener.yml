@@ -7,6 +7,7 @@ on:
         paths:
             - "bloom/**"
             - "tend/**"
+            - "web/**"
             - "harvest/pollen.idx"
             - ".github/workflows/grow-fruit.yml"
             - ".github/workflows/gardener.yml"
@@ -34,10 +35,6 @@ on:
                 type: string
                 default: ""
 
-concurrency:
-    group: gardener
-    cancel-in-progress: false
-
 permissions:
     contents: write
     actions: write
@@ -46,6 +43,9 @@ jobs:
     gardener:
         name: Harvest & Schedule
         runs-on: ubuntu-latest
+        concurrency:
+            group: gardener
+            cancel-in-progress: false
         steps:
             - uses: actions/checkout@v7
               with:
@@ -83,7 +83,9 @@ jobs:
                   GARDENER_FILTER: ${{ inputs.target_filter || '' }}
               run: |
                   chmod +x tend/gardener.sh
-                  args=(--max-concurrent "$GARDENER_MAX_CONCURRENT")
+                  mkdir -p _site
+                  cp -a web/* _site/
+                  args=(--max-concurrent "$GARDENER_MAX_CONCURRENT" --status-json _site/status.json)
                   if [ "$GARDENER_DRY_RUN" = "true" ]; then
                     args+=(--dry-run)
                   fi
@@ -94,3 +96,26 @@ jobs:
                     args+=(--filter "$GARDENER_FILTER")
                   fi
                   ./tend/gardener.sh "${args[@]}"
+
+            - name: Upload Pages artifact
+              uses: actions/upload-pages-artifact@v3
+              with:
+                  path: _site
+
+    deploy-pages:
+        name: Deploy Pages
+        needs: gardener
+        runs-on: ubuntu-latest
+        concurrency:
+            group: pages
+            cancel-in-progress: true
+        permissions:
+            pages: write
+            id-token: write
+        environment:
+            name: github-pages
+            url: ${{ steps.deployment.outputs.page_url }}
+        steps:
+            - name: Deploy to GitHub Pages
+              id: deployment
+              uses: actions/deploy-pages@v4
