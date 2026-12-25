@@ -27,7 +27,7 @@ jobs:
                   if os.path.exists("buds"):
                       errors.append("Legacy buds/ directory still exists; must be migrated to bloom/.")
                   if glob.glob("docs/tree*"):
-                      errors.append("Legacy docs/tree* files still exist; must be migrated to branches/branches*.")
+                      errors.append("Legacy docs/tree* files still exist; DAG is now served by GitHub Pages.")
 
                   # Every package dir (and slotted subdir) containing pollen.sh or flower.sh must have both
                   recipe_dirs = set()
@@ -135,35 +135,3 @@ jobs:
                     fi
                   done
                   exit "$rc"
-
-    render-dag:
-        needs: validate
-        if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
-        runs-on: ubuntu-latest
-        permissions:
-            contents: write
-        steps:
-            - uses: actions/checkout@v7
-              with:
-                  token: ${{ secrets.UNY_AUTO_PAT }}
-
-            - name: Render left-to-right tree DAG markdown
-              run: |
-                  mkdir -p branches
-                  {
-                    echo "# unypkg/tree Build DAG"
-                    echo ""
-                    echo "Left-to-right topological build tiers (green = harvested in \`fresh-fruits.idx\`, amber = pending)."
-                    echo ""
-                    echo '```mermaid'
-                    python3 tend/branches.py --format mermaid --buds-only
-                    echo '```'
-                  } > branches/branches.md
-                  git config user.name "uny-auto"
-                  git config user.email "uny-auto@unyqly.com"
-                  git add branches/branches.md
-                  if ! git diff --cached --quiet; then
-                    git commit -m "docs(dag): update branches/branches.md"
-                    git pull --rebase || true
-                    git push
-                  fi

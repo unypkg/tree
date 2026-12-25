@@ -1,7 +1,7 @@
 # AGENTS.md — unypkg/tree
 
 ## Purpose & Boundaries
-- **Owns:** Split package recipes (`bloom/<char>/<pkg>/`), build/packaging/DAG tooling (`tend/`), package assortments (`assortments/*.fruits`), generated dependency graphs (`branches/`), signed indices (`harvest/`), and CI build workflows (`.github/workflows/`).
+- **Owns:** Split package recipes (`bloom/<char>/<pkg>/`), build/packaging/DAG tooling (`tend/`), package assortments (`assortments/*.fruits`), static DAG dashboard (`web/`), signed indices (`harvest/`), and CI build workflows (`.github/workflows/`).
 - **Does NOT own:** Bootstrap rootfs (`unypkg/root`), vendored source releases (`unypkg/pollen`), binary fruit releases (`unypkg/fruits`), or the runtime package manager CLI (`unypkg/unypkg`).
 
 ## Engineering Philosophy
@@ -16,7 +16,7 @@ bash -n bloom/**/*.sh tend/*.sh
 shellcheck -S warning bloom/**/*.sh tend/*.sh
 python3 -m py_compile tend/*.py
 ```
-For full CI parity (schema checks for `bloom/`, `harvest/pollen.idx`, `assortments/*.fruits`, and `branches/` DAG generation), mirror `.github/workflows/validate.yml`.
+For full CI parity (schema checks for `bloom/`, `harvest/pollen.idx`, and `assortments/*.fruits`), mirror `.github/workflows/validate.yml`.
 
 ## Core Invariants & Non-Obvious Gotchas
 - **Strict recipe split:** Every recipe directory under `bloom/` must have both `pollen.sh` (online fetch/vendor; **no** `pkg_build()`/`pkg_install()`) and `flower.sh` (offline build; **no** `pkg_fetch()`/`uny_fetch_deps`). Legacy `buds/` and `docs/tree*` are forbidden.

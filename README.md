@@ -2,7 +2,7 @@
 
 > _Branches, bloom, pollen, and the harvest index._
 
-`unypkg/tree` holds split package recipes (**bloom**: online `pollen.sh` + offline `flower.sh`), shared tending and DAG tooling (**tend**), package **assortments**, generated dependency graphs (**branches**), and signed **harvest** indices for `unypkg`—building on [unypkg/root](https://github.com/unypkg/root), storing vendored sources in [unypkg/pollen](https://github.com/unypkg/pollen), and publishing compiled packages to [unypkg/fruits](https://github.com/unypkg/fruits).
+`unypkg/tree` holds split package recipes (**bloom**: online `pollen.sh` + offline `flower.sh`), shared tending and DAG tooling (**tend**), package **assortments**, the live static [DAG dashboard](https://unypkg.github.io/tree/) (**web**), and signed **harvest** indices for `unypkg`—building on [unypkg/root](https://github.com/unypkg/root), storing vendored sources in [unypkg/pollen](https://github.com/unypkg/pollen), and publishing compiled packages to [unypkg/fruits](https://github.com/unypkg/fruits).
 
 ## Structure
 
@@ -11,7 +11,7 @@
     - `flower.sh` (offline): build, split, and packaging (`uny_bdeps`, `uny_rdeps`, `uny_lib_splits`, `pkg_build()`).
     - Slotted series live under `<series>/pollen.sh` + `<series>/flower.sh` (e.g., `openssl/3.5`, `php/7.4`, `8.4`, `8.5`).
 - **`assortments/`**: Curated package lists (`trunk.fruits`, `lug.fruits`) validated via `tend/lib-assortment.sh`.
-- **`branches/`**: Generated DAG outputs ([branches/branches.md](branches/branches.md), [branches/branches.svg](branches/branches.svg)).
+- **`web/`**: Zero-build static DAG dashboard deployed to [https://unypkg.github.io/tree/](https://unypkg.github.io/tree/) by `gardener.yml`.
 - **`harvest/`**: Signed K:V indices (`pollen.idx`, `fresh-fruits.idx`, `stored-fruits.idx`) and `.minisig` signatures.
 - **`tend/`**: Shared build, verification, and DAG scripts:
     - `pollinate.sh`: Staged build dependencies (`uny_stage_build_deps`), `DT_RPATH` (`$ORIGIN`) & `PT_INTERP` sanitization/verification (`uny_verify_rpath`, `uny_verify_interp`), centralized `.la` cleanup in `uny_finalize_pkg`, hardlink preservation (`cp -al`, in-place `strip`, `dev:inode` dedup), `uny_latest_pkg_dir` lookup, and split-fruit packing (`uny_pack_split_fruits`).
@@ -33,7 +33,7 @@
 - **Sort Assortments** (`sort-trunk.yml`, `sort-lug.yml`): Sorts and updates `assortments/trunk.fruits` and `assortments/lug.fruits`.
 - **Watch Upstream Versions** (`watch-upstream.yml`): Polls upstream git tags and commit hashes and dispatches `pack-pollen.yml` (whose `harvest/pollen.idx` update wakes `gardener.yml`).
 - **Test Clean Root** (`test-clean-root.yml`): Verifies signed index (`UNY_REQUIRE_SIG=1`) and clean-root installs.
-- **Validate** (`validate.yml`): Lints `bloom/` and `tend/` scripts, enforces strict `pollen.sh` / `flower.sh` split, validates `harvest/pollen.idx` K:V schema and `assortments/*.fruits`, and renders [branches/branches.md](branches/branches.md).
+- **Validate** (`validate.yml`): Lints `bloom/` and `tend/` scripts, enforces strict `pollen.sh` / `flower.sh` split, and validates `harvest/pollen.idx` K:V schema and `assortments/*.fruits`.
 
 ## Documentation
 

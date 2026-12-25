@@ -34,7 +34,7 @@ flower.sh (offline)
 - `tend/gardener.sh` — Stateless Ready-Frontier scheduler & serialized harvest manager (see [gardener.md](gardener.md)).
 - `tend/pack-pollen.sh` & `tend/fetch-pollen.sh` — Online vendoring and offline pollen verification.
 - `tend/sync-unysrc.sh` — Selective mirroring of `uny_mirror_repo` upstreams to `unysrc`.
-- `tend/branches.py` & `tend/plan-tree.py` — Topological DAG tiering and CI matrix generation (`branches/branches.md`, `branches/branches.svg`).
+- `tend/branches.py` & `tend/plan-tree.py` — Topological DAG tiering helpers used by legacy manual `grow-tree.yml` (live DAG is served at [https://unypkg.github.io/tree/](https://unypkg.github.io/tree/)).
 - `tend/harvest.py` & `tend/prune-fruits.py` — Index updates and superseded revision pruning.
 - `tend/audit-rpath.sh`, `tend/audit-harvest.sh`, `tend/check-abi.py`, `tend/test-clean-root.sh` — Verification helpers.
 - `assortments/` — Curated package lists (`trunk.fruits`, `lug.fruits`) parsed via `tend/lib-assortment.sh`.
