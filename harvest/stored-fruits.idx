@@ -6301,6 +6301,19 @@ t:1798139154
 Z:run=21235 lib=13542 dev=15408 doc=1227
 H:run=38922aa5c3ee851f73e14a6b52cca2b75eaa3a453149ba86f8f2d501fa0a7a38 lib=f7c429a6b65a5d1954828145a969e7d2c4afb48fa2e48004cf265979239c28a7 dev=9c1662a60e05db149b40bea64b288a119336d70591d299df6ee88411d8c8cfa4 doc=2e263494a23ff40577d7b7bad5fe97fa53fb27efa4aa03abc6d82e68a65201d6
 
+P:ip2location
+V:8.7.0-25
+U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.0-25
+A:run lib dev doc
+D:glibc/2.44-23
+R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,ip2location/8.7.0-25:lib
+B:glibc/2.44-23 linux-api-headers/7.3.9-20
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+C:e0ecd2216fb8d373fa1b3a687051100379c9f600
+t:1798180057
+Z:run=21236 lib=13552 dev=15400 doc=1225
+H:run=8dd5c1890bde1f63504fba58e7670aa8513ec364f1a8f1b02a4295340acb2395 lib=1195331a34f23a13df73e0561ff534be2ddf768a2b948d24623c59dc540f656a dev=280d3df501e837441fcbeb9bc9fd49f72a139f2f5e697a8ed1bb9f60103f9eda doc=41124be1282882159415e97ddb47fa2490ca7f89f2b34bd5209718979b6a0c85
+
 P:jemalloc
 V:5.4.0-1
 U:https://github.com/unypkg/fruits/releases/download/jemalloc-5.4.0-1
@@ -12534,6 +12547,19 @@ t:1798139246
 Z:run=163520 lib=100195 dev=32248 doc=5569
 H:run=1b1b7e1a8400133b8b26b2ad090e9c89cb2db5baa78a258a7a84eca93afe1aa6 lib=b7a900685e2364b1a9f3b14e117acc7c21c50eca7c70a921aa5c58c3ba7c601f dev=ec529840c6b9867ec0dc918b99cae60407340934c4f561b9db902b06dce6ee31 doc=c7ee4fb9526f7348161a703d68e5a4922a9e36a72818d144726d0b26144d1335
 
+P:lz4
+V:1.11.1-24
+U:https://github.com/unypkg/fruits/releases/download/lz4-1.11.1-24
+A:run lib dev doc
+D:glibc/2.44-23
+R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,lz4/1.11.1-24:lib
+B:glibc/2.44-23 linux-api-headers/7.3.9-20
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+C:aa4647fad575d01a874aaaadcdbe8e6a40e072f5
+t:1798180104
+Z:run=163525 lib=100201 dev=32245 doc=5567
+H:run=d26348d7b40c317a5742ffd2a1c938eef91cbb15e3fb318eb6834330a9c485f4 lib=31f96946270bc91c910ebc1251bd8a8c9c68172793399a01e52b877aa4a2fc76 dev=1d80cd537b60dbe244c5be9a1d040d1811a2c203839fbfa5eda90ce7d5b73fbb doc=8bd1e29da55644610a3fc7361b259fd0eda89dec5fbf73b7caf3652c1465cdec
+
 P:m4
 V:1.4.21-2
 U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-2
@@ -17600,6 +17626,19 @@ C:3b3446b5883fdba7fb083590ca6234bd4495f355
 t:1798139265
 Z:run=632693 doc=21243
 H:run=ed7d872433c1c33328413643fa7c00a70e0db92360730345aed14ec062c074d4 doc=10a070ac2520eee182263c04c564f7adccd383ef469c97c7066bcc28171bcbc5
+
+P:strace
+V:7.3-22
+U:https://github.com/unypkg/fruits/releases/download/strace-7.3-22
+A:run doc
+D:glibc/2.44-23
+R:run=glibc/2.44-23:lib
+B:glibc/2.44-23 linux-api-headers/7.3.9-20
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+C:3b3446b5883fdba7fb083590ca6234bd4495f355
+t:1798180115
+Z:run=632682 doc=21242
+H:run=b03874a0ecca4c020e88afe4252360e8f42801e0defa941254659826505d6a36 doc=16575269e922296fd406d2e0508e163a09b59c4490c2c1693d20ae4171d1258d
 
 P:systemd
 V:262.2-1
