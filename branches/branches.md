@@ -16,7 +16,7 @@ flowchart LR
     end
     subgraph T2["Tier 2 (34)"]
         direction TB
-        argon2["argon2<br/>20190702-22"]:::harvested
+        argon2["argon2<br/>20190702-23"]:::harvested
         bc["bc<br/>7.1.0-25"]:::harvested
         bzip2["bzip2<br/>1.0.8-19"]:::harvested
         crowdsec_openresty_bouncer["crowdsec-openresty-bouncer<br/>1.2.5-13"]:::harvested
