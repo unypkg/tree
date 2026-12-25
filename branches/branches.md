@@ -8,7 +8,7 @@ flowchart LR
     classDef pending fill:#fef3c7,stroke:#d97706,color:#92400e;
     subgraph T0["Tier 0 (1)"]
         direction TB
-        linux_api_headers["linux-api-headers<br/>7.3.9-20"]:::harvested
+        linux_api_headers["linux-api-headers<br/>7.4-1"]:::harvested
     end
     subgraph T1["Tier 1 (1)"]
         direction TB
@@ -25,7 +25,7 @@ flowchart LR
         gmp["gmp<br/>6.3.0-25"]:::harvested
         go["go<br/>1.27.5-21"]:::harvested
         gperf["gperf<br/>3.3-19"]:::harvested
-        ip2location["ip2location<br/>8.7.0-25"]:::harvested
+        ip2location["ip2location<br/>8.7.1-1"]:::harvested
         jemalloc["jemalloc<br/>5.4.0-25"]:::harvested
         libaio["libaio<br/>0.3.113-25"]:::harvested
         libbcrypt["libbcrypt<br/>39.55ff6434-12"]:::harvested
@@ -39,12 +39,12 @@ flowchart LR
         libyaml["libyaml<br/>0.2.7-25"]:::harvested
         lmdb["lmdb<br/>1.0.4-21"]:::harvested
         luajit["luajit<br/>2.1.3093.b82d612f-20"]:::harvested
-        lz4["lz4<br/>1.11.1-24"]:::harvested
+        lz4["lz4<br/>1.12.0-1"]:::harvested
         m4["m4<br/>1.4.21-24"]:::harvested
         nghttp2["nghttp2<br/>1.71.0-23"]:::harvested
         oniguruma["oniguruma<br/>6.9.10-24"]:::harvested
         procps["procps<br/>4.0.8-21"]:::harvested
-        strace["strace<br/>7.3-22"]:::harvested
+        strace["strace<br/>7.4-1"]:::harvested
         udns["udns<br/>0.4-25"]:::harvested
         unzip["unzip<br/>6.0-24"]:::harvested
         xz["xz<br/>5.8.5-25"]:::harvested
@@ -54,7 +54,7 @@ flowchart LR
     subgraph T3["Tier 3 (15)"]
         direction TB
         cyrus_sasl["cyrus-sasl<br/>2.1.28-14"]:::harvested
-        flex["flex<br/>2.7.21-20"]:::harvested
+        flex["flex<br/>2.7.26-1"]:::harvested
         libnftnl["libnftnl<br/>1.3.2-12"]:::harvested
         libnsl["libnsl<br/>2.0.1-13"]:::harvested
         libpng["libpng<br/>1.6.59-17"]:::harvested
@@ -80,7 +80,7 @@ flowchart LR
         openresty["openresty<br/>1.31.9.1-9"]:::harvested
         python["python<br/>3.15.3-11"]:::harvested
         rsync["rsync<br/>3.5.2-12"]:::harvested
-        ruby["ruby<br/>4.0.10-11"]:::harvested
+        ruby["ruby<br/>4.1.0-1"]:::harvested
     end
     subgraph T5["Tier 5 (10)"]
         direction TB
@@ -130,21 +130,21 @@ flowchart LR
     end
     subgraph T11["Tier 11 (4)"]
         direction TB
-        cmake["cmake<br/>4.5.1-17"]:::harvested
+        cmake["cmake<br/>4.5.2-1"]:::harvested
         dovecot["dovecot<br/>2.4.5-6"]:::harvested
         elfutils["elfutils<br/>0.197-11"]:::harvested
-        git["git<br/>2.56.1-19"]:::harvested
+        git["git<br/>2.98.0-1"]:::harvested
     end
     subgraph T12["Tier 12 (12)"]
         direction TB
         abseil_cpp["abseil-cpp<br/>20260817.0-3"]:::harvested
-        boringssl["boringssl<br/>10831.7f17238-14"]:::harvested
+        boringssl["boringssl<br/>10862.9ad24e3-1"]:::harvested
         brotli["brotli<br/>1.2.1-5"]:::harvested
         crowdsec_firewall_bouncer["crowdsec-firewall-bouncer<br/>0.0.38-3"]:::harvested
         fmt["fmt<br/>12.2.1-5"]:::harvested
         libbpf["libbpf<br/>1.8.0-5"]:::harvested
         libevent["libevent<br/>2.2.2.alpha-12"]:::harvested
-        libjpeg_turbo["libjpeg-turbo<br/>3.2.1-14"]:::harvested
+        libjpeg_turbo["libjpeg-turbo<br/>3.2.2-1"]:::harvested
         libzip["libzip<br/>1.12.1-5"]:::harvested
         rust["rust<br/>1.100.1-7"]:::harvested
         snappy["snappy<br/>1.3.1-3"]:::harvested
@@ -156,7 +156,7 @@ flowchart LR
         openlitespeed["openlitespeed<br/>1.9.6-6"]:::harvested
         re2["re2<br/>2026.12.08-5"]:::harvested
         rsign2["rsign2<br/>0.7.0-8"]:::harvested
-        systemd["systemd<br/>262.2-13"]:::harvested
+        systemd["systemd<br/>263-1"]:::harvested
     end
     subgraph T14["Tier 14 (5)"]
         direction TB
