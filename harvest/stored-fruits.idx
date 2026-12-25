@@ -17544,6 +17544,19 @@ t:1798189292
 Z:run=277526951 lib=82895622 doc=100814
 H:run=1c607f016ab808ee48476e709dbac6548c1a430b5d47f4aee7c4b31ebca4a6db lib=fb96e8802ff207a2719f19e4ab76ae8d477a3135b9d584c51ce9380c54b3c74a doc=a8a3a76664fe33e0a9dcbc12ab2ee8f7d0d35ab4edd0c3ba8092ac38b1f9694b
 
+P:rust
+V:1.101.0-1
+U:https://github.com/unypkg/fruits/releases/download/rust-1.101.0-1
+A:run lib doc
+D:gcc/16.2.0-10 glibc/2.44-23 openssl/4.1.1-16 zlib/1.4-25
+R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,zlib/1.4-25:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,openssl/4.1.1-16:lib,rust/1.101.0-1:lib,zlib/1.4-25:lib
+B:cmake/4.5.2-1 curl/8.24.0-11 glibc/2.44-23 linux-api-headers/7.4-1 ninja/1.13.2-7 openssl/4.1.1-16 python/3.15.3-11 zlib/1.4-25
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.4-1 pkgconf/3.0.11-5
+C:cfbec056cdf4b17b769577b37d38d1d6be234a55
+t:1798232079
+Z:run=278307032 lib=82367525 doc=100833
+H:run=0c81ee1a0178cfdec1759cc108b32c919c1a62d5d20bedbda2ac875140cee1a8 lib=3e447585d4e63ed6a5b901ae23f513798e7e3a024a863fe96f4e7decfad0a726 doc=c7cdc67adabcb3353b4ecf84636a98c3c2d104670d6ed03fd0f01026f454f593
+
 P:snappy
 V:1.3.1-1
 U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-1
