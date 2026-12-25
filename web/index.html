@@ -1,147 +1,171 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>unypkg/tree — Build DAG Dashboard</title>
-  <link rel="stylesheet" href="./style.css" />
-  <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/elkjs@0.9.3/lib/elk.bundled.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/cytoscape-elk@2.3.0/dist/cytoscape-elk.js" defer></script>
-  <script src="./app.js" defer></script>
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <a class="brand-link" href="https://github.com/unypkg/tree" target="_blank" rel="noopener">unypkg/tree</a>
-      <span class="brand-sep">/</span>
-      <span class="brand-title">DAG Dashboard</span>
-      <span id="dry-run-badge" class="badge badge-preview hidden">DRY-RUN PREVIEW</span>
-    </div>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>unypkg/tree — Build DAG Dashboard</title>
+        <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+        <link rel="icon" href="./favicon.ico" sizes="any" />
+        <link rel="stylesheet" href="./style.css" />
+        <script src="https://cdn.jsdelivr.net/npm/cytoscape@3.30.4/dist/cytoscape.min.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/elkjs@0.9.3/lib/elk.bundled.js" defer></script>
+        <script src="https://cdn.jsdelivr.net/npm/cytoscape-elk@2.3.0/dist/cytoscape-elk.js" defer></script>
+        <script src="./app.js" defer></script>
+    </head>
+    <body>
+        <header class="topbar">
+            <div class="brand">
+                <a class="brand-link" href="https://github.com/unypkg/tree" target="_blank" rel="noopener">unypkg/tree</a>
+                <span class="brand-sep">/</span>
+                <span class="brand-title">DAG Dashboard</span>
+                <span id="dry-run-badge" class="badge badge-preview hidden">DRY-RUN PREVIEW</span>
+            </div>
 
-    <div class="counters" id="counters">
-      <button class="counter counter-up_to_date" data-filter="up_to_date" title="Filter up-to-date packages">
-        <span class="dot"></span><span id="cnt-up_to_date">–</span><span class="lbl">Up-to-date</span>
-      </button>
-      <button class="counter counter-in_flight" data-filter="in_flight" title="Filter in-flight packages">
-        <span class="dot"></span><span id="cnt-in_flight">–</span><span class="lbl">In-flight</span>
-      </button>
-      <button class="counter counter-ready" data-filter="ready" title="Filter ready packages">
-        <span class="dot"></span><span id="cnt-ready">–</span><span class="lbl">Ready</span>
-      </button>
-      <button class="counter counter-failed" data-filter="failed" title="Filter failed packages">
-        <span class="dot"></span><span id="cnt-failed">–</span><span class="lbl">Failed</span>
-      </button>
-      <button class="counter counter-blocked" data-filter="blocked" title="Filter blocked packages">
-        <span class="dot"></span><span id="cnt-blocked">–</span><span class="lbl">Blocked</span>
-      </button>
-      <button class="counter counter-all" data-filter="all" title="Show all packages">
-        <span id="cnt-total">–</span><span class="lbl">Total</span>
-      </button>
-    </div>
+            <div class="counters" id="counters">
+                <button class="counter counter-up_to_date" data-filter="up_to_date" title="Filter up-to-date packages">
+                    <span class="dot"></span>
+                    <span id="cnt-up_to_date">–</span>
+                    <span class="lbl">Up-to-date</span>
+                </button>
+                <button class="counter counter-in_flight" data-filter="in_flight" title="Filter in-flight packages">
+                    <span class="dot"></span>
+                    <span id="cnt-in_flight">–</span>
+                    <span class="lbl">In-flight</span>
+                </button>
+                <button class="counter counter-ready" data-filter="ready" title="Filter ready packages">
+                    <span class="dot"></span>
+                    <span id="cnt-ready">–</span>
+                    <span class="lbl">Ready</span>
+                </button>
+                <button class="counter counter-failed" data-filter="failed" title="Filter failed packages">
+                    <span class="dot"></span>
+                    <span id="cnt-failed">–</span>
+                    <span class="lbl">Failed</span>
+                </button>
+                <button class="counter counter-blocked" data-filter="blocked" title="Filter blocked packages">
+                    <span class="dot"></span>
+                    <span id="cnt-blocked">–</span>
+                    <span class="lbl">Blocked</span>
+                </button>
+                <button class="counter counter-all" data-filter="all" title="Show all packages">
+                    <span id="cnt-total">–</span>
+                    <span class="lbl">Total</span>
+                </button>
+            </div>
 
-    <div class="meta-actions">
-      <span id="updated-at" class="updated-at" title="Snapshot timestamp">Loading…</span>
-      <label class="toggle" title="Re-fetch status.json every 30 seconds">
-        <input type="checkbox" id="auto-refresh" />
-        <span>Auto 30s</span>
-      </label>
-      <a class="btn btn-primary" href="https://github.com/unypkg/tree/actions/workflows/gardener.yml" target="_blank" rel="noopener">Run Gardener</a>
-    </div>
-  </header>
+            <div class="meta-actions">
+                <span id="updated-at" class="updated-at" title="Snapshot timestamp">Loading…</span>
+                <label class="toggle" title="Re-fetch status.json every 30 seconds">
+                    <input type="checkbox" id="auto-refresh" />
+                    <span>Auto 30s</span>
+                </label>
+                <a class="btn btn-primary" href="https://github.com/unypkg/tree/actions/workflows/gardener.yml" target="_blank" rel="noopener">Run Gardener</a>
+            </div>
+        </header>
 
-  <nav class="toolbar">
-    <div class="mode-tabs" role="tablist">
-      <button class="tab" data-mode="active">Active Build</button>
-      <button class="tab" data-mode="focus">Focus Package</button>
-      <button class="tab" data-mode="full">Full Tree</button>
-      <button class="tab" data-mode="table">Table</button>
-    </div>
+        <nav class="toolbar">
+            <div class="mode-tabs" role="tablist">
+                <button class="tab" data-mode="active">Active Build</button>
+                <button class="tab" data-mode="focus">Focus Package</button>
+                <button class="tab" data-mode="full">Full Tree</button>
+                <button class="tab" data-mode="table">Table</button>
+            </div>
 
-    <div class="focus-wrap" id="focus-wrap">
-      <input id="focus-input" type="search" list="pkg-datalist" placeholder="Focus package (e.g. rust, openssl)…" autocomplete="off" />
-      <datalist id="pkg-datalist"></datalist>
-      <button id="focus-btn" class="btn">Focus</button>
-    </div>
+            <div class="focus-wrap" id="focus-wrap">
+                <input id="focus-input" type="search" list="pkg-datalist" placeholder="Focus package (e.g. rust, openssl)…" autocomplete="off" />
+                <datalist id="pkg-datalist"></datalist>
+                <button id="focus-btn" class="btn">Focus</button>
+            </div>
 
-    <div class="graph-controls" id="graph-controls">
-      <button id="zoom-in" class="btn btn-icon" title="Zoom in">+</button>
-      <button id="zoom-out" class="btn btn-icon" title="Zoom out">−</button>
-      <button id="fit-btn" class="btn" title="Fit graph to view">Fit</button>
-      <button id="reset-btn" class="btn" title="Reset highlight">Reset</button>
-    </div>
-  </nav>
+            <div class="graph-controls" id="graph-controls">
+                <button id="zoom-in" class="btn btn-icon" title="Zoom in">+</button>
+                <button id="zoom-out" class="btn btn-icon" title="Zoom out">−</button>
+                <button id="fit-btn" class="btn" title="Fit graph to view">Fit</button>
+                <button id="reset-btn" class="btn" title="Reset highlight">Reset</button>
+            </div>
+        </nav>
 
-  <main class="workspace">
-    <div id="banner" class="banner hidden"></div>
-    <div id="error-box" class="error-box hidden"></div>
+        <main class="workspace">
+            <div id="banner" class="banner hidden"></div>
+            <div id="error-box" class="error-box hidden"></div>
 
-    <section id="graph-pane" class="graph-pane">
-      <div id="cy" class="cy"></div>
-      <div id="graph-empty" class="graph-empty hidden"></div>
-    </section>
+            <section id="graph-pane" class="graph-pane">
+                <div id="cy" class="cy"></div>
+                <div id="graph-empty" class="graph-empty hidden"></div>
+            </section>
 
-    <section id="table-pane" class="table-pane hidden">
-      <div class="table-controls">
-        <input id="table-search" type="search" placeholder="Search packages or blocking deps…" autocomplete="off" />
-        <select id="table-status">
-          <option value="all">All statuses</option>
-          <option value="in_flight">In-flight</option>
-          <option value="ready">Ready</option>
-          <option value="failed">Failed</option>
-          <option value="blocked">Blocked</option>
-          <option value="up_to_date">Up-to-date</option>
-        </select>
-        <span id="table-count" class="muted"></span>
-      </div>
-      <div class="table-scroll">
-        <table>
-          <thead>
-            <tr>
-              <th>Package</th>
-              <th>Status</th>
-              <th>Desired</th>
-              <th>Built</th>
-              <th class="num">Priority</th>
-              <th>Blocking Deps</th>
-              <th>Run</th>
-            </tr>
-          </thead>
-          <tbody id="table-body"></tbody>
-        </table>
-      </div>
-    </section>
+            <section id="table-pane" class="table-pane hidden">
+                <div class="table-controls">
+                    <input id="table-search" type="search" placeholder="Search packages or blocking deps…" autocomplete="off" />
+                    <select id="table-status">
+                        <option value="all">All statuses</option>
+                        <option value="in_flight">In-flight</option>
+                        <option value="ready">Ready</option>
+                        <option value="failed">Failed</option>
+                        <option value="blocked">Blocked</option>
+                        <option value="up_to_date">Up-to-date</option>
+                    </select>
+                    <span id="table-count" class="muted"></span>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Package</th>
+                                <th>Status</th>
+                                <th>Desired</th>
+                                <th>Built</th>
+                                <th class="num">Priority</th>
+                                <th>Blocking Deps</th>
+                                <th>Run</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+            </section>
 
-    <aside id="inspector" class="inspector hidden">
-      <div class="inspector-head">
-        <div>
-          <h2 id="insp-name"></h2>
-          <span id="insp-status" class="status-pill"></span>
-        </div>
-        <button id="insp-close" class="btn btn-icon" title="Close inspector">×</button>
-      </div>
-      <dl class="insp-meta">
-        <dt>Desired</dt><dd id="insp-desired"></dd>
-        <dt>Built</dt><dd id="insp-built"></dd>
-        <dt>Priority</dt><dd id="insp-priority"></dd>
-      </dl>
-      <div class="insp-actions">
-        <button id="insp-focus" class="btn btn-primary">Focus Subtree</button>
-        <a id="insp-run" class="btn hidden" target="_blank" rel="noopener">Open Run</a>
-      </div>
-      <div id="insp-blocking-wrap" class="insp-section hidden">
-        <h3>Blocking Deps</h3>
-        <div id="insp-blocking" class="chips"></div>
-      </div>
-      <div class="insp-section">
-        <h3>Build Dependencies (<span id="insp-bdeps-cnt">0</span>)</h3>
-        <div id="insp-bdeps" class="chips"></div>
-      </div>
-      <div class="insp-section">
-        <h3>Reverse Dependents (<span id="insp-rdeps-cnt">0</span>)</h3>
-        <div id="insp-rdeps" class="chips"></div>
-      </div>
-    </aside>
-  </main>
-</body>
+            <aside id="inspector" class="inspector hidden">
+                <div class="inspector-head">
+                    <div>
+                        <h2 id="insp-name"></h2>
+                        <span id="insp-status" class="status-pill"></span>
+                    </div>
+                    <button id="insp-close" class="btn btn-icon" title="Close inspector">×</button>
+                </div>
+                <dl class="insp-meta">
+                    <dt>Desired</dt>
+                    <dd id="insp-desired"></dd>
+                    <dt>Built</dt>
+                    <dd id="insp-built"></dd>
+                    <dt>Priority</dt>
+                    <dd id="insp-priority"></dd>
+                </dl>
+                <div class="insp-actions">
+                    <button id="insp-focus" class="btn btn-primary">Focus Subtree</button>
+                    <a id="insp-run" class="btn hidden" target="_blank" rel="noopener">Open Run</a>
+                </div>
+                <div id="insp-blocking-wrap" class="insp-section hidden">
+                    <h3>Blocking Deps</h3>
+                    <div id="insp-blocking" class="chips"></div>
+                </div>
+                <div class="insp-section">
+                    <h3>
+                        Build Dependencies (
+                        <span id="insp-bdeps-cnt">0</span>
+                        )
+                    </h3>
+                    <div id="insp-bdeps" class="chips"></div>
+                </div>
+                <div class="insp-section">
+                    <h3>
+                        Reverse Dependents (
+                        <span id="insp-rdeps-cnt">0</span>
+                        )
+                    </h3>
+                    <div id="insp-rdeps" class="chips"></div>
+                </div>
+            </aside>
+        </main>
+    </body>
 </html>
