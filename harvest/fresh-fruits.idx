@@ -140,17 +140,17 @@ Z:run=22372 lib=37478 dev=127896 doc=9465
 H:run=c1b35be0ed10e596e2e5f915afaef5314b8869bea222e908b3dde6edb9f077c3 lib=1fa0c62e8c46b18d0fa984a1d128fe547ff318d50b9e75b0ef0f3bff4cb521e7 dev=647c9f612875e28ef30a45e2f6a76b5938b2bfbb93032a8ecf175cedd25a82c9 doc=af5c7719eeb40803b83427f4b90fb04a4f4698da906d0133fd07176ce8aa35c8
 
 P:cmake
-V:4.5.1-17
-U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-17
+V:4.5.2-1
+U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.2-1
 A:run dev
 D:curl/8.24.0-11 expat/2.11.0-22 gcc/16.2.0-10 glibc/2.44-23 libarchive/3.8.11-7 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 libuv/1.53.0-21 libxml2/2.15.4-9 nghttp2/1.71.0-23 openssl/4.1.1-16 xz/5.8.5-25 zlib/1.4-25 zstd/1.6.0-19
 R:run=curl/8.24.0-11:lib,expat/2.11.0-22:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libarchive/3.8.11-7:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,libuv/1.53.0-21:lib,libxml2/2.15.4-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,xz/5.8.5-25:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
-B:bzip2/1.0.8-19 curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 libarchive/3.8.11-7 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 libuv/1.53.0-21 libxml2/2.15.4-9 linux-api-headers/7.3.9-20 nghttp2/1.71.0-23 openssl/4.1.1-16 xz/5.8.5-25 zlib/1.4-25 zstd/1.6.0-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
-C:a17e0792313e7009699344ae185b3ef88a322f7d
-t:1798182166
-Z:run=23742690 dev=1170
-H:run=920e6837d3d8446fe0f60bef0970d5eb64ae3772c17e1efe159b2ea821444ba8 dev=e0a404e6a6b44d641d7e81213262bc67a85774427e30bf38fc19366fb977d2b6
+B:bzip2/1.0.8-19 curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 libarchive/3.8.11-7 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 libuv/1.53.0-21 libxml2/2.15.4-9 linux-api-headers/7.4-1 nghttp2/1.71.0-23 openssl/4.1.1-16 xz/5.8.5-25 zlib/1.4-25 zstd/1.6.0-19
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.4-1 pkgconf/3.0.11-5
+C:b5c5bc07c81e7c746855b8155d887fd6fea35534
+t:1798226280
+Z:run=23745123 dev=1172
+H:run=80abe2d73a80aa90bd2bd7ad529db072718768bc20640c9ecdd139a07f538529 dev=2f39e2b6f533bdbc6d8e70f442745b6f101f47fdac48a4025a1177c94e5786de
 
 P:crowdsec
 V:1.8.3-8
