@@ -760,17 +760,17 @@ Z:run=13665 lib=61061 dev=63082 doc=1981
 H:run=dcfbc508a6775ac3dd81d102fc945ab71d37c93e812e1fd84bfd8ab8396517d2 lib=3d2c7b9de991d4ee970748dad61d3ca2feb74850654fe6769cdd034863a19b73 dev=2fd41078d0f2bd92a9fe7292d65a3d6c865689d7f7f0363d5e7c5087d252ce75 doc=5319809e8e53d304214c02ff9ae7efc888d977d4b0b4f2c366f2c45b14bd2744
 
 P:libtiff
-V:4.7.2-12
-U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-12
+V:4.7.2-13
+U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-13
 A:run lib dev
-D:gcc/16.2.0-10 glibc/2.44-23 libjpeg-turbo/3.2.1-13
-R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libjpeg-turbo/3.2.1-13:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libtiff/4.7.2-12:lib
-B:cmake/4.5.1-16 glibc/2.44-23 libjpeg-turbo/3.2.1-13 linux-api-headers/7.3.9-19 ninja/1.13.2-7
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:gcc/16.2.0-10 glibc/2.44-23 libjpeg-turbo/3.2.1-14
+R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libjpeg-turbo/3.2.1-14:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libtiff/4.7.2-13:lib
+B:cmake/4.5.1-17 glibc/2.44-23 libjpeg-turbo/3.2.1-14 linux-api-headers/7.3.9-20 ninja/1.13.2-7
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:f1cabd542a228e0e8a8ea1f92e825b0063de86fe
-t:1798153780
-Z:run=220337 lib=224082 dev=31339
-H:run=ca22c54ed1d7fb6d46bd61998cfbb663b9229ea7370a51231eb3e23bb024d9ee lib=39f9b3b478a9a275c93e44da778232c37320e9d65378c79dae41b8b8a0153cd7 dev=4e7ddab2e418f1f08af00b1d69e8ac609399ee7433f3e1242a68f0aaa6b5fbc3
+t:1798189452
+Z:run=220395 lib=224077 dev=31349
+H:run=73760cd2b86747aa157226a9e8683d1ebb91c2d54e45206ce56d7336dda5084b lib=9dc08792e67a10be1ca77a1910f98c14acb0fbf5d598ff693d00a1c0779b8b73 dev=9151038f18efcccdbcdc4cf1631fd0d986899890f51173704d146d49a2d73001
 
 P:libtirpc
 V:1.3.8-22
@@ -1417,17 +1417,17 @@ Z:run=632682 doc=21242
 H:run=b03874a0ecca4c020e88afe4252360e8f42801e0defa941254659826505d6a36 doc=16575269e922296fd406d2e0508e163a09b59c4490c2c1693d20ae4171d1258d
 
 P:systemd
-V:262.2-12
-U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-12
+V:262.2-13
+U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-13
 A:run lib dev doc
 D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,systemd/262.2-12:lib
-B:cmake/4.5.1-16 curl/8.24.0-11 glibc/2.44-23 gperf/3.3-19 libarchive/3.8.11-7 libbpf/1.8.0-5 libidn2/2.3.8-11 linux-api-headers/7.3.9-19 ninja/1.13.2-7 openssl/4.1.1-16 pcre2/10.50-11 python/3.15.3-11 util-linux/2.42.4-15
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,systemd/262.2-13:lib
+B:cmake/4.5.1-17 curl/8.24.0-11 glibc/2.44-23 gperf/3.3-19 libarchive/3.8.11-7 libbpf/1.8.0-5 libidn2/2.3.8-11 linux-api-headers/7.3.9-20 ninja/1.13.2-7 openssl/4.1.1-16 pcre2/10.50-11 python/3.15.3-11 util-linux/2.42.4-15
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
 C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
-t:1798153932
-Z:run=5814597 lib=4665704 dev=57079 doc=447389
-H:run=c68dddaffd7ac579dede973303e7343226f00afe43cf3883164c1c22f72a14fe lib=b4966de15d49c22e2941b0e339feea2805b72052d9d30de93de2dba3612a1f48 dev=f1508e97ac42af1fc8e8f3c60f834687c459e6151c5cc266747051f6303b0708 doc=8efc06c41d241b1e82896bf6853767f1e95c7df8cc2206095d58fdb7e8cb2a2d
+t:1798189561
+Z:run=5814574 lib=4665671 dev=57078 doc=447390
+H:run=079888771f5da82534d64513bf05f6b9d19ee434685ce84fa2fa02b6f7c84b57 lib=0581c8eaab885846073083f76c76b22f6556de580c8cc2953fa0ac2f0239149e dev=fbaaf5fa08313e26cacadab7d8e165fc4f69a4448b6b9ddf2a81d95d5ac0b307 doc=0bf833701138e837ae8365f7a4f178d00e46def1538177cfbf16ab2a64bc8408
 
 P:tcl
 V:9.1.0-16
