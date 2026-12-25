@@ -1733,6 +1733,19 @@ t:1798145095
 Z:run=23762451 dev=1173
 H:run=8ba38beee9d4ff964b52a361f2e27bb79098229ae3cc6aedb13fd672be47be5d dev=cd8c23ce820b2930d75031fc219903e5dfe5ab98ce77b1d6dce1a97729e980b0
 
+P:cmake
+V:4.5.1-17
+U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-17
+A:run dev
+D:curl/8.24.0-11 expat/2.11.0-22 gcc/16.2.0-10 glibc/2.44-23 libarchive/3.8.11-7 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 libuv/1.53.0-21 libxml2/2.15.4-9 nghttp2/1.71.0-23 openssl/4.1.1-16 xz/5.8.5-25 zlib/1.4-25 zstd/1.6.0-19
+R:run=curl/8.24.0-11:lib,expat/2.11.0-22:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libarchive/3.8.11-7:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,libuv/1.53.0-21:lib,libxml2/2.15.4-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,xz/5.8.5-25:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
+B:bzip2/1.0.8-19 curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 libarchive/3.8.11-7 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 libuv/1.53.0-21 libxml2/2.15.4-9 linux-api-headers/7.3.9-20 nghttp2/1.71.0-23 openssl/4.1.1-16 xz/5.8.5-25 zlib/1.4-25 zstd/1.6.0-19
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+C:a17e0792313e7009699344ae185b3ef88a322f7d
+t:1798182166
+Z:run=23742690 dev=1170
+H:run=920e6837d3d8446fe0f60bef0970d5eb64ae3772c17e1efe159b2ea821444ba8 dev=e0a404e6a6b44d641d7e81213262bc67a85774427e30bf38fc19366fb977d2b6
+
 P:crowdsec
 V:1.8.3-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-1
@@ -2788,6 +2801,19 @@ C:0df514df79c52c4e03c557e4b0570213ad2ec344
 t:1798144614
 Z:run=1270210 lib=2671221 dev=3936566 doc=16922
 H:run=22b2ed93786a432d9df86a00d8c70d140e4e5338cc51bfd6aa88f2b70d3ce5f9 lib=f5facad0a434f9c3bec7b8c2ee8f597e1a3e59bd35e6003d535dc2a2e4e117c5 dev=c05dc9f9f47ab4314b57c115a892e3411ff459716b0220ae5b64a0c2e018047a doc=3b03bfd3332bcc81f790ff0bf5455ef544b60eaf0c413d0658bb816f1def97f9
+
+P:dovecot
+V:2.4.5-6
+U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-6
+A:run lib dev doc
+D:bzip2/1.0.8-19 gcc/16.2.0-10 glibc/2.44-23 icu/77.1-11 libxcrypt/4.5.2-1 lz4/1.11.1-24 openssl/4.1.1-16 zlib/1.4-25 zstd/1.6.0-19
+R:lib=bzip2/1.0.8-19:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,icu/77.1-11:lib,lz4/1.11.1-24:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib run=bzip2/1.0.8-19:lib,dovecot/2.4.5-6:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,icu/77.1-11:lib,libxcrypt/4.5.2-1:run,lz4/1.11.1-24:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
+B:autoconf/2.73-6 automake/1.20-4 bzip2/1.0.8-19 curl/8.24.0-11 glibc/2.44-23 icu/77.1-11 libtool/2.6.2-6 libxcrypt/4.5.2-1 linux-api-headers/7.3.9-20 lz4/1.11.1-24 openssl/4.1.1-16 perl/5.44.0-9 pkgconf/3.0.11-7 python/3.15.3-11 sqlite/3.55.0-16 zlib/1.4-25 zstd/1.6.0-19
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-7
+C:0df514df79c52c4e03c557e4b0570213ad2ec344
+t:1798181724
+Z:run=1271536 lib=2680900 dev=3919833 doc=16907
+H:run=e6e68f745a110b0c7b138b6190d7ceca31e8f5f7a1e4730cd16896c37627c9cf lib=2fda3e4c87163869e339dab825b7f7ed3d9ce7f4da42092b5d920f676a12a60b dev=99f470b2cfaf303aa6bf7360acfd59979d307397f2133c613206569ce1da8a2d doc=5d5b07289a10ffb7269a0ab1c1c51a6bdf488f5906d81746d9728c893a0021ec
 
 P:elfutils
 V:0.197-1
@@ -4576,6 +4602,19 @@ C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
 t:1798144457
 Z:run=18523596
 H:run=0da9b896c5a8cb65a601bc594638b9306c16236af2bfd3beac917e107c3a46d4
+
+P:git
+V:2.56.1-19
+U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-19
+A:run
+D:curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 nghttp2/1.71.0-23 openssl/4.1.1-16 zlib/1.4-25 zstd/1.6.0-19
+R:run=curl/8.24.0-11:lib,expat/2.11.0-22:lib,glibc/2.44-23:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
+B:autoconf/2.73-6 curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 linux-api-headers/7.3.9-20 openssl/4.1.1-16 pcre2/10.50-11 python/3.15.3-11 zlib/1.4-25
+T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
+t:1798181584
+Z:run=18736719
+H:run=6bac08b3befcc0040988c704f17865c1c44ba6712b9aa1ebcbfb5184f56c1d1f
 
 P:glibc
 V:2.44-1
