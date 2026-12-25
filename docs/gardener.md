@@ -4,7 +4,7 @@
 
 ## Flow
 
-1. **Harvest (`--harvest`):** Queries recent successful, non-`[dry-run]` `Grow Fruit` runs, downloads `fruit-stanza-*` artifacts whose `(P, V)` is missing from `harvest/fresh-fruits.idx`, merges them in one batch via `tend/harvest.py --merge`, signs with `UNY_SIGN_SECRET_KEY` (if set), runs `tend/audit-harvest.sh`, and commits/pushes once. If any newly harvested package is in `assortments/trunk.fruits`, it dispatches `unypkg-root-grow-trunk.yml` in `unypkg/root` one-way via `UNY_AUTO_PAT`.
+1. **Harvest (`--harvest`):** Queries recent successful, non-`[dry-run]` `Grow Fruit` runs, downloads `fruit-stanza-*` artifacts whose `(P, V)` is missing from `harvest/fresh-fruits.idx`, merges them in one batch via `tend/harvest.py --merge`, signs with `UNY_SIGN_SECRET_KEY` (if set), verifies SLH-DSA signatures via `rsign verify` against `_unypkg/keys/current.pub`, and commits/pushes once. If any newly harvested package is in `assortments/trunk.fruits`, it dispatches `unypkg-root-grow-trunk.yml` in `unypkg/root` one-way via `UNY_AUTO_PAT`.
 2. **Schedule (`--schedule`):**
    - Builds the dependency graph directly from `uny_bdeps` in `bloom/*/*/flower.sh` and slotted `bloom/*/*/*/flower.sh`.
    - Treats non-`bloom/` deps provided by `unypkg/root` (`libcap`, `libxcrypt`, `ncurses`, `readline`) as external/satisfied.
@@ -22,6 +22,7 @@ Uploaded by `grow-fruit.yml` (when `dry_run` is false, `retention-days: 7`):
 ## Workflow & Token Rules (`.github/workflows/gardener.yml`)
 
 - `concurrency: { group: gardener, cancel-in-progress: false }`.
+- `run-name`: Always prefixed with `Gardener:` (`after <display_title>` on `workflow_run`, `manual [dry-run] (<target_filter>)` on `workflow_dispatch`, or `push`/`schedule`).
 - Triggers: `push` on `main` (scoped to `bloom/**`, `tend/**`, `harvest/pollen.idx`, `grow-fruit.yml`, `gardener.yml` — excludes `fresh-fruits.idx` / `stored-fruits.idx`), `workflow_run` on `["Grow Fruit"]` completed, `schedule` (`*/15 * * * *`), and `workflow_dispatch`.
 - **`UNY_AUTO_PAT`** dispatches `grow-fruit.yml` so completions fire `workflow_run` back to `gardener.yml`.
 - **`GITHUB_TOKEN`** checks out and pushes batched `harvest/*.idx` commits so harvest commits never re-trigger `gardener.yml`.
