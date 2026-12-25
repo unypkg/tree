@@ -28,7 +28,7 @@
 - **Pack Pollen** (`pack-pollen.yml`): Packs deterministic vendored source tarballs into `unypkg/pollen` and signs `harvest/pollen.idx.minisig`.
 - **Sync unysrc Mirrors** (`sync-unysrc.yml`): Daily mirror sync for `pollen.sh` entries declaring `uny_mirror_repo`.
 - **Grow Fruit** (`grow-fruit.yml`): Pollen-first `fetch` → offline `grow` pipeline using live branch checkouts (`github.ref_name || github.sha`). Uploads release assets to `unypkg/fruits` and emits a `fruit-stanza-*` artifact (no direct git pushes to `main`).
-- **Gardener** (`gardener.yml`): Concurrency-1 Ready-Frontier scheduler and serialized harvester (triggered by `push`, `Grow Fruit` `workflow_run`, `*/15 * * * *` schedule, or manual dispatch). Merges `fruit-stanza-*` artifacts into `harvest/fresh-fruits.idx` / `stored-fruits.idx` and dispatches ready `grow-fruit.yml` runs.
+- **Gardener** (`gardener.yml`): Concurrency-1 Ready-Frontier scheduler and serialized harvester (triggered by `push`, `Grow Fruit` `workflow_run`, `*/15 * * * *` schedule, or manual dispatch). Merges `fruit-stanza-*` artifacts into `harvest/fresh-fruits.idx` / `stored-fruits.idx`, dispatches ready `grow-fruit.yml` runs, and deploys the live [Build Tree Dashboard](https://unypkg.github.io/tree/).
 - **Growing all Fruit on the Tree** (`grow-tree.yml`): Legacy manual (`workflow_dispatch`) tiered DAG builder.
 - **Sort Assortments** (`sort-trunk.yml`, `sort-lug.yml`): Sorts and updates `assortments/trunk.fruits` and `assortments/lug.fruits`.
 - **Watch Upstream Versions** (`watch-upstream.yml`): Polls upstream git tags and commit hashes and dispatches `pack-pollen.yml` (whose `harvest/pollen.idx` update wakes `gardener.yml`).

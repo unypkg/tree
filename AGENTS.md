@@ -32,6 +32,7 @@ For full CI parity (schema checks for `bloom/`, `harvest/pollen.idx`, `assortmen
 - **`gardener` is the sole automated scheduler:** `watch-upstream.yml` dispatches `pack-pollen.yml` (whose `UNY_AUTO_PAT` push to `harvest/pollen.idx` triggers `gardener.yml`). `grow-tree.yml` is manual-only (`workflow_dispatch`) fallback.
 - **One-way `tree` → `root` trunk refresh:** After `tend/gardener.sh` pushes a harvest commit, it dispatches `unypkg-root-grow-trunk.yml` in `unypkg/root` (via `UNY_AUTO_PAT`) **only** when a newly harvested package is in `assortments/trunk.fruits`. `unypkg/root` never dispatches `unypkg/tree`.
 - **`UNY_AUTO_PAT` vs `GITHUB_TOKEN` in `gardener.yml`:** Use `UNY_AUTO_PAT` for `gh workflow run grow-fruit.yml` (so completed builds trigger `workflow_run` back to `gardener.yml`), and `GITHUB_TOKEN` for `git push` (with `harvest/fresh-fruits.idx` / `stored-fruits.idx` excluded from `push.paths`) to avoid push loops.
+- **Static DAG dashboard (`web/` + `status.json`):** `web/` is zero-build HTML/CSS/vanilla JS (no npm/bundlers); `tend/gardener.sh --status-json _site/status.json` emits the snapshot on both live and `dry_run` passes. Keep job-level concurrency split in `gardener.yml` (`gardener`: `cancel-in-progress: false`; `deploy-pages`: `cancel-in-progress: true`) so Pages deploys never block scheduling/harvesting.
 
 ## Documentation & Context Maintenance
 - Always read [docs/INDEX.md](docs/INDEX.md) first when touching a subsystem, then load only the specific `docs/*.md` file you need.

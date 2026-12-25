@@ -21,11 +21,19 @@ Uploaded by `grow-fruit.yml` (when `dry_run` is false, `retention-days: 7`):
 
 ## Workflow & Token Rules (`.github/workflows/gardener.yml`)
 
-- `concurrency: { group: gardener, cancel-in-progress: false }`.
+- Job-level concurrency: `gardener` (`cancel-in-progress: false`) and `deploy-pages` (`cancel-in-progress: true`) so Pages deployments never block harvesting or scheduling.
 - `run-name`: Always prefixed with `Gardener:` (`after <display_title>` on `workflow_run`, `manual [dry-run] (<target_filter>)` on `workflow_dispatch`, or `push`/`schedule`).
-- Triggers: `push` on `main` (scoped to `bloom/**`, `tend/**`, `harvest/pollen.idx`, `grow-fruit.yml`, `gardener.yml` — excludes `fresh-fruits.idx` / `stored-fruits.idx`), `workflow_run` on `["Grow Fruit"]` completed, `schedule` (`*/15 * * * *`), and `workflow_dispatch`.
+- Triggers: `push` on `main` (scoped to `bloom/**`, `tend/**`, `web/**`, `harvest/pollen.idx`, `grow-fruit.yml`, `gardener.yml` — excludes `fresh-fruits.idx` / `stored-fruits.idx`), `workflow_run` on `["Grow Fruit"]` completed, `schedule` (`*/15 * * * *`), and `workflow_dispatch`.
 - **`UNY_AUTO_PAT`** dispatches `grow-fruit.yml` so completions fire `workflow_run` back to `gardener.yml`.
 - **`GITHUB_TOKEN`** checks out and pushes batched `harvest/*.idx` commits so harvest commits never re-trigger `gardener.yml`.
+
+## Static DAG Dashboard (`https://unypkg.github.io/tree/`)
+
+- Zero-build static frontend in `web/` (`index.html`, `style.css`, `app.js`) using pinned jsDelivr builds of Cytoscape.js + ELK (`elkjs`, `cytoscape-elk`).
+- `tend/gardener.sh --status-json <path>` writes a compact snapshot (`generated_at`, `repo`, `head_sha`, `dry_run`, `max_concurrent`, `summary`, `recent_harvests`, `packages[]`).
+- **Pre-build preview:** `dry_run=true` still computes and deploys `status.json` with `dry_run: true` so planned subtrees can be inspected before spending runner minutes.
+- **Immediate active state:** Live dispatches are marked `status: "in_flight"` and `dispatched_now: true` immediately in `status.json` before GitHub indexes the new run.
+- View modes: **Active Build**, **Focus Package** (with `#pkg=<name>` deep-linking), **Full Tree**, and **Table**.
 
 ## CLI Usage
 

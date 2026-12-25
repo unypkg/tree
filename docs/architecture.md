@@ -44,7 +44,7 @@ flower.sh (offline)
 - `pack-pollen.yml` — Packs vendored source tarballs into `unypkg/pollen` and signs `harvest/pollen.idx.minisig`.
 - `sync-unysrc.yml` — Daily mirror sync for `pollen.sh` entries declaring `uny_mirror_repo`.
 - `grow-fruit.yml` — Pollen-first `fetch` → offline `grow` pipeline (uses live checkout ref, emits `fruit-stanza-*` artifact, zero direct pushes).
-- `gardener.yml` — Concurrency-1 Ready-Frontier scheduler, serialized harvester, and one-way `assortments/trunk.fruits` → `unypkg/root` trunk refresh trigger.
+- `gardener.yml` — Concurrency-1 Ready-Frontier scheduler, serialized harvester, one-way `assortments/trunk.fruits` → `unypkg/root` trunk refresh trigger, and GitHub Pages deploy (`deploy-pages` job publishing `web/` + `status.json` to `https://unypkg.github.io/tree/`).
 - `sort-trunk.yml`, `sort-lug.yml` — Maintains sorted `assortments/*.fruits`.
 - `watch-upstream.yml` — Polls upstream versions/commits and dispatches `pack-pollen.yml` (whose `harvest/pollen.idx` push wakes `gardener.yml`).
 - `grow-tree.yml` — Legacy manual-only (`workflow_dispatch`) tiered DAG builder fallback.
