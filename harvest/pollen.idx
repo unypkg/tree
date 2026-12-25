@@ -80,6 +80,15 @@ C:7f17238bd5984d7bfb3b1e63437848f68f43659f
 t:1797360491
 U:https://github.com/google/boringssl.git
 
+P:boringssl
+V:10862.9ad24e3
+F:boringssl-10862.9ad24e3-pollen.tar.zst
+H:3336d2aeffd7bd6eef51f1284d7d1e16a28e8373b26dd4f7a65e9acb07056d5e
+Z:49319604
+C:9ad24e37bd811266de61a78e96e79b115c74ce1a
+t:1798041082
+U:https://github.com/google/boringssl.git
+
 P:brotli
 V:1.2.1
 F:brotli-1.2.1-pollen.tar.zst
@@ -105,6 +114,15 @@ H:3b02177a185933302d8589921d4481525ed95997612330e6468c0b80f3aae543
 Z:9808199
 C:a17e0792313e7009699344ae185b3ef88a322f7d
 t:1797360520
+U:https://gitlab.kitware.com/cmake/cmake.git
+
+P:cmake
+V:4.5.2
+F:cmake-4.5.2-pollen.tar.zst
+H:a68c620d22fbc9bc3caf80eb42e6af2f459a13a0685496d51703f106e1b4ceca
+Z:11788409
+C:b5c5bc07c81e7c746855b8155d887fd6fea35534
+t:1797612256
 U:https://gitlab.kitware.com/cmake/cmake.git
 
 P:crowdsec
@@ -207,6 +225,15 @@ C:f3d4402ecd418794298bbbed5458d4454030a50e
 t:1797360556
 U:https://github.com/tcltk-depot/expect.git
 
+P:expect
+V:6.0a2.241.7a90d42
+F:expect-6.0a2.241.7a90d42-pollen.tar.zst
+H:12aaaabac35f7f2eb430442e3ae47d433408f34e20d208a0b02bf76f0d9a3f15
+Z:518722
+C:7a90d42edcf1e8c67d9c9bfb535ab704818a82f0
+t:1798219401
+U:https://github.com/tcltk-depot/expect.git
+
 P:flex
 V:2.7.21
 F:flex-2.7.21-pollen.tar.zst
@@ -214,6 +241,15 @@ H:7a39e83e95f7c68642cb943cf0db34aec6cb0edc7f44cb3db4a45b04552c5de3
 Z:1146700
 C:32fb224150b90d36475d6f438b0eb296dc1ad24a
 t:1797361111
+U:https://github.com/westes/flex.git
+
+P:flex
+V:2.7.26
+F:flex-2.7.26-pollen.tar.zst
+H:2d610ff39be9714c3438a9d035a08c1054a2167db9e92a82c4757f4448e3e132
+Z:1397334
+C:03ea2b1fcd25a1e8f0735719ab1c60f263504fe3
+t:1798019215
 U:https://github.com/westes/flex.git
 
 P:fmt
@@ -288,6 +324,15 @@ C:766ce5124ba61f18476de30c3b3cc8ee846eeb34
 t:1797360821
 U:https://git.kernel.org/pub/scm/git/git.git
 
+P:git
+V:2.98.0
+F:git-2.98.0-pollen.tar.zst
+H:66bf41fa18b697d8a6112643e9fb4cca6b7d5f3b5f72b235f5dc3121aad0990f
+Z:11341236
+C:b60b2389f55791d8feaca2ecfc362d3a745eb110
+t:1797861805
+U:https://git.kernel.org/pub/scm/git/git.git
+
 P:glibc
 V:2.44
 F:glibc-2.44-pollen.tar.zst
@@ -360,6 +405,15 @@ H:5cd14a3818f4ea9158488c471c3d1abc0f460fbb872f57cfec50373def13739c
 Z:2731077
 C:e0ecd2216fb8d373fa1b3a687051100379c9f600
 t:1797360933
+U:https://github.com/chrislim2888/IP2Location-C-Library.git
+
+P:ip2location
+V:8.7.1
+F:ip2location-8.7.1-pollen.tar.zst
+H:4c5f934ab363a436104384b5533c8cd6131ca229a4df16975446314c08ca4f9e
+Z:3548577
+C:3ad5935abd6b48d2e74f851ebba90585cb348b25
+t:1797985313
 U:https://github.com/chrislim2888/IP2Location-C-Library.git
 
 P:jemalloc
@@ -477,6 +531,15 @@ H:961b6cfdacc5c580d7caa40780fb6edc281c360be9deb6216a886e3edad714bb
 Z:2196753
 C:7b4993786d856cbccabfc0ed2f923ba000e326cc
 t:1797503001
+U:https://github.com/libjpeg-turbo/libjpeg-turbo.git
+
+P:libjpeg-turbo
+V:3.2.2
+F:libjpeg-turbo-3.2.2-pollen.tar.zst
+H:9dc4f865056a99f5b654441bc2341d8bb4e440d0bfe073a4c03db4c7fb49a894
+Z:2201216
+C:1c00544ba99ec151c3f4aa3c93c099f9079950cc
+t:1797362874
 U:https://github.com/libjpeg-turbo/libjpeg-turbo.git
 
 P:libmaxminddb
@@ -642,6 +705,15 @@ C:8ec0f54eb1beeadeef17382b989550d6961d05e3
 t:1797517355
 U:https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
 
+P:linux-api-headers
+V:7.4
+F:linux-api-headers-7.4-pollen.tar.zst
+H:56e1e9a260361efbc02933d337150ba15c1712ae6a422175bbf39029494b96fe
+Z:212691287
+C:47a79cccc934bdca1a0f2162e204074a86c83335
+t:1798019148
+U:https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+
 P:lmdb
 V:1.0.4
 F:lmdb-1.0.4-pollen.tar.zst
@@ -667,6 +739,15 @@ H:05f941a5984a520f0552f242bd45e2059c428b92101d5e84b68ee9cbe2b52434
 Z:455692
 C:aa4647fad575d01a874aaaadcdbe8e6a40e072f5
 t:1797443409
+U:https://github.com/lz4/lz4.git
+
+P:lz4
+V:1.12.0
+F:lz4-1.12.0-pollen.tar.zst
+H:6ed058a39acc5a478681356603ef477548a8aa9e2b9d552c2ff399a7066d4828
+Z:514372
+C:36f36d0f3e59668936da3d2b3a48e85cd1613062
+t:1798156601
 U:https://github.com/lz4/lz4.git
 
 P:m4
@@ -842,12 +923,30 @@ t:1797360882
 U:https://github.com/php/php-src.git
 
 P:php
+V:8.4.29
+F:php-8.4.29-pollen.tar.zst
+H:9f144950230d0445c729dd51e373b3866c6e3fa756b9012aed744b92bffdb564
+Z:19514068
+C:9878e0fad7d6baa83de668ea18704e98d96de4bb
+t:1797351059
+U:https://github.com/php/php-src.git
+
+P:php
 V:8.5.13
 F:php-8.5.13-pollen.tar.zst
 H:476dfc1adbce1c490a96faecf9e6da3cf622c69062f7e792946c15014355406a
 Z:16260466
 C:2e5288267a4e5e3235abb5f356cc6d2be02c2740
 t:1797360886
+U:https://github.com/php/php-src.git
+
+P:php
+V:8.5.14
+F:php-8.5.14-pollen.tar.zst
+H:b3c993404aa33d6648deb5ab1b5cc3a8173aa5d43bd9ca48ead6fecb5afd50e6
+Z:20850523
+C:71746951dfecd9c20009e9ef8d449a9f5c429c8e
+t:1797372064
 U:https://github.com/php/php-src.git
 
 P:php
@@ -967,6 +1066,15 @@ C:a704b7cd95a42cc0cf5f307137bf3aac0285b915
 t:1797360798
 U:https://github.com/ruby/ruby.git
 
+P:ruby
+V:4.1.0
+F:ruby-4.1.0-pollen.tar.zst
+H:b918b0379efa65d4a1953e67a854b652bfa3187254aec8fc90ee212a91d8488d
+Z:26744875
+C:149c31e378308005379fb8ccaf649426ebb7a5e1
+t:1798198637
+U:https://github.com/ruby/ruby.git
+
 P:rust
 V:1.100.1
 F:rust-1.100.1-pollen.tar.zst
@@ -974,6 +1082,15 @@ H:a04813e11d4219aaa456242081c1dafb8bc6ce8f0f6d7de34249c206f62d3ef7
 Z:583598637
 C:cb66036c61403d002f3e093b9952d660eab7892c
 t:1797366891
+U:https://github.com/rust-lang/rust.git
+
+P:rust
+V:1.101.0
+F:rust-1.101.0-pollen.tar.zst
+H:965f169927fcf20b57677bbd26eba2d60e6e4fa817b1523f5ea6f49c12d04c9c
+Z:600507763
+C:cfbec056cdf4b17b769577b37d38d1d6be234a55
+t:1798224636
 U:https://github.com/rust-lang/rust.git
 
 P:snappy
@@ -1003,6 +1120,15 @@ C:3b3446b5883fdba7fb083590ca6234bd4495f355
 t:1797360767
 U:https://github.com/strace/strace.git
 
+P:strace
+V:7.4
+F:strace-7.4-pollen.tar.zst
+H:204370beef90519765de109d4f2c0ee746ee51af35f11deab6061b700280d1c7
+Z:2189587
+C:60cb9a061f9e8bf502762244da0a8a59cfc5dbdc
+t:1797926400
+U:https://github.com/strace/strace.git
+
 P:systemd
 V:262.2
 F:systemd-262.2-pollen.tar.zst
@@ -1010,6 +1136,15 @@ H:8404a3f04c85c516adefae652f38d3dad8406adbba44a928936aa3bc8daa4dda
 Z:17696303
 C:205d6abd8bed2ad7b4bfe7b0140ca70d7b2e0159
 t:1797508796
+U:https://github.com/systemd/systemd.git
+
+P:systemd
+V:263
+F:systemd-263-pollen.tar.zst
+H:8a65afa7189f73e7f19b2f8d4e6f722e40cf8037a346006865782ec7c96dfc2c
+Z:19474167
+C:c01fc432079fd11d80c7bc1f942dcb833db37fbb
+t:1797518557
 U:https://github.com/systemd/systemd.git
 
 P:tcl
