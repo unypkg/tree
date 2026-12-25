@@ -224,8 +224,19 @@ PY
 
         ./tend/harvest.py "${merge_args[@]}"
 
-        if [[ -f tend/audit-harvest.sh && -n $sign_key_file ]]; then
-            sh tend/audit-harvest.sh
+        if [[ -n $sign_key_file ]]; then
+            pubkey=""
+            for cand in "${UNY_KEYS_DIR:-}/current.pub" _unypkg/keys/current.pub /uny/pkg/unypkg/keys/current.pub ../unypkg/keys/current.pub; do
+                if [[ -n $cand && -f $cand ]]; then
+                    pubkey="$cand"
+                    break
+                fi
+            done
+            if [[ -n $pubkey ]]; then
+                rsign verify harvest/fresh-fruits.idx -p "$pubkey" -x harvest/fresh-fruits.idx.minisig >/dev/null
+                rsign verify harvest/stored-fruits.idx -p "$pubkey" -x harvest/stored-fruits.idx.minisig >/dev/null
+                echo "Verified SLH-DSA signatures on harvest/fresh-fruits.idx and harvest/stored-fruits.idx"
+            fi
         fi
 
         git add harvest/fresh-fruits.idx harvest/stored-fruits.idx
