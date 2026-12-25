@@ -479,6 +479,29 @@ shared_tend_files = [p for p in ("tend/pollinate.sh", "tend/grow-fruit.sh") if o
 shared_tend_bytes = b"".join(open(p, "rb").read() for p in shared_tend_files)
 shared_tend_epoch = git_last_epoch(shared_tend_files)
 
+# Optional stateless rebuild-after watermark (harvest/rebuild-after, ISO-8601 UTC)
+rebuild_after_path = "harvest/rebuild-after"
+rebuild_after_str = ""
+rebuild_after_epoch = 0
+rebuild_after_commit_epoch = 0
+if os.path.isfile(rebuild_after_path):
+    with open(rebuild_after_path, encoding="utf-8") as rbf:
+        for raw_line in rbf:
+            ln = raw_line.split("#", 1)[0].strip()
+            if ln:
+                rebuild_after_str = ln
+                break
+    if rebuild_after_str:
+        try:
+            dt = datetime.datetime.fromisoformat(rebuild_after_str.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            rebuild_after_epoch = int(dt.timestamp())
+        except ValueError:
+            print(f"WARNING: Invalid ISO-8601 timestamp in {rebuild_after_path}: {rebuild_after_str!r}", file=sys.stderr)
+            rebuild_after_str = ""
+    rebuild_after_commit_epoch = git_last_epoch([rebuild_after_path])
+
 # 3. Desired vs Actual per bud
 # Build lookup map: bare pkg -> list of buds providing it
 pkg_to_buds = collections.defaultdict(list)
@@ -508,6 +531,7 @@ for bud, info in sorted(flowers.items()):
     built_ver_rev = f_entry["V"] if f_entry else ""
     built_ver = upstream_ver(built_ver_rev) if built_ver_rev else ""
     built_commit = f_entry.get("C", "") if f_entry else ""
+    fruit_epoch = int(f_entry.get("t", "0")) if (f_entry and f_entry.get("t", "").isdigit()) else 0
 
     h = hashlib.sha256()
     h.update(open(info["flower_path"], "rb").read())
@@ -531,6 +555,9 @@ for bud, info in sorted(flowers.items()):
     elif desired_commit and built_commit and built_commit != desired_commit:
         is_outdated = True
         reason = f"commit {built_commit[:7]} -> {desired_commit[:7]}"
+    elif rebuild_after_epoch > 0 and fruit_epoch < rebuild_after_epoch:
+        is_outdated = True
+        reason = f"rebuild-after {rebuild_after_str}"
 
     if is_outdated:
         outdated[bud] = reason
@@ -629,6 +656,7 @@ for bud in outdated:
         git_last_epoch([flowers[bud]["flower_dir"]]),
         shared_tend_epoch,
         flowers[bud]["pollen_epoch"],
+        rebuild_after_commit_epoch,
     )
     if fail_epoch >= fix_epoch and not retry_failed:
         failed_blocked[bud] = conclusion
@@ -715,6 +743,7 @@ snapshot = {
     "head_sha": head_sha,
     "dry_run": dry_run,
     "max_concurrent": max_concurrent,
+    "rebuild_after": rebuild_after_str or None,
     "summary": counts,
     "recent_harvests": recent_harvests,
     "packages": packages_json,
@@ -732,6 +761,8 @@ lines = [
     f"- **Packages:** {len(flowers)} total | {len(up_to_date)} up-to-date | {len(outdated)} outdated | {len(in_flight)} in-flight | {len(failed_blocked)} failed (awaiting fix)",
     f"- **Concurrency:** max={max_concurrent}, in-flight={len(in_flight)}, open slots={slots}",
 ]
+if rebuild_after_str:
+    lines.append(f"- **Rebuild after:** `{rebuild_after_str}`")
 if filter_set:
     lines.append(f"- **Filter:** `{', '.join(sorted(filter_set))}`")
 if external_deps:

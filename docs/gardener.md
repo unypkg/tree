@@ -8,8 +8,8 @@
 2. **Schedule (`--schedule`):**
    - Builds the dependency graph directly from `uny_bdeps` in `bloom/*/*/flower.sh` and slotted `bloom/*/*/*/flower.sh`.
    - Treats non-`bloom/` deps provided by `unypkg/root` (`libcap`, `libxcrypt`, `ncurses`, `readline`) as external/satisfied.
-   - Compares `harvest/pollen.idx` (`V:`, `C:`) against `harvest/fresh-fruits.idx` (`V:` without `-<rev>`, `C:`).
-   - Checks in-flight runs and applies the anti-loop failure guard (skips failed packages until their `bloom/` dir, `tend/pollinate.sh`/`tend/grow-fruit.sh`, or `pollen.idx` `t:` timestamp is newer than the failure, unless `--retry-failed` is passed).
+   - Compares `harvest/pollen.idx` (`V:`, `C:`) against `harvest/fresh-fruits.idx` (`V:` without `-<rev>`, `C:`), and marks any fruit whose `t:` build epoch is strictly older than `harvest/rebuild-after` (ISO-8601 UTC watermark) as outdated.
+   - Checks in-flight runs and applies the anti-loop failure guard (skips failed packages until their `bloom/` dir, `tend/pollinate.sh`/`tend/grow-fruit.sh`, `pollen.idx` `t:` timestamp, or `harvest/rebuild-after` commit timestamp is newer than the failure, unless `--retry-failed` is passed).
    - Sorts the Ready Frontier by transitive downstream dependent count (desc), then bud name (asc).
    - Dispatches up to `max_concurrent - in_flight` runs via `gh workflow run grow-fruit.yml --ref main -f bud=<bud>`.
 

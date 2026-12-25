@@ -11,6 +11,7 @@
 
 ## Context Log (Reverse-Chronological)
 
+- **2026-12-25** — Added stateless `harvest/rebuild-after` ISO-8601 UTC watermark for zero-diff full-tree rebuilds via `tend/gardener.sh` (compares against existing `fresh-fruits.idx` `t:` epoch, no schema changes).
 - **2026-12-25** — Retired legacy `branches/` generated DAG (`branches.md`, `branches.svg`) and removed the `render-dag` auto-commit job from `.github/workflows/validate.yml` in favor of the live GitHub Pages DAG dashboard (`https://unypkg.github.io/tree/`).
 - **2026-12-25** — Added zero-build static GitHub Pages DAG dashboard (`web/` using Cytoscape.js + ELK) deployed to `https://unypkg.github.io/tree/` by `gardener.yml` (`deploy-pages` job, job-level concurrency split), powered by `tend/gardener.sh --status-json`.
 - **2026-12-25** — Completed full cutover to `gardener`: rewired `watch-upstream.yml` to dispatch `pack-pollen.yml` (whose `harvest/pollen.idx` push wakes `gardener.yml`), added one-way `assortments/trunk.fruits` → `unypkg-root-grow-trunk.yml` refresh hook in `tend/gardener.sh`, and removed `grow-tree.yml` callback from `unypkg/root`.

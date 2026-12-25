@@ -9,6 +9,7 @@ on:
             - "tend/**"
             - "web/**"
             - "harvest/pollen.idx"
+            - "harvest/rebuild-after"
             - ".github/workflows/grow-fruit.yml"
             - ".github/workflows/gardener.yml"
     workflow_run:
