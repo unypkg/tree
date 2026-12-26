@@ -18515,6 +18515,19 @@ t:1798299777
 Z:run=1632006 lib=274094 dev=328307 doc=105167
 H:run=44397a9ccfafd686aa9d628ada3dd19e91335a05075865cf69c96e4f24ae1a91 lib=d4b7d012893b7aa346c861035f6a9193a78ff6f7e52df9099e94e62603f80c02 dev=11ca226c56796255cd2f7899cedb2096caa14dd4f4dc68835e8b2f4397e0cfb4 doc=d92834623a0e5400d008730fc37f8ff7c69803f7e814a6b9fa1efee0bb5dca84
 
+P:readline
+V:8.3-1
+U:https://github.com/unypkg/fruits/releases/download/readline-8.3-1
+A:run lib dev doc
+D:glibc/2.44-24 ncurses/6.6-1
+R:lib=glibc/2.44-24:lib,ncurses/6.6-1:run run=readline/8.3-1:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:447b8290b3e2e2d117dc8e9cdb83b0dc6448a638
+t:1798317808
+Z:run=359 lib=181880 dev=19476 doc=206418
+H:run=e0391e05ed1d63c107f43b231ebdefe9aa195684844cc36b95dc86af3bf87f02 lib=71df1680f217893b72ad4a48b3af229a11375db30304ce2a97217d439748ac44 dev=414e9e67baeb9779975ee0b75382be919f4af69a63dd0100ed8751a9e2bcb789 doc=e193da6a83b7a836d60b7e40385708b15290fd85e2597613a7c44dbdf432b84c
+
 P:rsign2
 V:0.7.0-1
 U:https://github.com/unypkg/fruits/releases/download/rsign2-0.7.0-1
