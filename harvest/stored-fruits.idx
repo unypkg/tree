@@ -6229,6 +6229,19 @@ t:1798141957
 Z:run=263449 lib=14213283 dev=16138689 doc=16627
 H:run=deb90f77af8f5eb0bb239cd1ae780236a5708aea9681ea2a8a9f2540b730849c lib=abf20fc2f088ef8985aeaae6917c74dfe6803a148522b0936ebe7ffa80bf965f dev=553cff3593aead89ce1a92dcc6404e5edab6cd3e6b43d079bdded8140cbf0cbf doc=565ce5ab1f7b54381777e95d1d3e2e8a571cc785615affa9c30efd8455d08b7a
 
+P:icu
+V:77.1-12
+U:https://github.com/unypkg/fruits/releases/download/icu-77.1-12
+A:run lib dev doc
+D:gcc/16.2.0-12 glibc/2.44-24
+R:lib=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:457157a92aa053e632cc7fcfd0e12f8a943b2d11
+t:1798299736
+Z:run=263466 lib=14213270 dev=16138626 doc=16626
+H:run=4f09c12e25825ba13ef76bd5b084e92abc988200b0587c8e8ec599121729ab9d lib=d79c21199092e29ba4757df8b88f1f4d7b4dfc48fad68866a4a2899827bf5b27 dev=437a1d6d87419a7774324621fcbd9dfa5f4ceef3460ebb9ed07260596705ed14 doc=051e5dcf5c0abeeed6a96c80aa7c38accddd0671676ac2ed976ab2c64dc996c7
+
 P:imagemagick
 V:7.1.2.37-1
 U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.37-1
@@ -7598,6 +7611,19 @@ C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
 t:1798142730
 Z:run=58656 lib=413499 dev=22316 doc=85747
 H:run=f7051f1d6a79c7edefe89590ed44043cd2e21dd522fda1b94a0b972dade06f9e lib=d52ea25c7f5bc35dcf6164873ea6eb3717e15b2cadf4c58d160d97ca3246670f dev=e7db0705141a60e8aad840cdb3c0e51bc783d8a9016bb0fb9d0ccb6cb9357ba0 doc=c83d6c4edb57f51b748eaec412ed8e4adcc3165ed2d1e030d9e3e190e0d235ee
+
+P:libarchive
+V:3.8.11-8
+U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-8
+A:run lib dev doc
+D:glibc/2.44-24 libxml2/2.15.4-10 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
+R:lib=glibc/2.44-24:lib,libxml2/2.15.4-10:lib,xz/5.8.5-26:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=glibc/2.44-24:lib,libarchive/3.8.11-8:lib,libxml2/2.15.4-10:lib,xz/5.8.5-26:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:glibc/2.44-24 libxml2/2.15.4-10 linux-api-headers/7.4-2 pcre2/10.50-12 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
+t:1798299730
+Z:run=58806 lib=413497 dev=22336 doc=85733
+H:run=4fa869c708f79c2d3e73611b73b86a16714f13f02b10c6d1b48295bf424504f5 lib=21c5056027ab7c95a531dc107e5a81ee0ed3444d317313cc48977d9cf35e926f dev=156066108a23bf0e7791f6fe088c4f31654e8e90be2d8eb923aa8f555c001577 doc=7212bae31ed458b3f69ac3d7816ee80ec635ae950046136f4d3cfcf712ead592
 
 P:libbcrypt
 V:39.55ff6434-1
@@ -11890,6 +11916,19 @@ C:db97b93e62c6f29961b4989d3705d483bc147920
 t:1798142744
 Z:run=100934 lib=187212 dev=29485 doc=5883
 H:run=4d0c421cddabbbe84e4f5c9c59e7bd707a9198e9752b5af3d6c600333b557262 lib=8b4a775fa82e5876262671a040a1230c838754fcc7a84bcf199043068ae36503 dev=65bb05a5db11534c59180797da29279122ade516d7c7e4c471cb2a9d76cd6f91 doc=747d47226fe8a7714f1bf53b5d06246d2bde9afee0c69b2c7226119f8f8a1dbd
+
+P:libxslt
+V:1.1.45-6
+U:https://github.com/unypkg/fruits/releases/download/libxslt-1.1.45-6
+A:run lib dev doc
+D:glibc/2.44-24 libxml2/2.15.4-10
+R:lib=glibc/2.44-24:lib,libxml2/2.15.4-10:lib run=glibc/2.44-24:lib,libxml2/2.15.4-10:lib,libxslt/1.1.45-6:lib
+B:expat/2.11.0-23 glibc/2.44-24 libxml2/2.15.4-10 linux-api-headers/7.4-2 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:db97b93e62c6f29961b4989d3705d483bc147920
+t:1798299728
+Z:run=100954 lib=187213 dev=29485 doc=5884
+H:run=80efac732f99cf99ef62165bc316798d170af652dcf2b0659e2da2b0d5600f53 lib=e5680954a53743edc37af864215b626963f361f6bd40cf19463dc507b7ede5da dev=41c1e109ff8079afab9321b79571145591bd1c031beaffd72a7a559f38430fd7 doc=fc7268af710df7f778554d1224a522156c2ea93cb31ccc719473ac53a2f7abbf
 
 P:libyaml
 V:0.2.7-1
@@ -17881,6 +17920,19 @@ C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
 t:1798142164
 Z:run=1632007 lib=274055 dev=328338 doc=105170
 H:run=0e5d848fa9dbda1baa2356f15befc3d336b98a35eae723127a5ec3f8a0ed43c3 lib=77affc0db8cd5af16963b797b01c0bac6cfc657a652dd35e1e9b396685652c4f dev=87d5019ee5861127dca400046353c4446e0a3ab3745988c7bac9940d8b3cc623 doc=9dcba5f65b71470d8473c02371e544d0274e6155e0e0ede9fdcf7ced214bd0a1
+
+P:re2c
+V:4.6-12
+U:https://github.com/unypkg/fruits/releases/download/re2c-4.6-12
+A:run lib dev doc
+D:gcc/16.2.0-12 glibc/2.44-24
+R:lib=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib,re2c/4.6-12:lib
+B:expat/2.11.0-23 glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
+t:1798299777
+Z:run=1632006 lib=274094 dev=328307 doc=105167
+H:run=44397a9ccfafd686aa9d628ada3dd19e91335a05075865cf69c96e4f24ae1a91 lib=d4b7d012893b7aa346c861035f6a9193a78ff6f7e52df9099e94e62603f80c02 dev=11ca226c56796255cd2f7899cedb2096caa14dd4f4dc68835e8b2f4397e0cfb4 doc=d92834623a0e5400d008730fc37f8ff7c69803f7e814a6b9fa1efee0bb5dca84
 
 P:rsign2
 V:0.7.0-1
