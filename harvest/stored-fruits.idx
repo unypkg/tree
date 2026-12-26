@@ -11805,6 +11805,19 @@ t:1798141751
 Z:run=38442 lib=652296 dev=820597
 H:run=1f0ce76829da7697385124d2aa4ae6283d4c02744f3a661bac05a7486a994b57 lib=9cd96b2e2b1077d20c1bf9849be0e296fb7b334453e532d3241651d3bd849947 dev=3242dbbadcbe9f7397d2a7461c360e58f93e76a4bf5b9c391297e79e13ff0ca3
 
+P:libxml2
+V:2.15.4-10
+U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-10
+A:run lib dev
+D:glibc/2.44-24 ncurses/6.6-1 readline/8.3-1
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,libxml2/2.15.4-10:lib,ncurses/6.6-1:run,readline/8.3-1:run
+B:expat/2.11.0-23 glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 python/3.15.3-12 readline/8.3-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:9fac185ccc0b719eb647db902d5c13c3aaa96263
+t:1798299496
+Z:run=38433 lib=652288 dev=820598
+H:run=60e96c563eb9d74a0efe424da9f4dfbb91811f86455be7647118b2e533b9f782 lib=cd2a307bcb72ed8d0ee2ee7e7db0f9a639f6cdc12b30f50cf61bfa41424a6d1d dev=6d90167af883ecc6ba85a00d9a3230c2c95da617c5132620712e999b50324679
+
 P:libxslt
 V:1.1.45-1
 U:https://github.com/unypkg/fruits/releases/download/libxslt-1.1.45-1
