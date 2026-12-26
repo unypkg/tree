@@ -16283,6 +16283,19 @@ t:1798143891
 Z:run=9351779 lib=4433854 doc=5076359
 H:run=f0bdafecee1f3b25436ceec10ac0cc8361000b699bc05ccf50880b0ca5255709 lib=6c90976464b287e8f5ccee129552c5514414849c7ab84a07121eccd93b1a214a doc=d4d752054dd2e655205ad1019e1c0b23bb15ee0bd89223f1bc0bc8f2fa2434ef
 
+P:perl
+V:5.44.0-10
+U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-10
+A:run lib doc
+D:bzip2/1.0.8-20 glibc/2.44-24 libxcrypt/4.5.2-1 zlib/1.4-26
+R:lib=bzip2/1.0.8-20:lib,glibc/2.44-24:lib,libxcrypt/4.5.2-1:run,zlib/1.4-26:lib run=glibc/2.44-24:lib,libxcrypt/4.5.2-1:run,perl/5.44.0-10:lib
+B:bzip2/1.0.8-20 gcc/16.2.0-13 glibc/2.44-24 less/714-7 libxcrypt/4.5.2-1 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:51698a37efd1d012d1c148bc93adfda0147ae6e1
+t:1798299691
+Z:run=9351658 lib=4433793 doc=5075510
+H:run=4405c2a38424fef8d9902c652f09eec755aa4609fc15be5cef2ecdf6e24e1281 lib=9b5b00dd653a9ba5ecadfcfc81738532a249e6089ab71adc0803d0e27b797bcf doc=3affad69bc2803b6d124a1f3deb04d3587d91b21e9e0bf41aa3942089c5c014f
+
 P:php
 V:7.4.33-1
 U:https://github.com/unypkg/fruits/releases/download/php-7.4.33-1
