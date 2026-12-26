@@ -11,6 +11,7 @@
 
 ## Context Log (Reverse-Chronological)
 
+- **2026-12-26** — Removed temporary `find /uny/pkg/` `.la` bridge from `uny_stage_build_deps` in `tend/pollinate.sh` after full 125/125 rebuild on `trunk-2026.12-b49`.
 - **2026-12-26** — Cut `UNY_AUTO_PAT` GitHub API usage by skipping already-harvested non-slotted runs (`fresh_max_t[bud] >= createdAt`) before `gh run download` in `tend/gardener.sh`, downloading `unypkg/root` bootstrap archives directly via `curl`, and avoiding `gh release list --limit 100` when `harvest/stored-fruits.idx` is present in `tend/grow-fruit.sh`.
 - **2026-12-26** — Staged `share/aclocal` + exported `ACLOCAL_PATH` in `uny_stage_build_deps` (`tend/pollinate.sh`) and ensured `pkgconf:dev` in `tend/grow-fruit.sh` (fixes `PKG_CHECK_MODULES` / `pkg.m4` failures on `libnftnl`, `libnsl`, `procps`); matched `lib*expect*.so` for `tcl 9` in `bloom/e/expect/flower.sh`.
 - **2026-12-26** — Systemic triage of 14 failed Wave 2 `Grow Fruit` runs: added `uny_sanitize_shebang` in `tend/pollinate.sh` + trunk repair in `tend/grow-fruit.sh` (fixes 10 stale `/uny/pkg/perl/5.44.0-6/bin/perl` shebang failures), required uploaded `unypkg-*.tar.*` asset when resolving `unypkg/root` bootstrap tags in `tend/grow-fruit.sh` (fixes 3 `trunk-2026.12-b34` upload-race failures), and dereferenced/repaired `/uny/pkg/*` symlinks in `archiving_source` / `uny_prepare_build` (fixes `util-linux` dangling `ltmain.sh` symlink).
