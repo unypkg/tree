@@ -1585,6 +1585,19 @@ t:1798139147
 Z:run=22372 lib=37478 dev=127896 doc=9465
 H:run=c1b35be0ed10e596e2e5f915afaef5314b8869bea222e908b3dde6edb9f077c3 lib=1fa0c62e8c46b18d0fa984a1d128fe547ff318d50b9e75b0ef0f3bff4cb521e7 dev=647c9f612875e28ef30a45e2f6a76b5938b2bfbb93032a8ecf175cedd25a82c9 doc=af5c7719eeb40803b83427f4b90fb04a4f4698da906d0133fd07176ce8aa35c8
 
+P:bzip2
+V:1.0.8-20
+U:https://github.com/unypkg/fruits/releases/download/bzip2-1.0.8-20
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=bzip2/1.0.8-20:lib,glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:75a94bea3918e612b879d6a11ca64b8689526147
+t:1798297665
+Z:run=22367 lib=37470 dev=127920 doc=9467
+H:run=5bbf5ba7697c15257d9bf34ed65db0afc002be95575a964063603314dbc72a07 lib=51aeca0cafbe2b1f8f7c44c2747e62585c012ac48d4214f0a250d63bd07d7663 dev=67156db057e8514cb66f90a2707e7b8aa380a764e7411a490c274207751d5f6e doc=7f29a0d25e61658f4fa2345116516811b767520ea55a30ce65bcdd6de722ccb0
+
 P:cmake
 V:4.5.1-1
 U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-1
