@@ -320,17 +320,17 @@ Z:run=405 lib=87984 dev=154891
 H:run=1339942533ccdece717b9e93d5f029ee98af04bdd65e039cdf58566c27580b8b lib=1a5b542f33de0be877d5553754291949c9718000abc55f2de4871b17a4bea0e6 dev=1d1b8e2be915c6c70582ef3ae794e6f97e8cffad253dbb7f3bc243a317f5b64b
 
 P:fontconfig
-V:2.18.4-5
-U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-5
+V:2.18.4-6
+U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-6
 A:run lib dev
-D:expat/2.11.0-22 freetype/2.15.0-9 glibc/2.44-23
-R:lib=expat/2.11.0-22:lib,freetype/2.15.0-9:lib,glibc/2.44-23:lib run=expat/2.11.0-22:lib,fontconfig/2.18.4-5:lib,freetype/2.15.0-9:lib,glibc/2.44-23:lib
-B:autoconf/2.73-6 automake/1.20-4 expat/2.11.0-22 freetype/2.15.0-9 gettext/1.0-8 glibc/2.44-23 gperf/3.3-19 libtool/2.6.2-6 linux-api-headers/7.3.9-19 perl/5.44.0-9 pkgconf/3.0.11-7 python/3.15.3-11 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-12 linux-api-headers/7.3.9-19 pkgconf/3.0.11-7
+D:expat/2.11.0-23 freetype/2.15.0-10 glibc/2.44-24
+R:lib=expat/2.11.0-23:lib,freetype/2.15.0-10:lib,glibc/2.44-24:lib run=expat/2.11.0-23:lib,fontconfig/2.18.4-6:lib,freetype/2.15.0-10:lib,glibc/2.44-24:lib
+B:autoconf/2.73-7 automake/1.20-5 expat/2.11.0-23 freetype/2.15.0-10 gettext/1.0-9 glibc/2.44-24 gperf/3.3-20 libtool/2.6.2-7 linux-api-headers/7.4-2 perl/5.44.0-10 pkgconf/3.0.11-8 python/3.15.3-12 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:1e5ede8f0ab27496cbaef2b96de4cd9c6c6ea0fa
-t:1798144203
-Z:run=52970 lib=186076 dev=10282
-H:run=e9613eb7244c77aaa9251462e1a47467ede1b387a94410d5a18ea2ab3b38ebd5 lib=57b260b515636ccf4d2ed75aa8eb1febeba2f28e501d1bc5b679156d8374c31e dev=f5f5f0c8daa6dbd1373ae2186322c4d4bd1786ffb71cbdadcf01dcd0121f1414
+t:1798310332
+Z:run=52972 lib=186083 dev=10290
+H:run=6581943b1bd6593e6edf15ca460454d03f618924da8ba7ce2c8f9823a44389dc lib=87bf0586f05922b270c7688fd581ca18b5043c6038998548b3898348a4eb7318 dev=57202cf89a04c7bd5cd9f033e27897a171c535e552173bb4e1adbe35629242f7
 
 P:freetype
 V:2.15.0-10
