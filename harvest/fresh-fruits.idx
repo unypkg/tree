@@ -385,17 +385,17 @@ Z:run=3024328 lib=1598363 dev=11374 doc=1092815
 H:run=f19f7352d95ddb4c3be94ed961bc6ed3518f18645e2458bd4a0c584a94da41e1 lib=9b961b907bc961c99c245d8526bae1b32699b3c21b26f8d6ad3ff2a234ec05cd dev=3a41d821acf22f52d64aaeefbaa7dd462cdad1bfb204b52e52d93a9c1ecdf954 doc=c1c868916cbefad6103897d910cfcf7a2903fb68be05a306651ab904ab568ff2
 
 P:ghostscript
-V:10.08.1-14
-U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-14
+V:10.08.1-15
+U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-15
 A:run lib dev doc
-D:expat/2.11.0-22 fontconfig/2.18.4-5 freetype/2.15.0-9 glibc/2.44-23 libjpeg-turbo/3.2.1-14 libpng/1.6.59-17 libtiff/4.7.2-13 zlib/1.4-25
-R:lib=expat/2.11.0-22:lib,fontconfig/2.18.4-5:lib,freetype/2.15.0-9:lib,glibc/2.44-23:lib,libjpeg-turbo/3.2.1-14:lib,libpng/1.6.59-17:lib,libtiff/4.7.2-13:lib,zlib/1.4-25:lib run=expat/2.11.0-22:lib,fontconfig/2.18.4-5:lib,freetype/2.15.0-9:lib,ghostscript/10.08.1-14:lib,glibc/2.44-23:lib,libjpeg-turbo/3.2.1-14:lib,libpng/1.6.59-17:lib,libtiff/4.7.2-13:lib,zlib/1.4-25:lib
-B:fontconfig/2.18.4-5 freetype/2.15.0-9 glibc/2.44-23 libjpeg-turbo/3.2.1-14 libpng/1.6.59-17 libtiff/4.7.2-13 libwebp/1.6.0-13 linux-api-headers/7.3.9-20 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+D:expat/2.11.0-23 fontconfig/2.18.4-6 freetype/2.15.0-10 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 zlib/1.4-26
+R:lib=expat/2.11.0-23:lib,fontconfig/2.18.4-6:lib,freetype/2.15.0-10:lib,glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,zlib/1.4-26:lib run=expat/2.11.0-23:lib,fontconfig/2.18.4-6:lib,freetype/2.15.0-10:lib,ghostscript/10.08.1-15:lib,glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,zlib/1.4-26:lib
+B:fontconfig/2.18.4-6 freetype/2.15.0-10 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libwebp/1.6.0-14 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:ac1cf68d3272ab9355959f054668920ec89a3418
-t:1798191388
-Z:run=13182993 lib=4057952 dev=663930 doc=11158822
-H:run=bd305bf174e4110cd1c20b325ac643a6a82ba665c53eb91a4684566e438ce29f lib=fff6b13ec3c13cf73a1b40722c0f87649aff0cb2b2a9d9684c7ac47331e8593b dev=0a469440af68898d67afee32e138e89704e0255dd727eef480870784caabf12f doc=9e0cfef0bc6f54d5b26783f4eccbbca0e6b79f44388319b317bbd7ec1744955f
+t:1798312017
+Z:run=13183675 lib=4057947 dev=663990 doc=11158827
+H:run=0880f52d7b37cef25bbf2dc3d92a5b62e272649b4dcd17108c5dfa0ec8097dc7 lib=1f39acd4f3103b11fa3b30e290f6b7224213bf5782415e946227377742df0dfe dev=83cd6f48bd103d444e05897e43c57f8149f820267331d9d646aaa9f447f9cb49 doc=80e9c0240098b631cef5ddc3c396ccf6e34ba3e12d0431a84a2863a0fa309be8
 
 P:git
 V:2.98.0-2
@@ -1083,17 +1083,17 @@ Z:run=998 lib=207972 dev=238100
 H:run=6b98fc6cef70a4710207961c081b9536c5e94c4158e68d2271a3112c015796ea lib=b4278c569d2c47f20390de401376aefa562a5fd7e1407a8dfdb82070d1658d07 dev=3f15548e400b924c6e48fb1bc10f51412379b252e8ebb93edcf70e287f9a863a
 
 P:openldap
-V:2.7.2-6
-U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-6
+V:2.7.2-7
+U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-7
 A:run lib dev doc
-D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,openldap/2.7.2-6:lib
-B:glibc/2.44-23 groff/1.25.0-5 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,openldap/2.7.2-7:lib
+B:glibc/2.44-24 groff/1.25.0-6 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
-t:1798156090
-Z:run=119533 lib=169315 dev=225076 doc=204221
-H:run=50e00a08b313095b0009879995c16f3ac7356f98074f7e189998247e4faa72cf lib=c8041b53bef70bd6d007e5d5edfc9f79584b6725bcc5dd7f6f376bad4eab8e40 dev=7c2183c889045a6ba0cf5feec7b893f71afe9451323dfeeb179247dcedf2086d doc=c6dd76d26b553e4b732a6041b8db0a68f409740f42ebf3047d5db47fb21ef88b
+t:1798312039
+Z:run=118091 lib=169377 dev=225032 doc=204458
+H:run=f1dd5151eb7b547017a4604f5bdfb3f25db545f5835f3187c1d085cdaa58bf59 lib=0669dff2657dd0988136f96cc23351664a554cc2605e4027e4709c9436367793 dev=254b133f120ebb5fed3b1c9a8b225c247c1f26f1140b09aa7dfb8523a8fa6b0d doc=e97e82726dfc882e013f80223ca75bdf5306c5427da207c194b6988f41e9b839
 
 P:openlitespeed
 V:1.9.6-6

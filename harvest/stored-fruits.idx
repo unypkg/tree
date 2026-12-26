@@ -4858,6 +4858,19 @@ t:1798191388
 Z:run=13182993 lib=4057952 dev=663930 doc=11158822
 H:run=bd305bf174e4110cd1c20b325ac643a6a82ba665c53eb91a4684566e438ce29f lib=fff6b13ec3c13cf73a1b40722c0f87649aff0cb2b2a9d9684c7ac47331e8593b dev=0a469440af68898d67afee32e138e89704e0255dd727eef480870784caabf12f doc=9e0cfef0bc6f54d5b26783f4eccbbca0e6b79f44388319b317bbd7ec1744955f
 
+P:ghostscript
+V:10.08.1-15
+U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-15
+A:run lib dev doc
+D:expat/2.11.0-23 fontconfig/2.18.4-6 freetype/2.15.0-10 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 zlib/1.4-26
+R:lib=expat/2.11.0-23:lib,fontconfig/2.18.4-6:lib,freetype/2.15.0-10:lib,glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,zlib/1.4-26:lib run=expat/2.11.0-23:lib,fontconfig/2.18.4-6:lib,freetype/2.15.0-10:lib,ghostscript/10.08.1-15:lib,glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,zlib/1.4-26:lib
+B:fontconfig/2.18.4-6 freetype/2.15.0-10 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libwebp/1.6.0-14 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:ac1cf68d3272ab9355959f054668920ec89a3418
+t:1798312017
+Z:run=13183675 lib=4057947 dev=663990 doc=11158827
+H:run=0880f52d7b37cef25bbf2dc3d92a5b62e272649b4dcd17108c5dfa0ec8097dc7 lib=1f39acd4f3103b11fa3b30e290f6b7224213bf5782415e946227377742df0dfe dev=83cd6f48bd103d444e05897e43c57f8149f820267331d9d646aaa9f447f9cb49 doc=80e9c0240098b631cef5ddc3c396ccf6e34ba3e12d0431a84a2863a0fa309be8
+
 P:git
 V:2.56.1-1
 U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-1
@@ -15846,6 +15859,19 @@ C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
 t:1798156090
 Z:run=119533 lib=169315 dev=225076 doc=204221
 H:run=50e00a08b313095b0009879995c16f3ac7356f98074f7e189998247e4faa72cf lib=c8041b53bef70bd6d007e5d5edfc9f79584b6725bcc5dd7f6f376bad4eab8e40 dev=7c2183c889045a6ba0cf5feec7b893f71afe9451323dfeeb179247dcedf2086d doc=c6dd76d26b553e4b732a6041b8db0a68f409740f42ebf3047d5db47fb21ef88b
+
+P:openldap
+V:2.7.2-7
+U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-7
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,openldap/2.7.2-7:lib
+B:glibc/2.44-24 groff/1.25.0-6 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
+t:1798312039
+Z:run=118091 lib=169377 dev=225032 doc=204458
+H:run=f1dd5151eb7b547017a4604f5bdfb3f25db545f5835f3187c1d085cdaa58bf59 lib=0669dff2657dd0988136f96cc23351664a554cc2605e4027e4709c9436367793 dev=254b133f120ebb5fed3b1c9a8b225c247c1f26f1140b09aa7dfb8523a8fa6b0d doc=e97e82726dfc882e013f80223ca75bdf5306c5427da207c194b6988f41e9b839
 
 P:openlitespeed
 V:1.9.5-1
