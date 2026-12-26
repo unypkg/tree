@@ -1441,6 +1441,19 @@ t:1798145226
 Z:run=13297 lib=427902 dev=456618 doc=12408
 H:run=0e7f07b993739c17218f4ce8fb92e9e08888a39eb5220f2eeb719492baeb19f6 lib=899210406195b4ccba6745c7cb3685f08593cb6baf585b6df872a5c5e39a6aba dev=5c836e252872ce05375956e2e37ee983429e80e51b012e80d9c79cbf7a9c8b64 doc=e543d042f0f9eae9542694cb016f3dfe2ec0c4c3b0684a6f2ddfeadc24d96e11
 
+P:brotli
+V:1.2.1-6
+U:https://github.com/unypkg/fruits/releases/download/brotli-1.2.1-6
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=brotli/1.2.1-6:lib,glibc/2.44-24:lib
+B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:db24a98aed38a16de78cc05ca15cdd8dc2a0d92d
+t:1798311460
+Z:run=13286 lib=428436 dev=457623 doc=12352
+H:run=3e2a3dcaa9d464be06493535dc7cde2b982764a1c23d6b36e5703cfbb54ee90d lib=fb452f69543e8a18426118f72d88cbf964921d03f3e5750f904cf6d8a3e013a3 dev=0b45b3b88a74fd0d85c27fbd9b981650fccaef3415ecc9c69da383a92a750610 doc=8511b34115c2d17b59591f3294e7b4841130518b3e166394a4dc63cf6fe1efaf
+
 P:bzip2
 V:1.0.8-1
 U:https://github.com/unypkg/fruits/releases/download/bzip2-1.0.8-1
@@ -18723,6 +18736,18 @@ C:9c28114a38866f6deeaa826db918293bc28ae410
 t:1797502405
 Z:run=360 dev=699125 doc=68445
 H:run=a9fb3a0260a002aa6e224ef0dc49c8aef81fb661d110f984fe81d588097ba029 dev=f6cc02c5dd377d904e3da6f711a25036bb165507bd16cfcb233b759e51deee5c doc=4a9939b73a0946cc3361d9489750c050e0536b839534bf0f00ad10d979574d8d
+
+P:snappy
+V:1.3.1-4
+U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-4
+A:run dev doc
+R:run=-
+B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:9c28114a38866f6deeaa826db918293bc28ae410
+t:1798311471
+Z:run=331 dev=695079 doc=67883
+H:run=445e46f47f062f0e0200db5f5d06dc0bfc01c15b12d18513815f5d9572dba45a dev=0f7ed6359a00c5b2f1e1d33b9ad5c759cf3728adb6aee0064ac32c9b4e32b731 doc=163ccb2e0002cca76b74465dab23f6d6ee26b58805f4a622be2941bfc8e2cbfc
 
 P:sqlite
 V:3.54.1-1
