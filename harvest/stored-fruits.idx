@@ -8125,6 +8125,19 @@ t:1798310649
 Z:run=476844
 H:run=4a8196b1a3609e173f7ff208f4871e899df34eb55d34fd03d4c693211c86133d
 
+P:libcap
+V:sig.libcap.2.78-1
+U:https://github.com/unypkg/fruits/releases/download/libcap-sig.libcap.2.78-1
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,libcap/sig.libcap.2.78-1:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:8547eb27aec3bd0c137c4c2cfa915b176d3f9f1a
+t:1798317516
+Z:run=26528 lib=27914 dev=5288 doc=29450
+H:run=b752a0c7f6de26edbc85a143a897ade2cfe5851e773c6aa4a9d87c4efd00c37f lib=70aefea47f2dee6fc2528008747ee2fb564d73c12767e04aab5fcb6d2510f327 dev=9a4f34975096b04902914ab83593b783180bfa3e30df78870bfdef8d50877847 doc=b69b47d648a5dd1abc9ecf05860e7775e4263305495f9837bdad9c1e0bf472f2
+
 P:libevent
 V:2.2.2-alpha-1
 U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2-alpha-1
@@ -12070,6 +12083,19 @@ C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
 t:1798311677
 Z:run=69839 lib=329526 dev=29940 doc=10427
 H:run=72e4da4b397726cd530e245f90868c3b4a4150f9d6d8692307e8cd884230ac9c lib=d6d9bcd659217eb656ec738a1ff5cbf8fa01ddc47a477a75a0e660612be9bc91 dev=02752cdcba3692f4f8ef95d06abdb702b4f159dfd60e260d135454a8d1f515de doc=c21a9f7fa3c06b531bbec136e20c47f594fd11ad9fce4d2a1566fdfcf6cd4bf1
+
+P:libxcrypt
+V:4.5.2-1
+U:https://github.com/unypkg/fruits/releases/download/libxcrypt-4.5.2-1
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=libxcrypt/4.5.2-1:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:db70b42bd7b2a5b00a8580c8dec0aa66791c950a
+t:1798317531
+Z:run=350 lib=93649 dev=4410 doc=11690
+H:run=529d086e547c5b41407afb7bbdff6890d487b2614905f7435d564f5da7f4819e lib=89bb81e1f8e81b52217237d5cad69f0222c1ae4b5ab6b0d9e377494a80665d3d dev=6e321faf142ac2ebc0ee57fe928af1ffaaf578764ee8d96662f0a24518611357 doc=6fbec0fffa544be8af8edbb3d261b3d8efbdc7f998f77ca19e0b2b6a59add91e
 
 P:libxml2
 V:2.15.4-1
