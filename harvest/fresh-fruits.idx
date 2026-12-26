@@ -1096,17 +1096,17 @@ Z:run=118091 lib=169377 dev=225032 doc=204458
 H:run=f1dd5151eb7b547017a4604f5bdfb3f25db545f5835f3187c1d085cdaa58bf59 lib=0669dff2657dd0988136f96cc23351664a554cc2605e4027e4709c9436367793 dev=254b133f120ebb5fed3b1c9a8b225c247c1f26f1140b09aa7dfb8523a8fa6b0d doc=e97e82726dfc882e013f80223ca75bdf5306c5427da207c194b6988f41e9b839
 
 P:openlitespeed
-V:1.9.6-6
-U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-6
+V:1.9.6-7
+U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-7
 A:run
-D:expat/2.11.0-22 gcc/16.2.0-10 glibc/2.44-23 libaio/0.3.113-25 libmaxminddb/1.14.1-21 libxcrypt/4.5.2-1 openssl/4.1.1-16 pcre2/10.50-11 zlib/1.4-25
-R:run=expat/2.11.0-22:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libaio/0.3.113-25:lib,libmaxminddb/1.14.1-21:lib,libxcrypt/4.5.2-1:run,openssl/4.1.1-16:lib,pcre2/10.50-11:lib,zlib/1.4-25:lib
-B:boringssl/10831.7f17238-13 brotli/1.2.1-5 cmake/4.5.1-16 curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 go/1.27.5-21 ip2location/8.7.0-24 libaio/0.3.113-25 libbcrypt/39.55ff6434-12 libcap/2.78-1 libevent/2.2.2.alpha-11 libinjection/4.0.3-10 libmaxminddb/1.14.1-21 libxcrypt/4.5.2-1 libxml2/2.15.4-9 linux-api-headers/7.3.9-19 lmdb/1.0.4-21 pcre2/10.50-11 re2c/4.6-11 udns/0.4-25 yajl/2.1.0-5 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:expat/2.11.0-23 gcc/16.2.0-13 glibc/2.44-24 libaio/0.3.113-26 libmaxminddb/1.14.1-22 libxcrypt/4.5.2-1 openssl/4.1.1-17 pcre2/10.50-12 zlib/1.4-26
+R:run=expat/2.11.0-23:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libaio/0.3.113-26:lib,libmaxminddb/1.14.1-22:lib,libxcrypt/4.5.2-1:run,openssl/4.1.1-17:lib,pcre2/10.50-12:lib,zlib/1.4-26:lib
+B:boringssl/10865.f24cd3c-2 brotli/1.2.1-6 cmake/4.5.2-2 curl/8.24.0-12 expat/2.11.0-23 glibc/2.44-24 go/1.27.5-22 ip2location/8.7.1-2 libaio/0.3.113-26 libbcrypt/39.55ff6434-13 libcap/2.78-1 libevent/2.2.2.alpha-13 libinjection/4.0.3-11 libmaxminddb/1.14.1-22 libxcrypt/4.5.2-1 libxml2/2.15.4-10 linux-api-headers/7.4-2 lmdb/1.0.4-22 pcre2/10.50-12 re2c/4.6-12 udns/0.4-26 yajl/2.1.0-6 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:7442a87c59402b9e919398717d1c92d0fb4f44f4
-t:1798154043
-Z:run=13740314
-H:run=3ab7a983e39156ec9f6c7da5b4584684fa6a729714e14bff04c1d293071ef99a
+t:1798312068
+Z:run=13740129
+H:run=81afec3a1699d219cadbea5e9c359ccb77eb4f4b240437e786f19e67b1dd63dc
 
 P:openresty
 V:1.31.9.1-10
