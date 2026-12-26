@@ -7164,6 +7164,19 @@ t:1798142729
 Z:run=153095 doc=41882
 H:run=8e28a980544d88d3d45a073b029079c4be4607ccf112c72512c15523b313dd89 doc=297f7dbb3c8b2764365de04845545649f4f0028e884815aee16d40f556a8ceba
 
+P:less
+V:714-7
+U:https://github.com/unypkg/fruits/releases/download/less-714-7
+A:run doc
+D:glibc/2.44-24 ncurses/6.6-1
+R:run=glibc/2.44-24:lib,ncurses/6.6-1:run
+B:gcc/16.2.0-13 glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:470c9667b39e03b7ccf6b70abe4c6b2ba3ac137a
+t:1798299301
+Z:run=153105 doc=41881
+H:run=17477b7be7ac7944bab0edc761dc7caf801a174e108de969fe926faeb0110d4b doc=48781b93ece819752fc758ae87cf5a7cc1dc2f572a062096a558b4c576b7a1a7
+
 P:libaio
 V:0.3.113-1
 U:https://github.com/unypkg/fruits/releases/download/libaio-0.3.113-1
@@ -10940,6 +10953,19 @@ C:88eac65736853fe5298cb8498ce8ee0857826960
 t:1798142723
 Z:run=337917 lib=18970 dev=92741 doc=107131
 H:run=7da80925751162f6b1ef4d9840de4624b67c0ff7cf871f6e4175a7e6fb52c35e lib=4a36b9e44c7d69d78fd2f2558bfaedf615e998eea94e8c5a53be8803d0e79727 dev=65339490d96876feeafa101f145718eb5c3e4eb045a47764d85d48cdb070c301 doc=167d28c59785812737ef9e33ac6542706cae0beb8b1cc38ba7b0645b1b9c8864
+
+P:libtool
+V:2.6.2-7
+U:https://github.com/unypkg/fruits/releases/download/libtool-2.6.2-7
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=libtool/2.6.2-7:lib
+B:gcc/16.2.0-13 glibc/2.44-24 linux-api-headers/7.4-2 m4/1.4.21-25
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:88eac65736853fe5298cb8498ce8ee0857826960
+t:1798299313
+Z:run=337905 lib=18967 dev=92741 doc=107132
+H:run=1f550ff780495774894b19fe2efcdb77ab3dea163e650843b0a701e7fac6dc0c lib=3373802a91c1accee4e54971347cd613e52aba9c2dfe41aa28ac50ba4197a3cf dev=502c2cda472fca39fb2b7f4a51b4e90c398cf2e12fdae6c735dc94c4db15b784 doc=b3d459558affc13abb8107b7df4ac4532464b6a459b7080b8fa3bbb2488b3666
 
 P:libunistring
 V:1.5-1
@@ -16848,6 +16874,19 @@ t:1798142726
 Z:run=55643 lib=53895 dev=15130 doc=20674
 H:run=0dbb7e86348c352679475e7b665bd4140e0c6385f47ae18efd0dc5450f6aa8e9 lib=baf2d6ed3b70098e4c0dffc0cf371a76de73fc06d48f4a72b29eb8a7ef983378 dev=8177f6bd3534d74d261752595e65c3899c3ba398ce1b61d5b7998341a4002ff9 doc=1787899fdfcc65aaa26da3dc5f815bbe0106ea7200766738560bc2bf0c4c6850
 
+P:pkgconf
+V:3.0.11-8
+U:https://github.com/unypkg/fruits/releases/download/pkgconf-3.0.11-8
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,pkgconf/3.0.11-8:lib
+B:gcc/16.2.0-13 glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:79557f836f62fb7814979b9bae4ec16b4bde0c2f
+t:1798299296
+Z:run=55636 lib=53891 dev=15128 doc=20671
+H:run=ffcd5d98971d10587f723323d2147081714e9b06372312b2d1be0bb078883286 lib=a6b9d9a5f137c40f6c98ecb4fc6e6ae1ec50152587319ee5d503f078dcf50e70 dev=fe6279e0cbb98ab494a9a61f813a0bd1d7812f0257972023101e66c07ed73544 doc=ab286ebe3b335d7de125c979e4687dfcc3ed24403e548a097d640002f9448f42
+
 P:postfix
 V:3.11.8-1
 U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-1
@@ -17429,6 +17468,19 @@ C:fc794b278040b2d6dc305aa53c4e02c6981017f0
 t:1798141440
 Z:run=53450104 lib=4526458 dev=21189442 doc=9404
 H:run=e59345d66a95e75ca56e5d5dd0d6598ffeadf2aed8a081f5ca9665e93799ccb9 lib=b525948bb09cc2d29869ead9a57402a6ef561c8c7a926303376559c7a44cb717 dev=177224415b884aa37b40edaacd78cc519844dfcfd9b8da7b1d2315f70659ede5 doc=0d10783d17569f58db9f1196205790d7f64f13b5b492cdeedd3a5414ed36b742
+
+P:python
+V:3.15.3-12
+U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-12
+A:run lib dev doc
+D:bzip2/1.0.8-20 expat/2.11.0-23 glibc/2.44-24 libffi/3.8.3-22 ncurses/6.6-1 openssl/4.1.1-17 readline/8.3-1 sqlite/3.55.0-17 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
+R:lib=bzip2/1.0.8-20:lib,expat/2.11.0-23:lib,glibc/2.44-24:lib,libffi/3.8.3-22:lib,ncurses/6.6-1:run,openssl/4.1.1-17:lib,readline/8.3-1:run,sqlite/3.55.0-17:lib,xz/5.8.5-26:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=glibc/2.44-24:lib,python/3.15.3-12:lib
+B:bzip2/1.0.8-20 expat/2.11.0-23 glibc/2.44-24 libffi/3.8.3-22 linux-api-headers/7.4-2 ncurses/6.6-1 openssl/4.1.1-17 readline/8.3-1 sqlite/3.55.0-17 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:fc794b278040b2d6dc305aa53c4e02c6981017f0
+t:1798299310
+Z:run=53449361 lib=4526449 dev=21203144 doc=9404
+H:run=400101f7a18764c9966ededbcde6852988f0fb0f7c3bc5ff4dfc8a018cfad035 lib=6c11e2d2e680cf685bef253f36986740f3ba899c59f7245dc320143ae23dcdea dev=52bc5206a20a27c259fd1c41f7ab112c5d85e137235b94cd10a8fa9ec0bda295 doc=85feebdb7e9fb1fb6d79504be48eb2dcad7621bcf06205da0208b14da09d9d76
 
 P:rclone
 V:1.76.0-1
