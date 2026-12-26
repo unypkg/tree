@@ -80,6 +80,8 @@ if [[ -f /etc/ssl/certs/ca-certificates.crt && ! -f /uny/etc/ssl/certs/ca-certif
     cp -L /etc/ssl/certs/ca-certificates.crt /uny/etc/ssl/certs/ca-certificates.crt
 fi
 if [[ -n "${UNY_UNYPKG_DIR:-}" && -d "$UNY_UNYPKG_DIR" ]]; then
+    # trunk-* may have /uny/pkg/unypkg/{bin,lib} as symlinks from self-update; replace cleanly.
+    rm -rf /uny/pkg/unypkg/bin /uny/pkg/unypkg/lib /uny/pkg/unypkg/keys /uny/pkg/unypkg/inst
     cp -a "$UNY_UNYPKG_DIR"/* /uny/pkg/unypkg/
 fi
 chmod +x /uny/pkg/unypkg/bin/unyp /uny/pkg/unypkg/bin/unyc
