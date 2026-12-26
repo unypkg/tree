@@ -4277,6 +4277,19 @@ t:1798142615
 Z:run=76041977 lib=1773852 lib-atomic=12070 lib-gcc=90270 lib-gomp=176782 lib-stdcxx=1029898 dev=43323120 doc=2300341
 H:run=db27df6aef799129a6ef21ad54fdf1dddc811ed4d39a6204fe77af9d7b390797 lib=2450d3bde8d9de430202568db8c61d135c531c880aa74ee58c098cf70b7ad46a lib-atomic=0a42c8231f0771f055db54cf896271742b2fb41e393bd6c6d2cd073e05ac0c96 lib-gcc=b25ef9d31a9d31505285b168bb76eb710e9318f5212916b8bb739cddf9734265 lib-gomp=3a10f15f3eb87cf78e126e171bde3ca0cdd76d1fda46edb8b6f8323fa7c1178f lib-stdcxx=b48fcf2170785cb6ecb6903ca1d64dd9fc77121390409824bb092ba794820382 dev=fa2644eb8f02f7a694239fb86f30ad7d571ffae743153cc9a6fbe2c485ce92b1 doc=405e14556f3e28a2b0c72e559c681914e7f6fa8c921ba594a4a656bbff45de5b
 
+P:gcc
+V:16.2.0-13
+U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-13
+A:run lib lib-atomic lib-gcc lib-gomp lib-stdcxx dev doc
+D:glibc/2.44-24 gmp/6.3.0-26 mpc/1.4.1-10 mpfr/4.2.2-18 zlib/1.4-26 zstd/1.6.0-20
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,glibc/2.44-24:lib lib-atomic=glibc/2.44-24:lib lib-gcc=glibc/2.44-24:lib lib-gomp=glibc/2.44-24:lib lib-stdcxx=gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-atomic,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-gomp,gcc/16.2.0-13:lib-stdcxx,glibc/2.44-24:dev,glibc/2.44-24:lib,gmp/6.3.0-26:lib,mpc/1.4.1-10:lib,mpfr/4.2.2-18:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:binutils/2.47-11 glibc/2.44-24 gmp/6.3.0-26 linux-api-headers/7.4-2 mpc/1.4.1-10 mpfr/4.2.2-18 zlib/1.4-26 zstd/1.6.0-20
+T:glibc/2.44-24 binutils/2.47-11 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:1831ac03fd08e3400c16b29f21762e6b326a618d
+t:1798299152
+Z:run=76087210 lib=1773918 lib-atomic=12077 lib-gcc=90280 lib-gomp=176793 lib-stdcxx=1029897 dev=43323739 doc=2300364
+H:run=49609b1ca6fc69d2135a6c7a429aeb5d66d5e9463c7992f87d50223b2d212fbb lib=3584b09f098b815eb7ea5ef10eb2d2fea150e743f0e09a5997d04818eff396c1 lib-atomic=bd383d2eab94c6b780ad88eea902a625ccb883372d8129d44fa246c9e3d7bc78 lib-gcc=07917ee3a90bde1a855d12d36cf3af035e187f61fd677bd16e3faad0adc6dba3 lib-gomp=d9b14eed4f2ddfda913f520c6393d66134cfde318831fa9937681fbfcfef09f5 lib-stdcxx=56b95710e6998f5a3b61b78e11d2bf8dbfdcc111857f58111866d41c1178338d dev=e896339e5559dd41a7197d9de0a88086d1c8933221f44c341874dbc05ff94fc7 doc=c5389a9b01abc0b161d4663f087e2bfa4771e9ef340a8bb462fadcd7311575b4
+
 P:gdb
 V:18.1-1
 U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-1
