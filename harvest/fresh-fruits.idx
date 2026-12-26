@@ -1366,17 +1366,17 @@ Z:run=13522984 lib=5021893 dev=320089 doc=10404
 H:run=6dcd21a91997fd14d9f99c148de7d810d5d0f15ab0bce66add2e10e1992b9788 lib=81e19ac51e30a356caa8ea9a9b40db9251aec400ea653a9b8818c0fbf55cd5be dev=b2f04ce48b882b36fbb9a839151d41edea588c4cdb5fb86107e3004bb7ec36c1 doc=db7ee03887e475c0234c1bbe7330a84d8b499606c133451b3517fa2a1a469bff
 
 P:rust
-V:1.101.0-1
-U:https://github.com/unypkg/fruits/releases/download/rust-1.101.0-1
+V:1.101.0-2
+U:https://github.com/unypkg/fruits/releases/download/rust-1.101.0-2
 A:run lib doc
-D:gcc/16.2.0-10 glibc/2.44-23 openssl/4.1.1-16 zlib/1.4-25
-R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,zlib/1.4-25:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,openssl/4.1.1-16:lib,rust/1.101.0-1:lib,zlib/1.4-25:lib
-B:cmake/4.5.2-1 curl/8.24.0-11 glibc/2.44-23 linux-api-headers/7.4-1 ninja/1.13.2-7 openssl/4.1.1-16 python/3.15.3-11 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.4-1 pkgconf/3.0.11-5
+D:gcc/16.2.0-13 glibc/2.44-24 openssl/4.1.1-17 zlib/1.4-26
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,zlib/1.4-26:lib run=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,openssl/4.1.1-17:lib,rust/1.101.0-2:lib,zlib/1.4-26:lib
+B:cmake/4.5.2-2 curl/8.24.0-12 glibc/2.44-24 linux-api-headers/7.4-2 ninja/1.13.2-8 openssl/4.1.1-17 python/3.15.3-12 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:cfbec056cdf4b17b769577b37d38d1d6be234a55
-t:1798232079
-Z:run=278307032 lib=82367525 doc=100833
-H:run=0c81ee1a0178cfdec1759cc108b32c919c1a62d5d20bedbda2ac875140cee1a8 lib=3e447585d4e63ed6a5b901ae23f513798e7e3a024a863fe96f4e7decfad0a726 doc=c7cdc67adabcb3353b4ecf84636a98c3c2d104670d6ed03fd0f01026f454f593
+t:1798316807
+Z:run=278307361 lib=82367530 doc=100847
+H:run=08212c448f59b9f7a9fdcda9753f5ae8d218a9688d33fe88945900e6fd51ac19 lib=ee2dcc66a497e5cbfa9add1cb5f62714f0cacabf40a9fed99006c068492df517 doc=97a17fda3185dfb212d89b9705a89b2a94596ffa68366f7923de51912282e2ae
 
 P:snappy
 V:1.3.1-4
