@@ -1252,17 +1252,17 @@ Z:run=615035 lib=361195 dev=157821 doc=289035
 H:run=3ff47b696afb4d76b2f5edd078b817b6902aa2ce581119a0da7a8e4fe8e0d643 lib=119af4e89d2596fbcc82ca7d09fe1f09bfe88651ef2969f04787117aacec75e7 dev=ac17c92cfadf6caa3a91bf8c0a5421d1864954a7c543115449043b7422a7f3aa doc=9840607202117cde50e4e565fa64c11dfe5ba0b0a7ec893abdf9444956af2e14
 
 P:postgresql
-V:19.0-6
-U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-6
+V:19.0-7
+U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-7
 A:run lib dev
-D:gcc/16.2.0-10 glibc/2.44-23 icu/77.1-11 ncurses/6.6-1 openssl/4.1.1-16 readline/8.3-1 zlib/1.4-25
-R:lib=glibc/2.44-23:lib,openssl/4.1.1-16:lib run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,icu/77.1-11:lib,ncurses/6.6-1:run,openssl/4.1.1-16:lib,postgresql/19.0-6:lib,readline/8.3-1:run,zlib/1.4-25:lib
-B:glibc/2.44-23 icu/77.1-11 linux-api-headers/7.3.9-19 openssl/4.1.1-16 pkgconf/3.0.11-7 readline/8.3-1 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-7
+D:gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 ncurses/6.6-1 openssl/4.1.1-17 readline/8.3-1 zlib/1.4-26
+R:lib=glibc/2.44-24:lib,openssl/4.1.1-17:lib run=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,ncurses/6.6-1:run,openssl/4.1.1-17:lib,postgresql/19.0-7:lib,readline/8.3-1:run,zlib/1.4-26:lib
+B:glibc/2.44-24 icu/77.1-12 linux-api-headers/7.4-2 openssl/4.1.1-17 pkgconf/3.0.11-8 readline/8.3-1 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:5c839a2a08b9b87a349be97371fac6c5a2873b10
-t:1798143791
-Z:run=6807734 lib=1358145 dev=2061673
-H:run=b7966508c66795b031df7527074a1c76983db58f77d8d64139ac768fa63d5142 lib=94e2a1c32afa6d739a1f9440d8cc173e77fa9ee734fcd59ece4531798ab65268 dev=21d2bd8df3f055a2f4bad95c70fe186e8cc11a7830791ea2d8be4e019f590007
+t:1798310306
+Z:run=6809541 lib=1358109 dev=2062068
+H:run=cc875407e8141719b19784770df3c6a71a61b2eadf9b25d8766e9468142bc4b3 lib=b0490d58c30b5462c0cf97c5322ff7f865b57c28ced37eadb6f9d53a8a824310 dev=3b64341c2ffc0483cdb4310a5e52616feff502984261763f06df381e0dddb086
 
 P:procps
 V:4.0.8-22
