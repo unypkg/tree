@@ -695,17 +695,17 @@ Z:run=7796 lib=12577 dev=54960 doc=185
 H:run=7c57cb84d2efa9274643641e3314b8d2f995c2e296713f288ca7cf79fa441152 lib=431a452b5d1c10ba63010f18178d2921a842bf4b1512508ccfd73f5ca89d5a69 dev=be7730a4bfc1b4672a589242adaa3728e9dc7199183f046ced4a0eb7e448bbf8 doc=5d48269d458d1115c0a431e00effcd25130f72cfc64c202a1a193fc386ef131c
 
 P:libmnl
-V:1.0.5-22
-U:https://github.com/unypkg/fruits/releases/download/libmnl-1.0.5-22
+V:1.0.5-23
+U:https://github.com/unypkg/fruits/releases/download/libmnl-1.0.5-23
 A:run lib dev
-D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=libmnl/1.0.5-22:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=libmnl/1.0.5-23:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:4ced2846df0d34c5b435bc2a3dda0b8cffe97b23
-t:1798139151
-Z:run=351 lib=8758 dev=2439
-H:run=fa5b5677af3043bae7e78647e3960b5cd4f6a3071f8d162f85ffe1bd532de899 lib=09e84ad42493399d96676fef0ffe24c529c97473663c39de0daa954b8b887615 dev=1a9965f4a970e0e53dd043d3bfe2efe70aafcc72cdf525a06f006ed103ad0334
+t:1798298314
+Z:run=347 lib=8759 dev=2438
+H:run=7e923d0758fcfa4f5245bda460116978139260b6b155e43511c9a9b12e371b1c lib=26f23d762e268c12c4a085d18ea9ce75576b9d7cf09ef02b18d101c0fe41b37a dev=b6836938eeef73da479b2fe974c889682a2a6d3821b9a9aed263fbc72593fb1c
 
 P:libnftnl
 V:1.3.2-12
@@ -824,17 +824,17 @@ Z:run=126839 lib=23943 dev=42937
 H:run=c303bebeb6b5c22b69e977ecf827e0d693fa565d36da262956ae42d1ff406c37 lib=6b414f95f8cee6d66afbdf264e38b5b2bddf15fb168a03ff9a437f5428f38086 dev=098110c2b3d74dc1a1ddd40291cee10de50d79eed684cb933366b443034dcefe
 
 P:libuv
-V:1.53.0-21
-U:https://github.com/unypkg/fruits/releases/download/libuv-1.53.0-21
+V:1.53.0-22
+U:https://github.com/unypkg/fruits/releases/download/libuv-1.53.0-22
 A:run lib dev
-D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=libuv/1.53.0-21:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=libuv/1.53.0-22:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:b2f1760973bfaed11a0b8e76b321b9620f8e76f8
-t:1798139159
-Z:run=350 lib=113558 dev=23673
-H:run=d513a3eec4e6e292e9aca2af12885d43902facb8653119c9d54896e7839e5e87 lib=5f578f9d88d8ae63c287055c5257ba0f49e04cea9ee2ae48767bbcc1294d5dfb dev=b8f515f06487122fa5233dcd11064f573045a850df7478d0af0ca87e761b003a
+t:1798298309
+Z:run=349 lib=113560 dev=23678
+H:run=f7029377ca4c916f2d09e9f48f4f0f1eba4e2e6ee892ea78eb276d408b1d1f6e lib=4d36640db4ea80e65d95f8276586ca0c8e8090e78569ead144d30dc634a45264 dev=27048cb473537c23d8074a1d1a4dcad8936e0cd6d6c0ea60fd061bf4952c2736
 
 P:libwebp
 V:1.6.0-13
@@ -1070,17 +1070,17 @@ Z:run=176557
 H:run=4a1bbd712171715d8208fa447a01e90eba6b1bdf397d91e82a915597e26da7a3
 
 P:oniguruma
-V:6.9.10-24
-U:https://github.com/unypkg/fruits/releases/download/oniguruma-6.9.10-24
+V:6.9.10-25
+U:https://github.com/unypkg/fruits/releases/download/oniguruma-6.9.10-25
 A:run lib dev
-D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=oniguruma/6.9.10-24:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=oniguruma/6.9.10-25:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:4ef89209a239c1aea328cf13c05a2807e5c146d1
-t:1798139207
-Z:run=997 lib=207976 dev=238115
-H:run=f55982fe9dd298d070a3f03e0e9f41aff58e80bb117a2791cef0a3b8b871259b lib=83a9572dd789960eb1c579f01a7afc0f3be91f5cd0f9b5f5b1933ff94b7158a3 dev=b019b9c6a9e3da34cd137de07b8783e022ea3bb9a7cff5ba687448c010102f8f
+t:1798298312
+Z:run=998 lib=207972 dev=238100
+H:run=6b98fc6cef70a4710207961c081b9536c5e94c4158e68d2271a3112c015796ea lib=b4278c569d2c47f20390de401376aefa562a5fd7e1407a8dfdb82070d1658d07 dev=3f15548e400b924c6e48fb1bc10f51412379b252e8ebb93edcf70e287f9a863a
 
 P:openldap
 V:2.7.2-6
