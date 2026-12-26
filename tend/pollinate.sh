@@ -690,6 +690,39 @@ function uny_verify_interp {
     return 0
 }
 
+# Atomically strip an ELF file to avoid SIGBUS on self-mapped libraries
+# (e.g. binutils strip modifying its own libsframe.so) while preserving hardlinks.
+function uny_atomic_strip {
+    local f="$1"
+    local search_root="${2:-}"
+    local tmp_f="${f}.strip.tmp"
+    local nlink sib
+    local -a siblings=()
+
+    if ! strip --strip-unneeded -o "$tmp_f" "$f" 2>/dev/null; then
+        rm -f "$tmp_f"
+        return 0
+    fi
+    chmod --reference="$f" "$tmp_f" 2>/dev/null || true
+    chown --reference="$f" "$tmp_f" 2>/dev/null || true
+
+    nlink="$(stat -c '%h' "$f" 2>/dev/null || echo 1)"
+    if [[ $nlink -gt 1 && -n $search_root && -d $search_root ]]; then
+        while IFS= read -r -d '' sib; do
+            siblings+=("$sib")
+        done < <(find "$search_root" -xdev -samefile "$f" -print0 2>/dev/null)
+        if [[ ${#siblings[@]} -gt 0 ]]; then
+            for sib in "${siblings[@]}"; do
+                ln -f "$tmp_f" "$sib"
+            done
+            rm -f "$tmp_f"
+            return 0
+        fi
+    fi
+
+    mv -f "$tmp_f" "$f"
+}
+
 # Finalize a built package in /uny/pkg/<pkgname>/<pkgver_rev>
 function uny_finalize_pkg {
     local name="${1:-$pkgname}"
@@ -727,7 +760,7 @@ function uny_finalize_pkg {
         fi
         uny_is_elf "$f" || continue
 
-        strip --strip-unneeded "$f" 2>/dev/null || true
+        uny_atomic_strip "$f" "$pkgdir"
 
         if command -v readelf >/dev/null 2>&1; then
             while IFS= read -r soname; do
@@ -1029,7 +1062,7 @@ function uny_strip_pkg {
             seen_inodes["$dev_ino"]=1
         fi
         uny_is_elf "$f" || continue
-        strip --strip-unneeded "$f" 2>/dev/null || true
+        uny_atomic_strip "$f" "$target_dir"
     done < <(find "$target_dir" -type f -print0)
 }
 

@@ -11,6 +11,7 @@
 
 ## Context Log (Reverse-Chronological)
 
+- **2026-12-26** — Replaced in-place `strip --strip-unneeded` in `tend/pollinate.sh` with `uny_atomic_strip` (temp file + atomic `mv -f`, or `ln -f` across `-samefile` siblings when `nlink > 1`) to fix `SIGBUS` / truncated `libsframe.so.3` during `grow-sapling` while preserving hardlinks.
 - **2026-12-25** — Added stateless `harvest/rebuild-after` ISO-8601 UTC watermark for zero-diff full-tree rebuilds via `tend/gardener.sh` (compares against existing `fresh-fruits.idx` `t:` epoch, no schema changes).
 - **2026-12-25** — Retired legacy `branches/` generated DAG (`branches.md`, `branches.svg`) and removed the `render-dag` auto-commit job from `.github/workflows/validate.yml` in favor of the live GitHub Pages DAG dashboard (`https://unypkg.github.io/tree/`).
 - **2026-12-25** — Added zero-build static GitHub Pages DAG dashboard (`web/` using Cytoscape.js + ELK) deployed to `https://unypkg.github.io/tree/` by `gardener.yml` (`deploy-pages` job, job-level concurrency split), powered by `tend/gardener.sh --status-json`.
