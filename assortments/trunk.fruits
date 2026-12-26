@@ -25,3 +25,7 @@ pkgconf/latest
 git/latest
 rsync/latest
 ninja/latest
+libcap/latest/dev
+libxcrypt/latest/dev
+ncurses/latest/dev
+readline/latest/dev
