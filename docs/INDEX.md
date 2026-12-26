@@ -11,6 +11,7 @@
 
 ## Context Log (Reverse-Chronological)
 
+- **2026-12-26** — Systemic triage of 14 failed Wave 2 `Grow Fruit` runs: added `uny_sanitize_shebang` in `tend/pollinate.sh` + trunk repair in `tend/grow-fruit.sh` (fixes 10 stale `/uny/pkg/perl/5.44.0-6/bin/perl` shebang failures), required uploaded `unypkg-*.tar.*` asset when resolving `unypkg/root` bootstrap tags in `tend/grow-fruit.sh` (fixes 3 `trunk-2026.12-b34` upload-race failures), and dereferenced/repaired `/uny/pkg/*` symlinks in `archiving_source` / `uny_prepare_build` (fixes `util-linux` dangling `ltmain.sh` symlink).
 - **2026-12-26** — Filtered pre-watermark (`createdAt < harvest/rebuild-after`) `Grow Fruit` runs before download and skipped stanzas already in `harvest/fresh-fruits.idx` or `harvest/stored-fruits.idx` (matching `H:` or `t >= incoming_t`) during `tend/gardener.sh --harvest`.
 - **2026-12-26** — Dogfooded `rsign2` fruit from `unypkg/fruits` (SHA-256 verified against `harvest/fresh-fruits.idx`, `cargo install` fallback) in `gardener.yml`, and moved `ensure_latest_dev` outside `if [[ ${#uny_bdeps[@]} -gt 0 ]]` in `tend/grow-fruit.sh` so zero-bdep packages like `linux-api-headers` get `glibc:dev` / `gcc:dev` over `:lib`-only trunk dirs.
 - **2026-12-26** — Replaced in-place `strip --strip-unneeded` in `tend/pollinate.sh` with `uny_atomic_strip` (temp file + atomic `mv -f`, or `ln -f` across `-samefile` siblings when `nlink > 1`) to fix `SIGBUS` / truncated `libsframe.so.3` during `grow-sapling` while preserving hardlinks.

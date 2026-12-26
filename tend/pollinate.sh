@@ -181,6 +181,19 @@ function archiving_source {
     [[ -z "${keep_git_dir:-}" ]] && rm -rf "$pkg_git_repo_dir"/.git "$pkg_git_repo_dir"/.git*
     [[ -d "$pkgname-$latest_ver" ]] && rm -rf "$pkgname-$latest_ver"
     mv -v "$pkg_git_repo_dir" "$pkgname-$latest_ver"
+    # Dereference symlinks pointing into /uny/pkg/ so pollen tarballs never bake in version-pinned paths.
+    local sym target tmp_sym
+    while IFS= read -r -d '' sym; do
+        target="$(readlink "$sym" 2>/dev/null || true)"
+        if [[ "$target" == /uny/pkg/* && -e "$sym" ]]; then
+            tmp_sym="$(mktemp "${sym}.uny.XXXXXX")"
+            if cp -L --preserve=mode "$sym" "$tmp_sym" 2>/dev/null; then
+                mv -f "$tmp_sym" "$sym"
+            else
+                rm -f "$tmp_sym"
+            fi
+        fi
+    done < <(find "$pkgname-$latest_ver" -type l -print0)
     if [[ "${UNY_ARCHIVE_FORMAT:-xz}" == "zst" ]]; then
         tar --zstd -cf "$pkgname-$latest_ver".tar.zst "$pkgname-$latest_ver"
     else
@@ -723,6 +736,42 @@ function uny_atomic_strip {
     mv -f "$tmp_f" "$f"
 }
 
+# Rewrite cross-package interpreter shebangs (#!/uny/pkg/<dep>/<ver>/bin/<interp>)
+# to #!/uny/nux/bin/<interp> so dep revision bumps and unyp gc never break installed tools.
+function uny_sanitize_shebang {
+    local f="$1"
+    local self_pkg="${2:-}"
+    local only_broken="${3:-0}"
+    local magic first_line rest interp_pkg interp_path interp_name interp_args new_line tmp_f
+    IFS= read -r -n 2 magic <"$f" 2>/dev/null || return 0
+    [[ "$magic" == "#!" ]] || return 0
+    IFS= read -r first_line <"$f" 2>/dev/null || return 0
+    [[ "$first_line" =~ ^#![[:space:]]*/uny/pkg/([^/]+)/[^/]+/bin/(perl|python3?|bash|sh|g?awk|sed|ruby)([[:space:]].*)?$ ]] || return 0
+    interp_pkg="${BASH_REMATCH[1]}"
+    interp_name="${BASH_REMATCH[2]}"
+    interp_args="${BASH_REMATCH[3]:-}"
+    if [[ -n "$self_pkg" && "$interp_pkg" == "$self_pkg" ]]; then
+        return 0
+    fi
+    rest="${first_line#\#!}"
+    rest="${rest#"${rest%%[![:space:]]*}"}"
+    interp_path="${rest%%[[:space:]]*}"
+    if [[ "$only_broken" == "1" && -x "$interp_path" ]]; then
+        return 0
+    fi
+    new_line="#!/uny/nux/bin/${interp_name}${interp_args}"
+    [[ "$first_line" == "$new_line" ]] && return 0
+    tmp_f="$(mktemp "$(dirname "$f")/.uny-shebang.XXXXXX")" || return 0
+    if {
+        printf '%s\n' "$new_line"
+        tail -n +2 "$f"
+    } >"$tmp_f" && chmod --reference="$f" "$tmp_f"; then
+        mv -f "$tmp_f" "$f"
+    else
+        rm -f "$tmp_f"
+    fi
+}
+
 # Finalize a built package in /uny/pkg/<pkgname>/<pkgver_rev>
 function uny_finalize_pkg {
     local name="${1:-$pkgname}"
@@ -758,7 +807,13 @@ function uny_finalize_pkg {
             [[ -n "${seen_inodes[$dev_ino]:-}" ]] && continue
             seen_inodes["$dev_ino"]=1
         fi
-        uny_is_elf "$f" || continue
+        if ! uny_is_elf "$f"; then
+            case "$f" in
+                *.a | *.o | *.h | *.c | *.cc | *.cpp | *.so | *.so.*) ;;
+                *) uny_sanitize_shebang "$f" "$name" ;;
+            esac
+            continue
+        fi
 
         uny_atomic_strip "$f" "$pkgdir"
 
@@ -1019,6 +1074,22 @@ function uny_prepare_build {
         tar --auto-compress -xf "$src_match"
     fi
     cd "$pkgname"-"$upstream_ver" || exit 1
+
+    # Repair dangling symlinks from pollen tarballs pointing into pruned /uny/pkg/<dep>/<old-ver>/<relpath>.
+    local sym target dep_pkg dep_rel latest_dir
+    while IFS= read -r -d '' sym; do
+        [[ -e "$sym" ]] && continue
+        target="$(readlink "$sym" 2>/dev/null || true)"
+        if [[ "$target" =~ ^/uny/pkg/([^/]+)/[^/]+/(.+)$ ]]; then
+            dep_pkg="${BASH_REMATCH[1]}"
+            dep_rel="${BASH_REMATCH[2]}"
+            latest_dir="$(uny_latest_pkg_dir "$dep_pkg" 2>/dev/null || true)"
+            if [[ -n "$latest_dir" && -e "${latest_dir}/${dep_rel}" ]]; then
+                ln -sfn "${latest_dir}/${dep_rel}" "$sym"
+                echo "Repaired dangling pollen symlink: $sym -> ${latest_dir}/${dep_rel}"
+            fi
+        fi
+    done < <(find . -type l -print0)
 }
 
 function uny_use_temp_headers {

@@ -37,9 +37,9 @@ fi
 if [[ ! -d /uny/pkg/glibc ]]; then
     mkdir -p /uny
     if [[ "$UNY_TEST_MODE" == "yes" ]]; then
-        base_tag="$(gh release list -R "$UNY_TEST_REPO" --limit 50 --json tagName -q '[.[] | select(.tagName | startswith("trunk-test-") or startswith("sapling-test-") or startswith("base-test-"))][0].tagName')"
+        base_tag="$(gh api "repos/${UNY_TEST_REPO}/releases?per_page=30" --jq '[.[] | select((.draft | not) and (.tag_name | startswith("trunk-test-") or startswith("sapling-test-") or startswith("base-test-")) and any(.assets[]; .state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\."))))][0].tag_name // empty')"
         if [[ -z "$base_tag" || "$base_tag" == "null" ]]; then
-            echo "ERROR: No trunk-test-*, sapling-test-*, or base-test-* release found in $UNY_TEST_REPO." >&2
+            echo "ERROR: No completed trunk-test-*, sapling-test-*, or base-test-* release with uploaded archive found in $UNY_TEST_REPO." >&2
             exit 1
         fi
         echo "Bootstrapping /uny from $UNY_TEST_REPO ($base_tag)..."
@@ -56,7 +56,11 @@ if [[ ! -d /uny/pkg/glibc ]]; then
         tar --auto-compress -xf "$base_archive" -C /uny
         rm -rf /tmp/uny-base-dl
     else
-        base_tag="$(gh release list -R unypkg/root --limit 50 --json tagName,isPrerelease -q '[.[] | select((.isPrerelease | not) and (.tagName | startswith("trunk-") or startswith("sapling-")))][0].tagName')"
+        base_tag="$(gh api "repos/unypkg/root/releases?per_page=30" --jq '[.[] | select((.draft | not) and (.prerelease | not) and (.tag_name | startswith("trunk-") or startswith("sapling-")) and any(.assets[]; .state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\."))))][0].tag_name // empty')"
+        if [[ -z "$base_tag" || "$base_tag" == "null" ]]; then
+            echo "ERROR: No completed trunk-* or sapling-* release with uploaded archive found in unypkg/root." >&2
+            exit 1
+        fi
         echo "Bootstrapping /uny from unypkg/root ($base_tag)..."
         for _dl_try in 1 2 3 4; do
             rm -rf /tmp/uny-base-dl && mkdir -p /tmp/uny-base-dl
@@ -97,6 +101,13 @@ ln -sfn /nux /uny/uny/nux
 source /uny/git/tree/tend/pollinate.sh
 uny_auto_github_conf
 uny_build_date
+
+# Repair any stale /uny/pkg/<dep>/<old-ver>/bin/<interp> shebangs already present in trunk (e.g. automake/aclocal).
+if [[ -d /uny/pkg ]]; then
+    while IFS= read -r -d '' _bin_f; do
+        uny_sanitize_shebang "$_bin_f" "" 1
+    done < <(find /uny/pkg/ -mindepth 4 -maxdepth 4 -path '*/bin/*' -type f -print0)
+fi
 
 # Source bud metadata and hooks (pkgname, pkggit, uny_bdeps, uny_rdeps, uny_lib_splits, pkg_fetch, pkg_build)
 declare -a uny_bdeps=()
@@ -254,41 +265,41 @@ fi
 declare -a ensure_latest_dev=()
 declare -A checked_latest_dev=()
 for dep in "${stage_deps[@]+"${stage_deps[@]}"}" glibc gcc; do
-        dep_pkg="${dep%%/*}"
-        [[ -n "$dep_pkg" && -z "${checked_latest_dev[$dep_pkg]:-}" ]] || continue
-        checked_latest_dev["$dep_pkg"]=1
-        [[ "$dep" == */* ]] && continue
-        latest_dep_dir="$(uny_latest_pkg_dir "$dep_pkg" 2>/dev/null || true)"
-        [[ -n "$latest_dep_dir" && -d "$latest_dep_dir" ]] || continue
-        latest_dep_ver="$(basename "$latest_dep_dir")"
-        if [[ "$dep_pkg" == "glibc" ]]; then
-            if [[ ! -e "${latest_dep_dir}/lib/libc.so.6" ]]; then
-                ensure_latest_dev+=("glibc/${latest_dep_ver}:lib")
-            fi
-            if [[ ! -e "${latest_dep_dir}/lib/crt1.o" ]]; then
-                ensure_latest_dev+=("glibc/${latest_dep_ver}:dev")
-            fi
-        elif [[ "$dep_pkg" == "gcc" ]]; then
-            if [[ ! -e "${latest_dep_dir}/lib/libgomp.so.1" ]]; then
-                ensure_latest_dev+=("gcc/${latest_dep_ver}:lib-gomp")
-            fi
-            if [[ ! -e "${latest_dep_dir}/lib/libatomic.so.1" ]]; then
-                ensure_latest_dev+=("gcc/${latest_dep_ver}:lib-atomic")
-            fi
-            if [[ ! -e "${latest_dep_dir}/lib/libgcc_s.so" || ! -e "${latest_dep_dir}/lib/libgcc_s_asneeded.so" ]]; then
-                ensure_latest_dev+=("gcc/${latest_dep_ver}:dev")
-            fi
-        elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
-            if pkg_has_split "$dep_pkg" "$latest_dep_ver" dev; then
-                ensure_latest_dev+=("${dep_pkg}/${latest_dep_ver}:dev")
-            elif pkg_has_dev_split "$dep_pkg"; then
-                ensure_latest_dev+=("${dep_pkg}/latest/dev")
-            fi
+    dep_pkg="${dep%%/*}"
+    [[ -n "$dep_pkg" && -z "${checked_latest_dev[$dep_pkg]:-}" ]] || continue
+    checked_latest_dev["$dep_pkg"]=1
+    [[ "$dep" == */* ]] && continue
+    latest_dep_dir="$(uny_latest_pkg_dir "$dep_pkg" 2>/dev/null || true)"
+    [[ -n "$latest_dep_dir" && -d "$latest_dep_dir" ]] || continue
+    latest_dep_ver="$(basename "$latest_dep_dir")"
+    if [[ "$dep_pkg" == "glibc" ]]; then
+        if [[ ! -e "${latest_dep_dir}/lib/libc.so.6" ]]; then
+            ensure_latest_dev+=("glibc/${latest_dep_ver}:lib")
         fi
-    done
-    if [[ ${#ensure_latest_dev[@]} -gt 0 ]]; then
-        unyp install "${ensure_latest_dev[@]}"
+        if [[ ! -e "${latest_dep_dir}/lib/crt1.o" ]]; then
+            ensure_latest_dev+=("glibc/${latest_dep_ver}:dev")
+        fi
+    elif [[ "$dep_pkg" == "gcc" ]]; then
+        if [[ ! -e "${latest_dep_dir}/lib/libgomp.so.1" ]]; then
+            ensure_latest_dev+=("gcc/${latest_dep_ver}:lib-gomp")
+        fi
+        if [[ ! -e "${latest_dep_dir}/lib/libatomic.so.1" ]]; then
+            ensure_latest_dev+=("gcc/${latest_dep_ver}:lib-atomic")
+        fi
+        if [[ ! -e "${latest_dep_dir}/lib/libgcc_s.so" || ! -e "${latest_dep_dir}/lib/libgcc_s_asneeded.so" ]]; then
+            ensure_latest_dev+=("gcc/${latest_dep_ver}:dev")
+        fi
+    elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
+        if pkg_has_split "$dep_pkg" "$latest_dep_ver" dev; then
+            ensure_latest_dev+=("${dep_pkg}/${latest_dep_ver}:dev")
+        elif pkg_has_dev_split "$dep_pkg"; then
+            ensure_latest_dev+=("${dep_pkg}/latest/dev")
+        fi
     fi
+done
+if [[ ${#ensure_latest_dev[@]} -gt 0 ]]; then
+    unyp install "${ensure_latest_dev[@]}"
+fi
 
 mkdir -pv /uny/sources
 cd /uny/sources
