@@ -3317,6 +3317,19 @@ t:1798139168
 Z:run=16097 lib=93660 dev=129193 doc=41393
 H:run=6b7a55f1c2a75bd841510a7778bfbab9452778dbe1d4c481539b9c56b5b72751 lib=14bb5646dfdbd92ad6c5c735d48119e3a7275a7f03fa38cf0bc648b4ed281e1c dev=bff806d720eca9b80682bc4be6347fac8a7ee132bcf69fcd31bfb0d30af96b4a doc=53c43bdfe95a96aab496fa7ed19740b5a7a370ac8538ff39a9f877ca79c441ec
 
+P:expat
+V:2.11.0-23
+U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-23
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=expat/2.11.0-23:lib,glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:7fcb907a10f5adb983ea07bf4329f3e2e4d0bd98
+t:1798297746
+Z:run=16112 lib=93659 dev=129196 doc=41392
+H:run=3ff9df30070f8bb518b3f0ba723a2cae82e577736ebfc3c2bfef774a7ecdd022 lib=3ddd53fdf9d4102d7269a8daae8762073d127f82c9f668f5b297964108cb5f03 dev=25b195cfaa1ce1576b3c0a09b81d1ede1d9488a2fa324d6151d4b5738db17767 doc=17b164f23eaf3240041700f1fad32c59285a19fa0e8ea17c0c4ea35e8333a58e
+
 P:expect
 V:6.0a2.220.f3d4402-1
 U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.220.f3d4402-1
@@ -10558,6 +10571,19 @@ C:b2a58e4ac15dd5f45952210ef466e9fd88dda553
 t:1798139155
 Z:run=350 lib=82870 dev=37832 doc=31146
 H:run=89e7520243fbdec8f89960b57916e7c5aa5666beebd587f9ace47c6730c3d9bc lib=5a3cf57c7f78db977fbabd868976cfa90000008fbe86ffbd0a439a02ea563ebd dev=78981c9f664a61979a402f3e887c5531bed1e8da72258cc572378186e3a03706 doc=8df91a4eeffb5119d27d70d7567475c5b0c96fee10ea772e71d7f1fa752da77f
+
+P:libtirpc
+V:1.3.8-23
+U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-23
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=libtirpc/1.3.8-23:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:b2a58e4ac15dd5f45952210ef466e9fd88dda553
+t:1798297749
+Z:run=351 lib=82871 dev=37849 doc=31146
+H:run=ca96c59835135238b82b640dbeb5d0b31e3c9adc5c0d95249176f039dac8e31f lib=f6c74ed84047c9ff32a0b000b8555467d955584d9411d92f4dc5eadf29585872 dev=94bdb726b54243b914a78e7b6819100315488864b6e54235ba0f07baf899b529 doc=02dba3d596e8fff701f457f032327a1114e95f0d9945d2abb5750156e1d0240b
 
 P:libtool
 V:2.6.2-1
