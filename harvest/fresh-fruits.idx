@@ -1495,17 +1495,17 @@ Z:run=1512047 lib=657676 dev=25435 doc=1772
 H:run=6786a9257b97c51b76410532be8245a9022af73b724f57729ec36a3f9d665512 lib=e32ab39fa061e1029b5aa02dca284a95ed7520b2a061a0b7b3f1d324f1093796 dev=1c22397bb0ce8cca67ba728f3b3e9e52aac98c509bf04820458dc7e310c82aa2 doc=5b2f63bc94efb52dc7e163ae5cb7732b1b0ee7d850bd374b0b768f5f649eb85d
 
 P:valkey
-V:9.2.2-12
-U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-12
+V:9.2.2-13
+U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-13
 A:run
-D:glibc/2.44-23 openssl/4.1.1-16 systemd/262.2-13
-R:run=glibc/2.44-23:lib,openssl/4.1.1-16:lib,systemd/262.2-13:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-20 openssl/4.1.1-16 systemd/262.2-13
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+D:glibc/2.44-24 openssl/4.1.1-17 systemd/263-2
+R:run=glibc/2.44-24:lib,openssl/4.1.1-17:lib,systemd/263-2:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 systemd/263-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:c949477343c6fcdd984530d905f8b73f35951da8
-t:1798189811
-Z:run=3558766
-H:run=bf14ff482cb5e17064b658b3d04a70a236cc7cd843a4ce7b69b9ed95f502ce83
+t:1798311974
+Z:run=3281748
+H:run=c9d986dc15013b18e92cefc29eb35c6b903f023ca473f65fe2914150d7098681
 
 P:xorg
 V:2.44-20
