@@ -987,6 +987,19 @@ t:1798143635
 Z:run=620087 dev=1991 doc=287390
 H:run=fa5a78ffab78495cc79bd963143bc30cd0fcec08097aa9aee5af5fe64ce21751 dev=4881bd6753b19a0ed58d9af41f448a93db2f73f94da7d23d543290bacd182989 doc=cdcd01d470622f31de200c6bbfc9b78794a7fbd140570de36226992cd863bad8
 
+P:bison
+V:3.8.2-8
+U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-8
+A:run dev doc
+D:gettext/1.0-9 glibc/2.44-24
+R:run=gettext/1.0-9:lib,glibc/2.44-24:lib
+B:gcc/16.2.0-13 gettext/1.0-9 glibc/2.44-24 linux-api-headers/7.4-2 m4/1.4.21-25 ncurses/6.6-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:b52f86cba46eb6fe5f44ccea415f7a143811280b
+t:1798299814
+Z:run=620116 dev=1992 doc=287396
+H:run=40f355e8486f19df9d9b104717d7709645e19f554e96a6ba9f508506c85e2e06 dev=aaba4169ac9f82c567faa9bede03177f1fc16f6c18733cce9f8e8efdfe1126d2 doc=46d677aa7613b086333fbeb4401aba3afd10143781b7f7a6750a17d8011225bd
+
 P:boost
 V:1.92.0-1
 U:https://github.com/unypkg/fruits/releases/download/boost-1.92.0-1
@@ -4350,6 +4363,19 @@ C:674073c7ee16345fb9df431434cea7562648d639
 t:1798142247
 Z:run=5757410 lib=58928 dev=4217 doc=11767
 H:run=d4aeee1ca467b67dcfe6e2eef325f5dae7c694923415677e277998cbad8c3cde lib=d09eceea7b26db41e10a18827ed61f298feb39cbdc87a4a0d24883ece3f3bbad dev=8a35a1595fb2d7ceaf8d95b226d3b9387dc3e9e04b4bc33e580533539c40ed6b doc=cde45a6f042fb71320fb7a3b652e1894c07a8ac6755d2ffde04776760ef265d5
+
+P:gdb
+V:18.1-6
+U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-6
+A:run lib dev doc
+D:expat/2.11.0-23 gcc/16.2.0-12 glibc/2.44-24 gmp/6.3.0-26 mpfr/4.2.2-18 ncurses/6.6-1 python/3.15.3-12 readline/8.3-1
+R:lib=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib run=expat/2.11.0-23:lib,gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,gdb/18.1-6:lib,glibc/2.44-24:lib,gmp/6.3.0-26:lib,mpfr/4.2.2-18:lib,ncurses/6.6-1:run,python/3.15.3-12:lib,readline/8.3-1:run
+B:expat/2.11.0-23 glibc/2.44-24 gmp/6.3.0-26 linux-api-headers/7.4-2 mpfr/4.2.2-18 ncurses/6.6-1 openssl/4.1.1-17 python/3.15.3-12 readline/8.3-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:674073c7ee16345fb9df431434cea7562648d639
+t:1798299814
+Z:run=5761760 lib=58906 dev=4209 doc=11732
+H:run=17d08a5896f3824b81109c4ee1a1557320c5bf912e54bae4b109d70464a85174 lib=056ca589a6639937e0516478a6d11aaf24024d917b4e976b6288aef6c9d816f0 dev=5f8bc10af59cfce3acd3372f372355f3ff75734ae013a2303272871b3ecc49ef doc=46ed81730e46a4b242a7d846d4a14219271b51f069f21ba77d7283bf041db9e2
 
 P:gettext
 V:1.0-1
