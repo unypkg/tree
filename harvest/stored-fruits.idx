@@ -5710,6 +5710,19 @@ t:1798139519
 Z:run=66486949
 H:run=cf1c956c7a57e43f586a83ce12c40f712affed791a477e566e780cd216b9db12
 
+P:go
+V:1.27.5-22
+U:https://github.com/unypkg/fruits/releases/download/go-1.27.5-22
+A:run
+D:gcc/16.2.0-12 glibc/2.44-24
+R:run=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:f5502b774a978526436e7e00b1ddcdd37467d183
+t:1798298243
+Z:run=66486382
+H:run=86f8b6a8d828741141fb8773e2f3f62866e6fa91648edc330da42178673919de
+
 P:gperf
 V:3.3-1
 U:https://github.com/unypkg/fruits/releases/download/gperf-3.3-1

@@ -436,17 +436,17 @@ Z:run=323 lib=286389 dev=35810 doc=138448
 H:run=56c3565c443ea0052d7437874eff33204ec22cb63e096a5b87b913ffafe75182 lib=5932c6dc2570ca445091a32e66470e65952466ba3e6233adcfd44b867903d4e2 dev=d7d590062ea296326cbb78c64046e7de1eec1a2f54df3162bc309eb5554381ee doc=46baca57fb98f41c87e0b9e3237757635c74b6cec023831f47caa4effcc9ad30
 
 P:go
-V:1.27.5-21
-U:https://github.com/unypkg/fruits/releases/download/go-1.27.5-21
+V:1.27.5-22
+U:https://github.com/unypkg/fruits/releases/download/go-1.27.5-22
 A:run
-D:gcc/16.2.0-10 glibc/2.44-23
-R:run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:gcc/16.2.0-12 glibc/2.44-24
+R:run=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:f5502b774a978526436e7e00b1ddcdd37467d183
-t:1798139519
-Z:run=66486949
-H:run=cf1c956c7a57e43f586a83ce12c40f712affed791a477e566e780cd216b9db12
+t:1798298243
+Z:run=66486382
+H:run=86f8b6a8d828741141fb8773e2f3f62866e6fa91648edc330da42178673919de
 
 P:gperf
 V:3.3-20
