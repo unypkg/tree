@@ -11,6 +11,7 @@
 
 ## Context Log (Reverse-Chronological)
 
+- **2026-12-26** — Dogfooded `rsign2` fruit from `unypkg/fruits` (SHA-256 verified against `harvest/fresh-fruits.idx`, `cargo install` fallback) in `gardener.yml`, and moved `ensure_latest_dev` outside `if [[ ${#uny_bdeps[@]} -gt 0 ]]` in `tend/grow-fruit.sh` so zero-bdep packages like `linux-api-headers` get `glibc:dev` / `gcc:dev` over `:lib`-only trunk dirs.
 - **2026-12-26** — Replaced in-place `strip --strip-unneeded` in `tend/pollinate.sh` with `uny_atomic_strip` (temp file + atomic `mv -f`, or `ln -f` across `-samefile` siblings when `nlink > 1`) to fix `SIGBUS` / truncated `libsframe.so.3` during `grow-sapling` while preserving hardlinks.
 - **2026-12-25** — Added stateless `harvest/rebuild-after` ISO-8601 UTC watermark for zero-diff full-tree rebuilds via `tend/gardener.sh` (compares against existing `fresh-fruits.idx` `t:` epoch, no schema changes).
 - **2026-12-25** — Retired legacy `branches/` generated DAG (`branches.md`, `branches.svg`) and removed the `render-dag` auto-commit job from `.github/workflows/validate.yml` in favor of the live GitHub Pages DAG dashboard (`https://unypkg.github.io/tree/`).

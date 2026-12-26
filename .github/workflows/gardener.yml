@@ -62,15 +62,52 @@ jobs:
                   sparse-checkout: keys
                   path: _unypkg
 
-            - name: Install rsign2 (if signing key configured)
+            - name: Install rsign2 (dogfood fruit release, cargo fallback)
               env:
                   UNY_SIGN_SECRET_KEY: ${{ secrets.UNY_SIGN_SECRET_KEY }}
                   GARDENER_DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
               run: |
                   if [ -n "${UNY_SIGN_SECRET_KEY:-}" ] && [ "$GARDENER_DRY_RUN" != "true" ]; then
-                    if ! command -v rsign >/dev/null 2>&1; then
-                      cargo install rsign2 --locked
+                    if command -v rsign >/dev/null 2>&1; then
+                      exit 0
                     fi
+                    rsign_meta="$(awk '
+                      BEGIN { RS=""; FS="\n" }
+                      {
+                        p=""; v=""; u=""; h=""
+                        for (i=1; i<=NF; i++) {
+                          if ($i ~ /^P:/) p=substr($i,3)
+                          else if ($i ~ /^V:/) v=substr($i,3)
+                          else if ($i ~ /^U:/) u=substr($i,3)
+                          else if ($i ~ /^H:/) {
+                            split(substr($i,3), parts, " ")
+                            for (j in parts) if (parts[j] ~ /^run=/) h=substr(parts[j],5)
+                          }
+                        }
+                        if (p == "rsign2" && v != "" && u != "" && h != "") {
+                          print v "\t" u "\t" h
+                          exit
+                        }
+                      }
+                    ' harvest/fresh-fruits.idx)"
+                    if [ -n "$rsign_meta" ]; then
+                      IFS=$'\t' read -r rv ru rh <<<"$rsign_meta"
+                      tmp_r="$(mktemp -d)"
+                      arc="${tmp_r}/rsign2-${rv}.tar.zst"
+                      if curl -fsSL --retry 3 --retry-delay 2 "${ru}/rsign2-${rv}.tar.zst" -o "$arc" \
+                        && printf '%s  %s\n' "$rh" "$arc" | sha256sum -c -; then
+                        tar --zstd -xf "$arc" -C "$tmp_r"
+                        mkdir -p "$HOME/.local/bin"
+                        install -m 0755 "$tmp_r/bin/rsign" "$HOME/.local/bin/rsign"
+                        echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+                        echo "Installed dogfooded rsign2/${rv} from unypkg/fruits."
+                        rm -rf "$tmp_r"
+                        exit 0
+                      fi
+                      rm -rf "$tmp_r"
+                    fi
+                    echo "Dogfood rsign2 unavailable; falling back to cargo install rsign2 --locked."
+                    cargo install rsign2 --locked
                   fi
 
             - name: Run Gardener
