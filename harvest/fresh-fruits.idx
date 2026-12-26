@@ -190,17 +190,17 @@ Z:run=51997
 H:run=a28cf32d0bca7adf2157c087c514376a981cbd678fd067295297d490404a8935
 
 P:curl
-V:8.24.0-11
-U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-11
+V:8.24.0-12
+U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-12
 A:run lib dev doc
-D:glibc/2.44-23 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 nghttp2/1.71.0-23 openssl/4.1.1-16 zlib/1.4-25 zstd/1.6.0-19
-R:lib=glibc/2.44-23:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib run=curl/8.24.0-11:lib,glibc/2.44-23:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
-B:autoconf/2.73-6 automake/1.20-4 glibc/2.44-23 libidn2/2.3.8-11 libpsl/0.23.3-10 libtool/2.6.2-6 libunistring/1.5-9 linux-api-headers/7.3.9-19 nghttp2/1.71.0-23 openssl/4.1.1-16 zlib/1.4-25 zstd/1.6.0-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24 libidn2/2.3.8-12 libpsl/0.23.3-11 libunistring/1.5-10 nghttp2/1.71.0-24 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
+R:lib=glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=curl/8.24.0-12:lib,glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:autoconf/2.73-7 automake/1.20-5 glibc/2.44-24 libidn2/2.3.8-12 libpsl/0.23.3-11 libtool/2.6.2-7 libunistring/1.5-10 linux-api-headers/7.4-2 nghttp2/1.71.0-24 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:c380a273054602bca11c99541e31e14b8570a5e4
-t:1798144284
-Z:run=213294 lib=508905 dev=60985 doc=1244733
-H:run=a67a434791a77bc4fa378c50a411f8e9abf8bcf4e28c359f99cafc032cdb957e lib=de2023447dcf219c36e628e68dcda951960d766e355786770206d31337135982 dev=ef4bdf1a7cf40cdb1f90f8eff74a12bf7b4e671297c63faeccb38c5a2620c5d2 doc=6951c5bdfb309966e31cdf90ef9bfe4885363c1bb56853aca220eb58bb0cc290
+t:1798310402
+Z:run=213290 lib=508914 dev=60979 doc=1244518
+H:run=577cc0364aa35a3e0f477881e15f70ed65cbc55e6b9cc5cb59a7f158459d40bd lib=2167f1d06dd2fba88e3b73009a0dba88754d014618e9ffef3aee69894a6d87bc dev=b78839502f8d6a64be25bf63e2c688036e84fe0cf783a33ba1859584b5223a26 doc=5d21205968e787d23bcab6fabb93547251f156ba736f9756f43512505540933c
 
 P:cyrus-sasl
 V:2.1.28-15
@@ -1508,17 +1508,17 @@ Z:run=3558766
 H:run=bf14ff482cb5e17064b658b3d04a70a236cc7cd843a4ce7b69b9ed95f502ce83
 
 P:xorg
-V:2.44-19
-U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-19
+V:2.44-20
+U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-20
 A:run lib dev doc
-D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=xorg/2.44-19:lib
-B:glibc/2.44-23 libxml2/2.15.4-9 libxslt/1.1.45-5 linux-api-headers/7.3.9-20 ninja/1.13.2-7 python/3.15.3-11
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=xorg/2.44-20:lib
+B:glibc/2.44-24 libxml2/2.15.4-10 libxslt/1.1.45-6 linux-api-headers/7.4-2 ninja/1.13.2-8 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:2.44
-t:1798181409
-Z:run=310363 lib=999617 dev=527246 doc=1392882
-H:run=33a578edeb45f2ce9cb162b1518e357fcd6ea61d7cd50f89788f63540656c3a5 lib=6ac8b23ec52a9890f3810d479091a5ce0bc8adc4eaa894e6fdadd53e67058675 dev=957c7c84824c67fcb6715038fd922f0707380d7123e92891cb910039d5e2281e doc=73ee1fd580603d4431e8601a20657050b8ac9a0619e7273ba1bb66d37f6af71b
+t:1798310401
+Z:run=310430 lib=999614 dev=527243 doc=1391819
+H:run=6d5832496926b2a5b65b9d8d7d31a7df09cc9662a8f173b08d5517ec223d8dfe lib=777b4c1130b12bc89aed1f55ce64afe6e2294d9f315e865781464984e5a41733 dev=dd64bba5427528cd8bdca7774f2471ed5219511b42ee2e9e4f9f74ecff4309db doc=e1c23b14d3622a72f1191db42540d247838029d390bb7dcc67bc58a7e5d6a11c
 
 P:xz
 V:5.8.5-26
