@@ -14318,6 +14318,19 @@ t:1798191053
 Z:run=102465317 lib=16370197 dev=14553380
 H:run=d9c6893135efa56820ca8818196deacbc47733bd9b0a89c4a8750c2e70c4c3ee lib=bffd84e888aa72d66bde32b10a2f674877fd332a838755b841a55447ff73bef3 dev=d5012fe8c660a6a1ceaadc48a2d7834330965fc89c7a2c4afdda6e73e6c5ef2a
 
+P:mariadb
+V:12.3.4-16
+U:https://github.com/unypkg/fruits/releases/download/mariadb-12.3.4-16
+A:run lib dev
+D:curl/8.24.0-12 gcc/16.2.0-13 glibc/2.44-24 libidn2/2.3.8-12 libpsl/0.23.3-11 libunistring/1.5-10 liburing/2.15-13 libxml2/2.15.4-10 lz4/1.12.0-2 ncurses/6.6-1 nghttp2/1.71.0-24 openssl/4.1.1-17 pcre2/10.50-12 systemd/263-2 zlib/1.4-26 zstd/1.6.0-20
+R:lib=curl/8.24.0-12:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,liburing/2.15-13:run,libxml2/2.15.4-10:lib,lz4/1.12.0-2:lib,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,pcre2/10.50-12:lib,systemd/263-2:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=curl/8.24.0-12:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,liburing/2.15-13:run,mariadb/12.3.4-16:lib,ncurses/6.6-1:run,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,pcre2/10.50-12:lib,systemd/263-2:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:boost/1.93.0-7 cmake/4.5.2-2 curl/8.24.0-12 fmt/12.2.1-6 git/2.98.0-2 glibc/2.44-24 jemalloc/5.4.0-26 libevent/2.2.2.alpha-13 liburing/2.15-13 libxml2/2.15.4-10 linux-api-headers/7.4-2 lz4/1.12.0-2 ncurses/6.6-1 openssl/4.1.1-17 pcre2/10.50-12 procps/4.0.8-22 systemd/263-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:89b15ad180ba4f23b53226af5b0c168b0795c991
+t:1798314463
+Z:run=102465294 lib=16370183 dev=14552948
+H:run=2bc2a94cccbfa192fdd055dd4fbd885c39d93f32ddea89736abc73b1c2865d8c lib=45f20fe418bd3ccbdf34ae5d2f9a9db1146e3be839d98c2d92854dd3d85d274a dev=28bf6f84a26d8cfd246825a3128f43b24247d3a39cb43bad66bb44d32fc9976a
+
 P:mercurial
 V:7.2.6-1
 U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-1
