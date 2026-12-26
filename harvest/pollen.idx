@@ -89,6 +89,15 @@ C:9ad24e37bd811266de61a78e96e79b115c74ce1a
 t:1798041082
 U:https://github.com/google/boringssl.git
 
+P:boringssl
+V:10865.f24cd3c
+F:boringssl-10865.f24cd3c-pollen.tar.zst
+H:fcc6d8ddd89acb87e710582ff4cbfe9a596ee71607c25662767da3b6a500d95e
+Z:49314149
+C:f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+t:1798235386
+U:https://github.com/google/boringssl.git
+
 P:brotli
 V:1.2.1
 F:brotli-1.2.1-pollen.tar.zst
@@ -396,6 +405,15 @@ H:6b8dd94692d675f83606779479defbf86948e1ff85c1c2a76a38d8bd2fcdab21
 Z:11102825
 C:2edec0e20d6cb891cd0daee054ac5a985b807af2
 t:1797360936
+U:https://github.com/imagemagick/imagemagick.git
+
+P:imagemagick
+V:7.1.2.39
+F:imagemagick-7.1.2.39-pollen.tar.zst
+H:9f528ca814ce14f5e514cf8362e30ad9165eb4773d8bb16482bfe6105c83717f
+Z:12627757
+C:894ef4e0d5697cb02a99f30c35a386359ae08ae1
+t:1798230433
 U:https://github.com/imagemagick/imagemagick.git
 
 P:ip2location
