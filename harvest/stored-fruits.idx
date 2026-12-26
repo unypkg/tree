@@ -18128,6 +18128,19 @@ t:1798225831
 Z:run=13523435 lib=5021905 dev=320093 doc=10405
 H:run=23993ddb3c176641c4e48ed63f3f75a9b20100a6aeeb9c6cd28c53015f29f90f lib=6008838726732c248c591535e3d70091b8ff3e975be78e93f17583ce86bf7437 dev=1455a609428ab970d52c7c2c8599b7157eaa6c0bf8e83382226c256054b31761 doc=a944d74d22876c29e96cf6ba668090e21c72f305b808a8a073cdeb86cc8fae4f
 
+P:ruby
+V:4.1.0-2
+U:https://github.com/unypkg/fruits/releases/download/ruby-4.1.0-2
+A:run lib dev doc
+D:glibc/2.44-24 gmp/6.3.0-26 libffi/3.8.3-22 libyaml/0.2.7-26 openssl/4.1.1-17 zlib/1.4-26
+R:lib=glibc/2.44-24:lib,gmp/6.3.0-26:lib,libffi/3.8.3-22:lib,libyaml/0.2.7-26:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib run=glibc/2.44-24:lib,gmp/6.3.0-26:lib,ruby/4.1.0-2:lib,zlib/1.4-26:lib
+B:glibc/2.44-24 gmp/6.3.0-26 libffi/3.8.3-22 libyaml/0.2.7-26 linux-api-headers/7.4-2 openssl/4.1.1-17 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:149c31e378308005379fb8ccaf649426ebb7a5e1
+t:1798299077
+Z:run=13522984 lib=5021893 dev=320089 doc=10404
+H:run=6dcd21a91997fd14d9f99c148de7d810d5d0f15ab0bce66add2e10e1992b9788 lib=81e19ac51e30a356caa8ea9a9b40db9251aec400ea653a9b8818c0fbf55cd5be dev=b2f04ce48b882b36fbb9a839151d41edea588c4cdb5fb86107e3004bb7ec36c1 doc=db7ee03887e475c0234c1bbe7330a84d8b499606c133451b3517fa2a1a469bff
+
 P:rust
 V:1.100.1-1
 U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-1
