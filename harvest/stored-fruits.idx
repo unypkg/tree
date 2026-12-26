@@ -7958,6 +7958,19 @@ t:1798145217
 Z:run=476859
 H:run=524d4157a193b420c6a398332598a9d602d4bfa9a7967ed7d606babb5265f82d
 
+P:libbpf
+V:1.8.0-6
+U:https://github.com/unypkg/fruits/releases/download/libbpf-1.8.0-6
+A:run
+D:elfutils/0.197-12 glibc/2.44-24 zlib/1.4-26
+R:run=elfutils/0.197-12:lib,glibc/2.44-24:lib,zlib/1.4-26:lib
+B:elfutils/0.197-12 glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:85c0d575a447651bbeb8e2376eacd64c30dce9a6
+t:1798310649
+Z:run=476844
+H:run=4a8196b1a3609e173f7ff208f4871e899df34eb55d34fd03d4c693211c86133d
+
 P:libevent
 V:2.2.2-alpha-1
 U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2-alpha-1
