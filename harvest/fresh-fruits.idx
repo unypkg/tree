@@ -1265,17 +1265,17 @@ Z:run=6807734 lib=1358145 dev=2061673
 H:run=b7966508c66795b031df7527074a1c76983db58f77d8d64139ac768fa63d5142 lib=94e2a1c32afa6d739a1f9440d8cc173e77fa9ee734fcd59ece4531798ab65268 dev=21d2bd8df3f055a2f4bad95c70fe186e8cc11a7830791ea2d8be4e019f590007
 
 P:procps
-V:4.0.8-21
-U:https://github.com/unypkg/fruits/releases/download/procps-4.0.8-21
+V:4.0.8-22
+U:https://github.com/unypkg/fruits/releases/download/procps-4.0.8-22
 A:run lib dev doc
-D:glibc/2.44-23 ncurses/6.6-1
-R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,ncurses/6.6-1:run,procps/4.0.8-21:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19 ncurses/6.6-1
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24 ncurses/6.6-1
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,ncurses/6.6-1:run,procps/4.0.8-22:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:3a0c230c5f78af18ece8eaea404157660f0c8eff
-t:1798139208
-Z:run=503976 lib=70511 dev=10737 doc=78692
-H:run=5a68a3c40a5bfc5b9d749f683cf2e7148c40e76508a2c2e5cc0d84b179b7c8c9 lib=e02fecad8aa571c3b812c9ef318021877e5c7062d8f6d3d9b8c5739bd46e3517 dev=0f22416e7ec41e7de20a90ac7c6c9638a13811292b9eafee5b3a126514d4b30a doc=943839075d299e46664c81b7a46d0ba93f49cee8d5fff1ad8028b208e35d20e7
+t:1798298747
+Z:run=504082 lib=70598 dev=10747 doc=78695
+H:run=d2d5ddf9697b2c964639028c960a066654228ba807dd843dc057ade3bfe48e56 lib=bacec55ba65087fac040d5773090271d9c9a21d2478f1e6541da9e20e4630db8 dev=b229d4f87048162d5149f653cc5793e21f0e5659a79ce00737a4191110222ad1 doc=d189e811ebd93012f48396a06dd03b01d4408e2c27686e3cb9dba744a6d1dee3
 
 P:python
 V:3.15.3-11
