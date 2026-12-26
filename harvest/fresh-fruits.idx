@@ -101,17 +101,17 @@ Z:run=41315 lib=3968803 dev=17607280
 H:run=bcf14db965abc2a6f8c0391abec1593c28e5ed2b24b927ebfc545da3b0fe83f6 lib=8df721604234dfd06fee0b82847807516297cdbf84dec6284a5fbfed5d2edc9d dev=b4a846a202d48d2fd29016ac7f41982c235f8e7d5bd979c5e1cf7fa651ce1c19
 
 P:boringssl
-V:10865.f24cd3c-1
-U:https://github.com/unypkg/fruits/releases/download/boringssl-10865.f24cd3c-1
+V:10865.f24cd3c-2
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10865.f24cd3c-2
 A:run lib dev
-D:gcc/16.2.0-10 glibc/2.44-23
-R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib run=boringssl/10865.f24cd3c-1:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib
-B:cmake/4.5.2-1 glibc/2.44-23 linux-api-headers/7.4-1 ninja/1.13.2-7
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.4-1 pkgconf/3.0.11-5
+D:gcc/16.2.0-13 glibc/2.44-24
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=boringssl/10865.f24cd3c-2:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib
+B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2 ninja/1.13.2-8
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
-t:1798266011
-Z:run=87273 lib=1504385 dev=477355
-H:run=084e2febed809616666b2625faccf2ef5a710793bc737c05cb1c0d832a62acf9 lib=5160ae2dd3250cad8fd24fd61bc19f22086c64605ca63aa9fb325b0b6660c0b8 dev=8fedd01ebfc196a8d7b501401083938ea741e05e17d7eb17c0b1d8df6084cfba
+t:1798311685
+Z:run=87274 lib=1504388 dev=477356
+H:run=b2b7bf95637130ff38fe3e3a5ce9a46b50e247b2f80f7372feeb940e5044aeca lib=37545a4202a00be4b9d3d0578ab1341029849488a9febcfb9f3c149a94f69d7c dev=b463d4c57ac08872cc52d01b16569fe4c24fbcff07927b630f2fe430e3fde67a
 
 P:brotli
 V:1.2.1-6
@@ -837,17 +837,17 @@ Z:run=349 lib=113560 dev=23678
 H:run=f7029377ca4c916f2d09e9f48f4f0f1eba4e2e6ee892ea78eb276d408b1d1f6e lib=4d36640db4ea80e65d95f8276586ca0c8e8090e78569ead144d30dc634a45264 dev=27048cb473537c23d8074a1d1a4dcad8936e0cd6d6c0ea60fd061bf4952c2736
 
 P:libwebp
-V:1.6.0-13
-U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-13
+V:1.6.0-14
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-14
 A:run lib dev doc
-D:glibc/2.44-23 libjpeg-turbo/3.2.1-14 libpng/1.6.59-17 libtiff/4.7.2-13 zlib/1.4-25
-R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,libjpeg-turbo/3.2.1-14:lib,libpng/1.6.59-17:lib,libtiff/4.7.2-13:lib,libwebp/1.6.0-13:lib,zlib/1.4-25:lib
-B:glibc/2.44-23 libjpeg-turbo/3.2.1-14 libpng/1.6.59-17 libtiff/4.7.2-13 linux-api-headers/7.3.9-20 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-20 pkgconf/3.0.11-5
+D:glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 zlib/1.4-26
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,libwebp/1.6.0-14:lib,zlib/1.4-26:lib
+B:glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
-t:1798189688
-Z:run=69839 lib=329525 dev=29943 doc=10430
-H:run=9aa002b2c93ff481daccab94dc000746a3c97835076148bab68554cc084d6e7c lib=2e78ee3461bbb08465c06839102bfd6f5b0ce224f145785f5ec8ff5d5819800c dev=e8f1288b95ddfdab7cb5cb4abcac83bdac7e6f84d10d2b4a24bec4b37e4b34c7 doc=8ccf39e9a78fc21347112359b7fffbcc0e80e0d06d197601a6bb87c88194c3cd
+t:1798311677
+Z:run=69839 lib=329526 dev=29940 doc=10427
+H:run=72e4da4b397726cd530e245f90868c3b4a4150f9d6d8692307e8cd884230ac9c lib=d6d9bcd659217eb656ec738a1ff5cbf8fa01ddc47a477a75a0e660612be9bc91 dev=02752cdcba3692f4f8ef95d06abdb702b4f159dfd60e260d135454a8d1f515de doc=c21a9f7fa3c06b531bbec136e20c47f594fd11ad9fce4d2a1566fdfcf6cd4bf1
 
 P:libxml2
 V:2.15.4-10
