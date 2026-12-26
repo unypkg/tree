@@ -1043,6 +1043,19 @@ t:1798297843
 Z:run=353 lib=376660 dev=15607 doc=51946
 H:run=54eeb064ac486deb7dc641f9bfa2d49d4f96b42efca7713f1465bb38af48cb8c lib=2922844a6a8306ee1978ab671444b872d39d4aee1021f0851bccc0a949d9b40a dev=cfe7bc5b99b1b97ca4e648b4f43ad8cae2ac3caab6dadbbef3ee2deb1faea710 doc=6acf4fc228194b5974bac052f2c8edd65a60cd17a0e11dda257b77322328ccc0
 
+P:ncurses
+V:6.6-1
+U:https://github.com/unypkg/fruits/releases/download/ncurses-6.6-1
+A:run lib dev doc
+D:gcc/16.2.0-13 glibc/2.44-24
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=glibc/2.44-24:lib,ncurses/6.6-1:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:a1c9c082bbe6ac18d96eb2e1ee2146e1665deaf8
+t:1798317656
+Z:run=421185 lib=311754 dev=66250 doc=280688
+H:run=039ca985118dd15b053db8d2eed5839456884b2d54f1f08c3e95f870e9f6a7fa lib=5fd8812256e0f6ad65943474ff49b1d887e88479f6d3bf9cbc016603dd42825e dev=f2798210dae8c6ac2238430cde1cdc1a7dc0a2d104e62dbd520ba795a9322d08 doc=efd545bef0a828c5405b6b2480a438d3dcb9b3f9a13e98f809773107f91add95
+
 P:netpbm
 V:10.86.51-17
 U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-17
