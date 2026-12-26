@@ -88,17 +88,17 @@ Z:run=620116 dev=1992 doc=287396
 H:run=40f355e8486f19df9d9b104717d7709645e19f554e96a6ba9f508506c85e2e06 dev=aaba4169ac9f82c567faa9bede03177f1fc16f6c18733cce9f8e8efdfe1126d2 doc=46d677aa7613b086333fbeb4401aba3afd10143781b7f7a6750a17d8011225bd
 
 P:boost
-V:1.93.0-6
-U:https://github.com/unypkg/fruits/releases/download/boost-1.93.0-6
+V:1.93.0-7
+U:https://github.com/unypkg/fruits/releases/download/boost-1.93.0-7
 A:run lib dev
-D:gcc/16.2.0-10 glibc/2.44-23 icu/77.1-11 openssl/4.1.1-16
-R:lib=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,icu/77.1-11:lib,openssl/4.1.1-16:lib run=boost/1.93.0-6:lib
-B:glibc/2.44-23 icu/77.1-11 linux-api-headers/7.3.9-19 python/3.15.3-11
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 openssl/4.1.1-17
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,openssl/4.1.1-17:lib run=boost/1.93.0-7:lib
+B:glibc/2.44-24 icu/77.1-12 linux-api-headers/7.4-2 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:7b29ce9925907d4aa7c464f17207b49dd1c02d76
-t:1798143493
-Z:run=41313 lib=3968829 dev=17606973
-H:run=c874ea87ef15cde0c8dd643adc865c389602bfeec2e9432b7f2966ca78023019 lib=cd3e989ae1aa04cbd78b741a991c784d9703f2da8eed64b03ac5f4e5c2918281 dev=a16e0fcfcff18591120db4a5fd51001219df590efbea2d93a4274f545a074410
+t:1798310989
+Z:run=41315 lib=3968803 dev=17607280
+H:run=bcf14db965abc2a6f8c0391abec1593c28e5ed2b24b927ebfc545da3b0fe83f6 lib=8df721604234dfd06fee0b82847807516297cdbf84dec6284a5fbfed5d2edc9d dev=b4a846a202d48d2fd29016ac7f41982c235f8e7d5bd979c5e1cf7fa651ce1c19
 
 P:boringssl
 V:10865.f24cd3c-1
