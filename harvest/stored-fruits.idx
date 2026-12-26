@@ -6660,6 +6660,19 @@ t:1798265879
 Z:run=23673 lib=2922392 dev=136969 doc=6223841
 H:run=4accaad5ddf860b3aeb8a0f9eca4c7da43b2d29fc32e1a07318d7744437b10e2 lib=5744ed32d0ace027b8fb37d765a9dbe9d9f00f54cd8dbd8c8d58f09811645854 dev=1c7aa1408e1d18420fe4cd23eddcb0f4a135e1b86c3d2accfe362ee46e27b613 doc=3e0da523d9a82ab40bafc7469637cf0aeaff3cdd48a93ad2e856d74d237ce618
 
+P:imagemagick
+V:7.1.2.39-2
+U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.39-2
+A:run lib dev doc
+D:freetype/2.15.0-10 gcc/16.2.0-13 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libtiff/4.7.2-14 libtool/2.6.2-7 libwebp/1.6.0-14 libxml2/2.15.4-10
+R:lib=freetype/2.15.0-10:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libtiff/4.7.2-14:lib,libtool/2.6.2-7:lib,libwebp/1.6.0-14:lib,libxml2/2.15.4-10:lib run=freetype/2.15.0-10:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,imagemagick/7.1.2.39-2:lib,libtool/2.6.2-7:lib,libxml2/2.15.4-10:lib
+B:curl/8.24.0-12 freetype/2.15.0-10 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libtool/2.6.2-7 libwebp/1.6.0-14 libxml2/2.15.4-10 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:894ef4e0d5697cb02a99f30c35a386359ae08ae1
+t:1798311889
+Z:run=23667 lib=2902128 dev=136997 doc=6223935
+H:run=78134fa0a0fce5cf48c859f105f0a98e5cbfc46885aa8934f42addb65c9d1106 lib=340c35242038be3d488361cf29268ec27d26a70d6092e257bc6f0eb65494c0be dev=80de95b966c642641c22498cf22befb7e6eeb4807786b2fd2d6ee166bf8a6c2a doc=5a0e830841352b904c1a7b4d1ce2e677164e5624fc30eb9bee55a7f26c89cb3a
+
 P:ip2location
 V:8.7.0-1
 U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.0-1
