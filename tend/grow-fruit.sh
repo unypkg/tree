@@ -264,7 +264,7 @@ fi
 # uny_stage_build_deps picks the newest directory, so even zero-bdep flowers (e.g. linux-api-headers) need :dev.
 declare -a ensure_latest_dev=()
 declare -A checked_latest_dev=()
-for dep in "${stage_deps[@]+"${stage_deps[@]}"}" glibc gcc; do
+for dep in "${stage_deps[@]+"${stage_deps[@]}"}" glibc gcc pkgconf; do
     dep_pkg="${dep%%/*}"
     [[ -n "$dep_pkg" && -z "${checked_latest_dev[$dep_pkg]:-}" ]] || continue
     checked_latest_dev["$dep_pkg"]=1
@@ -288,6 +288,10 @@ for dep in "${stage_deps[@]+"${stage_deps[@]}"}" glibc gcc; do
         fi
         if [[ ! -e "${latest_dep_dir}/lib/libgcc_s.so" || ! -e "${latest_dep_dir}/lib/libgcc_s_asneeded.so" ]]; then
             ensure_latest_dev+=("gcc/${latest_dep_ver}:dev")
+        fi
+    elif [[ "$dep_pkg" == "pkgconf" ]]; then
+        if [[ ! -e "${latest_dep_dir}/share/aclocal/pkg.m4" ]]; then
+            ensure_latest_dev+=("pkgconf/${latest_dep_ver}:dev")
         fi
     elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
         if pkg_has_split "$dep_pkg" "$latest_dep_ver" dev; then

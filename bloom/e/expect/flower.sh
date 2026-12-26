@@ -29,7 +29,7 @@ pkg_build() {
     for exp_lib_dir in "${tcldir}"/lib/expect*; do
         [[ -d "$exp_lib_dir" ]] && mv -v "$exp_lib_dir" /uny/pkg/"$pkgname"/"$pkgver"/lib/
     done
-    ln -svf /uny/pkg/"$pkgname"/"$pkgver"/lib/expect*/libexpect*.so /uny/pkg/"$pkgname"/"$pkgver"/lib/
+    ln -svf /uny/pkg/"$pkgname"/"$pkgver"/lib/expect*/lib*expect*.so /uny/pkg/"$pkgname"/"$pkgver"/lib/
 
     local -a tcldir1 tcldir2
     tcldir1=("${tcldir}"/lib/tcl*.*)

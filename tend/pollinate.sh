@@ -288,7 +288,7 @@ function uny_stage_build_deps {
     local build_root="/uny/build/$name"
     local build_deps="$build_root/deps"
     rm -rf "$build_root"
-    mkdir -p "$build_deps/include" "$build_deps/lib" "$build_deps/lib/pkgconfig" "$build_deps/lib/cmake" "$build_deps/share/pkgconfig"
+    mkdir -p "$build_deps/include" "$build_deps/lib" "$build_deps/lib/pkgconfig" "$build_deps/lib/cmake" "$build_deps/share/pkgconfig" "$build_deps/share/aclocal"
 
     local -A direct_deps=()
     local dep
@@ -346,6 +346,7 @@ function uny_stage_build_deps {
         uny_link_dir_entries "$dep_dir/lib/pkgconfig" "$build_deps/lib/pkgconfig"
         uny_link_dir_entries "$dep_dir/lib/cmake" "$build_deps/lib/cmake"
         uny_link_dir_entries "$dep_dir/share/pkgconfig" "$build_deps/share/pkgconfig"
+        uny_link_dir_entries "$dep_dir/share/aclocal" "$build_deps/share/aclocal"
 
         rdep_file=""
         if [[ -s "$dep_dir/meta/rdep" ]]; then
@@ -406,6 +407,14 @@ function uny_stage_build_deps {
     export CMAKE_PREFIX_PATH="$build_deps"
     export PKG_CONFIG_PATH="$build_deps/share/pkgconfig:$build_deps/lib/pkgconfig"
     export PKG_CONFIG_LIBDIR="$PKG_CONFIG_PATH"
+    local tool_dep tool_dir
+    for tool_dep in pkgconf libtool gettext; do
+        tool_dir="$(uny_latest_pkg_dir "$tool_dep" 2>/dev/null || true)"
+        if [[ -n "$tool_dir" && -d "$tool_dir/share/aclocal" ]]; then
+            uny_link_dir_entries "$tool_dir/share/aclocal" "$build_deps/share/aclocal"
+        fi
+    done
+    export ACLOCAL_PATH="$build_deps/share/aclocal"
     export CFLAGS="-O2"
     export CXXFLAGS="$CFLAGS"
 
