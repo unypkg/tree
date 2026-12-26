@@ -9014,6 +9014,19 @@ t:1798141724
 Z:run=364 lib=78565 dev=92304
 H:run=60b1e88d7b41c2f4038b358fec8c41110b40b2e6885c705897a028e916a2a5bf lib=c66fe3bc85897184be383ba72acb4fbf1cc37cf886ff02fe72893aed688f3805 dev=bcb2a36abfe37d0a3615193724730fbca028c610ef38fb8c172715a7f5b35e16
 
+P:libinjection
+V:4.0.3-11
+U:https://github.com/unypkg/fruits/releases/download/libinjection-4.0.3-11
+A:run lib dev
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=libinjection/4.0.3-11:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:40946c5c6a0800a6d6c77d829635e66a6353a934
+t:1798299478
+Z:run=365 lib=78565 dev=92310
+H:run=ec20b0c77f0f2ccfde224a81e0397d2ec8b8dcb38ee3d68119ddfd7a82df5a67 lib=87e39e78bb1d941cdcbbc7dd92dd7b0642027c421d28f24d73fe375968a2b7e7 dev=4f8077bd139dd53fda7dba5f9031e1cc6d5f4ee3a71db9626f49b3adcef79d2b
+
 P:libjpeg-turbo
 V:3.2.1-1
 U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.1-1
@@ -10434,6 +10447,19 @@ C:26444a64593519a815a2bd94ae5486f8cebd084e
 t:1798141723
 Z:run=13665 lib=61061 dev=63082 doc=1981
 H:run=dcfbc508a6775ac3dd81d102fc945ab71d37c93e812e1fd84bfd8ab8396517d2 lib=3d2c7b9de991d4ee970748dad61d3ca2feb74850654fe6769cdd034863a19b73 dev=2fd41078d0f2bd92a9fe7292d65a3d6c865689d7f7f0363d5e7c5087d252ce75 doc=5319809e8e53d304214c02ff9ae7efc888d977d4b0b4f2c366f2c45b14bd2744
+
+P:libpsl
+V:0.23.3-11
+U:https://github.com/unypkg/fruits/releases/download/libpsl-0.23.3-11
+A:run lib dev doc
+D:glibc/2.44-24 libidn2/2.3.8-12 libunistring/1.5-10
+R:lib=glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libunistring/1.5-10:lib run=glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib
+B:glibc/2.44-24 libidn2/2.3.8-12 libunistring/1.5-10 linux-api-headers/7.4-2 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:26444a64593519a815a2bd94ae5486f8cebd084e
+t:1798299469
+Z:run=13656 lib=61058 dev=63084 doc=1979
+H:run=66a3b4cb91c115735e1268363313705ecb98f68e0805785d6f9631f5bda1a0d3 lib=1c94a52ab20fd6f54fc0640bf9661d8964c8ad097ddd01d8b9f1cb5c0655c836 dev=cd1552f4e514508209ec93d2127b168346b36660be6ad667246c10379b834a6e doc=3bbcdfcd1f51ac51123eefb0fa995487b47e20216f099b7010a8afa0055f4628
 
 P:libtiff
 V:4.7.2-1
@@ -21059,6 +21085,19 @@ C:4134125a43203fe2cd842d9e322116ce285258a7
 t:1798141727
 Z:run=366460 dev=500209 doc=11018
 H:run=237b5946ce1edce688989117b292e2ad28b1c9413dcf7b302a1597c3b843db91 dev=b18df21222aeaba0c23639bfbabf3f8a4d3b934097464502566fe699c246bc76 doc=159eb1329cfff1a0d815332d10b98c1614838dbd66bf1d288a37488dccff8f10
+
+P:yasm
+V:1.3.0-12
+U:https://github.com/unypkg/fruits/releases/download/yasm-1.3.0-12
+A:run dev doc
+D:glibc/2.44-24
+R:run=glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:4134125a43203fe2cd842d9e322116ce285258a7
+t:1798299471
+Z:run=366469 dev=500221 doc=11018
+H:run=a57436e7383c7cf438dd12070ed4c4023fe2ba6e7a252affbc36dbf31219de4e dev=d0f1aa2189ffa1820f7cdffed07c7ab195076bdabe98245291f1cfda1271ce34 doc=60614d2a85141380b9f4b457fed31b1514f8e14e82745ecf60409f36f4eed4c4
 
 P:yq
 V:4.54.3-1
