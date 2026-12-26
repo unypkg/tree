@@ -902,16 +902,16 @@ Z:run=28233 lib=72788 dev=13371 doc=2130
 H:run=a324f5205fd332fa98d72d6f6d30f0763b66ecc505e31bfebdb8bd33efd7ff2d lib=c051900f482c7bc171d1bbec252bbee59e1eee2322697fb9dd4c138c1451aa2c dev=1b7f4a2c01398da3f2aa3e40db001af53e5ccfd4be8729594aac0b4aa005d505 doc=718a49ff5690ccf438fdf9b665b5e26e58e84abe055cbeab0cb40e2ea7e9e408
 
 P:linux-api-headers
-V:7.4-1
-U:https://github.com/unypkg/fruits/releases/download/linux-api-headers-7.4-1
+V:7.4-2
+U:https://github.com/unypkg/fruits/releases/download/linux-api-headers-7.4-2
 A:run dev
 R:run=-
-B:gcc/16.2.0-10 glibc/2.44-14 linux-api-headers/7.3.9-10
-T:glibc/2.44-14 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.4-1 pkgconf/3.0.11-5
+B:gcc/16.2.0-12 glibc/2.44-23 linux-api-headers/7.4-1
+T:glibc/2.44-23 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:47a79cccc934bdca1a0f2162e204074a86c83335
-t:1798224998
-Z:run=339 dev=1980840
-H:run=1a6a14859f10c61af936feb7f83fd0b5be10a69c5c500d0ce1df5509998596df dev=1b7f38e9a6c73eb86d03dcdf496294634d471b01f598676e60d2ab6f3531594e
+t:1798297041
+Z:run=338 dev=1980818
+H:run=4ba5934a10adf34dc6c8f7d682e26fdfdb792fc221c9fee6c6427a3be00e107f dev=b3fe1bce81e7e938d5d91dd52d96c014bdc80d6543a210dadcf359693cc5fe2c
 
 P:lmdb
 V:1.0.4-21
