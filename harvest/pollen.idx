@@ -488,6 +488,15 @@ C:85c0d575a447651bbeb8e2376eacd64c30dce9a6
 t:1797361005
 U:https://github.com/libbpf/libbpf.git
 
+P:libcap
+V:sig.libcap.2.78
+F:libcap-sig.libcap.2.78-pollen.tar.zst
+H:bc107bbf776aece774f93edeaf73d790be605dd70b2e5694fb4661293f013fc2
+Z:225930
+C:8547eb27aec3bd0c137c4c2cfa915b176d3f9f1a
+t:1775403096
+U:https://git.kernel.org/pub/scm/libs/libcap/libcap.git
+
 P:libevent
 V:2.2.2.alpha
 F:libevent-2.2.2.alpha-pollen.tar.zst
@@ -678,6 +687,15 @@ C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
 t:1797509891
 U:https://chromium.googlesource.com/webm/libwebp
 
+P:libxcrypt
+V:4.5.2
+F:libxcrypt-4.5.2-pollen.tar.zst
+H:b13a9d8dde83cbd3c8020c2ee39b12f5ccb9d4558060defc92f8ff21e3665c06
+Z:767015
+C:db70b42bd7b2a5b00a8580c8dec0aa66791c950a
+t:1762795950
+U:https://github.com/besser82/libxcrypt.git
+
 P:libxml2
 V:2.15.4
 F:libxml2-2.15.4-pollen.tar.zst
@@ -813,6 +831,15 @@ Z:2872974
 C:736ef3903ce50fc592268f69b6895c73da6adfb4
 t:1797441220
 U:https://gitlab.inria.fr/mpfr/mpfr.git
+
+P:ncurses
+V:6.6
+F:ncurses-6.6-pollen.tar.zst
+H:889f9eb21e0d50c872fd8abf9b88b18d3fc9a0bcb81a1add3b119ffd9b767989
+Z:2881712
+C:a1c9c082bbe6ac18d96eb2e1ee2146e1665deaf8
+t:1767141734
+U:https://github.com/ThomasDickey/ncurses-snapshots.git
 
 P:netpbm
 V:10.86.51
@@ -1056,6 +1083,15 @@ Z:2979750
 C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
 t:1797360967
 U:https://github.com/skvadrik/re2c.git
+
+P:readline
+V:8.3
+F:readline-8.3-pollen.tar.zst
+H:a200e29d7f49e7a4d117c3df2817316a231a6c273daea6f56bc955d39c51af69
+Z:2748839
+C:447b8290b3e2e2d117dc8e9cdb83b0dc6448a638
+t:1751574172
+U:https://https.git.savannah.gnu.org/git/readline.git
 
 P:rsign2
 V:0.7.0
