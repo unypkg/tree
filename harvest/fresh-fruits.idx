@@ -1057,17 +1057,17 @@ Z:run=349 lib=91107 dev=42352 doc=33251
 H:run=0f66799789f79929b55f505d58b0b71e0625d4524df0df7f2e9a728bfdf7def7 lib=34fff8a3543d449f6653ac42e5af4e034f73863f5cfce124705fc7e40aa45d0f dev=6a6fa0718f83a88f3a5cfec4879b73e9d001dbc2b7de7d84a29a87a17955c374 doc=39cf26714ff111a9a4e166dfff5f39c6694cc1f60e1523fac3faa17861bfa401
 
 P:ninja
-V:1.13.2-7
-U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-7
+V:1.13.2-8
+U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-8
 A:run
-D:gcc/16.2.0-10 glibc/2.44-23
-R:run=gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19 python/3.15.3-11 re2c/4.6-11
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:gcc/16.2.0-13 glibc/2.44-24
+R:run=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 python/3.15.3-12 re2c/4.6-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:3441b633c2fe2c494e958780ba0f4227b1327634
-t:1798142772
-Z:run=176557
-H:run=4a1bbd712171715d8208fa447a01e90eba6b1bdf397d91e82a915597e26da7a3
+t:1798310106
+Z:run=176556
+H:run=8e6a0f5a7764a595bb106c2d04f2286ee3617fd3d52440cdcb49967812a84118
 
 P:oniguruma
 V:6.9.10-25
