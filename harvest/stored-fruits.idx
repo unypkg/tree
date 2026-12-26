@@ -4449,6 +4449,19 @@ t:1798143093
 Z:run=3024347 lib=1598404 dev=11376 doc=1093039
 H:run=23ddf07c7d436c704779d4f41ff7cf1e223c99e9f084d730d0b90782cd9f5248 lib=41daa9c1521a8e5147ecbc7a21099586f8076575ecb5a35e9d01fdceef3c11bc dev=95b652980b8b010abcf9c87d131769743342b4b65d01f539d8dac5a2fdc73fa7 doc=c1c53b9efeb7da3a258ccceeee7578c8b1c5ac4a45ceb9bcfead15db722ee42a
 
+P:gettext
+V:1.0-9
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-9
+A:run lib dev doc
+D:gcc/16.2.0-13 glibc/2.44-24
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-13:lib,gettext/1.0-9:lib,glibc/2.44-24:lib
+B:gcc/16.2.0-13 glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
+t:1798299599
+Z:run=3024328 lib=1598363 dev=11374 doc=1092815
+H:run=f19f7352d95ddb4c3be94ed961bc6ed3518f18645e2458bd4a0c584a94da41e1 lib=9b961b907bc961c99c245d8526bae1b32699b3c21b26f8d6ad3ff2a234ec05cd dev=3a41d821acf22f52d64aaeefbaa7dd462cdad1bfb204b52e52d93a9c1ecdf954 doc=c1c868916cbefad6103897d910cfcf7a2903fb68be05a306651ab904ab568ff2
+
 P:ghostscript
 V:10.08.0-1
 U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.0-1
@@ -13978,6 +13991,19 @@ C:7.2.6
 t:1798141787
 Z:run=8028726 lib=563954
 H:run=f6542f6bf69454ecc75217ee6bd7e773953bc9b640496ea6a88e16c9b432fd73 lib=dd042f3b7cfae35b895638e85472718e6a8a1117f123ee4a32482a14fa281617
+
+P:mercurial
+V:7.2.6-6
+U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-6
+A:run lib
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=mercurial/7.2.6-6:lib
+B:glibc/2.44-24 libffi/3.8.3-22 linux-api-headers/7.4-2 openssl/4.1.1-17 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:7.2.6
+t:1798299578
+Z:run=8028812 lib=563965
+H:run=720bd5a3371cbc27d1c7050317582ca6137e2ff3a86a9df9398bdb58d7e45676 lib=0d14b0276dbbe2031093e68c670468eb882802eb32c21f5b544ed2868bbaf3da
 
 P:mpc
 V:1.4.1-1

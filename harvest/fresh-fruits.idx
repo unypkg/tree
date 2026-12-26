@@ -372,17 +372,17 @@ Z:run=5757410 lib=58928 dev=4217 doc=11767
 H:run=d4aeee1ca467b67dcfe6e2eef325f5dae7c694923415677e277998cbad8c3cde lib=d09eceea7b26db41e10a18827ed61f298feb39cbdc87a4a0d24883ece3f3bbad dev=8a35a1595fb2d7ceaf8d95b226d3b9387dc3e9e04b4bc33e580533539c40ed6b doc=cde45a6f042fb71320fb7a3b652e1894c07a8ac6755d2ffde04776760ef265d5
 
 P:gettext
-V:1.0-8
-U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-8
+V:1.0-9
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-9
 A:run lib dev doc
-D:gcc/16.2.0-12 glibc/2.44-23
-R:lib=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-23:lib run=gcc/16.2.0-12:lib,gettext/1.0-8:lib,glibc/2.44-23:lib
-B:gcc/16.2.0-12 glibc/2.44-23 linux-api-headers/7.3.9-19 ncurses/6.6-1
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-12 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:gcc/16.2.0-13 glibc/2.44-24
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-13:lib,gettext/1.0-9:lib,glibc/2.44-24:lib
+B:gcc/16.2.0-13 glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
-t:1798143093
-Z:run=3024347 lib=1598404 dev=11376 doc=1093039
-H:run=23ddf07c7d436c704779d4f41ff7cf1e223c99e9f084d730d0b90782cd9f5248 lib=41daa9c1521a8e5147ecbc7a21099586f8076575ecb5a35e9d01fdceef3c11bc dev=95b652980b8b010abcf9c87d131769743342b4b65d01f539d8dac5a2fdc73fa7 doc=c1c53b9efeb7da3a258ccceeee7578c8b1c5ac4a45ceb9bcfead15db722ee42a
+t:1798299599
+Z:run=3024328 lib=1598363 dev=11374 doc=1092815
+H:run=f19f7352d95ddb4c3be94ed961bc6ed3518f18645e2458bd4a0c584a94da41e1 lib=9b961b907bc961c99c245d8526bae1b32699b3c21b26f8d6ad3ff2a234ec05cd dev=3a41d821acf22f52d64aaeefbaa7dd462cdad1bfb204b52e52d93a9c1ecdf954 doc=c1c868916cbefad6103897d910cfcf7a2903fb68be05a306651ab904ab568ff2
 
 P:ghostscript
 V:10.08.1-14
@@ -979,17 +979,17 @@ Z:run=102465317 lib=16370197 dev=14553380
 H:run=d9c6893135efa56820ca8818196deacbc47733bd9b0a89c4a8750c2e70c4c3ee lib=bffd84e888aa72d66bde32b10a2f674877fd332a838755b841a55447ff73bef3 dev=d5012fe8c660a6a1ceaadc48a2d7834330965fc89c7a2c4afdda6e73e6c5ef2a
 
 P:mercurial
-V:7.2.6-5
-U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-5
+V:7.2.6-6
+U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-6
 A:run lib
-D:glibc/2.44-23
-R:lib=glibc/2.44-23:lib run=mercurial/7.2.6-5:lib
-B:glibc/2.44-23 libffi/3.8.3-21 linux-api-headers/7.3.9-19 openssl/4.1.1-16 python/3.15.3-11
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=mercurial/7.2.6-6:lib
+B:glibc/2.44-24 libffi/3.8.3-22 linux-api-headers/7.4-2 openssl/4.1.1-17 python/3.15.3-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:7.2.6
-t:1798141787
-Z:run=8028726 lib=563954
-H:run=f6542f6bf69454ecc75217ee6bd7e773953bc9b640496ea6a88e16c9b432fd73 lib=dd042f3b7cfae35b895638e85472718e6a8a1117f123ee4a32482a14fa281617
+t:1798299578
+Z:run=8028812 lib=563965
+H:run=720bd5a3371cbc27d1c7050317582ca6137e2ff3a86a9df9398bdb58d7e45676 lib=0d14b0276dbbe2031093e68c670468eb882802eb32c21f5b544ed2868bbaf3da
 
 P:mpc
 V:1.4.1-10
