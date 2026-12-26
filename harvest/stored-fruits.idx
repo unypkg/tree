@@ -3046,6 +3046,19 @@ t:1798181724
 Z:run=1271536 lib=2680900 dev=3919833 doc=16907
 H:run=e6e68f745a110b0c7b138b6190d7ceca31e8f5f7a1e4730cd16896c37627c9cf lib=2fda3e4c87163869e339dab825b7f7ed3d9ce7f4da42092b5d920f676a12a60b dev=99f470b2cfaf303aa6bf7360acfd59979d307397f2133c613206569ce1da8a2d doc=5d5b07289a10ffb7269a0ab1c1c51a6bdf488f5906d81746d9728c893a0021ec
 
+P:dovecot
+V:2.4.5-7
+U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-7
+A:run lib dev doc
+D:bzip2/1.0.8-20 gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 libxcrypt/4.5.2-1 lz4/1.12.0-2 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
+R:lib=bzip2/1.0.8-20:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,lz4/1.12.0-2:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=bzip2/1.0.8-20:lib,dovecot/2.4.5-7:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,libxcrypt/4.5.2-1:run,lz4/1.12.0-2:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:autoconf/2.73-7 automake/1.20-5 bzip2/1.0.8-20 curl/8.24.0-12 glibc/2.44-24 icu/77.1-12 libtool/2.6.2-7 libxcrypt/4.5.2-1 linux-api-headers/7.4-2 lz4/1.12.0-2 openssl/4.1.1-17 perl/5.44.0-10 pkgconf/3.0.11-8 python/3.15.3-12 sqlite/3.55.0-17 zlib/1.4-26 zstd/1.6.0-20
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:0df514df79c52c4e03c557e4b0570213ad2ec344
+t:1798310760
+Z:run=1270215 lib=2671506 dev=3939315 doc=16923
+H:run=45a0a92c70521e8d14064fa9d3a6fcdb8899e69dc6620f2245167813a834925b lib=0c54f55848f2977fb59bff138df597a4f6fcbfbbf218f3da76f89ce0342e1723 dev=2a9a1d3a7c14e817eeeffa266b1a7fb6c4ccb93e8100ff3f9a63c9af35ae02d5 doc=3f60980192379663d6539c89dbbf3904c8566145ee99ad18f6806ad30ca17575
+
 P:elfutils
 V:0.197-1
 U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-1
