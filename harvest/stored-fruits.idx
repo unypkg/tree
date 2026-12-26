@@ -3172,6 +3172,19 @@ t:1798144442
 Z:run=603175 lib=363639 dev=535759 doc=62490
 H:run=1f95958fdccc5098ea4dcdffe104b3ef727e90756786dfc25646c0705fc7714c lib=c19c717c333901a113a0252265357c18cf678c0bad6c454061435a36cf81d131 dev=75e112985513d964898383290fb74d40b3dd0ac1623a2410052555022df18ead doc=d1210d64fab0ce4c22f61efe01504c9c18780d63521f8a8c28b9288601583070
 
+P:elfutils
+V:0.197-12
+U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-12
+A:run lib dev doc
+D:gcc/16.2.0-13 glibc/2.44-24 libarchive/3.8.11-8 libxml2/2.15.4-10 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
+R:lib=glibc/2.44-24:lib,zlib/1.4-26:lib run=elfutils/0.197-12:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libarchive/3.8.11-8:lib,libxml2/2.15.4-10:lib,xz/5.8.5-26:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:curl/8.24.0-12 glibc/2.44-24 libarchive/3.8.11-8 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:9f0a0fd09d338436fb8e8ae243d71a438981104c
+t:1798310551
+Z:run=603190 lib=363621 dev=535758 doc=62392
+H:run=688774903d5842dc3888523716150b191c4a6c9ea15095386125fa99e36d1e8e lib=afb08eb41fea12276c8b9cd47aa6d706334a48f17e16c92f1d7e7216cdf8e9fc dev=509a360082b4cbddecdcc87c1981d810ed9e8dd8b5b982690d8b68f58f89034d doc=ed1fdfde4d0f15970d5b18441973efcc38e7ad5c5e466b81170931e4317fc4ff
+
 P:expat
 V:2.11.0-1
 U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-1
@@ -4977,6 +4990,19 @@ C:b60b2389f55791d8feaca2ecfc362d3a745eb110
 t:1798225205
 Z:run=18974742
 H:run=353d282065fccbeee5972e07ac7a3cda0eb955e7b7bc4b21fa8a1215da229707
+
+P:git
+V:2.98.0-2
+U:https://github.com/unypkg/fruits/releases/download/git-2.98.0-2
+A:run
+D:curl/8.24.0-12 expat/2.11.0-23 glibc/2.44-24 libidn2/2.3.8-12 libpsl/0.23.3-11 libunistring/1.5-10 nghttp2/1.71.0-24 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
+R:run=curl/8.24.0-12:lib,expat/2.11.0-23:lib,glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:autoconf/2.73-7 curl/8.24.0-12 expat/2.11.0-23 glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 pcre2/10.50-12 python/3.15.3-12 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:b60b2389f55791d8feaca2ecfc362d3a745eb110
+t:1798310550
+Z:run=18974504
+H:run=aa281eaff0fb9996f7dc8f4ed57374acfbbced83d2ef6524519d78697db4d620
 
 P:glibc
 V:2.44-1

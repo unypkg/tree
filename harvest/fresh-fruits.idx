@@ -255,17 +255,17 @@ Z:run=1271536 lib=2680900 dev=3919833 doc=16907
 H:run=e6e68f745a110b0c7b138b6190d7ceca31e8f5f7a1e4730cd16896c37627c9cf lib=2fda3e4c87163869e339dab825b7f7ed3d9ce7f4da42092b5d920f676a12a60b dev=99f470b2cfaf303aa6bf7360acfd59979d307397f2133c613206569ce1da8a2d doc=5d5b07289a10ffb7269a0ab1c1c51a6bdf488f5906d81746d9728c893a0021ec
 
 P:elfutils
-V:0.197-11
-U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-11
+V:0.197-12
+U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-12
 A:run lib dev doc
-D:gcc/16.2.0-10 glibc/2.44-23 libarchive/3.8.11-7 libxml2/2.15.4-9 xz/5.8.5-25 zlib/1.4-25 zstd/1.6.0-19
-R:lib=glibc/2.44-23:lib,zlib/1.4-25:lib run=elfutils/0.197-11:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,libarchive/3.8.11-7:lib,libxml2/2.15.4-9:lib,xz/5.8.5-25:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
-B:curl/8.24.0-11 glibc/2.44-23 libarchive/3.8.11-7 linux-api-headers/7.3.9-19 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:gcc/16.2.0-13 glibc/2.44-24 libarchive/3.8.11-8 libxml2/2.15.4-10 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
+R:lib=glibc/2.44-24:lib,zlib/1.4-26:lib run=elfutils/0.197-12:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libarchive/3.8.11-8:lib,libxml2/2.15.4-10:lib,xz/5.8.5-26:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:curl/8.24.0-12 glibc/2.44-24 libarchive/3.8.11-8 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:9f0a0fd09d338436fb8e8ae243d71a438981104c
-t:1798144442
-Z:run=603175 lib=363639 dev=535759 doc=62490
-H:run=1f95958fdccc5098ea4dcdffe104b3ef727e90756786dfc25646c0705fc7714c lib=c19c717c333901a113a0252265357c18cf678c0bad6c454061435a36cf81d131 dev=75e112985513d964898383290fb74d40b3dd0ac1623a2410052555022df18ead doc=d1210d64fab0ce4c22f61efe01504c9c18780d63521f8a8c28b9288601583070
+t:1798310551
+Z:run=603190 lib=363621 dev=535758 doc=62392
+H:run=688774903d5842dc3888523716150b191c4a6c9ea15095386125fa99e36d1e8e lib=afb08eb41fea12276c8b9cd47aa6d706334a48f17e16c92f1d7e7216cdf8e9fc dev=509a360082b4cbddecdcc87c1981d810ed9e8dd8b5b982690d8b68f58f89034d doc=ed1fdfde4d0f15970d5b18441973efcc38e7ad5c5e466b81170931e4317fc4ff
 
 P:expat
 V:2.11.0-23
@@ -398,17 +398,17 @@ Z:run=13182993 lib=4057952 dev=663930 doc=11158822
 H:run=bd305bf174e4110cd1c20b325ac643a6a82ba665c53eb91a4684566e438ce29f lib=fff6b13ec3c13cf73a1b40722c0f87649aff0cb2b2a9d9684c7ac47331e8593b dev=0a469440af68898d67afee32e138e89704e0255dd727eef480870784caabf12f doc=9e0cfef0bc6f54d5b26783f4eccbbca0e6b79f44388319b317bbd7ec1744955f
 
 P:git
-V:2.98.0-1
-U:https://github.com/unypkg/fruits/releases/download/git-2.98.0-1
+V:2.98.0-2
+U:https://github.com/unypkg/fruits/releases/download/git-2.98.0-2
 A:run
-D:curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 libidn2/2.3.8-11 libpsl/0.23.3-10 libunistring/1.5-9 nghttp2/1.71.0-23 openssl/4.1.1-16 zlib/1.4-25 zstd/1.6.0-19
-R:run=curl/8.24.0-11:lib,expat/2.11.0-22:lib,glibc/2.44-23:lib,libidn2/2.3.8-11:lib,libpsl/0.23.3-10:lib,libunistring/1.5-9:lib,nghttp2/1.71.0-23:lib,openssl/4.1.1-16:lib,zlib/1.4-25:lib,zstd/1.6.0-19:lib
-B:autoconf/2.73-6 curl/8.24.0-11 expat/2.11.0-22 glibc/2.44-23 linux-api-headers/7.4-1 openssl/4.1.1-16 pcre2/10.50-11 python/3.15.3-11 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.4-1 pkgconf/3.0.11-5
+D:curl/8.24.0-12 expat/2.11.0-23 glibc/2.44-24 libidn2/2.3.8-12 libpsl/0.23.3-11 libunistring/1.5-10 nghttp2/1.71.0-24 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
+R:run=curl/8.24.0-12:lib,expat/2.11.0-23:lib,glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
+B:autoconf/2.73-7 curl/8.24.0-12 expat/2.11.0-23 glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 pcre2/10.50-12 python/3.15.3-12 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:b60b2389f55791d8feaca2ecfc362d3a745eb110
-t:1798225205
-Z:run=18974742
-H:run=353d282065fccbeee5972e07ac7a3cda0eb955e7b7bc4b21fa8a1215da229707
+t:1798310550
+Z:run=18974504
+H:run=aa281eaff0fb9996f7dc8f4ed57374acfbbced83d2ef6524519d78697db4d620
 
 P:glibc
 V:2.44-24
