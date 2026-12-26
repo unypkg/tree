@@ -1239,17 +1239,17 @@ Z:run=55636 lib=53891 dev=15128 doc=20671
 H:run=ffcd5d98971d10587f723323d2147081714e9b06372312b2d1be0bb078883286 lib=a6b9d9a5f137c40f6c98ecb4fc6e6ae1ec50152587319ee5d503f078dcf50e70 dev=fe6279e0cbb98ab494a9a61f813a0bd1d7812f0257972023101e66c07ed73544 doc=ab286ebe3b335d7de125c979e4687dfcc3ed24403e548a097d640002f9448f42
 
 P:postfix
-V:3.11.8-6
-U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-6
+V:3.11.8-7
+U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-7
 A:run lib dev doc
-D:cyrus-sasl/2.1.28-14 gcc/16.2.0-10 glibc/2.44-23 icu/77.1-11 lmdb/1.0.4-21 openssl/4.1.1-16 pcre2/10.50-11
-R:lib=cyrus-sasl/2.1.28-14:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,icu/77.1-11:lib,lmdb/1.0.4-21:lib,openssl/4.1.1-16:lib,pcre2/10.50-11:lib run=cyrus-sasl/2.1.28-14:lib,gcc/16.2.0-10:lib,gcc/16.2.0-10:lib-gcc,glibc/2.44-23:lib,icu/77.1-11:lib,lmdb/1.0.4-21:lib,openssl/4.1.1-16:lib,postfix/3.11.8-6:lib
-B:cyrus-sasl/2.1.28-14 glibc/2.44-23 icu/77.1-11 libnsl/2.0.1-13 linux-api-headers/7.3.9-19 lmdb/1.0.4-21 openssl/4.1.1-16 pcre2/10.50-11
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:cyrus-sasl/2.1.28-15 gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 lmdb/1.0.4-22 openssl/4.1.1-17 pcre2/10.50-12
+R:lib=cyrus-sasl/2.1.28-15:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,lmdb/1.0.4-22:lib,openssl/4.1.1-17:lib,pcre2/10.50-12:lib run=cyrus-sasl/2.1.28-15:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,lmdb/1.0.4-22:lib,openssl/4.1.1-17:lib,postfix/3.11.8-7:lib
+B:cyrus-sasl/2.1.28-15 glibc/2.44-24 icu/77.1-12 libnsl/2.0.1-14 linux-api-headers/7.4-2 lmdb/1.0.4-22 openssl/4.1.1-17 pcre2/10.50-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:40cb2c9e50b890ad05fe8f6f365d791e8165cec1
-t:1798142771
-Z:run=615363 lib=358790 dev=157590 doc=288038
-H:run=af53978da4cbab3e9c23ea3b08e660c123073f530147f87eb864c648bb7708e0 lib=f36db620efd3a46bdd27b97635ffef6deab7f36e2b6f11630c7b6ff535ac4f19 dev=6d585a5ba07ac32202335819b007b01206d9355c65a04446c0feb9bfdd2721cc doc=1b8fc47769445771eb959a420f46a52adc546a8b2d2322bf016c1975a3fa05c4
+t:1798310155
+Z:run=615035 lib=361195 dev=157821 doc=289035
+H:run=3ff47b696afb4d76b2f5edd078b817b6902aa2ce581119a0da7a8e4fe8e0d643 lib=119af4e89d2596fbcc82ca7d09fe1f09bfe88651ef2969f04787117aacec75e7 dev=ac17c92cfadf6caa3a91bf8c0a5421d1864954a7c543115449043b7422a7f3aa doc=9840607202117cde50e4e565fa64c11dfe5ba0b0a7ec893abdf9444956af2e14
 
 P:postgresql
 V:19.0-6
@@ -1443,17 +1443,17 @@ Z:run=107341 lib=1127101 dev=153222 doc=586187
 H:run=0beb3a1d7e05e2d639b456eca440602192d74320cc6979c11cfbd4cfdea5864c lib=47095784ee1983eabd65e62158133b5257d02f4d8d4c39d39796575ce1802259 dev=93bc0eb4363707a12b9092518d79454dd43d0196780b0717a821bb8581790e47 doc=e5daf3c94d9bceffd04df30d015fd2eb199a4c7205d141138f5bf27270989f4d
 
 P:texinfo
-V:7.3-7
-U:https://github.com/unypkg/fruits/releases/download/texinfo-7.3-7
+V:7.3-8
+U:https://github.com/unypkg/fruits/releases/download/texinfo-7.3-8
 A:run lib doc
-D:glibc/2.44-23 ncurses/6.6-1
-R:lib=glibc/2.44-23:lib run=glibc/2.44-23:lib,ncurses/6.6-1:run,texinfo/7.3-7:lib
-B:gcc/16.2.0-12 gettext/1.0-8 glibc/2.44-23 linux-api-headers/7.3.9-19 ncurses/6.6-1 perl/5.44.0-9
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-12 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24 ncurses/6.6-1
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,ncurses/6.6-1:run,texinfo/7.3-8:lib
+B:gcc/16.2.0-13 gettext/1.0-9 glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1 perl/5.44.0-10
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
-t:1798144052
-Z:run=1861877 lib=83991 doc=472231
-H:run=68ac5f81ff0083bdf98e035cf8bfe57effd4e413a8153f4eca8f89c92141ae9c lib=0218d9e15221215e56a3b12a51eb9b7443d2de3e16d7c25f9438c8e28861646f doc=58e61f575e7d125d6e1c0c66b3824e3418e3604f1acd84a7588a599e3daa7345
+t:1798310146
+Z:run=1872088 lib=83231 doc=470866
+H:run=b273dda3c0e4fb8a5f29264cac1f218c7af5d800f04a6943f9fd625b5c7056be lib=99523050bb9ec241fbc1de0bb78fef6dcd9cb3d16b9144c12e4107cc5df99931 doc=a505ad626a13d51e42c8b45a80ed28e2b31db2960ab01a4101088fbbb755ccc5
 
 P:udns
 V:0.4-26

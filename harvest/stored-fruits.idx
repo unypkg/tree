@@ -17127,6 +17127,19 @@ t:1798142771
 Z:run=615363 lib=358790 dev=157590 doc=288038
 H:run=af53978da4cbab3e9c23ea3b08e660c123073f530147f87eb864c648bb7708e0 lib=f36db620efd3a46bdd27b97635ffef6deab7f36e2b6f11630c7b6ff535ac4f19 dev=6d585a5ba07ac32202335819b007b01206d9355c65a04446c0feb9bfdd2721cc doc=1b8fc47769445771eb959a420f46a52adc546a8b2d2322bf016c1975a3fa05c4
 
+P:postfix
+V:3.11.8-7
+U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-7
+A:run lib dev doc
+D:cyrus-sasl/2.1.28-15 gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 lmdb/1.0.4-22 openssl/4.1.1-17 pcre2/10.50-12
+R:lib=cyrus-sasl/2.1.28-15:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,lmdb/1.0.4-22:lib,openssl/4.1.1-17:lib,pcre2/10.50-12:lib run=cyrus-sasl/2.1.28-15:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,lmdb/1.0.4-22:lib,openssl/4.1.1-17:lib,postfix/3.11.8-7:lib
+B:cyrus-sasl/2.1.28-15 glibc/2.44-24 icu/77.1-12 libnsl/2.0.1-14 linux-api-headers/7.4-2 lmdb/1.0.4-22 openssl/4.1.1-17 pcre2/10.50-12
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:40cb2c9e50b890ad05fe8f6f365d791e8165cec1
+t:1798310155
+Z:run=615035 lib=361195 dev=157821 doc=289035
+H:run=3ff47b696afb4d76b2f5edd078b817b6902aa2ce581119a0da7a8e4fe8e0d643 lib=119af4e89d2596fbcc82ca7d09fe1f09bfe88651ef2969f04787117aacec75e7 dev=ac17c92cfadf6caa3a91bf8c0a5421d1864954a7c543115449043b7422a7f3aa doc=9840607202117cde50e4e565fa64c11dfe5ba0b0a7ec893abdf9444956af2e14
+
 P:postgresql
 V:19.0-1
 U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-1
@@ -19508,6 +19521,19 @@ C:3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
 t:1798144052
 Z:run=1861877 lib=83991 doc=472231
 H:run=68ac5f81ff0083bdf98e035cf8bfe57effd4e413a8153f4eca8f89c92141ae9c lib=0218d9e15221215e56a3b12a51eb9b7443d2de3e16d7c25f9438c8e28861646f doc=58e61f575e7d125d6e1c0c66b3824e3418e3604f1acd84a7588a599e3daa7345
+
+P:texinfo
+V:7.3-8
+U:https://github.com/unypkg/fruits/releases/download/texinfo-7.3-8
+A:run lib doc
+D:glibc/2.44-24 ncurses/6.6-1
+R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,ncurses/6.6-1:run,texinfo/7.3-8:lib
+B:gcc/16.2.0-13 gettext/1.0-9 glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1 perl/5.44.0-10
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
+t:1798310146
+Z:run=1872088 lib=83231 doc=470866
+H:run=b273dda3c0e4fb8a5f29264cac1f218c7af5d800f04a6943f9fd625b5c7056be lib=99523050bb9ec241fbc1de0bb78fef6dcd9cb3d16b9144c12e4107cc5df99931 doc=a505ad626a13d51e42c8b45a80ed28e2b31db2960ab01a4101088fbbb755ccc5
 
 P:udns
 V:0.4-1
