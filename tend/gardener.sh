@@ -136,6 +136,36 @@ else
     echo "NOTE: gh run list unavailable; proceeding with empty run history." >&2
 fi
 
+# Optional stateless rebuild-after watermark (harvest/rebuild-after, ISO-8601 UTC)
+rebuild_after_epoch=0
+if [[ -f harvest/rebuild-after ]]; then
+    rebuild_after_epoch="$(
+        python3 - harvest/rebuild-after <<'PY'
+import datetime, sys
+
+raw = ""
+with open(sys.argv[1], encoding="utf-8") as fh:
+    for line in fh:
+        ln = line.split("#", 1)[0].strip()
+        if ln:
+            raw = ln
+            break
+if raw:
+    try:
+        dt = datetime.datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=datetime.timezone.utc)
+        print(int(dt.timestamp()))
+    except ValueError:
+        print(f"WARNING: Invalid ISO-8601 timestamp in {sys.argv[1]}: {raw!r}", file=sys.stderr)
+        print(0)
+else:
+    print(0)
+PY
+    )"
+    rebuild_after_epoch="${rebuild_after_epoch:-0}"
+fi
+
 # ---------------------------------------------------------------------------
 # Phase 1: Serialized Harvest (--harvest)
 # ---------------------------------------------------------------------------
@@ -146,10 +176,11 @@ recent_harvests_file="${tmpdir}/recent_harvests.txt"
 
 if [[ $do_harvest -eq 1 ]]; then
     candidate_runs="${tmpdir}/harvest_candidates.tsv"
-    python3 - "$runs_json" >"$candidate_runs" <<'PY'
-import json, re, sys
+    python3 - "$runs_json" "$rebuild_after_epoch" >"$candidate_runs" <<'PY'
+import datetime, json, re, sys
 
 runs = json.load(open(sys.argv[1], encoding="utf-8"))
+rebuild_after_epoch = int(sys.argv[2])
 for r in runs:
     if r.get("status") != "completed" or r.get("conclusion") != "success":
         continue
@@ -162,6 +193,16 @@ for r in runs:
     bud = m.group(1) if m else ""
     if not bud or bud == "manual":
         continue
+    if rebuild_after_epoch > 0:
+        created = r.get("createdAt") or ""
+        try:
+            dt = datetime.datetime.fromisoformat(created.replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=datetime.timezone.utc)
+            if int(dt.timestamp()) < rebuild_after_epoch:
+                continue
+        except ValueError:
+            pass
     print(f"{r['databaseId']}\t{bud}\t{r.get('headSha','')}")
 PY
 
@@ -181,7 +222,7 @@ PY
         while IFS= read -r st_file; do
             [[ -f $st_file ]] || continue
             need_merge="$(
-                python3 - "$st_file" "harvest/fresh-fruits.idx" <<'PY'
+                python3 - "$st_file" "harvest/fresh-fruits.idx" "harvest/stored-fruits.idx" <<'PY'
 import sys
 
 def parse_stanzas(path):
@@ -200,9 +241,29 @@ def parse_stanzas(path):
             out.append(d)
     return out
 
+def to_epoch(stanza):
+    raw = stanza.get("t", "")
+    return int(raw) if raw.isdigit() else 0
+
+def already_merged(incoming, existing):
+    key = (incoming["P"], incoming["V"])
+    cur = existing.get(key)
+    if cur is None:
+        return False
+    inc_h = incoming.get("H", "")
+    cur_h = cur.get("H", "")
+    if inc_h and cur_h and inc_h == cur_h:
+        return True
+    return to_epoch(cur) >= to_epoch(incoming)
+
 fresh = {(s["P"], s["V"]): s for s in parse_stanzas(sys.argv[2])}
+stored = {(s["P"], s["V"]): s for s in parse_stanzas(sys.argv[3])}
 incoming = parse_stanzas(sys.argv[1])
-missing = [f"{s['P']}/{s['V']}" for s in incoming if (s["P"], s["V"]) not in fresh]
+missing = [
+    f"{s['P']}/{s['V']}"
+    for s in incoming
+    if not already_merged(s, fresh) and not already_merged(s, stored)
+]
 if missing:
     print(" ".join(missing))
 PY
