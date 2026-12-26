@@ -37,44 +37,24 @@ fi
 if [[ ! -d /uny/pkg/glibc ]]; then
     mkdir -p /uny
     if [[ "$UNY_TEST_MODE" == "yes" ]]; then
-        base_tag="$(gh api "repos/${UNY_TEST_REPO}/releases?per_page=30" --jq '[.[] | select((.draft | not) and (.tag_name | startswith("trunk-test-") or startswith("sapling-test-") or startswith("base-test-")) and any(.assets[]; .state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\."))))][0].tag_name // empty')"
-        if [[ -z "$base_tag" || "$base_tag" == "null" ]]; then
-            echo "ERROR: No completed trunk-test-*, sapling-test-*, or base-test-* release with uploaded archive found in $UNY_TEST_REPO." >&2
-            exit 1
-        fi
-        echo "Bootstrapping /uny from $UNY_TEST_REPO ($base_tag)..."
-        for _dl_try in 1 2 3 4; do
-            rm -rf /tmp/uny-base-dl && mkdir -p /tmp/uny-base-dl
-            if gh release download "$base_tag" -R "$UNY_TEST_REPO" -p "unypkg-*.tar.*" -D /tmp/uny-base-dl; then
-                break
-            fi
-            [[ "$_dl_try" -eq 4 ]] && exit 1
-            echo "WARNING: bootstrap download attempt ${_dl_try}/4 failed; retrying in $((_dl_try * 3))s..." >&2
-            sleep "$((_dl_try * 3))"
-        done
-        base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
-        tar --auto-compress -xf "$base_archive" -C /uny
-        rm -rf /tmp/uny-base-dl
+        base_repo="$UNY_TEST_REPO"
+        base_jq='[.[] | select((.draft | not) and (.tag_name | startswith("trunk-test-") or startswith("sapling-test-") or startswith("base-test-")) and any(.assets[]; .state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\."))))][0] | if . then "\(.tag_name)\t\([.assets[] | select(.state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\.")) and (.name | contains("-logs-") | not))][0].browser_download_url)" else empty end'
     else
-        base_tag="$(gh api "repos/unypkg/root/releases?per_page=30" --jq '[.[] | select((.draft | not) and (.prerelease | not) and (.tag_name | startswith("trunk-") or startswith("sapling-")) and any(.assets[]; .state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\."))))][0].tag_name // empty')"
-        if [[ -z "$base_tag" || "$base_tag" == "null" ]]; then
-            echo "ERROR: No completed trunk-* or sapling-* release with uploaded archive found in unypkg/root." >&2
-            exit 1
-        fi
-        echo "Bootstrapping /uny from unypkg/root ($base_tag)..."
-        for _dl_try in 1 2 3 4; do
-            rm -rf /tmp/uny-base-dl && mkdir -p /tmp/uny-base-dl
-            if gh release download "$base_tag" -R unypkg/root -p "unypkg-*.tar.*" -D /tmp/uny-base-dl; then
-                break
-            fi
-            [[ "$_dl_try" -eq 4 ]] && exit 1
-            echo "WARNING: bootstrap download attempt ${_dl_try}/4 failed; retrying in $((_dl_try * 3))s..." >&2
-            sleep "$((_dl_try * 3))"
-        done
-        base_archive="$(find /tmp/uny-base-dl -maxdepth 1 -type f ! -name '*-logs-*' | head -n 1)"
-        tar --auto-compress -xf "$base_archive" -C /uny
-        rm -rf /tmp/uny-base-dl
+        base_repo="unypkg/root"
+        base_jq='[.[] | select((.draft | not) and (.prerelease | not) and (.tag_name | startswith("trunk-") or startswith("sapling-")) and any(.assets[]; .state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\."))))][0] | if . then "\(.tag_name)\t\([.assets[] | select(.state == "uploaded" and (.name | test("^unypkg-.*\\.tar\\.")) and (.name | contains("-logs-") | not))][0].browser_download_url)" else empty end'
     fi
+    base_meta="$(gh api "repos/${base_repo}/releases?per_page=30" --jq "$base_jq")"
+    IFS=$'\t' read -r base_tag base_url <<<"$base_meta"
+    if [[ -z "${base_tag:-}" || -z "${base_url:-}" ]]; then
+        echo "ERROR: No completed bootstrap release with uploaded archive found in $base_repo." >&2
+        exit 1
+    fi
+    echo "Bootstrapping /uny from $base_repo ($base_tag)..."
+    rm -rf /tmp/uny-base-dl && mkdir -p /tmp/uny-base-dl
+    base_archive="/tmp/uny-base-dl/$(basename "$base_url")"
+    curl -fsSL --retry 4 --retry-delay 3 "$base_url" -o "$base_archive"
+    tar --auto-compress -xf "$base_archive" -C /uny
+    rm -rf /tmp/uny-base-dl
 fi
 
 # Optionally refresh /uny/pkg/unypkg from a checked-out unypkg directory
@@ -345,7 +325,7 @@ if [[ -z "${UNY_PKG_REV:-}" && -n "${latest_ver:-}" ]]; then
             }
         ' "$idx_file")
     fi
-    if command -v gh >/dev/null 2>&1; then
+    if [[ ! -f "${tree_root}/harvest/stored-fruits.idx" ]] && command -v gh >/dev/null 2>&1; then
         while IFS= read -r tag; do
             rev="${tag#"${pkgname}-${latest_ver}-"}"
             [[ "$rev" =~ ^[0-9]+$ && "$rev" -gt "$max_rev" ]] && max_rev="$rev"

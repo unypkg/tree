@@ -176,11 +176,31 @@ recent_harvests_file="${tmpdir}/recent_harvests.txt"
 
 if [[ $do_harvest -eq 1 ]]; then
     candidate_runs="${tmpdir}/harvest_candidates.tsv"
-    python3 - "$runs_json" "$rebuild_after_epoch" >"$candidate_runs" <<'PY'
-import datetime, json, re, sys
+    python3 - "$runs_json" "$rebuild_after_epoch" "harvest/fresh-fruits.idx" >"$candidate_runs" <<'PY'
+import collections, datetime, json, re, sys
 
 runs = json.load(open(sys.argv[1], encoding="utf-8"))
 rebuild_after_epoch = int(sys.argv[2])
+
+# Pre-index fresh-fruits.idx timestamps so already-harvested runs are skipped BEFORE gh run download.
+fresh_max_t = collections.defaultdict(int)
+try:
+    text = open(sys.argv[3], encoding="utf-8").read().strip()
+except OSError:
+    text = ""
+for block in text.split("\n\n"):
+    p = ""
+    t = 0
+    for line in block.splitlines():
+        if line.startswith("P:"):
+            p = line[2:].strip()
+        elif line.startswith("t:"):
+            raw = line[2:].strip()
+            if raw.isdigit():
+                t = int(raw)
+    if p and t > fresh_max_t[p]:
+        fresh_max_t[p] = t
+
 for r in runs:
     if r.get("status") != "completed" or r.get("conclusion") != "success":
         continue
@@ -193,16 +213,22 @@ for r in runs:
     bud = m.group(1) if m else ""
     if not bud or bud == "manual":
         continue
-    if rebuild_after_epoch > 0:
-        created = r.get("createdAt") or ""
+    created = r.get("createdAt") or ""
+    created_epoch = 0
+    if created:
         try:
             dt = datetime.datetime.fromisoformat(created.replace("Z", "+00:00"))
             if dt.tzinfo is None:
                 dt = dt.replace(tzinfo=datetime.timezone.utc)
-            if int(dt.timestamp()) < rebuild_after_epoch:
-                continue
+            created_epoch = int(dt.timestamp())
         except ValueError:
-            pass
+            created_epoch = 0
+    if rebuild_after_epoch > 0 and created_epoch > 0 and created_epoch < rebuild_after_epoch:
+        continue
+    # For non-slotted buds, if fresh-fruits.idx already has an entry harvested at or after
+    # this run started, this run's stanza (or a newer one) is already merged.
+    if "/" not in bud and created_epoch > 0 and fresh_max_t.get(bud, 0) >= created_epoch:
+        continue
     print(f"{r['databaseId']}\t{bud}\t{r.get('headSha','')}")
 PY
 
