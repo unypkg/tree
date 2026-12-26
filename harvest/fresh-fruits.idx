@@ -229,17 +229,17 @@ Z:run=122976 dev=1874 doc=147836
 H:run=d2fb283d43372f8e40b1d64206ea2879d745e997e487e363cc7212d2ef6d6833 dev=73bea4d760f998344bdccd74944eb83120e8a0dafd0837398f0887989b40871b doc=050b0a27c9e851eadac606b319c6fa2efc2ac72b6517f34d59e405497623b3ff
 
 P:dos2unix
-V:7.5.7-24
-U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-24
+V:7.5.7-25
+U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-25
 A:run doc
-D:glibc/2.44-23
-R:run=glibc/2.44-23:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24
+R:run=glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
-t:1798139146
-Z:run=116647 doc=384371
-H:run=8ed049e9aa4dee20003fa2e987ede964da36dd4261374a20a0b30534e2abb0f3 doc=525abd28dfc49567b95ecc14717937c3a925c280cc545943f6f89b5381e28b17
+t:1798297834
+Z:run=116670 doc=384446
+H:run=d0db813f9e453a1fe73230fb72f1fc2e99f9e55aae803bab12b2c735b2a6af64 doc=ff9d1222a55c824c3d9fcc2aa64fbe58b2de025c29862e7aeb3006cc5bf232b3
 
 P:dovecot
 V:2.4.5-6
@@ -1005,17 +1005,17 @@ Z:run=356 lib=68211 dev=4425 doc=35493
 H:run=db7158af6b9d8f28d5de598a6ac33aeaf258482308c28943b2ebfcb49187b634 lib=199b15c1becaf9f84be53bd4206fc3a015c58e90e60ff2089e5638fd85ce275c dev=4910829aba3bebaf7a0c60bd3e0f1f364d530f523420e57b1dd45c1c0566e8a2 doc=ad35abf8632ea9c83ea2856ddd404568afd52d410fae3cd9321188be88cbfe9a
 
 P:mpfr
-V:4.2.2-17
-U:https://github.com/unypkg/fruits/releases/download/mpfr-4.2.2-17
+V:4.2.2-18
+U:https://github.com/unypkg/fruits/releases/download/mpfr-4.2.2-18
 A:run lib dev doc
-D:glibc/2.44-23 gmp/6.3.0-25
-R:lib=glibc/2.44-23:lib,gmp/6.3.0-25:lib run=mpfr/4.2.2-17:lib
-B:glibc/2.44-23 gmp/6.3.0-25 linux-api-headers/7.3.9-19
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24 gmp/6.3.0-26
+R:lib=glibc/2.44-24:lib,gmp/6.3.0-26:lib run=mpfr/4.2.2-18:lib
+B:glibc/2.44-24 gmp/6.3.0-26 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:736ef3903ce50fc592268f69b6895c73da6adfb4
-t:1798139634
-Z:run=352 lib=376660 dev=15612 doc=51947
-H:run=72c9b576e156ec56a07ef6b7607905827cfed94180c4f0698b8f9f50e56bd6f5 lib=ce49c395e6ffda6017c5fc63b4933f4664f16415cf7620995e0cf5ef700e50f3 dev=8d2d9372b3418b85660c9690e8ab0d4da243a925f96ec8a4f7ddd66116096a46 doc=38f4b5c7f5e904f2a7991708f786fe80d4c04330b0a5819f096dd296be0b7309
+t:1798297843
+Z:run=353 lib=376660 dev=15607 doc=51946
+H:run=54eeb064ac486deb7dc641f9bfa2d49d4f96b42efca7713f1465bb38af48cb8c lib=2922844a6a8306ee1978ab671444b872d39d4aee1021f0851bccc0a949d9b40a dev=cfe7bc5b99b1b97ca4e648b4f43ad8cae2ac3caab6dadbbef3ee2deb1faea710 doc=6acf4fc228194b5974bac052f2c8edd65a60cd17a0e11dda257b77322328ccc0
 
 P:netpbm
 V:10.86.51-16
@@ -1148,17 +1148,17 @@ Z:run=454607 lib=3037625 dev=382860 doc=3405316
 H:run=78dd1777722a9ecef0f91291bd254c6a88088bcde542ea19caf40550c88ea6a4 lib=a0edc7b389f3f30d13dd292640492c9905ae6ef239ff0df73fe3fdc973997842 dev=fbfd66921e9825c63eed787657cfc60c9e585c1f34499f16ce0ad844f0ab2f66 doc=c7cab6f5540c5e233925053c667865be3cc5eb6b22482d65a490782acffa0b32
 
 P:pcre2
-V:10.50-11
-U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-11
+V:10.50-12
+U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-12
 A:run lib dev doc
-D:bzip2/1.0.8-19 glibc/2.44-23 ncurses/6.6-1 readline/8.3-1 zlib/1.4-25
-R:lib=glibc/2.44-23:lib run=bzip2/1.0.8-19:lib,glibc/2.44-23:lib,ncurses/6.6-1:run,pcre2/10.50-11:lib,readline/8.3-1:run,zlib/1.4-25:lib
-B:bzip2/1.0.8-19 glibc/2.44-23 linux-api-headers/7.3.9-19 readline/8.3-1 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:bzip2/1.0.8-20 glibc/2.44-24 ncurses/6.6-1 readline/8.3-1 zlib/1.4-26
+R:lib=glibc/2.44-24:lib run=bzip2/1.0.8-20:lib,glibc/2.44-24:lib,ncurses/6.6-1:run,pcre2/10.50-12:lib,readline/8.3-1:run,zlib/1.4-26:lib
+B:bzip2/1.0.8-20 glibc/2.44-24 linux-api-headers/7.4-2 readline/8.3-1 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:3ad38f96b143fb58311bd7cbf54b994a5bd23109
-t:1798139643
-Z:run=162735 lib=685546 dev=15865 doc=826849
-H:run=8573be3ce88250fb72260d2f2ce58d2e59cf364abc5ac9a173dc5d19f6ea9ba4 lib=02703773224d0e4a56d5c09d86a6f18bf709c8b341cf71ba20e2bceb63ba7998 dev=647ecac840b380e91190480b430dcd6ba4d7cb43c5a6367bb4c63b9974c8a4cc doc=d24b0898043f39239e2959d7358be97a654a880d196ca7b093f4f2f29ba75133
+t:1798297836
+Z:run=162737 lib=685562 dev=15861 doc=826987
+H:run=8481697a15f68078e4b2499144031e63d6e0fdb3d58bb6d571994b3b20619226 lib=dafc446c5ce8498a9a14319cc89f6859cea416e384ebf58b5b3db466167a454d dev=450aa01c9e56aec3ff9988e430d75b454995f9983f9f8a29ccb4549d3f62b3bc doc=72e11308dee669076c4a6b4500d4187823a39d6e2afaf29541179688f6fc0469
 
 P:perl
 V:5.44.0-9
@@ -1391,17 +1391,17 @@ Z:run=360 dev=699125 doc=68445
 H:run=a9fb3a0260a002aa6e224ef0dc49c8aef81fb661d110f984fe81d588097ba029 dev=f6cc02c5dd377d904e3da6f711a25036bb165507bd16cfcb233b759e51deee5c doc=4a9939b73a0946cc3361d9489750c050e0536b839534bf0f00ad10d979574d8d
 
 P:sqlite
-V:3.55.0-16
-U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-16
+V:3.55.0-17
+U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-17
 A:run lib dev doc
-D:glibc/2.44-23 zlib/1.4-25
-R:lib=glibc/2.44-23:lib,zlib/1.4-25:lib run=glibc/2.44-23:lib,sqlite/3.55.0-16:lib,zlib/1.4-25:lib
-B:glibc/2.44-23 linux-api-headers/7.3.9-19 zlib/1.4-25
-T:glibc/2.44-23 binutils/2.47-8 gcc/16.2.0-10 linux-api-headers/7.3.9-19 pkgconf/3.0.11-5
+D:glibc/2.44-24 zlib/1.4-26
+R:lib=glibc/2.44-24:lib,zlib/1.4-26:lib run=glibc/2.44-24:lib,sqlite/3.55.0-17:lib,zlib/1.4-26:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
 C:65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
-t:1798139715
-Z:run=1213748 lib=983160 dev=189868 doc=2609
-H:run=65d33ef2bc80e441dd1a2ea9c11b93fadd39990ac388d767021acdc4be18d9a1 lib=7a73bba4c0049ca013066d131c4d6df2fdaa07b42a6f38669b2163b37ec63a6c dev=aad9b1934f96b9ecf4eacabe909c48f76eedfb710f42c6754e76793fdb610f1c doc=598a24ab97d2dbc668e1dd98b94c7da3d19f5582bb00f48b065583fe8e152b52
+t:1798297866
+Z:run=1213617 lib=982948 dev=190012 doc=2609
+H:run=efd7599a35d0330aba30d92b650f94c483fc7967785ebfe80457deb8f4942d63 lib=d4559a8a59d601e84c160704a73228d58c7e7c445b1c23d656066eeafa40ed68 dev=48b658301477cd4750dd43fa5ad2e10cb995ae5dbf926e47f1fffe9efe977df7 doc=76c4b6bd79ff6bcf2e11482c3b71f235d344eceacbe9a1b4fef4342a4c01ab11
 
 P:strace
 V:7.4-1
