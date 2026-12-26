@@ -3821,6 +3821,19 @@ t:1798225159
 Z:run=321592 lib=1794 dev=3373 doc=149950
 H:run=d4d5aea045ff042912879cee5d441d3fd4d7c720a2eff330105214bab0dbed1f lib=23bdb45f3fad0aa47144c282d0b5b544e47e62bda3c82292b1de913c6b3aef43 dev=6fc97249880ca86f4e81b93ebe77c4ccda29bb9fab9287dc925a04a7c34358d9 doc=6c673b12a9d40077f12e281d98c3223e17bc1f418d3b77ae40d5444ccd124806
 
+P:flex
+V:2.7.26-2
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.26-2
+A:run lib dev doc
+D:glibc/2.44-24
+R:lib=glibc/2.44-24:lib run=flex/2.7.26-2:lib,glibc/2.44-24:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2 m4/1.4.21-25
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:03ea2b1fcd25a1e8f0735719ab1c60f263504fe3
+t:1798298020
+Z:run=323346 lib=1810 dev=3382 doc=149805
+H:run=4d5c3c42a3446c8c2720e0d032bb0a81e33244d7428e6a892b73b30ca576411b lib=329011819385f346d2994f53a0328dbc801542e714ec0bd2fed7a0585e497be9 dev=08ef9a39e9367c7a4d782e3e52b71e5ee6fefd84e33c8a31be262808acd0f1fc doc=08cd50f161d281e51c55e4b59b1467c2cc3348ee18c50f254454af117f9909f9
+
 P:fmt
 V:12.2.1-1
 U:https://github.com/unypkg/fruits/releases/download/fmt-12.2.1-1
@@ -12758,6 +12771,19 @@ C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
 t:1798139163
 Z:run=385524 lib=329413 dev=394590 doc=1420
 H:run=6c54e8f36c0a17ff35e43c8748c0fd6515c385412effeb20830e51581fb916a4 lib=a5f9f00aaa462203c9522183401257ab979cd95e237f1944dc82edd0d73058ba dev=25e4a72748d49964ea1ce75b6c76f1b0df62aa49f3424b00834ad09a5dbf5333 doc=0a8df51a7fb2dbf62d10fb2191244e8d22789ee891955554b7d05f6dd3dfa877
+
+P:luajit
+V:2.1.3093.b82d612f-21
+U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-21
+A:run lib dev doc
+D:gcc/16.2.0-12 glibc/2.44-24
+R:lib=gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib,luajit/2.1.3093.b82d612f-21:lib
+B:glibc/2.44-24 linux-api-headers/7.4-2
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
+t:1798298038
+Z:run=385525 lib=329453 dev=394597 doc=1419
+H:run=05a505f48a70002ce6610453f5ccf72e6933707ad75b7b6730f1d65122652220 lib=dd99b0dc788908eb120cbc682f609fb9ce578f7c55555becf31eb8f4b9860088 dev=d255488ffc2231767ddbb55a8e84301ad9733c71a832bc086e89de072445d004 doc=a04dc937bb7b628f7910889340f2b532c253e82b3ef970d5abebbb1ebefcab7b
 
 P:luajit
 V:2.1.20261128.b82d612f-1
