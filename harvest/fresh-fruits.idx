@@ -281,17 +281,17 @@ Z:run=16112 lib=93659 dev=129196 doc=41392
 H:run=3ff9df30070f8bb518b3f0ba723a2cae82e577736ebfc3c2bfef774a7ecdd022 lib=3ddd53fdf9d4102d7269a8daae8762073d127f82c9f668f5b297964108cb5f03 dev=25b195cfaa1ce1576b3c0a09b81d1ede1d9488a2fa324d6151d4b5738db17767 doc=17b164f23eaf3240041700f1fad32c59285a19fa0e8ea17c0c4ea35e8333a58e
 
 P:expect
-V:6.0a2.241.7a90d42-1
-U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.241.7a90d42-1
+V:6.0a2.243.277b998-1
+U:https://github.com/unypkg/fruits/releases/download/expect-6.0a2.243.277b998-1
 A:run lib dev doc
 D:glibc/2.44-24 tcl/9.1.0-17 zlib/1.4-26
-R:lib=glibc/2.44-24:lib run=expect/6.0a2.241.7a90d42-1:lib,glibc/2.44-24:lib,tcl/9.1.0-17:lib,zlib/1.4-26:lib
+R:lib=glibc/2.44-24:lib run=expect/6.0a2.243.277b998-1:lib,glibc/2.44-24:lib,tcl/9.1.0-17:lib,zlib/1.4-26:lib
 B:glibc/2.44-24 linux-api-headers/7.4-2 tcl/9.1.0-17
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
-C:7a90d42edcf1e8c67d9c9bfb535ab704818a82f0
-t:1798298721
-Z:run=43967 lib=101417 dev=6344 doc=52833
-H:run=df1d2ca7582b9f31f953d9c9ca968d239a0973b27a865230f0e481a3c18ab4b2 lib=eaf7b8a8580e7df4d27e44ad65031237b57377f7588338aeec197f59cd716f64 dev=6021cb1826708f86defaa4bdfb496f29c335c671cc65bfde66ad774493a59609 doc=f53c4529344edcace823ee6145d317ed134b6c9c548cd2b71316f2b496ae9c0d
+T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+C:277b998688d139c4925558a63d7cc2d3a517f128
+t:1798378758
+Z:run=43970 lib=101405 dev=6343 doc=52832
+H:run=b202e401881391249e3cdc33ba6bdd6fe76f96f6369ec8d065fcc852cb91fbb8 lib=7fe136334cbf98ce293ca9fa835b5714bda777d8c21aca257bc87b9e2069a497 dev=666c7de075f6d7deb37b284150c8140a68cb95b5aa61eb8450afaae798e4e56d doc=7e5ce08384e957e1b0ac49d4434bdbd5ac29e1aeb317f0f322c8ea50ee9bd5ca
 
 P:flex
 V:2.7.26-2
