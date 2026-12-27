@@ -243,6 +243,15 @@ C:7a90d42edcf1e8c67d9c9bfb535ab704818a82f0
 t:1798219401
 U:https://github.com/tcltk-depot/expect.git
 
+P:expect
+V:6.0a2.243.277b998
+F:expect-6.0a2.243.277b998-pollen.tar.zst
+H:37bab719e77ea8712cfab62c645e47e662ae7b07c69ef3bc7d5bf0f9c8afa927
+Z:518726
+C:277b998688d139c4925558a63d7cc2d3a517f128
+t:1798358390
+U:https://github.com/tcltk-depot/expect.git
+
 P:flex
 V:2.7.21
 F:flex-2.7.21-pollen.tar.zst
@@ -277,6 +286,15 @@ H:7d0c48b9c5737263eff4a299ea5c0c2c68fd654351f470387d8f92d8964fef28
 Z:481397
 C:1e5ede8f0ab27496cbaef2b96de4cd9c6c6ea0fa
 t:1797360568
+U:https://gitlab.freedesktop.org/fontconfig/fontconfig.git
+
+P:fontconfig
+V:2.19.0
+F:fontconfig-2.19.0-pollen.tar.zst
+H:ea42b21915db20a0513c90648f2661baa3c3240f1760e5bd3ef6601dc7c4f122
+Z:611967
+C:c88dfceb88bee98c4825c488848a611e1d9c9819
+t:1798363236
 U:https://gitlab.freedesktop.org/fontconfig/fontconfig.git
 
 P:freetype
