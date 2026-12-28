@@ -1127,17 +1127,19 @@ provides:libformw.so.6 libmenuw.so.6 libncurses++w.so.6 libncursesw.so.6 libpane
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:netpbm
-V:10.86.51-17
-U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-17
+V:10.86.51-18
+U:https://github.com/unypkg/fruits/releases/download/netpbm-10.86.51-18
 A:run lib dev
-D:glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libxml2/2.15.4-10 xorg/2.44-20 zlib/1.4-26
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,libxml2/2.15.4-10:lib,netpbm/10.86.51-17:lib,xorg/2.44-20:lib,zlib/1.4-26:lib
-B:glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libxml2/2.15.4-10 linux-api-headers/7.4-2 xorg/2.44-20 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libxml2/2.15.4-11 xorg/2.44-21 zlib/1.4-27
+R:lib=- run=libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,libxml2/2.15.4-11:lib,netpbm/10.86.51-18:lib,xorg/2.44-21:lib,zlib/1.4-27:lib
+B:glibc/2.44-26 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libxml2/2.15.4-11 linux-api-headers/7.4-3 xorg/2.44-21 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:10.86.51
-t:1798311724
-Z:run=2307669 lib=132697 dev=34722
-H:run=5107134b1f23658ca8287396cce294ba8f51c06737cbf19c33282cd59788a2e0 lib=4fe5e365dbf87e7d07fb8fb4d7257b38dc53001f9c228e7a48a0130c94912a0b dev=83cf128cc641fde447ed92728449e814617865e68e2280b0a664358a83b09f15
+t:1798496379
+Z:run=2310057 lib=132526 dev=34725
+H:run=4129009e62cf4caefce196b0f449a2db0bb50dd1964eddcaece34a24437d7655 lib=69d431a9dd80a46d52a93fbc9c06fb3ed455c9978fa384708f8396d4bcc1ca87 dev=021920e910921b12ce75719baa2ec58ac5cb9655a0ca2247a9961643394a34ed
+provides:libnetpbm.so.11
+needs:libX11.so.6 libjpeg.so.62 libpng16.so.16 libtiff.so.6 libxml2.so.16 libz.so.1
 
 P:nftables
 V:1.1.7-12
