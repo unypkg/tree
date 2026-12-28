@@ -3448,6 +3448,21 @@ t:1798310551
 Z:run=603190 lib=363621 dev=535758 doc=62392
 H:run=688774903d5842dc3888523716150b191c4a6c9ea15095386125fa99e36d1e8e lib=afb08eb41fea12276c8b9cd47aa6d706334a48f17e16c92f1d7e7216cdf8e9fc dev=509a360082b4cbddecdcc87c1981d810ed9e8dd8b5b982690d8b68f58f89034d doc=ed1fdfde4d0f15970d5b18441973efcc38e7ad5c5e466b81170931e4317fc4ff
 
+P:elfutils
+V:0.197-13
+U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-13
+A:run lib dev doc
+D:gcc/16.2.0-13 libarchive/3.8.11-9 libxml2/2.15.4-11 xz/5.8.5-27 zlib/1.4-27 zstd/1.6.0-21
+R:lib=zlib/1.4-27:lib run=elfutils/0.197-13:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libarchive/3.8.11-9:lib,libxml2/2.15.4-11:lib,xz/5.8.5-27:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:curl/8.24.0-13 glibc/2.44-26 libarchive/3.8.11-9 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:9f0a0fd09d338436fb8e8ae243d71a438981104c
+t:1798494822
+Z:run=601251 lib=363898 dev=535684 doc=62395
+H:run=f1372946523f5f745681dabb7e3eb2cf6573edbf2b8107e3334980e0dd5d7434 lib=ab4e40300855c84670a814d0490aa46c57df99aa223643102617f4c620228899 dev=8ba0b43eaf31ace2866ba1d445aecfa7db09115d36dda89ff166ad6423f6b5d1 doc=b9501a0eac54114579a57b3c89815ae3598b2a4cae8134b60e1c3c40e2382d40
+provides:libasm.so.1 libdw.so.1 libelf.so.1
+needs:libarchive.so.13 libgcc_s.so.1 libstdc++.so.6 libz.so.1
+
 P:expat
 V:2.11.0-1
 U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-1
