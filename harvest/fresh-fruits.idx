@@ -92,17 +92,19 @@ H:run=a635bf9cb0a203c5b68b132f73d113579c9db98ca3d48882223e4ebcd5e791d2 dev=0c173
 needs:libtextstyle.so.0
 
 P:boost
-V:1.93.0-7
-U:https://github.com/unypkg/fruits/releases/download/boost-1.93.0-7
+V:1.93.0-8
+U:https://github.com/unypkg/fruits/releases/download/boost-1.93.0-8
 A:run lib dev
-D:gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 openssl/4.1.1-17
-R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,openssl/4.1.1-17:lib run=boost/1.93.0-7:lib
-B:glibc/2.44-24 icu/77.1-12 linux-api-headers/7.4-2 python/3.15.3-12
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:gcc/16.2.0-13 icu/77.1-13 openssl/4.1.1-18
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,openssl/4.1.1-18:lib run=boost/1.93.0-8:lib
+B:glibc/2.44-26 icu/77.1-13 linux-api-headers/7.4-3 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:7b29ce9925907d4aa7c464f17207b49dd1c02d76
-t:1798310989
-Z:run=41315 lib=3968803 dev=17607280
-H:run=bcf14db965abc2a6f8c0391abec1593c28e5ed2b24b927ebfc545da3b0fe83f6 lib=8df721604234dfd06fee0b82847807516297cdbf84dec6284a5fbfed5d2edc9d dev=b4a846a202d48d2fd29016ac7f41982c235f8e7d5bd979c5e1cf7fa651ce1c19
+t:1798494927
+Z:run=41737 lib=3969296 dev=17607161
+H:run=eae0611c7f9f17d8d5e79677d3e48b5d5671b9142b80246195b548a00a386f01 lib=4378ddd9065190ef432a57b7faeef6f99ef3573ca8820ca87a61fcb3cd9c6ab5 dev=986a28941a6a7db63170bec66435c43bde315e6b90b0cee9def2961965652eba
+provides:libboost_atomic.so.1.93.0 libboost_charconv.so.1.93.0 libboost_chrono.so.1.93.0 libboost_cobalt.so.1.93.0 libboost_cobalt_io.so.1.93.0 libboost_cobalt_io_ssl.so.1.93.0 libboost_context.so.1.93.0 libboost_contract.so.1.93.0 libboost_coroutine.so.1.93.0 libboost_date_time.so.1.93.0 libboost_fiber.so.1.93.0 libboost_filesystem.so.1.93.0 libboost_graph.so.1.93.0 libboost_iostreams.so.1.93.0 libboost_json.so.1.93.0 libboost_locale.so.1.93.0 libboost_log.so.1.93.0 libboost_log_setup.so.1.93.0 libboost_math_c99.so.1.93.0 libboost_math_c99f.so.1.93.0 libboost_math_c99l.so.1.93.0 libboost_math_tr1.so.1.93.0 libboost_math_tr1f.so.1.93.0 libboost_math_tr1l.so.1.93.0 libboost_nowide.so.1.93.0 libboost_prg_exec_monitor.so.1.93.0 libboost_process.so.1.93.0 libboost_program_options.so.1.93.0 libboost_python315.so.1.93.0 libboost_random.so.1.93.0 libboost_regex.so.1.93.0 libboost_serialization.so.1.93.0 libboost_stacktrace_addr2line.so.1.93.0 libboost_stacktrace_basic.so.1.93.0 libboost_stacktrace_dump.so.1.93.0 libboost_stacktrace_from_exception.so.1.93.0 libboost_stacktrace_noop.so.1.93.0 libboost_thread.so.1.93.0 libboost_timer.so.1.93.0 libboost_type_erasure.so.1.93.0 libboost_unit_test_framework.so.1.93.0 libboost_url.so.1.93.0 libboost_wave.so.1.93.0 libboost_wserialization.so.1.93.0
+needs:libcrypto.so.4 libgcc_s.so.1 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 libquadmath.so.0 libssl.so.4 libstdc++.so.6
 
 P:boringssl
 V:10865.f24cd3c-2
@@ -608,17 +610,19 @@ Z:run=321 dev=16217
 H:run=b1f88f8820680ed1495915aeb0f05b6b67fa7dc5e372c3f4b49abe6e345de352 dev=453a0d641afa96466ee73aaa1f7a7ac33d7a0b546e85882b335551e43e08b3e5
 
 P:libbpf
-V:1.8.0-6
-U:https://github.com/unypkg/fruits/releases/download/libbpf-1.8.0-6
+V:1.8.0-7
+U:https://github.com/unypkg/fruits/releases/download/libbpf-1.8.0-7
 A:run
-D:elfutils/0.197-12 glibc/2.44-24 zlib/1.4-26
-R:run=elfutils/0.197-12:lib,glibc/2.44-24:lib,zlib/1.4-26:lib
-B:elfutils/0.197-12 glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:elfutils/0.197-13 zlib/1.4-27
+R:run=elfutils/0.197-13:lib,zlib/1.4-27:lib
+B:elfutils/0.197-13 glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:85c0d575a447651bbeb8e2376eacd64c30dce9a6
-t:1798310649
-Z:run=476844
-H:run=4a8196b1a3609e173f7ff208f4871e899df34eb55d34fd03d4c693211c86133d
+t:1798494919
+Z:run=476892
+H:run=8d60de6267ae8b2699571140d37e10c9b15aa09c7780bc18b2c50b28839bf07f
+provides:libbpf.so.1
+needs:libelf.so.1 libz.so.1
 
 P:libcap
 V:sig.libcap.2.78-2
