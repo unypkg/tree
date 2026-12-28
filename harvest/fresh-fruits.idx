@@ -1094,17 +1094,19 @@ Z:run=2307669 lib=132697 dev=34722
 H:run=5107134b1f23658ca8287396cce294ba8f51c06737cbf19c33282cd59788a2e0 lib=4fe5e365dbf87e7d07fb8fb4d7257b38dc53001f9c228e7a48a0130c94912a0b dev=83cf128cc641fde447ed92728449e814617865e68e2280b0a664358a83b09f15
 
 P:nftables
-V:1.1.7-11
-U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-11
+V:1.1.7-12
+U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-12
 A:run lib dev doc
-D:glibc/2.44-24 gmp/6.3.0-26 libmnl/1.0.5-23 libnftnl/1.3.2-13 ncurses/6.6-1 readline/8.3-1
-R:lib=glibc/2.44-24:lib,gmp/6.3.0-26:lib,libmnl/1.0.5-23:lib,libnftnl/1.3.2-13:lib,ncurses/6.6-1:run,readline/8.3-1:run run=glibc/2.44-24:lib,gmp/6.3.0-26:lib,libmnl/1.0.5-23:lib,libnftnl/1.3.2-13:lib,ncurses/6.6-1:run,nftables/1.1.7-11:lib,readline/8.3-1:run
-B:glibc/2.44-24 gmp/6.3.0-26 libmnl/1.0.5-23 libnftnl/1.3.2-13 linux-api-headers/7.4-2 readline/8.3-1
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:gmp/6.3.0-27 libmnl/1.0.5-24 libnftnl/1.3.2-14 ncurses/6.6-2 readline/8.3-2
+R:lib=gmp/6.3.0-27:lib,libmnl/1.0.5-24:lib,libnftnl/1.3.2-14:lib,ncurses/6.6-2:lib,readline/8.3-2:lib run=gmp/6.3.0-27:lib,libmnl/1.0.5-24:lib,libnftnl/1.3.2-14:lib,ncurses/6.6-2:lib,nftables/1.1.7-12:lib,readline/8.3-2:lib
+B:glibc/2.44-26 gmp/6.3.0-27 libmnl/1.0.5-24 libnftnl/1.3.2-14 linux-api-headers/7.4-3 readline/8.3-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:4af22fb3bef5f1672878fd7ee373947c36d33dbd
-t:1798298870
-Z:run=20998 lib=376181 dev=1537 doc=2332
-H:run=04806623645fcf978b14321ca8ee4a32222b402495300ff3b3e9a2d736839fee lib=8eb9d842fcfc0e9261e0f1f5990a4cd977931a34a7b4d8054957e9cd4feb936c dev=6b6329320075a84aab4a496391935f2277aa89a6264c7abfee0be790003de183 doc=f482cf17250b49b5fe8c9868b3d044db3477309427f6dbdb6d872598336fa6a9
+t:1798492699
+Z:run=21072 lib=376135 dev=1536 doc=2332
+H:run=724e6ac1a9d0caa91e4ae4c42901571347d0041dbb78251253aa3fc29839d174 lib=9b78c96ca71d97c58e6b28cac2a985c5220e6cf63a790117a0163a588a96d213 dev=32fd81c9fecd6b1bc430fc1bf0a2528f104a9c28ec272628196bf529c5e04b04 doc=6229e74db21b326c4d6fbdc31868a7bf81a18fbb7db99ae148fd66061011be02
+provides:libnftables.so.1
+needs:libgmp.so.10 libmnl.so.0 libnftnl.so.11 libreadline.so.8
 
 P:nghttp2
 V:1.71.0-25
@@ -1211,17 +1213,19 @@ Z:run=454603 lib=3037561 dev=382855 doc=3405289
 H:run=f105d4c5c2fe2df4f9374cd2459f353f0004ea816c119017f26a3f4e5eba59bc lib=5251aacfc9cf889d4ba6390818a137934e336731a6223b4bdb7c305d3152dd7e dev=5410e2af7dc81b74515b1cea281778fe79a9b9c853e1ab96f3ae4df0d6b80819 doc=6c8261679218ae5a4f7f4ad09a2411976c4ce706ba2eff358093737c4c8eb96b
 
 P:pcre2
-V:10.50-12
-U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-12
+V:10.50-13
+U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-13
 A:run lib dev doc
-D:bzip2/1.0.8-20 glibc/2.44-24 ncurses/6.6-1 readline/8.3-1 zlib/1.4-26
-R:lib=glibc/2.44-24:lib run=bzip2/1.0.8-20:lib,glibc/2.44-24:lib,ncurses/6.6-1:run,pcre2/10.50-12:lib,readline/8.3-1:run,zlib/1.4-26:lib
-B:bzip2/1.0.8-20 glibc/2.44-24 linux-api-headers/7.4-2 readline/8.3-1 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:bzip2/1.0.8-21 ncurses/6.6-2 readline/8.3-2 zlib/1.4-27
+R:lib=- run=bzip2/1.0.8-21:lib,ncurses/6.6-2:lib,pcre2/10.50-13:lib,readline/8.3-2:lib,zlib/1.4-27:lib
+B:bzip2/1.0.8-21 glibc/2.44-26 linux-api-headers/7.4-3 readline/8.3-2 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:3ad38f96b143fb58311bd7cbf54b994a5bd23109
-t:1798297836
-Z:run=162737 lib=685562 dev=15861 doc=826987
-H:run=8481697a15f68078e4b2499144031e63d6e0fdb3d58bb6d571994b3b20619226 lib=dafc446c5ce8498a9a14319cc89f6859cea416e384ebf58b5b3db466167a454d dev=450aa01c9e56aec3ff9988e430d75b454995f9983f9f8a29ccb4549d3f62b3bc doc=72e11308dee669076c4a6b4500d4187823a39d6e2afaf29541179688f6fc0469
+t:1798492708
+Z:run=162692 lib=686940 dev=15867 doc=826961
+H:run=f4f03741cbe728dd412d5bd342c35daff75de466500d85587cdf6e826efd5dbe lib=24812b39a3b732eff3c27fdae9f2a0a4425b7d3876f57d9391b7765e35c64f7e dev=9a818c8cf02e9637a9f913900c8d9840e048ba1df6ee192e9c4b042c0a27a70d doc=7cdb7e1adb5fc8c9e859a37ae509be63049e846cda58651b6c11b2889b5b039a
+provides:libpcre2-16.so.0 libpcre2-32.so.0 libpcre2-8.so.0 libpcre2-posix.so.3
+needs:libbz2.so.1.0 libreadline.so.8 libz.so.1
 
 P:perl
 V:5.44.0-10
@@ -1551,17 +1555,16 @@ H:run=42e70c72c35b574b27cc3fb7437e0090f6d4890f26069c33e539dde41d4be462 lib=8e280
 provides:libudns.so.0
 
 P:unzip
-V:6.0-25
-U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-25
+V:6.0-26
+U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-26
 A:run
-D:glibc/2.44-24
-R:run=glibc/2.44-24:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:run=-
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:no-commit
-t:1798298094
-Z:run=170062
-H:run=a7e39db60cc0fa39c1dcb892214a779c9659abc6e593d3c969cc1469ef6d20f1
+t:1798492687
+Z:run=169966
+H:run=010ff067d0398073bb597d9b1419cf2e212afd108935b9027e2ccef0109488e1
 
 P:util-linux
 V:2.42.4-17
@@ -1656,17 +1659,16 @@ Z:run=6237795
 H:run=a96e13f14d9117fb7bdb8cbe2d89f94e2ceff605c095ca59a45152de569acdbe
 
 P:zip
-V:3.0-23
-U:https://github.com/unypkg/fruits/releases/download/zip-3.0-23
+V:3.0-24
+U:https://github.com/unypkg/fruits/releases/download/zip-3.0-24
 A:run
-D:glibc/2.44-24
-R:run=glibc/2.44-24:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:run=-
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:no-commit
-t:1798298099
-Z:run=191926
-H:run=7d014cb9c304b519aa3e28e1d0efa2b7cae2a526dc72b03bdc3152d6740fc1ee
+t:1798492705
+Z:run=192575
+H:run=625e943894b549f4a914c441c9fb5a99efbcdf6a08ae3bab1dc8190d5833f72a
 
 P:zlib
 V:1.4-27
