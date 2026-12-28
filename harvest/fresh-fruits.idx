@@ -411,16 +411,17 @@ Z:run=18974504
 H:run=aa281eaff0fb9996f7dc8f4ed57374acfbbced83d2ef6524519d78697db4d620
 
 P:glibc
-V:2.44-25
-U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-25
+V:2.44-26
+U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-26
 A:run lib dev doc
-R:lib=- run=glibc/2.44-25:lib
-B:linux-api-headers/7.4-2
-T:glibc/2.44-25 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+R:lib=- run=glibc/2.44-26:lib
+B:linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:130a7a71ac164a3f1027acd4f0448eb77f903423
-t:1798477447
-Z:run=12409178 lib=4075018 dev=2808327 doc=965334
-H:run=00e6e111370889fb4494a85fd95912e5e8b450ca520b54c41ae02e06a158301b lib=5a6dda512a82dd3593eaac1421e75e616f1ebabf6cf15a65f486ff757ae2bf98 dev=43441993279e9d2e2f712c3ca860017056aff7f8cc7eebc304fca0fece61efaa doc=9f55fccabd20b6bd6256b22db93b1aaa9e6619f54b04ad472efd202452b0800b
+t:1798492113
+Z:run=12408806 lib=4114662 dev=2808999 doc=951666
+H:run=80010bf75c278668a228acd9a988e8a102c9413be3ea66785a2397169fcde8b6 lib=bce4f145b3dae80f468525f39e53f1d5654ae7ee32351388e7330a306698c23d dev=a1fb85145bb7efdf833e738cf9b74be79c47271e4537f442d596447242a0d37c doc=1716d548cc05502df95466a1a37e0028f825fb6ee985277b48d691451c9eca5c
+provides:ld-linux-x86-64.so.2 libBrokenLocale.so.1 libCNS.so libGB.so libISOIR165.so libJIS.so libJISX0213.so libKSC.so libanl.so.1 libc.so.6 libc_malloc_debug.so.0 libdl.so.2 libm.so.6 libmemusage.so libmvec.so.1 libnsl.so.1 libnss_compat.so.2 libnss_db.so.2 libnss_dns.so.2 libnss_files.so.2 libnss_hesiod.so.2 libpcprofile.so libpthread.so.0 libresolv.so.2 librt.so.1 libthread_db.so.1 libutil.so.1
 
 P:gmp
 V:6.3.0-26
