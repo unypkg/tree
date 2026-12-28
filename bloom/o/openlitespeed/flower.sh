@@ -12,7 +12,7 @@ pkg_build() {
     boringssl_dir="$(uny_latest_pkg_dir boringssl)"
     libxml2_dir="$(uny_latest_pkg_dir libxml2)"
     expat_dir="$(uny_latest_pkg_dir expat)"
-    libcap_dir="$(uny_latest_pkg_dir libcap)"
+    libcap_dir="$(find /uny/pkg/libcap -mindepth 1 -maxdepth 1 -type d -exec test -f '{}/include/sys/capability.h' ';' -print | sort -V | tail -n 1)"
     mkdir -p /sources/third-party/lib
     find "${brotli_dir}/lib/" -name "*.a" -exec bash -c 'subs="$(basename $1)"; cp "$1" "/sources/third-party/lib/${subs%.a}-static.a"' _ {} \;
     for f in "${boringssl_dir}"/lib/*.a "${libxml2_dir}"/lib/*.a "${expat_dir}"/lib/*.a; do
