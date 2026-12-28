@@ -84,8 +84,8 @@ pkg_build() {
     cd build || exit
 
     cmake -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_C_FLAGS="-I${boringssl_dir}/include -I${build_deps}/include" \
-        -DCMAKE_CXX_FLAGS="-I${boringssl_dir}/include -I${build_deps}/include" \
+        -DCMAKE_C_FLAGS="-I${boringssl_dir}/include -I/uny/build/${pkgname}/deps/include" \
+        -DCMAKE_CXX_FLAGS="-I${boringssl_dir}/include -I/uny/build/${pkgname}/deps/include" \
         -Wno-dev \
         -DMOD_PAGESPEED="OFF" \
         -DMOD_SECURITY="OFF" \
