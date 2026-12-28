@@ -49,30 +49,33 @@ Z:run=416848 dev=418 doc=299193
 H:run=983569af1daa05d07f9ab9d6238d5c92f39bb35c2aacdece61a5ed243f8f3d7b dev=f0d6680e1d36c9602939c7733ca44406db90a2da775997920f7d253152139f4a doc=c6c7f16faf7424eef7584f9eb6d3193c27739247540d1a03a09cfad7cb0552b3
 
 P:bc
-V:7.1.0-26
-U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-26
+V:7.1.0-27
+U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-27
 A:run doc
-D:glibc/2.44-24 ncurses/6.6-1 readline/8.3-1
-R:run=glibc/2.44-24:lib,ncurses/6.6-1:run,readline/8.3-1:run
-B:glibc/2.44-24 linux-api-headers/7.4-2 readline/8.3-1
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:ncurses/6.6-2 readline/8.3-2
+R:run=ncurses/6.6-2:lib,readline/8.3-2:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 readline/8.3-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:6b7ff3149dfd35abaab77f167a1e4b2892ba045d
-t:1798297982
-Z:run=82942 doc=30371
-H:run=61dff7d6e1d54cb02dac3f843753224a3eee0c4870ee6203d9c9699385e6f01a doc=a5fcb7a4f7e0ce4050050a60fc449ee845ab39a75bff5554646a313809033d61
+t:1798492723
+Z:run=82917 doc=30370
+H:run=7d8bcc9c256788b6fea94d5a0180a9ec5a947b5b0fd1db6c548cc3ad3610389f doc=93c51dcd9b38ae3d02913f25446753352937540b3c08b010406d1f8d36a07f95
+needs:libreadline.so.8
 
 P:binutils
-V:2.47-11
-U:https://github.com/unypkg/fruits/releases/download/binutils-2.47-11
+V:2.47-12
+U:https://github.com/unypkg/fruits/releases/download/binutils-2.47-12
 A:run lib dev doc
-D:gcc/16.2.0-12 glibc/2.44-24 zlib/1.4-26 zstd/1.6.0-20
-R:lib=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=binutils/2.47-11:lib,gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26 zstd/1.6.0-20
-T:glibc/2.44-24 binutils/2.47-11 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:gcc/16.2.0-13 zlib/1.4-27 zstd/1.6.0-21
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,zlib/1.4-27:lib,zstd/1.6.0-21:lib run=binutils/2.47-12:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27 zstd/1.6.0-21
+T:glibc/2.44-26 binutils/2.47-12 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:-
-t:1798298104
-Z:run=4490838 lib=1894324 dev=1249003 doc=164836
-H:run=49f87dd0215b02521d4f27b799a8c088a69cbae0ef15d8fba6ba23748785d33c lib=7228f507be214262932218b0c5fb6eeb69dfe64df38133db25a9b92e60170eb1 dev=cb77912a4f4625db01b9560cdb08c91b126c93dd6138f1aef5a6d5098aecdddd doc=65b9fa3c104456984ffb9ecb3e7f125f455e910c80dd822052dcebd6e1c5e26c
+t:1798492726
+Z:run=4489659 lib=1894606 dev=1249043 doc=164823
+H:run=e36e3e3ea06c46ee10c26566ef49b4c1d3c5650613a3ba32529dcaa013e95361 lib=65c9b302496915a63ef03c518e4bb15465b1b81784cb0b05b9302b924206e333 dev=9bfed435dc2c0e317a3a30dece2b4733c7ecdf53974df8becaabfd0ae470457e doc=d97c7b7bc07ba3d53b4d3e86833daebc5d0f7c239efdeb16812d01d61800e9e3
+provides:libbfd-2.47.0.20261215.so libctf-nobfd.so.0 libctf.so.0 libdep.so libgp-collector.so libgp-collectorAPI.so libgp-heap.so libgp-iotrace.so libgp-sync.so libgprofng.so.0 libopcodes-2.47.0.20261215.so libsframe.so.3
+needs:libgcc_s.so.1 libstdc++.so.6 libz.so.1 libzstd.so.1
 
 P:bison
 V:3.8.2-8
