@@ -107,17 +107,19 @@ provides:libboost_atomic.so.1.93.0 libboost_charconv.so.1.93.0 libboost_chrono.s
 needs:libcrypto.so.4 libgcc_s.so.1 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 libquadmath.so.0 libssl.so.4 libstdc++.so.6
 
 P:boringssl
-V:10865.f24cd3c-2
-U:https://github.com/unypkg/fruits/releases/download/boringssl-10865.f24cd3c-2
+V:10865.f24cd3c-3
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10865.f24cd3c-3
 A:run lib dev
-D:gcc/16.2.0-13 glibc/2.44-24
-R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=boringssl/10865.f24cd3c-2:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib
-B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2 ninja/1.13.2-8
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:gcc/16.2.0-13
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=boringssl/10865.f24cd3c-3:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 ninja/1.13.2-9
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
-t:1798311685
-Z:run=87274 lib=1504388 dev=477356
-H:run=b2b7bf95637130ff38fe3e3a5ce9a46b50e247b2f80f7372feeb940e5044aeca lib=37545a4202a00be4b9d3d0578ab1341029849488a9febcfb9f3c149a94f69d7c dev=b463d4c57ac08872cc52d01b16569fe4c24fbcff07927b630f2fe430e3fde67a
+t:1798496208
+Z:run=87331 lib=1504307 dev=477345
+H:run=3871398f92485eb0e5781e4e1e52f04d14c7708ebd83592a05d8fe2e3a2c7676 lib=a7c66867c2f5edf35cd0769dac344c079b461a061d1d0e2e7ad7f8fe7dc31f71 dev=01d219eade36af10fd51f60ce1f67fe34b81d9b3845608138f47fb0c8d64338d
+provides:libcrypto.so libssl.so
+needs:libgcc_s.so.1 libstdc++.so.6
 
 P:brotli
 V:1.2.1-7
@@ -1424,16 +1426,16 @@ Z:run=28337234
 H:run=5f8c1dbd43d9c32eac2c66b26dff52652f0356ce94f50ecfa6a322f0c9afbe52
 
 P:re2
-V:2026.12.08-6
-U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-6
+V:2026.12.08-7
+U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-7
 A:run dev
 R:run=-
-B:abseil-cpp/20260817.0-4 cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2 pcre2/10.50-12 python/3.15.3-12
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+B:abseil-cpp/20260817.0-5 cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 pcre2/10.50-13 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:6f8bafe83cf30e708f93e3acb6517fc1818df15b
-t:1798311606
-Z:run=417 dev=353105
-H:run=1223f66d1998d9005737fbf22e14804a73079053fb2a159a2a59f28172fa3103 dev=375a0c93d887096476d98b5bb8999434f3292d95dab5004689994d6b76c7a62a
+t:1798496223
+Z:run=417 dev=353125
+H:run=d54963ddcda6dff404e7fece8d78fa9d21b876402882e20f4f364d2665a70f1b dev=5f0b6d1f3186ea7b4fbca8624c3cab785675748d6f93f5f532385510acd3b0d5
 
 P:re2c
 V:4.6-13
