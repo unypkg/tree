@@ -6769,6 +6769,21 @@ t:1798299736
 Z:run=263466 lib=14213270 dev=16138626 doc=16626
 H:run=4f09c12e25825ba13ef76bd5b084e92abc988200b0587c8e8ec599121729ab9d lib=d79c21199092e29ba4757df8b88f1f4d7b4dfc48fad68866a4a2899827bf5b27 dev=437a1d6d87419a7774324621fcbd9dfa5f4ceef3460ebb9ed07260596705ed14 doc=051e5dcf5c0abeeed6a96c80aa7c38accddd0671676ac2ed976ab2c64dc996c7
 
+P:icu
+V:77.1-13
+U:https://github.com/unypkg/fruits/releases/download/icu-77.1-13
+A:run lib dev doc
+D:gcc/16.2.0-13
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:457157a92aa053e632cc7fcfd0e12f8a943b2d11
+t:1798493975
+Z:run=263606 lib=14210862 dev=16138549 doc=16620
+H:run=bb73d7133b282b52c2c115680c02d79238c4c3ac29fd2de8554d046ea189fbe4 lib=90fb09e7dbbe969bac7d5170d6495a05bc07ddcab4c589b2ede76e2349063151 dev=b822c8859cab8ab27f95939eb20a9b827ae83449ab396a675397b85be9f1145c doc=74190ce9402134d9515fc0eb8d4b0b10287c5ff3db8d382ca9d7542bc04f4780
+provides:libicudata.so.77 libicui18n.so.77 libicuio.so.77 libicutest.so.77 libicutu.so.77 libicuuc.so.77
+needs:libgcc_s.so.1 libstdc++.so.6
+
 P:imagemagick
 V:7.1.2.37-1
 U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.37-1
