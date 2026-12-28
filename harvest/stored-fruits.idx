@@ -3075,6 +3075,18 @@ t:1798297834
 Z:run=116670 doc=384446
 H:run=d0db813f9e453a1fe73230fb72f1fc2e99f9e55aae803bab12b2c735b2a6af64 doc=ff9d1222a55c824c3d9fcc2aa64fbe58b2de025c29862e7aeb3006cc5bf232b3
 
+P:dos2unix
+V:7.5.7-26
+U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-26
+A:run doc
+R:run=-
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
+t:1798492360
+Z:run=116516 doc=384419
+H:run=4a56bcaea63149a9470007137195d8557fb37185eaa57fe0d9243690a080725b doc=d028171ad1a7dc051d51722d19e1cb7a89832befe6c86a35509baf056897bfd9
+
 P:dovecot
 V:2.4.5-1
 U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-1
@@ -5835,6 +5847,21 @@ C:6.3.0
 t:1798297718
 Z:run=323 lib=286389 dev=35810 doc=138448
 H:run=56c3565c443ea0052d7437874eff33204ec22cb63e096a5b87b913ffafe75182 lib=5932c6dc2570ca445091a32e66470e65952466ba3e6233adcfd44b867903d4e2 dev=d7d590062ea296326cbb78c64046e7de1eec1a2f54df3162bc309eb5554381ee doc=46baca57fb98f41c87e0b9e3237757635c74b6cec023831f47caa4effcc9ad30
+
+P:gmp
+V:6.3.0-27
+U:https://github.com/unypkg/fruits/releases/download/gmp-6.3.0-27
+A:run lib dev doc
+D:gcc/16.2.0-13
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=gmp/6.3.0-27:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:6.3.0
+t:1798492352
+Z:run=404 lib=286955 dev=35836 doc=138449
+H:run=774556b40686b88ebb42b70c03e163771f88c428fda763382b4488ae29ac16c5 lib=7f4bbce63ab11833b8593dc7838af454357649b2951c440e70d5e8b5ff7bf7bf dev=2189d4be933ef7140e9ba22d1b2b908835d9ed0a50461d701e1db2e89439966a doc=12b4eea93c2d207faa320313bf294262a824d9a704b49d5fddaa766b073ea113
+provides:libgmp.so.10 libgmpxx.so.4
+needs:libgcc_s.so.1 libstdc++.so.6
 
 P:go
 V:1.27.4-1
@@ -10283,6 +10310,19 @@ t:1798298314
 Z:run=347 lib=8759 dev=2438
 H:run=7e923d0758fcfa4f5245bda460116978139260b6b155e43511c9a9b12e371b1c lib=26f23d762e268c12c4a085d18ea9ce75576b9d7cf09ef02b18d101c0fe41b37a dev=b6836938eeef73da479b2fe974c889682a2a6d3821b9a9aed263fbc72593fb1c
 
+P:libmnl
+V:1.0.5-24
+U:https://github.com/unypkg/fruits/releases/download/libmnl-1.0.5-24
+A:run lib dev
+R:lib=- run=libmnl/1.0.5-24:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:4ced2846df0d34c5b435bc2a3dda0b8cffe97b23
+t:1798492335
+Z:run=372 lib=8691 dev=2438
+H:run=b1ce5414ba9751e60594eab0187b4338c4bb9fa3e76e3d067c9919ae4625360c lib=aff7977bca2d70dd7915ccda26975c11078dd351f5d40fad2385aad3af6065b9 dev=ffbe4385d0a7520b9ca3f83be2f4f5eefaa100d5e068b95aa05120af65a91a23
+provides:libmnl.so.0
+
 P:libnftnl
 V:1.3.2-1
 U:https://github.com/unypkg/fruits/releases/download/libnftnl-1.3.2-1
@@ -11439,6 +11479,19 @@ C:b2a58e4ac15dd5f45952210ef466e9fd88dda553
 t:1798297749
 Z:run=351 lib=82871 dev=37849 doc=31146
 H:run=ca96c59835135238b82b640dbeb5d0b31e3c9adc5c0d95249176f039dac8e31f lib=f6c74ed84047c9ff32a0b000b8555467d955584d9411d92f4dc5eadf29585872 dev=94bdb726b54243b914a78e7b6819100315488864b6e54235ba0f07baf899b529 doc=02dba3d596e8fff701f457f032327a1114e95f0d9945d2abb5750156e1d0240b
+
+P:libtirpc
+V:1.3.8-24
+U:https://github.com/unypkg/fruits/releases/download/libtirpc-1.3.8-24
+A:run lib dev doc
+R:lib=- run=libtirpc/1.3.8-24:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:b2a58e4ac15dd5f45952210ef466e9fd88dda553
+t:1798492348
+Z:run=381 lib=82774 dev=37838 doc=31147
+H:run=c4ec2c6fe3de3bb34846df53d1602814e74c33d12dcdf8ce855639a4e140ca98 lib=b40f91fd2ed36763d8cad199c436fc10d64732a58f901955aaa922743cafd5e8 dev=71e863bb94f17120fc65aee30e532e844dc7b98992fb406739ce4a978b88993b doc=89208565adc7b0ebad9246e8b18b9ba66bbd71e21d25e081fe65df5c712b8ecc
+provides:libtirpc.so.3
 
 P:libtool
 V:2.6.2-1
@@ -13437,6 +13490,19 @@ C:78c43e3680c19fd2d3096ca4d8a79a9788b162e5
 t:1798297715
 Z:run=93880 lib=65017 dev=236942 doc=3711
 H:run=120cd8f9b43916c77f6c129b5dfdcdd3dfaa5cb311a30067765de937f03f9dce lib=c6e55e846ca4ac489c40b58ef6f14d3db8a31458a8519add66573e3029c6a7e2 dev=0f5d80c0d240f888ac7898ae3a13d4a5dd7a8aab75bab7b5c0121735a5aa0be1 doc=09cacb74b81a8837e5da2343b06241bfc4913454a7c9ba468dc2133bd4a31579
+
+P:lmdb
+V:1.0.4-23
+U:https://github.com/unypkg/fruits/releases/download/lmdb-1.0.4-23
+A:run lib dev doc
+R:lib=- run=lmdb/1.0.4-23:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:78c43e3680c19fd2d3096ca4d8a79a9788b162e5
+t:1798492334
+Z:run=93874 lib=64850 dev=236945 doc=3710
+H:run=7313a6e867dd5df470c294ef48a2367a9f07bd4b6213269940ab5b3b067a2f1c lib=07563fd637eabfb6ef8df06be0ac57e7b21c1cbc78ad3910e228b1c415c06fce dev=3cd1b6b62538cbda135a7be7435fb1fe08bde285e597595daf193c0f61c2663f doc=2650340b190a831e0f5a89ab8e3a2a2705887c250a6315d3714dbe90b4e2822d
+provides:liblmdb.so.1
 
 P:luajit
 V:2.1.3093.b82d612f-1
@@ -23148,3 +23214,18 @@ C:f51e6be603b4a801bff221f18929e93bd8d0eff5
 t:1798297805
 Z:run=414555 lib=318315 dev=390806 doc=13263
 H:run=a7a7abc33ad6edcbf4d402884277e3523e5718cf8e836eda1e2a63945eb87c98 lib=fd1c34321e97152f50f0213706a9a052819bb173a57ca154ac92f195d7f353da dev=8f206671239b38846625017bc5bb4949785f1111e3891d053559d56e57141914 doc=6320b0d5a3b343728b27c7287bdf052af3cb0857dd542f1e54d1cc4d3e7860ec
+
+P:zstd
+V:1.6.0-21
+U:https://github.com/unypkg/fruits/releases/download/zstd-1.6.0-21
+A:run lib dev doc
+D:xz/5.8.5-27 zlib/1.4-27
+R:lib=- run=xz/5.8.5-27:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 xz/5.8.5-27 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:f51e6be603b4a801bff221f18929e93bd8d0eff5
+t:1798492349
+Z:run=414651 lib=318330 dev=390915 doc=13258
+H:run=144dc033eb26ac901c6ddbf3e46242aa2d81275fd482facd1b0ded5580ae60c6 lib=062081dd0740bec4357e44829661fdba36a0f87eb4829e24ae789b7161ad6b38 dev=dd2713cea958d3ab5cb0ad0d585ed60e4920b83608f999572232f489d3d89616 doc=7da9bc95b161a114ddc8365cc5e57771964bec241073fecbac541a3c5e111350
+provides:libzstd.so.1
+needs:liblzma.so.5 libz.so.1
