@@ -6861,6 +6861,20 @@ t:1798311926
 Z:run=2341788 doc=4121852
 H:run=dfe44145c5d9a90150778a6ea2a11ce30211b1a5bb59dfed38e883627b1739b4 doc=edf82a76c39de0d8784628df89589f102e41e6d4cba272bc29216f38b62e2b02
 
+P:groff
+V:1.25.0-7
+U:https://github.com/unypkg/fruits/releases/download/groff-1.25.0-7
+A:run doc
+D:gcc/16.2.0-13
+R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
+B:glibc/2.44-26 linux-api-headers/7.4-3 netpbm/10.86.51-18 perl/5.44.0-11 texinfo/7.3-9
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:5aa1e69248ba822ae285b3f3f3106ac331e7ddb0
+t:1798496557
+Z:run=2343645 doc=4121968
+H:run=1d0ea971ec3fa585d1f3e793ad6a974b48014b5fba41cc7cd62ab40d98ff9903 doc=93ce37c5e3cef2cc4d9f6a7f17394bac6b6eff1dd5e64772894007dfa0d60487
+needs:libgcc_s.so.1 libstdc++.so.6
+
 P:icu
 V:77.1-1
 U:https://github.com/unypkg/fruits/releases/download/icu-77.1-1
