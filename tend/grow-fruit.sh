@@ -273,6 +273,10 @@ for dep in "${stage_deps[@]+"${stage_deps[@]}"}" glibc gcc pkgconf; do
         if [[ ! -e "${latest_dep_dir}/share/aclocal/pkg.m4" ]]; then
             ensure_latest_dev+=("pkgconf/${latest_dep_ver}:dev")
         fi
+    elif [[ "$dep_pkg" == "libcap" ]]; then
+        if [[ ! -e "${latest_dep_dir}/include/sys/capability.h" ]]; then
+            ensure_latest_dev+=("libcap/${latest_dep_ver}:dev")
+        fi
     elif [[ ! -d "${latest_dep_dir}/include" && ! -d "${latest_dep_dir}/lib/pkgconfig" ]]; then
         if pkg_has_split "$dep_pkg" "$latest_dep_ver" dev; then
             ensure_latest_dev+=("${dep_pkg}/${latest_dep_ver}:dev")
