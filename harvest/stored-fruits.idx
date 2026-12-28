@@ -2790,6 +2790,19 @@ t:1798298852
 Z:run=122965 dev=1875 doc=140594
 H:run=6fc9ab315a742abbe8096337bbf7252f74b35a0cd9b65d82e994579cf3a3f44a dev=7924f3b157c9fc83d90b69db1b585fb3eccfd3a1ebbb84cf6aca5da660ba9801 doc=db4d994c89d86c40db1329be8c72df02ee01450f3d2488e2d6273a321cf47cd0
 
+P:dejagnu
+V:1.6.3-10
+U:https://github.com/unypkg/fruits/releases/download/dejagnu-1.6.3-10
+A:run dev doc
+D:expect/6.0a2.243.277b998-2 tcl/9.1.0-18
+R:run=-
+B:expect/6.0a2.243.277b998-2 glibc/2.44-26 linux-api-headers/7.4-3 tcl/9.1.0-18
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:1.6.3
+t:1798492676
+Z:run=122993 dev=1875 doc=140587
+H:run=39842c7d5b6a66ded0559bdce129a61ee57cc4eddd5d4eb45c7620048e3e2c63 dev=4dfe0ba0c2f61145ce3ac8146d406eeacafd6b1495e4eb5a9cb755f21cbe3a30 doc=0154de8361518cc522b3ae5d01ba325835d10aa58705082ab51d2f2a4515f0b2
+
 P:dos2unix
 V:7.5.7-1
 U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-1
