@@ -17141,6 +17141,19 @@ t:1798312039
 Z:run=118091 lib=169377 dev=225032 doc=204458
 H:run=f1dd5151eb7b547017a4604f5bdfb3f25db545f5835f3187c1d085cdaa58bf59 lib=0669dff2657dd0988136f96cc23351664a554cc2605e4027e4709c9436367793 dev=254b133f120ebb5fed3b1c9a8b225c247c1f26f1140b09aa7dfb8523a8fa6b0d doc=e97e82726dfc882e013f80223ca75bdf5306c5427da207c194b6988f41e9b839
 
+P:openldap
+V:2.7.2-8
+U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-8
+A:run lib dev doc
+R:lib=- run=openldap/2.7.2-8:lib
+B:glibc/2.44-26 groff/1.25.0-7 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
+t:1798496699
+Z:run=119563 lib=169289 dev=225078 doc=204273
+H:run=dfee702a4001010ae9550123273ffc89bcf34c2804728a885d66e4624ec949ed lib=735d84fa37c011c21fb7c32a158e3bfdff2a8738a31908809ff072b05efb6a0f dev=077a5dacbb164f3450238c013939a3dcf9859d54124eca79cdc801a9924f488e doc=c4558b21b487000d11ffa909f19e482030115084662849fd5bf2e02b005b9564
+provides:liblber.so.2 libldap.so.2
+
 P:openlitespeed
 V:1.9.5-1
 U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.5-1
