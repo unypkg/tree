@@ -2227,6 +2227,18 @@ t:1798310673
 Z:run=6320303
 H:run=2d8b39ddb11c635007eaaaacf2726e4547bae9616c681c84a0027aa0c46cc76c
 
+P:crowdsec-firewall-bouncer
+V:0.0.38-5
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-firewall-bouncer-0.0.38-5
+A:run
+R:run=-
+B:git/2.98.0-3 glibc/2.44-26 go/1.27.5-23 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:20bd97a219259190229261b601e9f722178ac40d
+t:1798494986
+Z:run=6321367
+H:run=f3aa10b8713bc228e52ffc8cef1a58ee67d83127c0d84f711f8b54c911e01b15
+
 P:crowdsec-openresty-bouncer
 V:1.2.5-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-openresty-bouncer-1.2.5-1
