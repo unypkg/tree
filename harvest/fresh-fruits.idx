@@ -203,17 +203,19 @@ Z:run=213290 lib=508914 dev=60979 doc=1244518
 H:run=577cc0364aa35a3e0f477881e15f70ed65cbc55e6b9cc5cb59a7f158459d40bd lib=2167f1d06dd2fba88e3b73009a0dba88754d014618e9ffef3aee69894a6d87bc dev=b78839502f8d6a64be25bf63e2c688036e84fe0cf783a33ba1859584b5223a26 doc=5d21205968e787d23bcab6fabb93547251f156ba736f9756f43512505540933c
 
 P:cyrus-sasl
-V:2.1.28-15
-U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-15
+V:2.1.28-16
+U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-16
 A:run lib dev doc
-D:glibc/2.44-24 libxcrypt/4.5.2-1 lmdb/1.0.4-22
-R:lib=glibc/2.44-24:lib,libxcrypt/4.5.2-1:run,lmdb/1.0.4-22:lib run=cyrus-sasl/2.1.28-15:lib,glibc/2.44-24:lib,libxcrypt/4.5.2-1:run,lmdb/1.0.4-22:lib
-B:glibc/2.44-24 libxcrypt/4.5.2-1 linux-api-headers/7.4-2 lmdb/1.0.4-22
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:libxcrypt/4.5.2-2 lmdb/1.0.4-23
+R:lib=libxcrypt/4.5.2-2:lib,lmdb/1.0.4-23:lib run=cyrus-sasl/2.1.28-16:lib,libxcrypt/4.5.2-2:lib,lmdb/1.0.4-23:lib
+B:glibc/2.44-26 libxcrypt/4.5.2-2 linux-api-headers/7.4-3 lmdb/1.0.4-23
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:7abb51ce7a3e22f97e05b89273c9afedfe75dfa9
-t:1798298345
-Z:run=47640 lib=106985 dev=28661 doc=7114
-H:run=e0a51cbfe74bf7d49271baa9402ae55bae6838ec866dcec141130174ca911229 lib=eca11bc9cd740d1e17272ab3893f3fc9f4144fddf74f5f48abf5aeacf3fa80af dev=59a07993c0f2234d905d85eee7657db3aa511975f8fb7a33fa330a189cf8ebc6 doc=1a66aa7fdc379f644488aaac508568058472bf3b52ec2431c5e179ba275880b1
+t:1798492472
+Z:run=47692 lib=107420 dev=28654 doc=7111
+H:run=fa1756b4727ff7f10e00406982d1154674decf56724049069f7a8371ca2082bd lib=f991f836317e6853d634f969bda7d559992a83f97aacde2c8961ae1417ac1502 dev=c292fd8e685e8f534686960ab2811abbcc575a9ea30fc553e04823ea627f6d47 doc=a9e4f6acc418088aeb22af17d2d04363332d5e9457ea9df92f26db8363aeac1a
+provides:libanonymous.so.3 libcrammd5.so.3 libdigestmd5.so.3 libplain.so.3 libsasl2.so.3 libsasldb.so.3
+needs:libcrypt.so.2 liblmdb.so.1
 
 P:dejagnu
 V:1.6.3-9
@@ -1544,17 +1546,19 @@ Z:run=170062
 H:run=a7e39db60cc0fa39c1dcb892214a779c9659abc6e593d3c969cc1469ef6d20f1
 
 P:util-linux
-V:2.42.4-16
-U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-16
+V:2.42.4-17
+U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-17
 A:run lib dev doc
-D:glibc/2.44-24 zlib/1.4-26
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,util-linux/2.42.4-16:lib,zlib/1.4-26:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:zlib/1.4-27
+R:lib=- run=util-linux/2.42.4-17:lib,zlib/1.4-27:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:a1d2b6980b84f38b389a6d6dda4a9623f47d13be
-t:1798298389
-Z:run=1512047 lib=657676 dev=25435 doc=1772
-H:run=6786a9257b97c51b76410532be8245a9022af73b724f57729ec36a3f9d665512 lib=e32ab39fa061e1029b5aa02dca284a95ed7520b2a061a0b7b3f1d324f1093796 dev=1c22397bb0ce8cca67ba728f3b3e9e52aac98c509bf04820458dc7e310c82aa2 doc=5b2f63bc94efb52dc7e163ae5cb7732b1b0ee7d850bd374b0b768f5f649eb85d
+t:1798492461
+Z:run=1511169 lib=657746 dev=25434 doc=1771
+H:run=3eb52d33004ca1bb30b5f28f29945761bed3571cb7232a27c43e042df0f83a44 lib=3d3e74854cba684d68cf9c9ddda372214e90e64a83a22f640b252de068b7b452 dev=809f31b01949e2a7635cff7c08a77911e2b9ac870d8c44c9a9d6529bab97aa28 doc=c23a005d33241153dba0f1102b3ff3b2db84257c60b736e8c987c9f61c58fccc
+provides:libblkid.so.1 libfdisk.so.1 libmount.so.1 libsmartcols.so.1 libuuid.so.1
+needs:libz.so.1
 
 P:valkey
 V:9.2.2-13
