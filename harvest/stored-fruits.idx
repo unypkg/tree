@@ -18517,6 +18517,21 @@ t:1798310155
 Z:run=615035 lib=361195 dev=157821 doc=289035
 H:run=3ff47b696afb4d76b2f5edd078b817b6902aa2ce581119a0da7a8e4fe8e0d643 lib=119af4e89d2596fbcc82ca7d09fe1f09bfe88651ef2969f04787117aacec75e7 dev=ac17c92cfadf6caa3a91bf8c0a5421d1864954a7c543115449043b7422a7f3aa doc=9840607202117cde50e4e565fa64c11dfe5ba0b0a7ec893abdf9444956af2e14
 
+P:postfix
+V:3.11.8-8
+U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-8
+A:run lib dev doc
+D:cyrus-sasl/2.1.28-16 gcc/16.2.0-13 icu/77.1-13 lmdb/1.0.4-23 openssl/4.1.1-18 pcre2/10.50-13
+R:lib=cyrus-sasl/2.1.28-16:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,lmdb/1.0.4-23:lib,openssl/4.1.1-18:lib,pcre2/10.50-13:lib run=cyrus-sasl/2.1.28-16:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,lmdb/1.0.4-23:lib,openssl/4.1.1-18:lib,postfix/3.11.8-8:lib
+B:cyrus-sasl/2.1.28-16 glibc/2.44-26 icu/77.1-13 libnsl/2.0.1-15 linux-api-headers/7.4-3 lmdb/1.0.4-23 openssl/4.1.1-18 pcre2/10.50-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:40cb2c9e50b890ad05fe8f6f365d791e8165cec1
+t:1798494149
+Z:run=616043 lib=358813 dev=157772 doc=287998
+H:run=53c0dce85bdb77b0dc06f6b843a4d6abf9a8f27c4f683502e69b9d59215be65f lib=a632e150e2e52842c2ff731d866ceb058edcd7668a79821ae22eae593ed9e96f dev=29f597faa4b0cdb066e9da6c11fb6ed2fb93c006452a033124188050dd680174 doc=418be77357d23a282be40b37abe64c047dd164c83823cde39d174359e10cc65f
+provides:libpostfix-dns.so libpostfix-global.so libpostfix-master.so libpostfix-tls.so libpostfix-util.so
+needs:libcrypto.so.4 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 liblmdb.so.1 libpcre2-8.so.0 libsasl2.so.3 libssl.so.4
+
 P:postgresql
 V:19.0-1
 U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-1
@@ -19442,6 +19457,21 @@ C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
 t:1798299777
 Z:run=1632006 lib=274094 dev=328307 doc=105167
 H:run=44397a9ccfafd686aa9d628ada3dd19e91335a05075865cf69c96e4f24ae1a91 lib=d4b7d012893b7aa346c861035f6a9193a78ff6f7e52df9099e94e62603f80c02 dev=11ca226c56796255cd2f7899cedb2096caa14dd4f4dc68835e8b2f4397e0cfb4 doc=d92834623a0e5400d008730fc37f8ff7c69803f7e814a6b9fa1efee0bb5dca84
+
+P:re2c
+V:4.6-13
+U:https://github.com/unypkg/fruits/releases/download/re2c-4.6-13
+A:run lib dev doc
+D:gcc/16.2.0-13
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,re2c/4.6-13:lib
+B:expat/2.11.0-24 glibc/2.44-26 linux-api-headers/7.4-3 openssl/4.1.1-18 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
+t:1798494137
+Z:run=1275195 lib=274317 dev=328332 doc=105165
+H:run=9b4bb27f1fb4ed7866900fc76b2077b9a07e7dd53f368c8d33ab5157f972b39a lib=c988fb5afcdd4f4af6f67a5e3ae9477e0a18c3e36c5fd31d6de383c822d79100 dev=5f9a128056d07de0597f93f7c3cabe228deaa5ec072a84503bf98b5f7be09af7 doc=9bd02bb52ed26fa490e0aa9eafc47e4cea02906e12ce9a1bb055bbe065494778
+provides:libre2c.so.0
+needs:libgcc_s.so.1 libstdc++.so.6
 
 P:readline
 V:8.3-1
