@@ -19047,6 +19047,18 @@ t:1798298508
 Z:run=28337233
 H:run=b0017c9483610553097256717a89fe3b1d4e56cfcadf9e14ea8fefe0dc8953c7
 
+P:rclone
+V:1.76.1-13
+U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.1-13
+A:run
+R:run=-
+B:glibc/2.44-26 go/1.27.5-23 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:3f37f040b8c8eb13ec633489cf3a44ab60dca308
+t:1798493120
+Z:run=28337234
+H:run=5f8c1dbd43d9c32eac2c66b26dff52652f0356ce94f50ecfa6a322f0c9afbe52
+
 P:re2
 V:2026.12.08-1
 U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-1
