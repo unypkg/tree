@@ -8234,6 +8234,18 @@ Z:run=315 dev=16208
 H:run=25b3354a536be68473c09e702a0412dcaf797ee4768cc7d026d597c6a406f925 dev=127de57e75bb01fad745a164bae130839620cfa7e089e415f1f9c1a955db3578
 
 P:libbcrypt
+V:39.55ff6434-14
+U:https://github.com/unypkg/fruits/releases/download/libbcrypt-39.55ff6434-14
+A:run dev
+R:run=-
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:55ff64349dec3012cfbbb1c4f92d4dbd46920213
+t:1798492522
+Z:run=321 dev=16217
+H:run=b1f88f8820680ed1495915aeb0f05b6b67fa7dc5e372c3f4b49abe6e345de352 dev=453a0d641afa96466ee73aaa1f7a7ac33d7a0b546e85882b335551e43e08b3e5
+
+P:libbcrypt
 V:55ff6434-1
 U:https://github.com/unypkg/fruits/releases/download/libbcrypt-55ff6434-1
 A:runtime dev src
@@ -8335,6 +8347,19 @@ C:8547eb27aec3bd0c137c4c2cfa915b176d3f9f1a
 t:1798317516
 Z:run=26528 lib=27914 dev=5288 doc=29450
 H:run=b752a0c7f6de26edbc85a143a897ade2cfe5851e773c6aa4a9d87c4efd00c37f lib=70aefea47f2dee6fc2528008747ee2fb564d73c12767e04aab5fcb6d2510f327 dev=9a4f34975096b04902914ab83593b783180bfa3e30df78870bfdef8d50877847 doc=b69b47d648a5dd1abc9ecf05860e7775e4263305495f9837bdad9c1e0bf472f2
+
+P:libcap
+V:sig.libcap.2.78-2
+U:https://github.com/unypkg/fruits/releases/download/libcap-sig.libcap.2.78-2
+A:run lib dev doc
+R:lib=- run=libcap/sig.libcap.2.78-2:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:8547eb27aec3bd0c137c4c2cfa915b176d3f9f1a
+t:1798492505
+Z:run=26530 lib=27861 dev=5281 doc=29355
+H:run=6af0ff9d3541418007f772001ef61859ad27e90addce1c61ad736efe17eae952 lib=dafcd4c1347085a7ae6904525ccf9ff51c48d9b989c780d21170b7dec78d9e34 dev=fa18a9ff18753483b0639abea54a2d42eb7ca591e6d5b90f1b5d5188a9e557db doc=e09a33266f767998ebc594074efa92ca277eb0467e9d0c5dcf49c706c522b399
+provides:libcap.so.2 libpsx.so.2
 
 P:libevent
 V:2.2.2-alpha-1
@@ -10075,6 +10100,19 @@ t:1798298343
 Z:run=7785 lib=12574 dev=54967 doc=184
 H:run=1e5afcb90aa462a4f981d74abea7aca965ef0715e127aa38de4c91010af0db62 lib=4f4e2d4c5af25015db771f71f724f26826aa5739c121b3eb0af08276a2fd9bd5 dev=1176851cc232c09decf4886d9d1571174253a132cbe23ed2a22b1056f423711a doc=289a2ae76d78f6eb701ac18eeb86fe140569a9ee4fa238378cc75cb05b182064
 
+P:libmaxminddb
+V:1.14.1-23
+U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-23
+A:run lib dev doc
+R:lib=- run=libmaxminddb/1.14.1-23:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:4a3d17a621c0ebcb81498fd34d313f67fd940ab5
+t:1798492526
+Z:run=7756 lib=12508 dev=54938 doc=186
+H:run=c375b310067bf00ae6c8de19b826b8e90873b81cb9f1eb4ab38582e92efef45c lib=8820eb7755a9e5adf8c1e559999edae89edb4a773ffa9b3f81702a16caf0bc7d dev=3d70dbcb9ad2b891e45c0033638dcca9c1225e4bd6296a233d0722bf088c13f5 doc=3868866e3da4ab482db7ca131b0c7c340b42ffeae9b7000d8a2566db886c134b
+provides:libmaxminddb.so.0
+
 P:libmnl
 V:1.0.5-1
 U:https://github.com/unypkg/fruits/releases/download/libmnl-1.0.5-1
@@ -10535,6 +10573,21 @@ C:6a0ab51fc5be20bd7ae129d036be35f4f98e1787
 t:1798298723
 Z:run=352 lib=84384 dev=9651
 H:run=c60b3b1ff03e1a9a923c941575c5f60c0cef1e0b4bbf2421f9be1e436fb02fe8 lib=1f620fd49405d3148d0802c3cf74934ca5b33c0e1364ce06e9c656325b1e3028 dev=6716e9c8b66d206fcc61a6658a6a6fd89032796eac955cbc975578dd9e12584a
+
+P:libnftnl
+V:1.3.2-14
+U:https://github.com/unypkg/fruits/releases/download/libnftnl-1.3.2-14
+A:run lib dev
+D:libmnl/1.0.5-24
+R:lib=libmnl/1.0.5-24:lib run=libnftnl/1.3.2-14:lib
+B:glibc/2.44-26 libmnl/1.0.5-24 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:6a0ab51fc5be20bd7ae129d036be35f4f98e1787
+t:1798492513
+Z:run=440 lib=84361 dev=9649
+H:run=7f143c64308c93957a6ea4aaf0851754b36073aef2dcea379dc961b49069b702 lib=046c706ed339db11a698140f3dfe6138df0835453afe24f90a10d67ec2a1651a dev=1c7df33918861a1626eb6b0c3f9fa42fa0ffa4447e9139c6bed21045ec6d56c3
+provides:libnftnl.so.11
+needs:libmnl.so.0
 
 P:libnsl
 V:2.0.1-1
