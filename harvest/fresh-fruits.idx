@@ -1,14 +1,14 @@
 P:abseil-cpp
-V:20260817.0-4
-U:https://github.com/unypkg/fruits/releases/download/abseil-cpp-20260817.0-4
+V:20260817.0-5
+U:https://github.com/unypkg/fruits/releases/download/abseil-cpp-20260817.0-5
 A:run dev
 R:run=-
-B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:2065f4ded0558c6f89fee67c8e5228feb4eb960e
-t:1798311498
-Z:run=340 dev=1729539
-H:run=d1c553b53705d2fbb3ba79aff7589e37a4f5ef82018e6b9c0210782ca2564027 dev=76d9cbd6f934f7644f19169b96d90bc60d06f9ba350a74a568fc02052e77db13
+t:1798496096
+Z:run=344 dev=1729500
+H:run=09026a0c70a7b687a43f76a30a46f6907494261d6e13b942d7c959abeafa0c17 dev=2f5be37f06f905e7cd47444ac10ebffcfd7fbc6f0b58f4f02ef50432112de4cd
 
 P:argon2
 V:20190702-25
