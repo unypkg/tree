@@ -1726,6 +1726,19 @@ t:1798297665
 Z:run=22367 lib=37470 dev=127920 doc=9467
 H:run=5bbf5ba7697c15257d9bf34ed65db0afc002be95575a964063603314dbc72a07 lib=51aeca0cafbe2b1f8f7c44c2747e62585c012ac48d4214f0a250d63bd07d7663 dev=67156db057e8514cb66f90a2707e7b8aa380a764e7411a490c274207751d5f6e doc=7f29a0d25e61658f4fa2345116516811b767520ea55a30ce65bcdd6de722ccb0
 
+P:bzip2
+V:1.0.8-21
+U:https://github.com/unypkg/fruits/releases/download/bzip2-1.0.8-21
+A:run lib dev doc
+R:lib=- run=bzip2/1.0.8-21:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:75a94bea3918e612b879d6a11ca64b8689526147
+t:1798492202
+Z:run=22348 lib=37434 dev=127920 doc=9466
+H:run=9932d809635abf41ee3a26ccc35143801a6068f0c8fca63eda5cf258231315ad lib=7f030d08d2d5dd2f73add7aaf33b5bfb157b2886cdf1e028b2afac26c52e1202 dev=799dc8138891f05190758d003bfc19f7e788fd6cdbf05ae9f5c5f90b79ff16cc doc=0266748f94e33eda50972ab4784d31eae5de9fc19e14fc26fbb1c900eaf7e6b3
+provides:libbz2.so.1.0
+
 P:cmake
 V:4.5.1-1
 U:https://github.com/unypkg/fruits/releases/download/cmake-4.5.1-1
@@ -8950,6 +8963,19 @@ C:423365e0f7db3a8fc7477ab072ad4a1e89681db5
 t:1798297703
 Z:run=349 lib=32319 dev=7319 doc=2418
 H:run=7cc9a0170822f6a99ce5b8c59620a60c10f4ea810bd43d03848ec4f973e975b4 lib=c7093a9a305cc319fab4a14eeb7b52b12fec8f03b07ba291c87f6a9c37de68d5 dev=7eb22228cd88c5fd1c6d2d3695324672bb90ddb2e3602b5eac76f3eed92dcadf doc=30803991e716c6f141b319abed3c677778ea5d2c9b4b0f9d6a8ab620e3571a9d
+
+P:libffi
+V:3.8.3-23
+U:https://github.com/unypkg/fruits/releases/download/libffi-3.8.3-23
+A:run lib dev doc
+R:lib=- run=libffi/3.8.3-23:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:423365e0f7db3a8fc7477ab072ad4a1e89681db5
+t:1798492205
+Z:run=378 lib=32247 dev=7315 doc=2412
+H:run=04b9d32bf391140fcd6c009a8ef6bd576d6f994fad19fbd96bdff65b8455c7c7 lib=5834d343e133cc002592b1d746b256be6701ff72182c6c70589baf4566ce89cf dev=de404a43e24bbf3d14ca1eedd453bb7419d665f0661f98d9db8d1f91fb164e8e doc=76ce97924bdc4cced813024659a98f630b7aa5da351d3a397b9e93758c0c1ebc
+provides:libffi.so.8
 
 P:libgd
 V:2.3.3-1
@@ -21755,6 +21781,19 @@ t:1798297686
 Z:run=205233 lib=115426 dev=55085 doc=110193
 H:run=a452dd6f98f769e2f95420c3cf2660a1496e61734fd4ba5717feaca5ce96ab3d lib=3bd1eb986fdf617cd56218716285fb34c15cda7c7cf3b91cab2820e55e2ebfdb dev=11464e278373d2502b024609fd7345add11265963f67e645aca4baed6d292438 doc=f1496570ae328fae0dcd19ffad478adba9bfe1343f9ec62f13b3ef9f372146f2
 
+P:xz
+V:5.8.5-27
+U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-27
+A:run lib dev doc
+R:lib=- run=xz/5.8.5-27:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:80e7533bc96c65e7918d5ba09bb46c2d2d9e7c77
+t:1798492210
+Z:run=205204 lib=115268 dev=55089 doc=110228
+H:run=0cadac5f59b19cd99ab5c7b07ef399e364c6c2cd6b3aa5074a93d6c2bab4f8d9 lib=5f4aef60087ff9a351e857818326dead60e2ea34e8f7afaa00c256f3cd5018c2 dev=8d19fcbafca69b97af660b0ae43166411ef1b21ff6bd13c0a3432f3fe2d264e2 doc=9a7a5ed7f309b362780f6467a2d562515576ef9fa939c89a73a0c454ded2410a
+provides:liblzma.so.5
+
 P:yajl
 V:2.1.0-1
 U:https://github.com/unypkg/fruits/releases/download/yajl-2.1.0-1
@@ -22728,6 +22767,19 @@ C:dd9d5c2d62b52e8acb0e678de5768087eedce914
 t:1798297681
 Z:run=346 lib=60356 dev=35084 doc=2308
 H:run=47ba7d7ed551ae0e435ff74e0422e6a88257b6d1fae7cc5317bb37e921033ce3 lib=343e192c7741ef81941a09c686ba945feb0976c6af887782faadb4e8a4194d63 dev=9125ae95c1a95bca06bdc371d2b5a4668b4dd2ab44d44ef328c5bfd4f055bdf3 doc=79488afd2899e53632600c8c2befdac9230ca4d647a54dd919721f05a519bfcb
+
+P:zlib
+V:1.4-27
+U:https://github.com/unypkg/fruits/releases/download/zlib-1.4-27
+A:run lib dev doc
+R:lib=- run=zlib/1.4-27:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:dd9d5c2d62b52e8acb0e678de5768087eedce914
+t:1798492201
+Z:run=374 lib=60285 dev=35079 doc=2306
+H:run=13ec9fe85482500220d8cd2b39ff95fa33878b24b716872b22a36e439ce596b3 lib=8932d83ba32f35f2550bf328b142de8e20a898762056977df7c1c9e329c6837c dev=ac676ae18529f2bf680e3749c9bd9ff47540c446899dc283938d9bc2d4939de0 doc=f497c7b613040b5fdcc075cdff5bda440ee6daede72766fe6df55b041578df71
+provides:libz.so.1
 
 P:zstd
 V:1.6.0-1
