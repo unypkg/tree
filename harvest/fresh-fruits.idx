@@ -24,17 +24,17 @@ H:run=089a3e98bd16d1f91a662ba65dc0b33bf76ccc420ced59608ae129cf90f8f022 lib=8bbfd
 provides:libargon2.so.1
 
 P:autoconf
-V:2.73-7
-U:https://github.com/unypkg/fruits/releases/download/autoconf-2.73-7
+V:2.73-8
+U:https://github.com/unypkg/fruits/releases/download/autoconf-2.73-8
 A:run doc
-D:perl/5.44.0-10
-R:run=perl/5.44.0-10:run
-B:gcc/16.2.0-13 glibc/2.44-24 linux-api-headers/7.4-2 m4/1.4.21-25 perl/5.44.0-10
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:perl/5.44.0-11
+R:run=perl/5.44.0-11:run
+B:gcc/16.2.0-14 glibc/2.44-26 linux-api-headers/7.4-3 m4/1.4.21-26 perl/5.44.0-11
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:032659f79e9ceff197036185f4662bd8811839bb
-t:1798310084
-Z:run=409516 doc=392435
-H:run=ad1774348851dba86064fb24daa247357b2cbf9ff6ba62d3efd01c91cacd1320 doc=50c10cd26ef1e464bb922ce6671b7e7237a921dfc79205fb8f8a622f7876fb04
+t:1798494310
+Z:run=407610 doc=392567
+H:run=2b5090ed35d623ca0113d9ba1b88662a07544df0d05b1b75a4fae5de6c17f72e doc=9d5d9cd9099cd3f9666a3788a6ee1ee2e1e8f17b16548e0e1509b214a45afbb6
 
 P:automake
 V:1.20-5
