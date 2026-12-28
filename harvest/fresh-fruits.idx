@@ -619,17 +619,17 @@ Z:run=12294 lib=257652 dev=339679
 H:run=d749b87d21b8505db25bd3efe6088e268ea1f9636588fdd7eeae276bfa340609 lib=83899fd13d319eb4c2648dd4622db16318962de3903d6c1e9f378f1bcb32c29d dev=b2213f4a441059f52757802695ac9e4d578b49832c033317c75ac611a6c8a596
 
 P:libexif
-V:0.6.26-24
-U:https://github.com/unypkg/fruits/releases/download/libexif-0.6.26-24
+V:0.6.26-25
+U:https://github.com/unypkg/fruits/releases/download/libexif-0.6.26-25
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=libexif/0.6.26-24:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:lib=- run=libexif/0.6.26-25:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:b2edc5a8adf4d1b79ce9413a9c9d8f3ab871c082
-t:1798298325
-Z:run=551194 lib=94066 dev=13802 doc=48024
-H:run=f749204b2f6bac8488117018478d0154a2f629158e6be7d6dcbca5b10b6594d4 lib=6f03dd59503eba298a91fe0ca171a627ba236e23be4a2af163c477f3d17d310c dev=c4d3a345bb85b915c276f92e1025a790495f1d06f2490faced0e84a3ceb43859 doc=aac50a867e9cf5d58a0d136ce4515dfa87b15d2d6a8c8a29b541ddd355f712bc
+t:1798492254
+Z:run=554633 lib=93731 dev=13807 doc=48022
+H:run=c1b9fc6061dd3caace0812537aec24f7fd4b9d00c6aa1050a3ea337312387cac lib=dfa207918ba3569bd7f89d17807b132ba740da817f6aaa2441b7e5932972d492 dev=2bb20b7e342483794283fe7124e486167fdad48dc67bbf4c9b856bae531be128 doc=921009a4f4b74c1bc2e84597f40237caece794162cdbc5a490dce49e0164d538
+provides:libexif.so.12
 
 P:libffi
 V:3.8.3-23
@@ -839,17 +839,17 @@ Z:run=126839 lib=23943 dev=42937
 H:run=c303bebeb6b5c22b69e977ecf827e0d693fa565d36da262956ae42d1ff406c37 lib=6b414f95f8cee6d66afbdf264e38b5b2bddf15fb168a03ff9a437f5428f38086 dev=098110c2b3d74dc1a1ddd40291cee10de50d79eed684cb933366b443034dcefe
 
 P:libuv
-V:1.53.0-22
-U:https://github.com/unypkg/fruits/releases/download/libuv-1.53.0-22
+V:1.53.0-23
+U:https://github.com/unypkg/fruits/releases/download/libuv-1.53.0-23
 A:run lib dev
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=libuv/1.53.0-22:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:lib=- run=libuv/1.53.0-23:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:b2f1760973bfaed11a0b8e76b321b9620f8e76f8
-t:1798298309
-Z:run=349 lib=113560 dev=23678
-H:run=f7029377ca4c916f2d09e9f48f4f0f1eba4e2e6ee892ea78eb276d408b1d1f6e lib=4d36640db4ea80e65d95f8276586ca0c8e8090e78569ead144d30dc634a45264 dev=27048cb473537c23d8074a1d1a4dcad8936e0cd6d6c0ea60fd061bf4952c2736
+t:1798492251
+Z:run=378 lib=113504 dev=23676
+H:run=64b6c29d6effc8c9ee693723103799632b74cfb2b13096c1f43e746ff46f91f8 lib=93722a6d0684601cd55c3162c8bfd1baf03c44e639ace14354a86b23146919ec dev=88eff777ae3433f3e26308411b608a2cdb25055df29ab0b68031c55877ff499d
+provides:libuv.so.1
 
 P:libwebp
 V:1.6.0-14
