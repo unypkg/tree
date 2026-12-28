@@ -383,11 +383,11 @@ PY
                 )"
                 if [[ -n $trunk_changed ]]; then
                     if [[ -n ${GH_TOKEN:-} ]]; then
-                        gh workflow run unypkg-root-grow-trunk.yml --repo unypkg/root --ref main
-                        echo "Dispatched unypkg-root-grow-trunk.yml on unypkg/root@main for: ${trunk_changed}"
-                        harvest_report="${harvest_report}; dispatched \`unypkg-root-grow-trunk.yml\` for \`${trunk_changed}\`"
+                        gh workflow run 3-grow-trunk.yaml --repo unypkg/root --ref main
+                        echo "Dispatched 3-grow-trunk.yaml on unypkg/root@main for: ${trunk_changed}"
+                        harvest_report="${harvest_report}; dispatched \`3-grow-trunk.yaml\` for \`${trunk_changed}\`"
                     else
-                        echo "WARNING: GH_TOKEN not set; skipping unypkg-root-grow-trunk.yml dispatch for: ${trunk_changed}" >&2
+                        echo "WARNING: GH_TOKEN not set; skipping 3-grow-trunk.yaml dispatch for: ${trunk_changed}" >&2
                         harvest_report="${harvest_report}; skipped trunk refresh (GH_TOKEN unset) for \`${trunk_changed}\`"
                     fi
                 else

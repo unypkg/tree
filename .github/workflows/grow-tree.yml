@@ -281,10 +281,10 @@ jobs:
                   fi
                   echo "Trunk packages harvested: $changed"
                   if [ -z "${GH_TOKEN:-}" ]; then
-                    echo "::warning::UNY_AUTO_PAT secret is not configured; cannot dispatch unypkg-root-grow-trunk.yml to unypkg/root."
+                    echo "::warning::UNY_AUTO_PAT secret is not configured; cannot dispatch 3-grow-trunk.yaml to unypkg/root."
                     exit 0
                   fi
-                  gh workflow run unypkg-root-grow-trunk.yml \
+                  gh workflow run 3-grow-trunk.yaml \
                     --repo unypkg/root \
                     --ref main
-                  echo "Dispatched \`unypkg-root-grow-trunk.yml\` on \`unypkg/root@main\` for: \`${changed}\`" >> "$GITHUB_STEP_SUMMARY"
+                  echo "Dispatched \`3-grow-trunk.yaml\` on \`unypkg/root@main\` for: \`${changed}\`" >> "$GITHUB_STEP_SUMMARY"
