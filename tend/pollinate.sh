@@ -418,10 +418,16 @@ function uny_stage_build_deps {
 
     export LD_LIBRARY_PATH="$build_deps/lib"
     # shellcheck disable=SC2016
-    local origin_rpath='$ORIGIN/../dep:$ORIGIN/../lib:$ORIGIN'
+    local origin_rpath='$ORIGIN/../dep:$ORIGIN/../lib:$ORIGIN:/uny/nux/glibc'
 
     local glibc_ld
-    glibc_ld="$(uny_glibc_ld 2>/dev/null || true)"
+    local ld_name
+    ld_name="$(uny_glibc_loader_name 2>/dev/null || true)"
+    if [[ -n "$ld_name" && -e "/uny/nux/glibc/${ld_name}" ]]; then
+        glibc_ld="/uny/nux/glibc/${ld_name}"
+    else
+        glibc_ld="$(uny_glibc_ld 2>/dev/null || true)"
+    fi
     # Derive $LIBRARY_PATH/specs from `gcc -dumpspecs` so built-in specs stay intact
     # while injecting $ORIGIN RPATH without Make/shell mangling.
     if command -v gcc >/dev/null 2>&1; then
@@ -534,7 +540,7 @@ function uny_sanitize_rpath {
                     } else if (e ~ /\/uny\/pkg\// || e ~ /\/uny\/build\// || e ~ /\/uny\/sources\//) {
                         continue
                     }
-                    if (e ~ /^\$ORIGIN($|\/)/) {
+                    if (e ~ /^\$ORIGIN($|\/)/ || e == "/uny/nux/glibc") {
                         if (!seen[e]++) {
                             out = (out == "" ? e : out ":" e)
                         }
@@ -586,7 +592,7 @@ function uny_verify_rpath {
                     for (i = 1; i <= n; i++) {
                         e = parts[i]
                         if (e == "") continue
-                        if (e ~ /\/uny\/pkg\// || e ~ /\/uny\/build\// || e ~ /\/uny\/sources\// || e !~ /^\$ORIGIN($|\/)/) {
+                        if (e ~ /\/uny\/pkg\// || e ~ /\/uny\/build\// || e ~ /\/uny\/sources\// || (e !~ /^\$ORIGIN($|\/)/ && e != "/uny/nux/glibc")) {
                             print "ERROR: Invalid RPATH/RUNPATH in " file ": " e " (full: " val ")"
                         }
                     }
@@ -623,19 +629,19 @@ function uny_sanitize_interp {
         return 1
     fi
 
-    local glibc_dir uny_ld
-    glibc_dir="$(find /uny/pkg/glibc -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1 || true)"
-    uny_ld=""
-    if [[ -n "$glibc_dir" ]]; then
-        for cand in "$glibc_dir/lib/ld-linux-x86-64.so.2" "$glibc_dir/lib/ld-linux-"*.so.*; do
-            if [[ -e "$cand" ]]; then
-                uny_ld="$cand"
-                break
-            fi
-        done
+    local ld_name uny_ld glibc_dir
+    ld_name="$(uny_glibc_loader_name)" || return 1
+    if [[ -e "/uny/nux/glibc/${ld_name}" ]]; then
+        uny_ld="/uny/nux/glibc/${ld_name}"
+    else
+        glibc_dir="$(find /uny/pkg/glibc -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -V | tail -n 1 || true)"
+        uny_ld=""
+        if [[ -n "$glibc_dir" && -e "$glibc_dir/lib/${ld_name}" ]]; then
+            uny_ld="$glibc_dir/lib/${ld_name}"
+        fi
     fi
     if [[ -z "$uny_ld" || ! -e "$uny_ld" ]]; then
-        echo "ERROR: Active /uny/pkg/glibc/*/lib/ld-linux-* not found; cannot sanitize PT_INTERP." >&2
+        echo "ERROR: Active /uny/nux/glibc/${ld_name} not found; cannot sanitize PT_INTERP." >&2
         return 1
     fi
 
@@ -694,7 +700,7 @@ function uny_verify_interp {
         ' || true)"
         [[ -n "$interp" ]] || continue
 
-        if [[ "$interp" != /uny/pkg/glibc/*/lib/ld-linux-* ]]; then
+        if [[ "$interp" != /uny/nux/glibc/ld-linux-* && "$interp" != /uny/pkg/glibc/*/lib/ld-linux-* ]]; then
             echo "ERROR: Non-/uny PT_INTERP in ${f}: ${interp}" >&2
             bad_count=$((bad_count + 1))
         elif [[ ! -e "$interp" ]]; then
@@ -708,6 +714,33 @@ function uny_verify_interp {
         return 1
     fi
     return 0
+}
+
+# Arch-aware glibc dynamic linker filename (x86_64, aarch64).
+function uny_glibc_loader_name {
+    local arch="${1:-$(uname -m)}"
+    case "$arch" in
+        x86_64 | amd64) printf 'ld-linux-x86-64.so.2\n' ;;
+        aarch64 | arm64) printf 'ld-linux-aarch64.so.1\n' ;;
+        *)
+            echo "ERROR: Unsupported architecture for glibc dynamic linker: ${arch}" >&2
+            return 1
+            ;;
+    esac
+}
+
+# Match core glibc + kernel vDSO SONAMEs excluded from per-fruit dep/ and needs:.
+function uny_is_glibc_soname {
+    case "$1" in
+        ld-linux-x86-64.so.2 | ld-linux-aarch64.so.1 | libc.so.6 | libm.so.6 | \
+            libdl.so.2 | libpthread.so.0 | librt.so.1 | libresolv.so.2 | \
+            libutil.so.1 | libanl.so.1 | libmvec.so.1 | libnss_*.so.* | \
+            libBrokenLocale.so.1 | libnsl.so.1 | libthread_db.so.1 | libpcprofile.so | \
+            linux-vdso.so.1)
+            return 0
+            ;;
+        *) return 1 ;;
+    esac
 }
 
 # Atomically strip an ELF file to avoid SIGBUS on self-mapped libraries
@@ -805,6 +838,7 @@ function uny_finalize_pkg {
     find "$pkgdir" -path "$pkgdir/dep" -prune -o -path "$pkgdir/meta" -prune -o -type f -name '*.la' -exec rm -f -- {} +
 
     local -A needed_sonames=()
+    local -A provided_sonames=()
     local -A seen_inodes=()
     local f soname dev_ino
 
@@ -828,6 +862,9 @@ function uny_finalize_pkg {
             while IFS= read -r soname; do
                 [[ -n "$soname" ]] && needed_sonames["$soname"]=1
             done < <(readelf -d "$f" 2>/dev/null | sed -n 's/.*(NEEDED).*Shared library: \[\(.*\)\].*/\1/p')
+            while IFS= read -r soname; do
+                [[ -n "$soname" ]] && provided_sonames["$soname"]=1
+            done < <(readelf -d "$f" 2>/dev/null | sed -n 's/.*(SONAME).*Library soname: \[\(.*\)\].*/\1/p')
         fi
 
         local rel_elf="${f#"$pkgdir/"}"
@@ -862,6 +899,9 @@ function uny_finalize_pkg {
         seen_sonames["$soname"]=1
 
         [[ "$soname" == ld-linux* ]] && continue
+        if uny_is_glibc_soname "$soname"; then
+            continue
+        fi
         if [[ -e "$pkgdir/lib/$soname" || -L "$pkgdir/lib/$soname" ]]; then
             continue
         fi
@@ -913,6 +953,25 @@ function uny_finalize_pkg {
             fi
         fi
     done
+
+    # Write sorted unique DT_SONAME exports (elf_provides) and external DT_NEEDED (elf_needs).
+    if [[ ${#provided_sonames[@]} -gt 0 ]]; then
+        printf '%s\n' "${!provided_sonames[@]}" | LC_ALL=C sort -u >"$pkgdir/meta/elf_provides"
+    else
+        rm -f "$pkgdir/meta/elf_provides"
+    fi
+    local -a ext_needs=()
+    local ns
+    for ns in "${!needed_sonames[@]}"; do
+        [[ -n "${provided_sonames[$ns]:-}" ]] && continue
+        uny_is_glibc_soname "$ns" && continue
+        ext_needs+=("$ns")
+    done
+    if [[ ${#ext_needs[@]} -gt 0 ]]; then
+        printf '%s\n' "${ext_needs[@]}" | LC_ALL=C sort -u >"$pkgdir/meta/elf_needs"
+    else
+        rm -f "$pkgdir/meta/elf_needs"
+    fi
 
     if [[ -n "${manual_deps[*]:-}" ]]; then
         local mandep mandep_ver

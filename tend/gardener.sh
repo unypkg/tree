@@ -629,6 +629,9 @@ for bud, info in sorted(flowers.items()):
     info["desired_ver"] = desired_ver
     info["built_ver_rev"] = built_ver_rev
     info["pollen_epoch"] = pollen_epoch
+    info["fruit_epoch"] = fruit_epoch
+    info["provides"] = set(f_entry.get("provides", "").split()) if f_entry else set()
+    info["needs"] = sorted(set(f_entry.get("needs", "").split())) if f_entry else []
     info["input_hash"] = h.hexdigest()[:16]
 
     is_outdated = False
@@ -667,6 +670,29 @@ for bud, info in flowers.items():
         else:
             external_deps.add(d)
     upstream[bud] = deps
+
+# 4b. Automatic SONAME ABI-breakage detection (with anti-loop guard: fruit_epoch < max_upstream_t).
+active_provides = set()
+for bud in up_to_date:
+    active_provides.update(flowers[bud]["provides"])
+
+abi_breaks = {}
+for bud in sorted(up_to_date):
+    info = flowers[bud]
+    if not info["needs"]:
+        continue
+    if not any(flowers[u]["provides"] for u in upstream[bud]):
+        continue
+    max_up_t = max((flowers[u]["fruit_epoch"] for u in upstream[bud]), default=0)
+    if max_up_t <= 0 or info["fruit_epoch"] >= max_up_t:
+        continue
+    missing_so = [so for so in info["needs"] if so not in active_provides]
+    if missing_so:
+        abi_breaks[bud] = f"abi_break (missing {','.join(missing_so)})"
+
+for bud, reason in abi_breaks.items():
+    up_to_date.discard(bud)
+    outdated[bud] = reason
 
 # Cycle detection (Kahn)
 indeg = {b: len(upstream[b]) for b in flowers}

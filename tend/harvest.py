@@ -160,6 +160,12 @@ def collect_packages(
                     stanza["Z"] = " ".join(sizes)
             if split_rdeps:
                 stanza["R"] = " ".join(split_rdeps)
+            elf_provides = read_meta_list(os.path.join(meta_dir, "elf_provides"))
+            if elf_provides:
+                stanza["provides"] = " ".join(sorted(set(elf_provides)))
+            elf_needs = read_meta_list(os.path.join(meta_dir, "elf_needs"))
+            if elf_needs:
+                stanza["needs"] = " ".join(sorted(set(elf_needs)))
 
             packages.setdefault(pkg, {})[ver] = stanza
 
@@ -168,7 +174,7 @@ def collect_packages(
 
 def write_idx(path: str, packages: dict[str, dict[str, dict[str, str]]]) -> None:
     """Write packages in APKINDEX-style K:V stanzas sorted by pkg and ascending version."""
-    field_order = ("P", "V", "U", "A", "D", "R", "B", "T", "C", "t", "Z", "H")
+    field_order = ("P", "V", "U", "A", "D", "R", "B", "T", "C", "t", "Z", "H", "provides", "needs")
     with open(path, "w", encoding="utf-8") as fh:
         first = True
         for pkg in sorted(packages):
