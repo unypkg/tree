@@ -522,17 +522,19 @@ provides:libicudata.so.77 libicui18n.so.77 libicuio.so.77 libicutest.so.77 libic
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:imagemagick
-V:7.1.2.39-2
-U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.39-2
+V:7.1.2.39-3
+U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.39-3
 A:run lib dev doc
-D:freetype/2.15.0-10 gcc/16.2.0-13 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libtiff/4.7.2-14 libtool/2.6.2-7 libwebp/1.6.0-14 libxml2/2.15.4-10
-R:lib=freetype/2.15.0-10:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libtiff/4.7.2-14:lib,libtool/2.6.2-7:lib,libwebp/1.6.0-14:lib,libxml2/2.15.4-10:lib run=freetype/2.15.0-10:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,imagemagick/7.1.2.39-2:lib,libtool/2.6.2-7:lib,libxml2/2.15.4-10:lib
-B:curl/8.24.0-12 freetype/2.15.0-10 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libtool/2.6.2-7 libwebp/1.6.0-14 libxml2/2.15.4-10 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:freetype/2.15.0-11 gcc/16.2.0-13 libjpeg-turbo/3.2.2-3 libtiff/4.7.2-15 libtool/2.6.2-8 libwebp/1.6.0-15 libxml2/2.15.4-11
+R:lib=freetype/2.15.0-11:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-gomp,gcc/16.2.0-13:lib-stdcxx,libjpeg-turbo/3.2.2-3:lib,libtiff/4.7.2-15:lib,libtool/2.6.2-8:lib,libwebp/1.6.0-15:lib,libxml2/2.15.4-11:lib run=freetype/2.15.0-11:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-gomp,gcc/16.2.0-13:lib-stdcxx,imagemagick/7.1.2.39-3:lib,libtool/2.6.2-8:lib,libxml2/2.15.4-11:lib
+B:curl/8.24.0-13 freetype/2.15.0-11 glibc/2.44-26 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libtool/2.6.2-8 libwebp/1.6.0-15 libxml2/2.15.4-11 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:894ef4e0d5697cb02a99f30c35a386359ae08ae1
-t:1798311889
-Z:run=23667 lib=2902128 dev=136997 doc=6223935
-H:run=78134fa0a0fce5cf48c859f105f0a98e5cbfc46885aa8934f42addb65c9d1106 lib=340c35242038be3d488361cf29268ec27d26a70d6092e257bc6f0eb65494c0be dev=80de95b966c642641c22498cf22befb7e6eeb4807786b2fd2d6ee166bf8a6c2a doc=5a0e830841352b904c1a7b4d1ce2e677164e5624fc30eb9bee55a7f26c89cb3a
+t:1798496494
+Z:run=24277 lib=2904627 dev=136993 doc=6223999
+H:run=e3d4a9ced2de95d8d7ef65aab323025855dfa602b7b51eb8e0c6ccf3c5d0580a lib=ed551d03ce5a7d5f8b5c932ec322917488d93bd859a3624cd2369a57128e2cf4 dev=0467292a3ece7de306f86b45a7bc17f3ab55079591c3baeee3cc9abd7d3c9554 doc=2bc7c01bbb6ea44b48a90e20fa0d98603aaefa998ab3f03a6433d663a625a141
+provides:aai.so analyze.so art.so ase.so ashlar.so avs.so bayer.so bgr.so bmp.so braille.so c2pa.so cals.so caption.so cin.so cip.so clip.so cmyk.so cube.so cut.so dcm.so dds.so debug.so dib.so dng.so dot.so dpx.so ept.so farbfeld.so fax.so fits.so fl32.so ftxt.so gif.so gradient.so gray.so hald.so hdr.so histogram.so hrz.so html.so icon.so info.so inline.so ipl.so jnx.so jpeg.so json.so kernel.so label.so libMagick++-7.Q16HDRI.so.5 libMagickCore-7.Q16HDRI.so.10 libMagickWand-7.Q16HDRI.so.10 mac.so magick.so map.so mask.so mat.so matte.so meta.so miff.so mono.so mpc.so mpr.so msl.so mtv.so mvg.so null.so ora.so otb.so palm.so pango.so pattern.so pcd.so pcl.so pcx.so pdb.so pdf.so pes.so pgx.so pict.so pix.so plasma.so pnm.so ps.so ps2.so ps3.so psd.so pwp.so qoi.so raw.so rgb.so rgf.so rla.so rle.so scr.so sct.so sf3.so sfw.so sgi.so sixel.so stegano.so strimg.so sun.so svg.so tga.so thumbnail.so tiff.so tile.so tim.so tim2.so ttf.so txt.so uil.so url.so uyvy.so vicar.so vid.so video.so viff.so vips.so wbinfo.so wbmp.so webp.so wpg.so xbm.so xc.so xcf.so xpm.so xps.so yaml.so ycbcr.so yuv.so
+needs:libfreetype.so.6 libgcc_s.so.1 libgomp.so.1 libjpeg.so.62 libltdl.so.7 libstdc++.so.6 libtiff.so.6 libwebp.so.7 libwebpdemux.so.2 libwebpmux.so.3 libxml2.so.16
 
 P:ip2location
 V:8.7.1-3
@@ -686,17 +688,19 @@ H:run=04b9d32bf391140fcd6c009a8ef6bd576d6f994fad19fbd96bdff65b8455c7c7 lib=5834d
 provides:libffi.so.8
 
 P:libgd
-V:2.3.3-16
-U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-16
+V:2.3.3-17
+U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-17
 A:run lib dev doc
-D:freetype/2.15.0-10 gcc/16.2.0-13 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libwebp/1.6.0-14 zlib/1.4-26
-R:lib=freetype/2.15.0-10:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,libwebp/1.6.0-14:lib,zlib/1.4-26:lib run=freetype/2.15.0-10:lib,glibc/2.44-24:lib,libgd/2.3.3-16:lib,libjpeg-turbo/3.2.2-2:lib,libpng/1.6.59-18:lib,libtiff/4.7.2-14:lib,libwebp/1.6.0-14:lib,zlib/1.4-26:lib
-B:cmake/4.5.2-2 freetype/2.15.0-10 glibc/2.44-24 libjpeg-turbo/3.2.2-2 libpng/1.6.59-18 libtiff/4.7.2-14 libwebp/1.6.0-14 linux-api-headers/7.4-2 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:freetype/2.15.0-11 gcc/16.2.0-13 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libwebp/1.6.0-15 zlib/1.4-27
+R:lib=freetype/2.15.0-11:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,libwebp/1.6.0-15:lib,zlib/1.4-27:lib run=freetype/2.15.0-11:lib,libgd/2.3.3-17:lib,libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,libwebp/1.6.0-15:lib,zlib/1.4-27:lib
+B:cmake/4.5.2-3 freetype/2.15.0-11 glibc/2.44-26 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libwebp/1.6.0-15 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:f0ccdacb5ad234654887b24f1d55e2ba2ade40ed
-t:1798311814
-Z:run=15216 lib=156583 dev=29330 doc=59810
-H:run=a9902d5f1a8727e9ceeff2f18f579e88b1eefc8201c658308a17c3a5f32b34cb lib=7512f04bd91e6e7396b24e5fd321d9750e0c96fc853f760294a8c0af9de8e0f1 dev=48e2612babd1a6ff1ff16d7051c4fd81d6b90274609418f5166b3db91968c8b4 doc=104f343fc705785b3868c36c563120ada0c8093c2f8e0bd7c8b504476cd3152c
+t:1798496506
+Z:run=15471 lib=156729 dev=29331 doc=60777
+H:run=843f62637239a0ce4c7aec83cf5ec468c0c72afa1e2b3198292bea30593cf358 lib=4955e8d7211b3e7ac762e59a676dbc3dc39fb43c7876adb00c5a79bb26f7e2f2 dev=31aa23c99c28c98a5331c2ebcc14ae739f48f450d5a3323c6877848d4c0f5bc5 doc=6642f10afeced9fb1fafa8f9fa4f2e0c55048d299f5ab030c4594ac43003c6d9
+provides:libgd.so.3
+needs:libfreetype.so.6 libgcc_s.so.1 libjpeg.so.62 libpng16.so.16 libstdc++.so.6 libtiff.so.6 libwebp.so.7 libz.so.1
 
 P:libidn2
 V:2.3.8-13
@@ -1645,17 +1649,18 @@ provides:libblkid.so.1 libfdisk.so.1 libmount.so.1 libsmartcols.so.1 libuuid.so.
 needs:libz.so.1
 
 P:valkey
-V:9.2.2-13
-U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-13
+V:9.2.2-14
+U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-14
 A:run
-D:glibc/2.44-24 openssl/4.1.1-17 systemd/263-2
-R:run=glibc/2.44-24:lib,openssl/4.1.1-17:lib,systemd/263-2:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 systemd/263-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:openssl/4.1.1-18 systemd/263-3
+R:run=openssl/4.1.1-18:lib,systemd/263-3:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 openssl/4.1.1-18 systemd/263-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:c949477343c6fcdd984530d905f8b73f35951da8
-t:1798311974
-Z:run=3281748
-H:run=c9d986dc15013b18e92cefc29eb35c6b903f023ca473f65fe2914150d7098681
+t:1798496500
+Z:run=3282568
+H:run=9c66da140b28cdf06a9d5eb233ae05cd727657a437dcdd97864af92dee1c29af
+needs:libcrypto.so.4 libssl.so.4 libsystemd.so.0
 
 P:xorg
 V:2.44-21
