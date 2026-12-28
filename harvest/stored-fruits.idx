@@ -15489,6 +15489,21 @@ t:1798314463
 Z:run=102465294 lib=16370183 dev=14552948
 H:run=2bc2a94cccbfa192fdd055dd4fbd885c39d93f32ddea89736abc73b1c2865d8c lib=45f20fe418bd3ccbdf34ae5d2f9a9db1146e3be839d98c2d92854dd3d85d274a dev=28bf6f84a26d8cfd246825a3128f43b24247d3a39cb43bad66bb44d32fc9976a
 
+P:mariadb
+V:12.3.4-17
+U:https://github.com/unypkg/fruits/releases/download/mariadb-12.3.4-17
+A:run lib dev
+D:curl/8.24.0-13 gcc/16.2.0-13 libidn2/2.3.8-13 libpsl/0.23.3-12 libunistring/1.5-11 liburing/2.15-14 libxml2/2.15.4-11 lz4/1.12.0-3 ncurses/6.6-2 nghttp2/1.71.0-25 openssl/4.1.1-18 pcre2/10.50-13 systemd/263-3 zlib/1.4-27 zstd/1.6.0-21
+R:lib=curl/8.24.0-13:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libidn2/2.3.8-13:lib,libpsl/0.23.3-12:lib,libunistring/1.5-11:lib,liburing/2.15-14:lib,libxml2/2.15.4-11:lib,lz4/1.12.0-3:lib,nghttp2/1.71.0-25:lib,openssl/4.1.1-18:lib,pcre2/10.50-13:lib,systemd/263-3:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib run=curl/8.24.0-13:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libidn2/2.3.8-13:lib,libpsl/0.23.3-12:lib,libunistring/1.5-11:lib,liburing/2.15-14:lib,mariadb/12.3.4-17:lib,ncurses/6.6-2:lib,nghttp2/1.71.0-25:lib,openssl/4.1.1-18:lib,pcre2/10.50-13:lib,systemd/263-3:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:boost/1.93.0-8 cmake/4.5.2-3 curl/8.24.0-13 fmt/12.2.1-7 git/2.98.0-3 glibc/2.44-26 jemalloc/5.4.0-27 libevent/2.2.2.alpha-14 liburing/2.15-14 libxml2/2.15.4-11 linux-api-headers/7.4-3 lz4/1.12.0-3 ncurses/6.6-2 openssl/4.1.1-18 pcre2/10.50-13 procps/4.0.8-23 systemd/263-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:89b15ad180ba4f23b53226af5b0c168b0795c991
+t:1798498957
+Z:run=102468405 lib=16374375 dev=14552957
+H:run=206cd6d62edffa4a3a106b4197c3893dd77c41431a3588745e8a67f683299171 lib=fb69a088f22b31d347c4bbc8ab43bebf87ce2fedba2bb8162133afaf20a7c175 dev=2eb379ce97c281c1972864e778369e88e9069a5f6419fde2e0aeb3bde2629490
+provides:libmariadb.so.3 libmariadbd.so.19
+needs:libcrypto.so.4 libcurl.so.4 libgcc_s.so.1 liblz4.so.1 libncursesw.so.6 libpcre2-8.so.0 libpcre2-posix.so.3 libssl.so.4 libstdc++.so.6 libsystemd.so.0 liburing.so.2 libxml2.so.16
+
 P:mercurial
 V:7.2.6-1
 U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-1
