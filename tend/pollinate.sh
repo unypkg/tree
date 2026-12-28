@@ -1161,9 +1161,13 @@ function uny_get_soname {
 function uny_lookup_dep_split {
     local dep_pkg_dir="$1"
     local soname="$2"
+    local target_base="${3:-}"
     local split=""
     if [[ -s "$dep_pkg_dir/meta/provides" ]]; then
         split="$(awk -v s="$soname" '$1 == s { print $2; exit }' "$dep_pkg_dir/meta/provides")"
+        if [[ -z "$split" && -n "$target_base" && "$target_base" != "$soname" ]]; then
+            split="$(awk -v s="$target_base" '$1 == s { print $2; exit }' "$dep_pkg_dir/meta/provides")"
+        fi
     fi
     if [[ -n "$split" ]]; then
         printf '%s\n' "$split"
@@ -1394,7 +1398,7 @@ function uny_pack_split_fruits {
                     dep_rel="${target_path#/uny/pkg/}"
                     dep_pkg_ver="$(printf '%s\n' "$dep_rel" | cut -d/ -f1,2)"
                     if [[ "$dep_pkg_ver" != "${name}/${ver_rev}" ]]; then
-                        dep_split="$(uny_lookup_dep_split "/uny/pkg/$dep_pkg_ver" "$cur_so")"
+                        dep_split="$(uny_lookup_dep_split "/uny/pkg/$dep_pkg_ver" "$cur_so" "$(basename "$target_path")")"
                         sp_rdeps["${dep_pkg_ver}:${dep_split}"]=1
                     fi
                 fi
