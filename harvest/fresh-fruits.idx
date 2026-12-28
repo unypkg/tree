@@ -372,17 +372,17 @@ Z:run=5761760 lib=58906 dev=4209 doc=11732
 H:run=17d08a5896f3824b81109c4ee1a1557320c5bf912e54bae4b109d70464a85174 lib=056ca589a6639937e0516478a6d11aaf24024d917b4e976b6288aef6c9d816f0 dev=5f8bc10af59cfce3acd3372f372355f3ff75734ae013a2303272871b3ecc49ef doc=46ed81730e46a4b242a7d846d4a14219271b51f069f21ba77d7283bf041db9e2
 
 P:gettext
-V:1.0-9
-U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-9
+V:1.0-10
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-10
 A:run lib dev doc
-D:gcc/16.2.0-13 glibc/2.44-24
-R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-13:lib,gettext/1.0-9:lib,glibc/2.44-24:lib
-B:gcc/16.2.0-13 glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:gcc/16.2.0-13 glibc/2.44-25
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-25:lib run=gcc/16.2.0-13:lib,gettext/1.0-10:lib,glibc/2.44-25:lib
+B:gcc/16.2.0-13 glibc/2.44-25 linux-api-headers/7.4-2 ncurses/6.6-1
+T:glibc/2.44-25 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
 C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
-t:1798299599
-Z:run=3024328 lib=1598363 dev=11374 doc=1092815
-H:run=f19f7352d95ddb4c3be94ed961bc6ed3518f18645e2458bd4a0c584a94da41e1 lib=9b961b907bc961c99c245d8526bae1b32699b3c21b26f8d6ad3ff2a234ec05cd dev=3a41d821acf22f52d64aaeefbaa7dd462cdad1bfb204b52e52d93a9c1ecdf954 doc=c1c868916cbefad6103897d910cfcf7a2903fb68be05a306651ab904ab568ff2
+t:1798478022
+Z:run=3031805 lib=1600863 dev=11380 doc=1093364
+H:run=84936a3b71d2c5f297094c3ad36a32e889f8e37501b36658e899aaf9b831ffd9 lib=18d1caf4b6813c06ea8d430b6b2b9c35a84fbc02376ba887caf5653954cd1376 dev=c88f2fba1be46cee5e7ddafb54daa491dbdc35ea19a06df8c6f8d1a98bff5748 doc=c6462e51d7ab2c400f8bde9752e0132d742a801af46493b1fafa6a78d923397d
 
 P:ghostscript
 V:10.08.1-15
