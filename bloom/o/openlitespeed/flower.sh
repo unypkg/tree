@@ -84,8 +84,6 @@ pkg_build() {
     mkdir build
     cd build || exit
 
-    echo "DEBUG libcap_dir=${libcap_dir}"
-    ls -la "${libcap_dir}" "${libcap_dir}/include" "${libcap_dir}/include/sys" 2>&1 || true
     cmake -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_C_FLAGS="-I${boringssl_dir}/include -I${libcap_dir}/include" \
         -DCMAKE_CXX_FLAGS="-I${boringssl_dir}/include -I${libcap_dir}/include" \
@@ -94,7 +92,7 @@ pkg_build() {
         -DMOD_SECURITY="OFF" \
         -DMOD_LUA="OFF" ..
 
-    make -j"$(nproc)" VERBOSE=1
+    make -j"$(nproc)"
     cd .. || exit
 
     # Build simplified php for OLS
