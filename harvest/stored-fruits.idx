@@ -4553,6 +4553,21 @@ t:1798310332
 Z:run=52972 lib=186083 dev=10290
 H:run=6581943b1bd6593e6edf15ca460454d03f618924da8ba7ce2c8f9823a44389dc lib=87bf0586f05922b270c7688fd581ca18b5043c6038998548b3898348a4eb7318 dev=57202cf89a04c7bd5cd9f033e27897a171c535e552173bb4e1adbe35629242f7
 
+P:fontconfig
+V:2.19.0-1
+U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.19.0-1
+A:run lib dev
+D:expat/2.11.0-24 freetype/2.15.0-11
+R:lib=expat/2.11.0-24:lib,freetype/2.15.0-11:lib run=fontconfig/2.19.0-1:lib
+B:expat/2.11.0-24 freetype/2.15.0-11 gettext/1.0-12 glibc/2.44-26 gperf/3.3-21 linux-api-headers/7.4-3 ninja/1.13.2-9 pkgconf/3.0.11-9 python/3.15.3-13 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-9
+C:c88dfceb88bee98c4825c488848a611e1d9c9819
+t:1798497678
+Z:run=54808 lib=195334 dev=10487
+H:run=6c8560704b93eb659fd0fddb6a0ed9b45882096e75519513c590c225b15f2d01 lib=503327eff1a8823ca7a5d11b0a0c43db83a91d72fc63b0c76bb47fd19c46338f dev=2f8db2803dd2647e8bf5358082d7ba5e0f4c1072729de62f87f968a4932079a4
+provides:libfontconfig.so.1
+needs:libexpat.so.1 libfreetype.so.6
+
 P:freetype
 V:2.15.0-1
 U:https://github.com/unypkg/fruits/releases/download/freetype-2.15.0-1
