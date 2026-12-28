@@ -7,11 +7,12 @@ pkgname="openlitespeed"
 uny_bdeps=("glibc" "linux-api-headers" "curl" "cmake" "libaio" "go" "pcre2" "expat" "libxml2" "brotli" "boringssl" "re2c" "libevent" "libbcrypt" "libinjection" "ip2location" "libmaxminddb" "udns" "lmdb" "yajl" "libcap" "libxcrypt" "zlib")
 
 pkg_build() {
-    local brotli_dir boringssl_dir libxml2_dir expat_dir
+    local brotli_dir boringssl_dir libxml2_dir expat_dir libcap_dir
     brotli_dir="$(uny_latest_pkg_dir brotli)"
     boringssl_dir="$(uny_latest_pkg_dir boringssl)"
     libxml2_dir="$(uny_latest_pkg_dir libxml2)"
     expat_dir="$(uny_latest_pkg_dir expat)"
+    libcap_dir="$(uny_latest_pkg_dir libcap)"
     mkdir -p /sources/third-party/lib
     find "${brotli_dir}/lib/" -name "*.a" -exec bash -c 'subs="$(basename $1)"; cp "$1" "/sources/third-party/lib/${subs%.a}-static.a"' _ {} \;
     for f in "${boringssl_dir}"/lib/*.a "${libxml2_dir}"/lib/*.a "${expat_dir}"/lib/*.a; do
@@ -84,8 +85,8 @@ pkg_build() {
     cd build || exit
 
     cmake -DCMAKE_BUILD_TYPE=Release \
-        -DCMAKE_C_FLAGS="-I${boringssl_dir}/include -I/uny/build/${pkgname}/deps/include" \
-        -DCMAKE_CXX_FLAGS="-I${boringssl_dir}/include -I/uny/build/${pkgname}/deps/include" \
+        -DCMAKE_C_FLAGS="-I${boringssl_dir}/include -I${libcap_dir}/include" \
+        -DCMAKE_CXX_FLAGS="-I${boringssl_dir}/include -I${libcap_dir}/include" \
         -Wno-dev \
         -DMOD_PAGESPEED="OFF" \
         -DMOD_SECURITY="OFF" \
