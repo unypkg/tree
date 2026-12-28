@@ -12964,6 +12964,21 @@ t:1798311677
 Z:run=69839 lib=329526 dev=29940 doc=10427
 H:run=72e4da4b397726cd530e245f90868c3b4a4150f9d6d8692307e8cd884230ac9c lib=d6d9bcd659217eb656ec738a1ff5cbf8fa01ddc47a477a75a0e660612be9bc91 dev=02752cdcba3692f4f8ef95d06abdb702b4f159dfd60e260d135454a8d1f515de doc=c21a9f7fa3c06b531bbec136e20c47f594fd11ad9fce4d2a1566fdfcf6cd4bf1
 
+P:libwebp
+V:1.6.0-15
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-15
+A:run lib dev doc
+D:libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 zlib/1.4-27
+R:lib=- run=libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,libwebp/1.6.0-15:lib,zlib/1.4-27:lib
+B:glibc/2.44-26 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
+t:1798496298
+Z:run=69922 lib=329505 dev=29955 doc=10428
+H:run=0089dc82f0cae4c2e1bb6dabdbbbef735f04223dd6a5757b86c5bfb179e66af0 lib=922637632dfd44e22b715a9c08348baece0e4433c075f2430843b4bcf8aa7082 dev=bac90b5bc5a42cccb86d0ee6284e7b73df491cf0cde639a7bd434fc7fc883144 doc=6e5d463daee6a36ad7ddaf25de49e30d819eae733741857819c40579770ede23
+provides:libsharpyuv.so.0 libwebp.so.7 libwebpdecoder.so.3 libwebpdemux.so.2 libwebpmux.so.3
+needs:libjpeg.so.62 libpng16.so.16 libtiff.so.6
+
 P:libxcrypt
 V:4.5.2-1
 U:https://github.com/unypkg/fruits/releases/download/libxcrypt-4.5.2-1
@@ -21198,6 +21213,19 @@ C:c01fc432079fd11d80c7bc1f942dcb833db37fbb
 t:1798311727
 Z:run=6043610 lib=5109394 dev=58798 doc=474696
 H:run=a67e4559dd71814cd9f97db799fcbff2a337bce1964353524c6f721d754eeaec lib=8e055895ea5dba33d5cb8c5d5761240727fefa8d74d11236889094b18e1454aa dev=844ec9f86b39b6069b4d360556adbedbb8ea48f17b6ffc74e7ada4bec893a192 doc=34bc5a25471117f74c2442e6be23098aaa4ea3a87ae8343cc929476207ce9189
+
+P:systemd
+V:263-3
+U:https://github.com/unypkg/fruits/releases/download/systemd-263-3
+A:run lib dev doc
+R:lib=- run=systemd/263-3:lib
+B:cmake/4.5.2-3 curl/8.24.0-13 glibc/2.44-26 gperf/3.3-21 libarchive/3.8.11-9 libbpf/1.8.0-7 libidn2/2.3.8-13 linux-api-headers/7.4-3 ninja/1.13.2-9 openssl/4.1.1-18 pcre2/10.50-13 python/3.15.3-13 util-linux/2.42.4-17
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:c01fc432079fd11d80c7bc1f942dcb833db37fbb
+t:1798496310
+Z:run=6044481 lib=5111356 dev=58801 doc=474696
+H:run=3e60e3fef1252ce1200ee0b41eb8bcb7b78764330db9eed57a49a709d0a07f44 lib=ffa4a46ea374258c0f75d00d4ccd205da22cf96a3c7a3e246fe0806d0bea1e3d dev=ab7ff07a0eb573c584d2ec4c038964d99b011eceea9d79fe6648cdc5918d46e8 doc=f7eb242e229bae9b43600e11507e78bb436d006405f59a66c5eef9f10869cb57
+provides:libnss_myhostname.so.2 libnss_mymachines.so.2 libnss_resolve.so.2 libnss_systemd.so.2 libsystemd-core-263.so libsystemd-shared-263.so libsystemd.so.0 libudev.so.1
 
 P:tcl
 V:9.1.0-1
