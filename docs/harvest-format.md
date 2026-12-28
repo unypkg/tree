@@ -39,6 +39,8 @@ Validated on every push/PR by `.github/workflows/validate.yml`.
 | `t` | Unix epoch timestamp of harvest. |
 | `Z` | Space-separated archive sizes (`<split>=<bytes>`). |
 | `H` | Space-separated SHA-256 checksums (`<split>=<hex>`). |
+| `provides` | Space-separated sorted unique `DT_SONAME` exports from ELF objects in the fruit (omitted if empty). |
+| `needs` | Space-separated sorted unique external `DT_NEEDED` SONAMEs excluding own `provides` and core `glibc`/vDSO SONAMEs (omitted if empty). |
 
 ## Index Invariants
 

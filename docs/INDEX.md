@@ -11,6 +11,7 @@
 
 ## Context Log (Reverse-Chronological)
 
+- **2026-12-28** — Completed Phase 3 & 4 `/uny/nux/glibc` migration (`e1b834e`, `db0a576`): arch-aware loader & `glibc` exclusion in `tend/pollinate.sh`, `provides:`/`needs:` harvest metadata in `tend/harvest.py`, automatic SONAME `abi_break` detection with anti-loop guard in `tend/gardener.sh`, and 129/129 rebuild (`0 failed`, `0` false-positive `abi_break`, `93` `provides:`, `72` `needs:`). Also switched `fontconfig` 2.19.0 to meson with vendored wheel, fixed `libcap` `tag_filter` (`^refs/tags/libcap-...`), and added `libcap` `sys/capability.h` check in `tend/grow-fruit.sh`.
 - **2026-12-26** — Promoted `libcap`, `libxcrypt`, `ncurses`, and `readline` into `bloom/` (129/129 green, zero external `uny_bdeps` exceptions remaining) and added all 4 (`:dev`) to `assortments/trunk.fruits`.
 - **2026-12-26** — Removed temporary `find /uny/pkg/` `.la` bridge from `uny_stage_build_deps` in `tend/pollinate.sh` after full 125/125 rebuild on `trunk-2026.12-b49`.
 - **2026-12-26** — Cut `UNY_AUTO_PAT` GitHub API usage by skipping already-harvested non-slotted runs (`fresh_max_t[bud] >= createdAt`) before `gh run download` in `tend/gardener.sh`, downloading `unypkg/root` bootstrap archives directly via `curl`, and avoiding `gh release list --limit 100` when `harvest/stored-fruits.idx` is present in `tend/grow-fruit.sh`.

@@ -665,7 +665,7 @@ function uny_sanitize_interp {
         ' || true)"
         [[ -n "$interp" ]] || continue
 
-        if [[ "$interp" == /lib64/ld-linux-* || "$interp" == /lib/ld-linux-* ]]; then
+        if [[ "$interp" == /lib64/ld-linux-* || "$interp" == /lib/ld-linux-* || ("$uny_ld" == /uny/nux/glibc/* && "$interp" == /uny/pkg/glibc/*/lib/ld-linux-*) ]]; then
             patchelf --set-interpreter "$uny_ld" "$f" || {
                 echo "ERROR: patchelf --set-interpreter failed on ${f}" >&2
                 return 1
