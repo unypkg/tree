@@ -1565,17 +1565,18 @@ H:run=0612d5a70794eec37a2d78e7952dafca42bb7293d2c8ae9c20e69ca2bdc3d97b lib=8f1e7
 needs:libtcl9.1.so libz.so.1
 
 P:texinfo
-V:7.3-8
-U:https://github.com/unypkg/fruits/releases/download/texinfo-7.3-8
-A:run lib doc
-D:glibc/2.44-24 ncurses/6.6-1
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,ncurses/6.6-1:run,texinfo/7.3-8:lib
-B:gcc/16.2.0-13 gettext/1.0-9 glibc/2.44-24 linux-api-headers/7.4-2 ncurses/6.6-1 perl/5.44.0-10
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+V:7.3-9
+U:https://github.com/unypkg/fruits/releases/download/texinfo-7.3-9
+A:run doc
+D:ncurses/6.6-2
+R:run=ncurses/6.6-2:lib
+B:gcc/16.2.0-14 gettext/1.0-12 glibc/2.44-26 linux-api-headers/7.4-3 ncurses/6.6-2 perl/5.44.0-11
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
-t:1798310146
-Z:run=1872088 lib=83231 doc=470866
-H:run=b273dda3c0e4fb8a5f29264cac1f218c7af5d800f04a6943f9fd625b5c7056be lib=99523050bb9ec241fbc1de0bb78fef6dcd9cb3d16b9144c12e4107cc5df99931 doc=a505ad626a13d51e42c8b45a80ed28e2b31db2960ab01a4101088fbbb755ccc5
+t:1798494358
+Z:run=1873246 doc=470810
+H:run=4580e859367146b79dd6e37c86a4cc0605ee315ab1ab078805bf7f08e24608fe doc=462b2da25104aea94853393cf69a565c80ad544300347af7fec50f67e8cc1e5c
+needs:libncursesw.so.6
 
 P:udns
 V:0.4-27
