@@ -1190,30 +1190,30 @@ Z:run=4926705
 H:run=0c92004e61a9813d275f268690f3c26fd7ec2b64cdf167eb5756f9d62828f99c
 
 P:openssl
-V:3.5.10-8
-U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-8
+V:3.5.10-9
+U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-9
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,openssl/3.5.10-8:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:lib=- run=openssl/3.5.10-9:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:777d7e2866af4d21e9b1080c696ba5422b953d4f
-t:1798298705
-Z:run=440628 lib=2917737 dev=370542 doc=3267498
-H:run=a497915494c02603017c2d2e21247fe573673e1931473310e9a6ccdad51790d9 lib=f852dbca6142277122334dafeeabb4fea023cf04feb45c250c44e54ee9aadaae dev=fd3c6305c5a45e97f8bbeaeab4adc1bebeb2445ad4c83b0d348cbc68917a65af doc=0b2c84b25565a9511d0d4df1d450aa5a14958a671dcf2f809b8eb90edb668ae6
+t:1798492711
+Z:run=440439 lib=2912225 dev=370075 doc=3273122
+H:run=652ffc97c59c1f7a812c9c0285be0cde91c3fa97ce86532fee211e2f2a23825b lib=4351d55fff12f762af688b39981c236bcde2a0116cf7589c9ee6e206e27c8891 dev=c68cc4447be5be6bfecf68274a55bd3b308f10c1162678d14f13531c627ba0de doc=c0007a4555ad4c823e9714eeec6f8fb1447a8a92747c3d2f3d8f6e8ec0c8e3db
+provides:libcrypto.so.3 libssl.so.3
 
 P:openssl
-V:4.1.1-17
-U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-17
+V:4.1.1-18
+U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-18
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,openssl/4.1.1-17:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:lib=- run=openssl/4.1.1-18:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:084cfcafe95b030d95397788996ddcd5a2130e80
-t:1798298216
-Z:run=454603 lib=3037561 dev=382855 doc=3405289
-H:run=f105d4c5c2fe2df4f9374cd2459f353f0004ea816c119017f26a3f4e5eba59bc lib=5251aacfc9cf889d4ba6390818a137934e336731a6223b4bdb7c305d3152dd7e dev=5410e2af7dc81b74515b1cea281778fe79a9b9c853e1ab96f3ae4df0d6b80819 doc=6c8261679218ae5a4f7f4ad09a2411976c4ce706ba2eff358093737c4c8eb96b
+t:1798492862
+Z:run=454618 lib=3035932 dev=383069 doc=3405503
+H:run=4ff48ea44f93259b794aa1a73c296a78c4696bd25de2c966f333c1b786127cff lib=d42516fa399f77497db5b24fb941fbb5a42e105ef918600604724ca61f660915 dev=52511ed16cec6786ca11cfc62530ca9b0976d4a676e6ef7b0379ee52de86fd0f doc=d842252dc82ef52a06066a13f718b3ea531fb8452f2dd762000b35fee9993729
+provides:libcrypto.so.4 libssl.so.4
 
 P:pcre2
 V:10.50-13
