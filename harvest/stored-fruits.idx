@@ -20335,6 +20335,18 @@ t:1798298567
 Z:run=685414 doc=22314
 H:run=6eb2cf0e576463a8ca6e8cb7f62562cdb6e1419f905a31142481577351b55790 doc=9997f24abd81fd15b258ad6e87bbc378a3f81ff8b3fd212e390bf77549a667c9
 
+P:strace
+V:7.4-3
+U:https://github.com/unypkg/fruits/releases/download/strace-7.4-3
+A:run doc
+R:run=-
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:60cb9a061f9e8bf502762244da0a8a59cfc5dbdc
+t:1798492773
+Z:run=684814 doc=22312
+H:run=7aea138faa9c0584dc27748c6155828755b5d06c7a4216529fe42c987891c60d doc=9315ca7a6a24ec428248fc4dd2f2282ffcd8a8481a3f17cd65dc450ee11ebeb7
+
 P:systemd
 V:262.2-1
 U:https://github.com/unypkg/fruits/releases/download/systemd-262.2-1
