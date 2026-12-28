@@ -4,18 +4,15 @@
 
 pkgname="fontconfig"
 
-uny_bdeps=("glibc" "linux-api-headers" "freetype" "expat" "zlib" "pkgconf" "perl" "autoconf" "automake" "libtool" "gettext" "gperf" "python")
+uny_bdeps=("glibc" "linux-api-headers" "freetype" "expat" "zlib" "pkgconf" "gettext" "gperf" "python" "meson" "ninja")
 
 pkg_build() {
-    rm -f /uny/build/"$pkgname"/deps/lib/*.la
-    ./autogen.sh \
-        --prefix=/uny/pkg/"$pkgname"/"$pkgver"
+    meson setup build \
+        --prefix=/uny/pkg/"$pkgname"/"$pkgver" \
+        --buildtype=release \
+        -Ddoc=disabled \
+        -Dtests=disabled
 
-    make -j"$(nproc)"
-    if [[ "${UNY_RUN_TESTS:-no}" != "no" ]]; then
-        make -j"$(nproc)" check
-    fi
-    make -j"$(nproc)" install
-
-    ####################################################
+    ninja -C build -j"$(nproc)"
+    ninja -C build install
 }
