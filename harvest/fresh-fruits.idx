@@ -504,17 +504,17 @@ Z:run=23667 lib=2902128 dev=136997 doc=6223935
 H:run=78134fa0a0fce5cf48c859f105f0a98e5cbfc46885aa8934f42addb65c9d1106 lib=340c35242038be3d488361cf29268ec27d26a70d6092e257bc6f0eb65494c0be dev=80de95b966c642641c22498cf22befb7e6eeb4807786b2fd2d6ee166bf8a6c2a doc=5a0e830841352b904c1a7b4d1ce2e677164e5624fc30eb9bee55a7f26c89cb3a
 
 P:ip2location
-V:8.7.1-2
-U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.1-2
+V:8.7.1-3
+U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.1-3
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,ip2location/8.7.1-2:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:lib=- run=ip2location/8.7.1-3:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:3ad5935abd6b48d2e74f851ebba90585cb348b25
-t:1798298328
-Z:run=21236 lib=13545 dev=15407 doc=1227
-H:run=040c86a00ac3d4f7bb9e04112c17b8043c6c899d32739d8cb25858c51843482b lib=31bcbc12b3e019581a4aec1cc278bedac2361e0c814ce284b6778ef6becdf811 dev=251b292ee20751a98eb976e8be7272fd565eda38c3e975730ca7465208c155a6 doc=7beaf0901bc163863165bc8705d636186f69893d1efb14309bdbdda390277e4d
+t:1798492373
+Z:run=21223 lib=13471 dev=15407 doc=1227
+H:run=6eb53367b88fdfdfb974056b6887c3b733b018196d4d1566a994efee5c99ecd5 lib=cf81f99b4672b1e6c745b146ef6e3067212cbb95203b9646f076389e08ca1a7c dev=af1117389f84367dbdf63e2e7326ece490ed2055ad77b034a7e6e7820088a2d6 doc=7f2be83ec589e88ae51941f001f58381996ba25a22d13eebbb44d474c3a4652c
+provides:libIP2Location.so.3
 
 P:jemalloc
 V:5.4.0-26
