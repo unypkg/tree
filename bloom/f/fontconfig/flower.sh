@@ -4,7 +4,7 @@
 
 pkgname="fontconfig"
 
-uny_bdeps=("glibc" "linux-api-headers" "freetype" "expat" "zlib" "pkgconf" "gettext" "gperf" "python" "meson" "ninja")
+uny_bdeps=("glibc" "linux-api-headers" "freetype" "expat" "zlib" "pkgconf" "gettext" "gperf" "python" "ninja")
 
 pkg_build() {
     meson setup build \
