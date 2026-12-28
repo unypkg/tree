@@ -366,17 +366,19 @@ provides:libasan.so.8 libatomic.so.1 libcc1.so.0 libcc1plugin.so.0 libcp1plugin.
 needs:libgmp.so.10 libmpc.so.3 libmpfr.so.6 libz.so.1 libzstd.so.1
 
 P:gdb
-V:18.1-6
-U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-6
+V:18.1-7
+U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-7
 A:run lib dev doc
-D:expat/2.11.0-23 gcc/16.2.0-12 glibc/2.44-24 gmp/6.3.0-26 mpfr/4.2.2-18 ncurses/6.6-1 python/3.15.3-12 readline/8.3-1
-R:lib=gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,glibc/2.44-24:lib run=expat/2.11.0-23:lib,gcc/16.2.0-12:lib,gcc/16.2.0-12:lib-gcc,gdb/18.1-6:lib,glibc/2.44-24:lib,gmp/6.3.0-26:lib,mpfr/4.2.2-18:lib,ncurses/6.6-1:run,python/3.15.3-12:lib,readline/8.3-1:run
-B:expat/2.11.0-23 glibc/2.44-24 gmp/6.3.0-26 linux-api-headers/7.4-2 mpfr/4.2.2-18 ncurses/6.6-1 openssl/4.1.1-17 python/3.15.3-12 readline/8.3-1
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:expat/2.11.0-24 gcc/16.2.0-13 gmp/6.3.0-27 mpfr/4.2.2-19 ncurses/6.6-2 python/3.15.3-13 readline/8.3-2
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=expat/2.11.0-24:lib,gcc/16.2.0-13:lib-atomic,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,gdb/18.1-7:lib,gmp/6.3.0-27:lib,mpfr/4.2.2-19:lib,ncurses/6.6-2:lib,python/3.15.3-13:lib,readline/8.3-2:lib
+B:expat/2.11.0-24 glibc/2.44-26 gmp/6.3.0-27 linux-api-headers/7.4-3 mpfr/4.2.2-19 ncurses/6.6-2 openssl/4.1.1-18 python/3.15.3-13 readline/8.3-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:674073c7ee16345fb9df431434cea7562648d639
-t:1798299814
-Z:run=5761760 lib=58906 dev=4209 doc=11732
-H:run=17d08a5896f3824b81109c4ee1a1557320c5bf912e54bae4b109d70464a85174 lib=056ca589a6639937e0516478a6d11aaf24024d917b4e976b6288aef6c9d816f0 dev=5f8bc10af59cfce3acd3372f372355f3ff75734ae013a2303272871b3ecc49ef doc=46ed81730e46a4b242a7d846d4a14219271b51f069f21ba77d7283bf041db9e2
+t:1798494282
+Z:run=5774352 lib=58888 dev=4217 doc=11767
+H:run=df5db4837b19f44524f3dbe146c2c7d84ae0aeadd8cefff04a54703eb9a7fad8 lib=17baef9605276346762978c5cd0b84fa8c65447fb0f344858d6b0e0c123aa0ea dev=24360cb39978f7f44252826b7b297e44f36a9e5c5312b1025dd3fd3ad8de60cd doc=ad90eb4efe24debfecbeb4332b3da46f26949c93cac14b2b5b3bcd18a5809fe2
+provides:libinproctrace.so
+needs:libatomic.so.1 libexpat.so.1 libgcc_s.so.1 libgmp.so.10 libmpfr.so.6 libncursesw.so.6 libpython3.15.so.1.0 libreadline.so.8 libstdc++.so.6
 
 P:gettext
 V:1.0-12
@@ -1141,17 +1143,18 @@ H:run=cff5f38475a32a9247c5c2dbc17ec6e8a4e7783e61318f810db7e88aad4b0506 lib=68954
 provides:libnghttp2.so.14
 
 P:ninja
-V:1.13.2-8
-U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-8
+V:1.13.2-9
+U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-9
 A:run
-D:gcc/16.2.0-13 glibc/2.44-24
-R:run=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2 python/3.15.3-12 re2c/4.6-12
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:gcc/16.2.0-13
+R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
+B:glibc/2.44-26 linux-api-headers/7.4-3 python/3.15.3-13 re2c/4.6-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:3441b633c2fe2c494e958780ba0f4227b1327634
-t:1798310106
-Z:run=176556
-H:run=8e6a0f5a7764a595bb106c2d04f2286ee3617fd3d52440cdcb49967812a84118
+t:1798494276
+Z:run=176585
+H:run=48529395e8d43e42a0c93b244df6184f1e170a9a354266f489a67888bd867742
+needs:libgcc_s.so.1 libstdc++.so.6
 
 P:oniguruma
 V:6.9.10-26
