@@ -312,16 +312,16 @@ H:run=58014e88dcdf49ab396228d9bd28329d77a17f752b63b229c15450ff5c3027ad lib=ee8f5
 needs:libtcl9.1.so libtcl9expect6.0a2.so
 
 P:flex
-V:2.7.26-3
-U:https://github.com/unypkg/fruits/releases/download/flex-2.7.26-3
+V:2.7.27-1
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.27-1
 A:run lib dev doc
-R:lib=- run=flex/2.7.26-3:lib
+R:lib=- run=flex/2.7.27-1:lib
 B:glibc/2.44-26 linux-api-headers/7.4-3 m4/1.4.21-26
 T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
-C:03ea2b1fcd25a1e8f0735719ab1c60f263504fe3
-t:1798492633
-Z:run=323505 lib=1723 dev=3378 doc=149802
-H:run=75f18a58a625e6545f8fcd1139770a8c657401c3ac5728de03d09778a1b03a90 lib=346aefb2805f648f09d82bb61b70d9cee8ee2e2319f5b81df7c4c6ec002c9209 dev=773ec3e396b089900cd10cd970ccde101ac66182ef9f33d5de8fd9d42069d9c5 doc=3e20c82d874d8a6164af30fefac1df665bd7fde16cb6e0154e932a0a01d017b8
+C:67ef6b11703944ed47bf74122b361dd3d5002b66
+t:1798497982
+Z:run=324504 lib=1731 dev=3383 doc=150058
+H:run=63166165ee1b3191cc076a73c508660ea2c46bdb335a0f8bc4a07c499c50c568 lib=8a81917f37bfa36a2ae98313d75e5380f6e2100edc2f264dd685720c5a755028 dev=dbb502a811df57fea039af5dd61bda42f762a87e31ae0abd476027da80c902f6 doc=cbde8c898455d968af787cfee4c86c3eeb624d69813873f044c94163f1a1b2e1
 provides:libfl.so.2
 
 P:fmt
@@ -1498,17 +1498,17 @@ Z:run=900542
 H:run=da1a9688771a243542666a2461e1a69dcda5b3b683bef96a7b06083d245d208d
 
 P:rsync
-V:3.5.2-14
-U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.2-14
+V:3.5.3-1
+U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.3-1
 A:run
 D:openssl/3.5.10-9 zlib/1.4-27 zstd/1.6.0-21
 R:run=openssl/3.5.10-9:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
 B:glibc/2.44-26 linux-api-headers/7.4-3 openssl/3.5.10-9 zlib/1.4-27 zstd/1.6.0-21
 T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
-C:8f7c8bb71f5276115a60afce578a235fbec519ab
-t:1798492973
-Z:run=343288
-H:run=52f5a4cf51152f014de7e0a741271dc87085d288e5fff9d6ea6a37874a8a934d
+C:e2c68fe34944409e1b79bbd7b7a9ef1f45604964
+t:1798497973
+Z:run=388627
+H:run=2af256cf83697927c3e234cba496185370be92ce5afb286663b13025ecc60439
 needs:libcrypto.so.3 libz.so.1 libzstd.so.1
 
 P:ruby
