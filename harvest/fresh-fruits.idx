@@ -120,17 +120,17 @@ Z:run=87274 lib=1504388 dev=477356
 H:run=b2b7bf95637130ff38fe3e3a5ce9a46b50e247b2f80f7372feeb940e5044aeca lib=37545a4202a00be4b9d3d0578ab1341029849488a9febcfb9f3c149a94f69d7c dev=b463d4c57ac08872cc52d01b16569fe4c24fbcff07927b630f2fe430e3fde67a
 
 P:brotli
-V:1.2.1-6
-U:https://github.com/unypkg/fruits/releases/download/brotli-1.2.1-6
+V:1.2.1-7
+U:https://github.com/unypkg/fruits/releases/download/brotli-1.2.1-7
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=brotli/1.2.1-6:lib,glibc/2.44-24:lib
-B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+R:lib=- run=brotli/1.2.1-7:lib
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:db24a98aed38a16de78cc05ca15cdd8dc2a0d92d
-t:1798311460
-Z:run=13286 lib=428436 dev=457623 doc=12352
-H:run=3e2a3dcaa9d464be06493535dc7cde2b982764a1c23d6b36e5703cfbb54ee90d lib=fb452f69543e8a18426118f72d88cbf964921d03f3e5750f904cf6d8a3e013a3 dev=0b45b3b88a74fd0d85c27fbd9b981650fccaef3415ecc9c69da383a92a750610 doc=8511b34115c2d17b59591f3294e7b4841130518b3e166394a4dc63cf6fe1efaf
+t:1798496064
+Z:run=13263 lib=427878 dev=456641 doc=12408
+H:run=576319d74d1a7d0efed277db3cb6e77e8fa239dd5c932448a8fb81a9f02f07ac lib=b9ada69c7fe5d780c2aa90578a64083b4fda68904846cbe760e9e82e4a72850e dev=2c4a709bb310de70fa7cf645c5759260fcea2086f61c1267993fee27377942d2 doc=70b2fc3e4d15308456dd9803258bf63622d718986a91f89b2eb73d775b316fdc
+provides:libbrotlicommon.so.1 libbrotlidec.so.1 libbrotlienc.so.1
 
 P:bzip2
 V:1.0.8-21
@@ -641,17 +641,19 @@ H:run=6af0ff9d3541418007f772001ef61859ad27e90addce1c61ad736efe17eae952 lib=dafcd
 provides:libcap.so.2 libpsx.so.2
 
 P:libevent
-V:2.2.2.alpha-13
-U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-13
+V:2.2.2.alpha-14
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-14
 A:run lib dev
-D:glibc/2.44-24 openssl/4.1.1-17
-R:lib=glibc/2.44-24:lib,openssl/4.1.1-17:lib run=libevent/2.2.2.alpha-13:lib
-B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:openssl/4.1.1-18
+R:lib=openssl/4.1.1-18:lib run=libevent/2.2.2.alpha-14:lib
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 openssl/4.1.1-18
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:58bc9c771db13a518362ed5803739d7942ea7650
-t:1798311429
-Z:run=12294 lib=257652 dev=339679
-H:run=d749b87d21b8505db25bd3efe6088e268ea1f9636588fdd7eeae276bfa340609 lib=83899fd13d319eb4c2648dd4622db16318962de3903d6c1e9f378f1bcb32c29d dev=b2213f4a441059f52757802695ac9e4d578b49832c033317c75ac611a6c8a596
+t:1798496050
+Z:run=12415 lib=259684 dev=339759
+H:run=eb248c4345619005207095e8bdf8b2328972d6961ea1571346b723795b865627 lib=841807c60728e33becc7805528b9d6bb5c54efb3f732428e4ea17920495546a4 dev=fd423f212723e64ebb3106cd685c61d21a6f1e8d1b6c4221fd1c9a950d9690e3
+provides:libevent-2.2.so.1 libevent_core-2.2.so.1 libevent_extra-2.2.so.1 libevent_openssl-2.2.so.1 libevent_pthreads-2.2.so.1
+needs:libcrypto.so.4 libssl.so.4
 
 P:libexif
 V:0.6.26-25
@@ -721,17 +723,17 @@ H:run=ef8287a38c59aabc888b805d5a2249dc9165f5799479d9f0890db746e2481531 lib=5839c
 provides:libinjection.so.4
 
 P:libjpeg-turbo
-V:3.2.2-2
-U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.2-2
+V:3.2.2-3
+U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.2-3
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,libjpeg-turbo/3.2.2-2:lib
-B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2 yasm/1.3.0-12
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+R:lib=- run=libjpeg-turbo/3.2.2-3:lib
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 yasm/1.3.0-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:1c00544ba99ec151c3f4aa3c93c099f9079950cc
-t:1798311442
-Z:run=225254 lib=485812 dev=52085 doc=124126
-H:run=435960ceda8b3f33378bb558e0f9b18776ffbf6361d5b3871a524ebc2bc90e14 lib=578a47dc1e1b1a5b5dfdbe06b30cdaa9115ef00540f1c506137335e38e23c22c dev=a0a4aae7f98524b662c1bbfb2baf736bb5f2c70c67118c5040c20429ff9583c0 doc=e3539b803575f4c5718508481b6e9c9e32ad2566241be4a83d6a2aef26acef6b
+t:1798496056
+Z:run=225144 lib=486079 dev=52087 doc=124127
+H:run=78d9f9e9ab6467fbd981529a5dc633adc5ccf461c94d96cead68a78afab39cc5 lib=2a88d56c75a5213a6dd6fc8ab838a5bc997be176fd65ef242e5ad911d90bda1b dev=f5fac3d9cb66abbf7e2d365cdc0c52fa48a7292e2c350c692ae59b80df35f5e1 doc=630ca506d40f3e435c5e66689ea8419076537f28d57ca29f4b6b5055a72ba8c1
+provides:libjpeg.so.62 libturbojpeg.so.0
 
 P:libmaxminddb
 V:1.14.1-23
