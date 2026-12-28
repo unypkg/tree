@@ -569,17 +569,19 @@ H:run=44088e8d55e69f9be169ccb89a34b9161d052ebb95db23590bee5591033e6198 lib=caae0
 provides:libaio.so.1
 
 P:libarchive
-V:3.8.11-8
-U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-8
+V:3.8.11-9
+U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-9
 A:run lib dev doc
-D:glibc/2.44-24 libxml2/2.15.4-10 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
-R:lib=glibc/2.44-24:lib,libxml2/2.15.4-10:lib,xz/5.8.5-26:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=glibc/2.44-24:lib,libarchive/3.8.11-8:lib,libxml2/2.15.4-10:lib,xz/5.8.5-26:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
-B:glibc/2.44-24 libxml2/2.15.4-10 linux-api-headers/7.4-2 pcre2/10.50-12 xz/5.8.5-26 zlib/1.4-26 zstd/1.6.0-20
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:libxml2/2.15.4-11 xz/5.8.5-27 zlib/1.4-27 zstd/1.6.0-21
+R:lib=libxml2/2.15.4-11:lib,xz/5.8.5-27:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib run=libarchive/3.8.11-9:lib,libxml2/2.15.4-11:lib,xz/5.8.5-27:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:glibc/2.44-26 libxml2/2.15.4-11 linux-api-headers/7.4-3 pcre2/10.50-13 xz/5.8.5-27 zlib/1.4-27 zstd/1.6.0-21
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
-t:1798299730
-Z:run=58806 lib=413497 dev=22336 doc=85733
-H:run=4fa869c708f79c2d3e73611b73b86a16714f13f02b10c6d1b48295bf424504f5 lib=21c5056027ab7c95a531dc107e5a81ee0ed3444d317313cc48977d9cf35e926f dev=156066108a23bf0e7791f6fe088c4f31654e8e90be2d8eb923aa8f555c001577 doc=7212bae31ed458b3f69ac3d7816ee80ec635ae950046136f4d3cfcf712ead592
+t:1798493868
+Z:run=58814 lib=414301 dev=22343 doc=85726
+H:run=296499377dcfaa91b5cbd71eb32ab93f576eb9849d783c2da5945b28ce2b1119 lib=812dc417506fe5347195775f324ae996c68a218b5d016a24acceea9bb5c9aa8f dev=704b829a108ae7509f0ed799fa38d8584ddeddcb2b9e6bc1303cd188e21370ce doc=07c3e2342efd7d4f5b4ba0eaeb4142d7faf911d219d4e52ed63c0e400623462f
+provides:libarchive.so.13
+needs:liblzma.so.5 libxml2.so.16 libz.so.1 libzstd.so.1
 
 P:libbcrypt
 V:39.55ff6434-14
@@ -918,17 +920,19 @@ provides:libxml2.so.16
 needs:libhistory.so.8 libreadline.so.8
 
 P:libxslt
-V:1.1.45-6
-U:https://github.com/unypkg/fruits/releases/download/libxslt-1.1.45-6
+V:1.1.45-7
+U:https://github.com/unypkg/fruits/releases/download/libxslt-1.1.45-7
 A:run lib dev doc
-D:glibc/2.44-24 libxml2/2.15.4-10
-R:lib=glibc/2.44-24:lib,libxml2/2.15.4-10:lib run=glibc/2.44-24:lib,libxml2/2.15.4-10:lib,libxslt/1.1.45-6:lib
-B:expat/2.11.0-23 glibc/2.44-24 libxml2/2.15.4-10 linux-api-headers/7.4-2 python/3.15.3-12
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:libxml2/2.15.4-11
+R:lib=libxml2/2.15.4-11:lib run=libxml2/2.15.4-11:lib,libxslt/1.1.45-7:lib
+B:expat/2.11.0-24 glibc/2.44-26 libxml2/2.15.4-11 linux-api-headers/7.4-3 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:db97b93e62c6f29961b4989d3705d483bc147920
-t:1798299728
-Z:run=100954 lib=187213 dev=29485 doc=5884
-H:run=80efac732f99cf99ef62165bc316798d170af652dcf2b0659e2da2b0d5600f53 lib=e5680954a53743edc37af864215b626963f361f6bd40cf19463dc507b7ede5da dev=41c1e109ff8079afab9321b79571145591bd1c031beaffd72a7a559f38430fd7 doc=fc7268af710df7f778554d1224a522156c2ea93cb31ccc719473ac53a2f7abbf
+t:1798493860
+Z:run=100943 lib=187184 dev=29486 doc=5883
+H:run=07198e804312384bd20b5a6e6b6614cedff0d04243deaa3a69d68cdc98f30bf4 lib=541ce583e3a35b209eed7cc6b5a27291ce51e5cc35b41be2175f9a42f5e69737 dev=66fbf27911045fe56b5005bdc9b79998c071a81688ab4c9dccd1a4303b7bb30f doc=83a6f1ae3f4830b280016e7d92425940baaa6a378c0eebdfcda690865229c4ad
+provides:libexslt.so.0 libxslt.so.1 libxsltmod.so
+needs:libxml2.so.16
 
 P:libyaml
 V:0.2.7-27
