@@ -2302,6 +2302,18 @@ t:1798297978
 Z:run=51997
 H:run=a28cf32d0bca7adf2157c087c514376a981cbd678fd067295297d490404a8935
 
+P:crowdsec-openresty-bouncer
+V:1.2.5-15
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-openresty-bouncer-1.2.5-15
+A:run
+R:run=-
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:09f6771bf861e40884ff66943c3d79dd21b8d2bd
+t:1798492623
+Z:run=51994
+H:run=e455b888ffe4235b97e08f2e320ea9c159b623947c99268df639912ed30710de
+
 P:curl
 V:8.23.0-1
 U:https://github.com/unypkg/fruits/releases/download/curl-8.23.0-1
@@ -12024,6 +12036,19 @@ t:1798297976
 Z:run=126839 lib=23943 dev=42937
 H:run=c303bebeb6b5c22b69e977ecf827e0d693fa565d36da262956ae42d1ff406c37 lib=6b414f95f8cee6d66afbdf264e38b5b2bddf15fb168a03ff9a437f5428f38086 dev=098110c2b3d74dc1a1ddd40291cee10de50d79eed684cb933366b443034dcefe
 
+P:liburing
+V:2.15-14
+U:https://github.com/unypkg/fruits/releases/download/liburing-2.15-14
+A:run lib dev
+R:lib=- run=liburing/2.15-14:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:84bb497ca2f9d24ca0b9e5646fb6a05e72c0f04e
+t:1798492591
+Z:run=126861 lib=23979 dev=42938
+H:run=ab610186bb8b8070ee3c5084d30780aea5ecd405fdbda0b18fbc060fb03876be lib=508f08e1dc4cd2a6dd34466e497ade61a20ade1b96cba1f62ee0b563643c0f43 dev=c26e65eafc956637222934c59b9804b566057c7cb08800d5e657319f1292f2fc
+provides:liburing-ffi.so.2 liburing.so.2
+
 P:libuv
 V:1.53.0-1
 U:https://github.com/unypkg/fruits/releases/download/libuv-1.53.0-1
@@ -13962,6 +13987,21 @@ C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
 t:1798298038
 Z:run=385525 lib=329453 dev=394597 doc=1419
 H:run=05a505f48a70002ce6610453f5ccf72e6933707ad75b7b6730f1d65122652220 lib=dd99b0dc788908eb120cbc682f609fb9ce578f7c55555becf31eb8f4b9860088 dev=d255488ffc2231767ddbb55a8e84301ad9733c71a832bc086e89de072445d004 doc=a04dc937bb7b628f7910889340f2b532c253e82b3ef970d5abebbb1ebefcab7b
+
+P:luajit
+V:2.1.3093.b82d612f-22
+U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-22
+A:run lib dev doc
+D:gcc/16.2.0-13
+R:lib=gcc/16.2.0-13:lib-gcc run=gcc/16.2.0-13:lib-gcc,luajit/2.1.3093.b82d612f-22:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
+t:1798492631
+Z:run=385666 lib=329481 dev=394577 doc=1418
+H:run=c400e636306a7c87e164b7a82b47357cd37fa6768cdf1316c2e5e7ded6c127d0 lib=4dc2b248d9fff23d7e5e601bd03a663d92bb763d895e42d315c435e6d64fc08c dev=0970725f479e5f554cf1e6aec897d781bcb3ca3e8aab1f2490e76a549f720a28 doc=435370a42eefb64b4d67276686a526786e669c8fbb5e43adfefb1986df05eae3
+provides:libluajit-5.1.so.2
+needs:libgcc_s.so.1
 
 P:luajit
 V:2.1.20261128.b82d612f-1
@@ -18563,6 +18603,21 @@ t:1798298747
 Z:run=504082 lib=70598 dev=10747 doc=78695
 H:run=d2d5ddf9697b2c964639028c960a066654228ba807dd843dc057ade3bfe48e56 lib=bacec55ba65087fac040d5773090271d9c9a21d2478f1e6541da9e20e4630db8 dev=b229d4f87048162d5149f653cc5793e21f0e5659a79ce00737a4191110222ad1 doc=d189e811ebd93012f48396a06dd03b01d4408e2c27686e3cb9dba744a6d1dee3
 
+P:procps
+V:4.0.8-23
+U:https://github.com/unypkg/fruits/releases/download/procps-4.0.8-23
+A:run lib dev doc
+D:ncurses/6.6-2
+R:lib=- run=ncurses/6.6-2:lib,procps/4.0.8-23:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 ncurses/6.6-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:3a0c230c5f78af18ece8eaea404157660f0c8eff
+t:1798492593
+Z:run=504613 lib=70408 dev=10737 doc=78683
+H:run=6ae4f260d00e453b473a6516593202f7421802434991e415ccbdce1bca1a3236 lib=6180a0be7e5ef12fd6bed678d866c69ed9b956d0d6d9f9e560c1694a5ef45ed4 dev=75ecda12cdb74b6e054314478f85e0e93feea9abca0a3edee31de0ab8b80da54 doc=62b7e4f57d90fbb424e57eb9fa72c35882133d3308f9b2677e28a5ff6cf978d5
+provides:libproc2.so.1
+needs:libncursesw.so.6
+
 P:python
 V:3.15.2-1
 U:https://github.com/unypkg/fruits/releases/download/python-3.15.2-1
@@ -21032,6 +21087,19 @@ C:ed204b9e56cdc33092d9e20ba2c26d8eaf8480b5
 t:1798297986
 Z:run=346 lib=25672 dev=38593
 H:run=e71476fe6904ed5fba07814cde873d51324f4422d2af15050ead493cedee90b3 lib=7f429b40df15e001028b14b0398cf3dd5e437765acf3b9408732dd7ea185de71 dev=27cb253c3d39739247d24ec35eb3bd3fd20dc9ac346143ee419d00162ce3f8c9
+
+P:udns
+V:0.4-27
+U:https://github.com/unypkg/fruits/releases/download/udns-0.4-27
+A:run lib dev
+R:lib=- run=udns/0.4-27:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:ed204b9e56cdc33092d9e20ba2c26d8eaf8480b5
+t:1798492618
+Z:run=379 lib=25605 dev=38594
+H:run=42e70c72c35b574b27cc3fb7437e0090f6d4890f26069c33e539dde41d4be462 lib=8e280314eec88fc78f8bbedb094df90422ea4b0e4061e37accd0bebf2fb0a92f dev=567fc1026c12f4929f73a714e232febcabe52d89d0ad47af833c2d325859eb41
+provides:libudns.so.0
 
 P:unzip
 V:6.0-1
