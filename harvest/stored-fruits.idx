@@ -6258,6 +6258,21 @@ t:1798298243
 Z:run=66486382
 H:run=86f8b6a8d828741141fb8773e2f3f62866e6fa91648edc330da42178673919de
 
+P:go
+V:1.27.5-23
+U:https://github.com/unypkg/fruits/releases/download/go-1.27.5-23
+A:run
+D:gcc/16.2.0-13
+R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:f5502b774a978526436e7e00b1ddcdd37467d183
+t:1798492878
+Z:run=66485299
+H:run=e2727d35992c04bce5ddda666731fba8a87c3fac2b173533c0ddc799f3010267
+provides:libtiffxx.so.6
+needs:libstdc++.so.6 libtiff.so.6
+
 P:gperf
 V:3.3-1
 U:https://github.com/unypkg/fruits/releases/download/gperf-3.3-1
