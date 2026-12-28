@@ -251,17 +251,19 @@ Z:run=116516 doc=384419
 H:run=4a56bcaea63149a9470007137195d8557fb37185eaa57fe0d9243690a080725b doc=d028171ad1a7dc051d51722d19e1cb7a89832befe6c86a35509baf056897bfd9
 
 P:dovecot
-V:2.4.5-7
-U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-7
+V:2.4.5-8
+U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-8
 A:run lib dev doc
-D:bzip2/1.0.8-20 gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 libxcrypt/4.5.2-1 lz4/1.12.0-2 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
-R:lib=bzip2/1.0.8-20:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,lz4/1.12.0-2:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=bzip2/1.0.8-20:lib,dovecot/2.4.5-7:lib,gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,libxcrypt/4.5.2-1:run,lz4/1.12.0-2:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
-B:autoconf/2.73-7 automake/1.20-5 bzip2/1.0.8-20 curl/8.24.0-12 glibc/2.44-24 icu/77.1-12 libtool/2.6.2-7 libxcrypt/4.5.2-1 linux-api-headers/7.4-2 lz4/1.12.0-2 openssl/4.1.1-17 perl/5.44.0-10 pkgconf/3.0.11-8 python/3.15.3-12 sqlite/3.55.0-17 zlib/1.4-26 zstd/1.6.0-20
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:bzip2/1.0.8-21 gcc/16.2.0-13 icu/77.1-13 libxcrypt/4.5.2-2 lz4/1.12.0-3 openssl/4.1.1-18 zlib/1.4-27 zstd/1.6.0-21
+R:lib=bzip2/1.0.8-21:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,lz4/1.12.0-3:lib,openssl/4.1.1-18:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib run=bzip2/1.0.8-21:lib,dovecot/2.4.5-8:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,libxcrypt/4.5.2-2:lib,lz4/1.12.0-3:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:autoconf/2.73-8 automake/1.20-6 bzip2/1.0.8-21 curl/8.24.0-13 glibc/2.44-26 icu/77.1-13 libtool/2.6.2-8 libxcrypt/4.5.2-2 linux-api-headers/7.4-3 lz4/1.12.0-3 openssl/4.1.1-18 perl/5.44.0-11 pkgconf/3.0.11-9 python/3.15.3-13 sqlite/3.55.0-18 zlib/1.4-27 zstd/1.6.0-21
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-9
 C:0df514df79c52c4e03c557e4b0570213ad2ec344
-t:1798310760
-Z:run=1270215 lib=2671506 dev=3939315 doc=16923
-H:run=45a0a92c70521e8d14064fa9d3a6fcdb8899e69dc6620f2245167813a834925b lib=0c54f55848f2977fb59bff138df597a4f6fcbfbbf218f3da76f89ce0342e1723 dev=2a9a1d3a7c14e817eeeffa266b1a7fb6c4ccb93e8100ff3f9a63c9af35ae02d5 doc=3f60980192379663d6539c89dbbf3904c8566145ee99ad18f6806ad30ca17575
+t:1798494942
+Z:run=1270592 lib=2669551 dev=3939067 doc=16920
+H:run=32b6954950433caee656dc80d05ca4f11268d086a2dc61875cf738621c1d998e lib=77572050b11cceec15bd86f6a2bd680c268f47246c6b6e7bf8452472eba8070a dev=73937efd679083e74e59f017583b8c821a9e32e8d88835f53b2850d6d9c22fd9 doc=194fbc91c811edfa190b1c3a0e7f80c02561a617eb6cf42b33f2637b69040c2a
+provides:lib01_acl_plugin.so lib02_imap_acl_plugin.so lib02_lazy_expunge_plugin.so lib05_mail_crypt_acl_plugin.so lib05_pop3_migration_plugin.so lib10_doveadm_acl_plugin.so lib10_doveadm_quota_plugin.so lib10_last_login_plugin.so lib10_mail_crypt_plugin.so lib10_quota_plugin.so lib11_imap_quota_plugin.so lib11_trash_plugin.so lib15_notify_plugin.so lib20_charset_alias_plugin.so lib20_doveadm_fts_plugin.so lib20_fts_plugin.so lib20_mail_compress_plugin.so lib20_mail_log_plugin.so lib20_notify_status_plugin.so lib20_push_notification_plugin.so lib20_quota_clone_plugin.so lib20_virtual_plugin.so lib99_welcome_plugin.so libauthdb_imap.so libdcrypt_openssl.so libdoveadm_mail_crypt_plugin.so libdovecot-compression.so.0 libdovecot-dsync.so.0 libdovecot-language.so.0 libdovecot-lda.so.0 libdovecot-login.so.0 libdovecot-sql.so.0 libdovecot-storage.so.0 libdovecot.so.0 libfs_compress.so libfs_crypt.so libssl_iostream_openssl.so var_expand_crypt.so
+needs:libbz2.so.1.0 libcrypt.so.2 libcrypto.so.4 libicui18n.so.77 libicuuc.so.77 liblz4.so.1 libssl.so.4 libz.so.1 libzstd.so.1
 
 P:elfutils
 V:0.197-13
