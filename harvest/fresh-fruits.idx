@@ -1343,17 +1343,19 @@ provides:libpostfix-dns.so libpostfix-global.so libpostfix-master.so libpostfix-
 needs:libcrypto.so.4 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 liblmdb.so.1 libpcre2-8.so.0 libsasl2.so.3 libssl.so.4
 
 P:postgresql
-V:19.0-7
-U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-7
+V:19.0-8
+U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-8
 A:run lib dev
-D:gcc/16.2.0-13 glibc/2.44-24 icu/77.1-12 ncurses/6.6-1 openssl/4.1.1-17 readline/8.3-1 zlib/1.4-26
-R:lib=glibc/2.44-24:lib,openssl/4.1.1-17:lib run=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib,icu/77.1-12:lib,ncurses/6.6-1:run,openssl/4.1.1-17:lib,postgresql/19.0-7:lib,readline/8.3-1:run,zlib/1.4-26:lib
-B:glibc/2.44-24 icu/77.1-12 linux-api-headers/7.4-2 openssl/4.1.1-17 pkgconf/3.0.11-8 readline/8.3-1 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:gcc/16.2.0-13 icu/77.1-13 ncurses/6.6-2 openssl/4.1.1-18 readline/8.3-2 zlib/1.4-27
+R:lib=openssl/4.1.1-18:lib run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,ncurses/6.6-2:lib,openssl/4.1.1-18:lib,postgresql/19.0-8:lib,readline/8.3-2:lib,zlib/1.4-27:lib
+B:glibc/2.44-26 icu/77.1-13 linux-api-headers/7.4-3 openssl/4.1.1-18 pkgconf/3.0.11-9 readline/8.3-2 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-9
 C:5c839a2a08b9b87a349be97371fac6c5a2873b10
-t:1798310306
-Z:run=6809541 lib=1358109 dev=2062068
-H:run=cc875407e8141719b19784770df3c6a71a61b2eadf9b25d8766e9468142bc4b3 lib=b0490d58c30b5462c0cf97c5322ff7f865b57c28ced37eadb6f9d53a8a824310 dev=3b64341c2ffc0483cdb4310a5e52616feff502984261763f06df381e0dddb086
+t:1798494234
+Z:run=6812365 lib=1360326 dev=2062290
+H:run=4f1816ef08931109d7ad463ea4e3cf13641e75ee57933683c19ac57cd60cff7d lib=ed6b289ef08c7173b164e2ec3622d33b33a109901fb620de7fcbeb5e490e99b2 dev=70e0a40c58a3f36f43972f7a2ce2697bc208fd92fb16928ec9fd9dc550bd284c
+provides:libecpg.so.6 libecpg_compat.so.3 libpgtypes.so.3 libpq.so.5
+needs:libcrypto.so.4 libicui18n.so.77 libicuuc.so.77 libreadline.so.8 libssl.so.4 libz.so.1
 
 P:procps
 V:4.0.8-23
