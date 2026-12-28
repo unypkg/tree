@@ -270,6 +270,15 @@ C:03ea2b1fcd25a1e8f0735719ab1c60f263504fe3
 t:1798019215
 U:https://github.com/westes/flex.git
 
+P:flex
+V:2.7.27
+F:flex-2.7.27-pollen.tar.zst
+H:c3abe33e88515819f3b8bdc59af55ff8f1d83a7af9239f5b7968dd8db89dc56a
+Z:1401636
+C:67ef6b11703944ed47bf74122b361dd3d5002b66
+t:1798465798
+U:https://github.com/westes/flex.git
+
 P:fmt
 V:12.2.1
 F:fmt-12.2.1-pollen.tar.zst
@@ -1127,6 +1136,15 @@ H:65ced3ba90333d2c23e51c3ecddb816e450ddebea3a335aa783bb31cdca99e13
 Z:3485169
 C:8f7c8bb71f5276115a60afce578a235fbec519ab
 t:1797360970
+U:https://github.com/rsyncproject/rsync.git
+
+P:rsync
+V:3.5.3
+F:rsync-3.5.3-pollen.tar.zst
+H:114ade941a7aa3941e5cbe070ea262fd25c393eb0598d6e5c9e63372ead32105
+Z:14882716
+C:e2c68fe34944409e1b79bbd7b7a9ef1f45604964
+t:1798484521
 U:https://github.com/rsyncproject/rsync.git
 
 P:ruby
