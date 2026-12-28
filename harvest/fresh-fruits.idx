@@ -78,17 +78,18 @@ provides:libbfd-2.47.0.20261215.so libctf-nobfd.so.0 libctf.so.0 libdep.so libgp
 needs:libgcc_s.so.1 libstdc++.so.6 libz.so.1 libzstd.so.1
 
 P:bison
-V:3.8.2-8
-U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-8
+V:3.8.2-9
+U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-9
 A:run dev doc
-D:gettext/1.0-9 glibc/2.44-24
-R:run=gettext/1.0-9:lib,glibc/2.44-24:lib
-B:gcc/16.2.0-13 gettext/1.0-9 glibc/2.44-24 linux-api-headers/7.4-2 m4/1.4.21-25 ncurses/6.6-1
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:gettext/1.0-12
+R:run=gettext/1.0-12:lib
+B:gcc/16.2.0-14 gettext/1.0-12 glibc/2.44-26 linux-api-headers/7.4-3 m4/1.4.21-26 ncurses/6.6-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:b52f86cba46eb6fe5f44ccea415f7a143811280b
-t:1798299814
-Z:run=620116 dev=1992 doc=287396
-H:run=40f355e8486f19df9d9b104717d7709645e19f554e96a6ba9f508506c85e2e06 dev=aaba4169ac9f82c567faa9bede03177f1fc16f6c18733cce9f8e8efdfe1126d2 doc=46d677aa7613b086333fbeb4401aba3afd10143781b7f7a6750a17d8011225bd
+t:1798494340
+Z:run=620688 dev=1991 doc=287392
+H:run=a635bf9cb0a203c5b68b132f73d113579c9db98ca3d48882223e4ebcd5e791d2 dev=0c1732a3d9a95cfd4e99e28c200f3f14b7c872982025afadeb8c2eaf01781d7c doc=2081e89dc509dd3ed4316ebba76c2e0791a8a6ecb454facf3d2e9f4cb2d7e5d6
+needs:libtextstyle.so.0
 
 P:boost
 V:1.93.0-7
