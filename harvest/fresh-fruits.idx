@@ -194,17 +194,19 @@ Z:run=51994
 H:run=e455b888ffe4235b97e08f2e320ea9c159b623947c99268df639912ed30710de
 
 P:curl
-V:8.24.0-12
-U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-12
+V:8.24.0-13
+U:https://github.com/unypkg/fruits/releases/download/curl-8.24.0-13
 A:run lib dev doc
-D:glibc/2.44-24 libidn2/2.3.8-12 libpsl/0.23.3-11 libunistring/1.5-10 nghttp2/1.71.0-24 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
-R:lib=glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib run=curl/8.24.0-12:lib,glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib,nghttp2/1.71.0-24:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
-B:autoconf/2.73-7 automake/1.20-5 glibc/2.44-24 libidn2/2.3.8-12 libpsl/0.23.3-11 libtool/2.6.2-7 libunistring/1.5-10 linux-api-headers/7.4-2 nghttp2/1.71.0-24 openssl/4.1.1-17 zlib/1.4-26 zstd/1.6.0-20
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:libidn2/2.3.8-13 libpsl/0.23.3-12 libunistring/1.5-11 nghttp2/1.71.0-25 openssl/4.1.1-18 zlib/1.4-27 zstd/1.6.0-21
+R:lib=libidn2/2.3.8-13:lib,libpsl/0.23.3-12:lib,libunistring/1.5-11:lib,nghttp2/1.71.0-25:lib,openssl/4.1.1-18:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib run=curl/8.24.0-13:lib,libidn2/2.3.8-13:lib,libpsl/0.23.3-12:lib,libunistring/1.5-11:lib,nghttp2/1.71.0-25:lib,openssl/4.1.1-18:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:autoconf/2.73-8 automake/1.20-6 glibc/2.44-26 libidn2/2.3.8-13 libpsl/0.23.3-12 libtool/2.6.2-8 libunistring/1.5-11 linux-api-headers/7.4-3 nghttp2/1.71.0-25 openssl/4.1.1-18 zlib/1.4-27 zstd/1.6.0-21
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:c380a273054602bca11c99541e31e14b8570a5e4
-t:1798310402
-Z:run=213290 lib=508914 dev=60979 doc=1244518
-H:run=577cc0364aa35a3e0f477881e15f70ed65cbc55e6b9cc5cb59a7f158459d40bd lib=2167f1d06dd2fba88e3b73009a0dba88754d014618e9ffef3aee69894a6d87bc dev=b78839502f8d6a64be25bf63e2c688036e84fe0cf783a33ba1859584b5223a26 doc=5d21205968e787d23bcab6fabb93547251f156ba736f9756f43512505540933c
+t:1798494632
+Z:run=213585 lib=508917 dev=60983 doc=1244964
+H:run=413e09b2b754ce64247a0fab7c538c548e912d143a8359959fcfd5f87d8fa327 lib=22bbd69c08811d645ed30c1539ba4c727138c5b328896e9e19b7117f24a54467 dev=26623e63709d73c4e6c105b7584d99001e58777b2df101539d3d3df1770e1212 doc=ab4dce695df36deda2c19e26f2e0e2d7248d2ed77cfb2c9fb60ea33d0d560853
+provides:libcurl.so.4
+needs:libcrypto.so.4 libidn2.so.0 libnghttp2.so.14 libpsl.so.5 libssl.so.4 libz.so.1 libzstd.so.1
 
 P:cyrus-sasl
 V:2.1.28-16
