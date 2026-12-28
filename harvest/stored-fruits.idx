@@ -4423,6 +4423,21 @@ t:1798311425
 Z:run=391 lib=87979 dev=154900
 H:run=ee6236711487632249ce3d14165dc133bcef1851c0e79fc90507ed29700f1238 lib=95916c2e5b2a9eea0e3af2a18aa86a9a8c64e23ceab7c26c7a6cc0b11fb1dae9 dev=54d5a0d77efee0361841b846c656693a32c930437667c0ef895d18c5cea27457
 
+P:fmt
+V:12.2.1-7
+U:https://github.com/unypkg/fruits/releases/download/fmt-12.2.1-7
+A:run lib dev
+D:gcc/16.2.0-13
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=fmt/12.2.1-7:lib
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 ninja/1.13.2-9 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:208219daff58f2a7438f6931cc2ddc358acf33ef
+t:1798496071
+Z:run=454 lib=88007 dev=154572
+H:run=3d92ec34dd7d40b32839cf488cb3fae7b3751fe35ec79c5d98b1abb769126c94 lib=27e2f0b6725ae65679d29093d4bfb023fa092f4d089639cc1a9b5ebb3860de34 dev=9362285bcaf5259dc2c0e30ed99389f24d494fc01a62089c387ddaa9521e0c22
+provides:libfmt.so.12
+needs:libgcc_s.so.1 libstdc++.so.6
+
 P:fontconfig
 V:2.18.4-1
 U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-1
@@ -20381,6 +20396,18 @@ C:9c28114a38866f6deeaa826db918293bc28ae410
 t:1798311471
 Z:run=331 dev=695079 doc=67883
 H:run=445e46f47f062f0e0200db5f5d06dc0bfc01c15b12d18513815f5d9572dba45a dev=0f7ed6359a00c5b2f1e1d33b9ad5c759cf3728adb6aee0064ac32c9b4e32b731 doc=163ccb2e0002cca76b74465dab23f6d6ee26b58805f4a622be2941bfc8e2cbfc
+
+P:snappy
+V:1.3.1-5
+U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-5
+A:run dev doc
+R:run=-
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:9c28114a38866f6deeaa826db918293bc28ae410
+t:1798496091
+Z:run=336 dev=695206 doc=68595
+H:run=0b72094635a7d09100345b1b9e565e6146586d523cb7e7ba6d433743ce0c723e dev=f23d400acac3be85747601211006d032e7d4f9b747b3b498886d2f9a179e4dca doc=fc721bf5c5bdab7d9e938e12946cc41b1bcbaced423ea9db80503a4fbc638bdf
 
 P:sqlite
 V:3.54.1-1
