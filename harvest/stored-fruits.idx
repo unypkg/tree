@@ -7771,6 +7771,20 @@ t:1798299301
 Z:run=153105 doc=41881
 H:run=17477b7be7ac7944bab0edc761dc7caf801a174e108de969fe926faeb0110d4b doc=48781b93ece819752fc758ae87cf5a7cc1dc2f572a062096a558b4c576b7a1a7
 
+P:less
+V:714-8
+U:https://github.com/unypkg/fruits/releases/download/less-714-8
+A:run doc
+D:ncurses/6.6-2
+R:run=ncurses/6.6-2:lib
+B:gcc/16.2.0-14 glibc/2.44-26 linux-api-headers/7.4-3 ncurses/6.6-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:470c9667b39e03b7ccf6b70abe4c6b2ba3ac137a
+t:1798493821
+Z:run=153070 doc=41881
+H:run=f541d096bdd15418041e50c2dfd9893cda4a777c1bfb91ce8aa34d589d1995b7 doc=56058fb1b72859dffd3ac4a30777b2e010ebc0cefc04ef383324b94e03e552b2
+needs:libncursesw.so.6
+
 P:libaio
 V:0.3.113-1
 U:https://github.com/unypkg/fruits/releases/download/libaio-0.3.113-1
@@ -11868,6 +11882,19 @@ C:88eac65736853fe5298cb8498ce8ee0857826960
 t:1798299313
 Z:run=337905 lib=18967 dev=92741 doc=107132
 H:run=1f550ff780495774894b19fe2efcdb77ab3dea163e650843b0a701e7fac6dc0c lib=3373802a91c1accee4e54971347cd613e52aba9c2dfe41aa28ac50ba4197a3cf dev=502c2cda472fca39fb2b7f4a51b4e90c398cf2e12fdae6c735dc94c4db15b784 doc=b3d459558affc13abb8107b7df4ac4532464b6a459b7080b8fa3bbb2488b3666
+
+P:libtool
+V:2.6.2-8
+U:https://github.com/unypkg/fruits/releases/download/libtool-2.6.2-8
+A:run lib dev doc
+R:lib=- run=libtool/2.6.2-8:lib
+B:gcc/16.2.0-14 glibc/2.44-26 linux-api-headers/7.4-3 m4/1.4.21-26
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:88eac65736853fe5298cb8498ce8ee0857826960
+t:1798493836
+Z:run=337667 lib=18894 dev=92752 doc=107123
+H:run=a1503a16d3ed1f188204c357d5ef2a42d79a52e85ed101476902ea4ea7e21ca5 lib=e30330efd20ac8dcfbbff541f7745e08973d1d401951ca644752ba2ffd14125a dev=63923ec89716cf18bd24d88245bdf4b9162e99c9848751a69a078b2c2b89db85 doc=11a8dd0754990567c1f9553f14bc6c3b5495d6a697c721fdc7ec9b968a9bcd23
+provides:libltdl.so.7
 
 P:libunistring
 V:1.5-1
