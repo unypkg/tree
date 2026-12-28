@@ -967,17 +967,19 @@ H:run=a3cb91d3cf975d4fea655f366675a667724a3732600aa0f48edd1e524b6e7108 lib=57f4a
 provides:libyaml-0.so.2
 
 P:libzip
-V:1.12.1-6
-U:https://github.com/unypkg/fruits/releases/download/libzip-1.12.1-6
+V:1.12.1-7
+U:https://github.com/unypkg/fruits/releases/download/libzip-1.12.1-7
 A:run lib dev doc
-D:glibc/2.44-24 openssl/4.1.1-17 zlib/1.4-26
-R:lib=glibc/2.44-24:lib,openssl/4.1.1-17:lib,zlib/1.4-26:lib run=glibc/2.44-24:lib,libzip/1.12.1-6:lib,zlib/1.4-26:lib
-B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:openssl/4.1.1-18 zlib/1.4-27
+R:lib=openssl/4.1.1-18:lib,zlib/1.4-27:lib run=libzip/1.12.1-7:lib,zlib/1.4-27:lib
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 openssl/4.1.1-18 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:8e037534ccd62f444abbe4ce265443ee74bbfeb3
-t:1798311425
-Z:run=28230 lib=72788 dev=13373 doc=2051
-H:run=cca47d0174a23b0037ce4075968db3397da58cf4e345f65312b9d78f63e2a4c7 lib=3301dfa8f73e8c5bb310ab9305f362f4eaa83c9bca5b054695988a183463d5a3 dev=6946a008008707d9222baaab9db81c6f19f02889365ddb2fdba596cb80e072a4 doc=ade0b16289143d8f76022dd4381d751d04c6e3987fca03d5e942aeac0fcb46cf
+t:1798496032
+Z:run=28298 lib=72802 dev=13374 doc=2051
+H:run=2e64474e20724c54738aa9ad04ef489864c9dee9e2515841c0e9b89b622eddc0 lib=4c8ddc257b79e95b13a41643d9f25b72aabae3b893070cf3ba9118e18f3b0896 dev=0fda3195bbe746dc85d1961fc9464a62c9a7a94151de19c7847c8311995e1a42 doc=1ec5e0e50a067691ad7b3a25a2236836f71141f39225a8a2d96dc4290683b8b5
+provides:libzip.so.5
+needs:libcrypto.so.4 libz.so.1
 
 P:linux-api-headers
 V:7.4-3
@@ -1670,17 +1672,17 @@ H:run=0cadac5f59b19cd99ab5c7b07ef399e364c6c2cd6b3aa5074a93d6c2bab4f8d9 lib=5f4ae
 provides:liblzma.so.5
 
 P:yajl
-V:2.1.0-6
-U:https://github.com/unypkg/fruits/releases/download/yajl-2.1.0-6
+V:2.1.0-7
+U:https://github.com/unypkg/fruits/releases/download/yajl-2.1.0-7
 A:run lib dev
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=yajl/2.1.0-6:lib
-B:cmake/4.5.2-2 glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+R:lib=- run=yajl/2.1.0-7:lib
+B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:a0ecdde0c042b9256170f2f8890dd9451a4240aa
-t:1798311427
-Z:run=360 lib=18456 dev=30678
-H:run=7e7a6c6924637dde82de0c0fd392d3df8d3ca3a772fa3d51f06069c2e5ddbb8e lib=0fd8971fef22503d0df7069e50918907fcf82df3961b218aa8678fbeb936cef1 dev=169512f862068a20e1a7fb5d50a468fec66509fcfcfee0f57311d38e8b7b31c4
+t:1798496036
+Z:run=386 lib=18380 dev=30676
+H:run=1f852f62fbe80db16880cc4b418da8d7b63aca289dcaa60a88add7077947e949 lib=fdb9a60cd0b748ae2f2dd83044a16832f4cbf7a4bed47aebecea472a86ef15c6 dev=14e69b6b0e6619086a14bd5bf09030724913a469e966ab9a7732d8b829774a25
+provides:libyajl.so.2
 
 P:yasm
 V:1.3.0-13
