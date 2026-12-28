@@ -332,17 +332,17 @@ Z:run=52972 lib=186083 dev=10290
 H:run=6581943b1bd6593e6edf15ca460454d03f618924da8ba7ce2c8f9823a44389dc lib=87bf0586f05922b270c7688fd581ca18b5043c6038998548b3898348a4eb7318 dev=57202cf89a04c7bd5cd9f033e27897a171c535e552173bb4e1adbe35629242f7
 
 P:freetype
-V:2.15.0-10
-U:https://github.com/unypkg/fruits/releases/download/freetype-2.15.0-10
+V:2.15.0-11
+U:https://github.com/unypkg/fruits/releases/download/freetype-2.15.0-11
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=freetype/2.15.0-10:lib
-B:glibc/2.44-24 libpng/1.6.59-18 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:lib=- run=freetype/2.15.0-11:lib
+B:glibc/2.44-26 libpng/1.6.59-19 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:631ee12ce7693c9ba9ea33f0235da99218045420
-t:1798297909
-Z:run=2115 lib=455093 dev=188361 doc=1401
-H:run=29b0165cb69ce0720788d8baab669e63ce04ae96c71cbbd67a8634273f6d1da6 lib=f49dfde598e3688b34b0e0b51e3588f7f2cdd34a2c428fdeafbb34f35e4edaad dev=5882de6135128e44be21abd4607f4208a816e35c536dfdee6530c4e02fdf486e doc=ee8df7fc1cf7556007c83d925277dc98cb45495e933ce50ae0d11702f2b0ae16
+t:1798492413
+Z:run=2154 lib=455934 dev=188358 doc=1400
+H:run=41fb24c892d76298569095ac283ee101e986b8fed6fde7c323428a851c3dd17a lib=9125b0d85891ef6175a9549051a846e6ba52e5672f80e2cbbc37b85d3d869b0c dev=a9131e47ed9d94ccd49ea0f47b191b26bae37b5257d1c704d3afa27d2bf96c18 doc=e3bed52390ded346bc1b93b5876af3abf38c38b3c1f9712a89b295c6657f57e7
+provides:libfreetype.so.6
 
 P:gcc
 V:16.2.0-13
@@ -971,17 +971,17 @@ Z:run=385525 lib=329453 dev=394597 doc=1419
 H:run=05a505f48a70002ce6610453f5ccf72e6933707ad75b7b6730f1d65122652220 lib=dd99b0dc788908eb120cbc682f609fb9ce578f7c55555becf31eb8f4b9860088 dev=d255488ffc2231767ddbb55a8e84301ad9733c71a832bc086e89de072445d004 doc=a04dc937bb7b628f7910889340f2b532c253e82b3ef970d5abebbb1ebefcab7b
 
 P:lz4
-V:1.12.0-2
-U:https://github.com/unypkg/fruits/releases/download/lz4-1.12.0-2
+V:1.12.0-3
+U:https://github.com/unypkg/fruits/releases/download/lz4-1.12.0-3
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,lz4/1.12.0-2:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+R:lib=- run=lz4/1.12.0-3:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:36f36d0f3e59668936da3d2b3a48e85cd1613062
-t:1798297889
-Z:run=196108 lib=125305 dev=34288 doc=5779
-H:run=8d8206b9879c932916d2e0609d4a7324160871dda4c66125c24e3775b0bba7df lib=8cb2208771610fee15845ca499fb32a77b13ed2ee38578f064b62060c3c0a3dc dev=76b2fed13179f548b2ee196c9e7b30116a077dd42d971656b900df0ddc4069c4 doc=76f40d663e3b765ddb15de9a7666e06da4392fd4ab5764c513c0b0d93d3a4992
+t:1798492418
+Z:run=196103 lib=125238 dev=34292 doc=5782
+H:run=c88d603c48de7b7072b78d9b6af8516a16312218fe6510efaa0803020cfd0e32 lib=467f746593ce00bbfde3dcbd1f66047a1b61d3752fc51a79d21e8d98f836097f dev=9265e3b13898cef02ccb0b2d7d0e59b013c822663c7fba3bd8304b67d751604c doc=2c97d1ddbda9570df86408205aad423a069c09bd80fc6f47a62058bf685ce064
+provides:liblz4.so.1
 
 P:m4
 V:1.4.21-26
@@ -1447,17 +1447,18 @@ Z:run=331 dev=695079 doc=67883
 H:run=445e46f47f062f0e0200db5f5d06dc0bfc01c15b12d18513815f5d9572dba45a dev=0f7ed6359a00c5b2f1e1d33b9ad5c759cf3728adb6aee0064ac32c9b4e32b731 doc=163ccb2e0002cca76b74465dab23f6d6ee26b58805f4a622be2941bfc8e2cbfc
 
 P:sqlite
-V:3.55.0-17
-U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-17
+V:3.55.0-18
+U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-18
 A:run lib dev doc
-D:glibc/2.44-24 zlib/1.4-26
-R:lib=glibc/2.44-24:lib,zlib/1.4-26:lib run=glibc/2.44-24:lib,sqlite/3.55.0-17:lib,zlib/1.4-26:lib
-B:glibc/2.44-24 linux-api-headers/7.4-2 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:zlib/1.4-27
+R:lib=zlib/1.4-27:lib run=sqlite/3.55.0-18:lib,zlib/1.4-27:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
-t:1798297866
-Z:run=1213617 lib=982948 dev=190012 doc=2609
-H:run=efd7599a35d0330aba30d92b650f94c483fc7967785ebfe80457deb8f4942d63 lib=d4559a8a59d601e84c160704a73228d58c7e7c445b1c23d656066eeafa40ed68 dev=48b658301477cd4750dd43fa5ad2e10cb995ae5dbf926e47f1fffe9efe977df7 doc=76c4b6bd79ff6bcf2e11482c3b71f235d344eceacbe9a1b4fef4342a4c01ab11
+t:1798492429
+Z:run=1213644 lib=983043 dev=190016 doc=2609
+H:run=12b7f75d567ab28782f2e0fe92406b8fa0569e3d1f002848925ca3eb12c3918b lib=435b4fb8a0e5c4fdaf1f86951bd2c7a9cba5c8f6b0fc3f9389f0dc1c238c5b87 dev=454b00f4dd66785893870ce8600614b5d2c5f2d1f95bff88ccd1bffb66586bf8 doc=a8cdf06c56a0a7f384cd4f254021c15461971f6c2e2031567ddbaa8bae3b376a
+needs:libz.so.1
 
 P:strace
 V:7.4-2
