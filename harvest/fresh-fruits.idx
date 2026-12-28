@@ -379,17 +379,19 @@ Z:run=5761760 lib=58906 dev=4209 doc=11732
 H:run=17d08a5896f3824b81109c4ee1a1557320c5bf912e54bae4b109d70464a85174 lib=056ca589a6639937e0516478a6d11aaf24024d917b4e976b6288aef6c9d816f0 dev=5f8bc10af59cfce3acd3372f372355f3ff75734ae013a2303272871b3ecc49ef doc=46ed81730e46a4b242a7d846d4a14219271b51f069f21ba77d7283bf041db9e2
 
 P:gettext
-V:1.0-11
-U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-11
+V:1.0-12
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-12
 A:run lib dev doc
-D:gcc/16.2.0-13 glibc/2.44-25
-R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,glibc/2.44-25:lib run=gcc/16.2.0-13:lib-gomp,gettext/1.0-11:lib,glibc/2.44-25:lib
-B:gcc/16.2.0-13 glibc/2.44-25 linux-api-headers/7.4-2 ncurses/6.6-1
-T:glibc/2.44-25 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+D:gcc/16.2.0-14
+R:lib=gcc/16.2.0-14:lib-gcc,gcc/16.2.0-14:lib-stdcxx run=gcc/16.2.0-14:lib-gomp,gettext/1.0-12:lib
+B:gcc/16.2.0-14 glibc/2.44-26 linux-api-headers/7.4-3 ncurses/6.6-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
-t:1798489582
-Z:run=3031779 lib=1601176 dev=11379 doc=1092356
-H:run=b7f236b1b46138778fde75d9cf1f9bc22d2b2791ad60311ef17ae793a81eb35a lib=8ac16b02966f625cbc3c0d6e4a7fc8c2ca484d5d768633286508f597d88d41b6 dev=b4bb1fc84ff3a1ac93c0e5f8ffd48611fde92bccfb455b8ebd696e3e08ded7de doc=bd7edaa2b3a5e55271bd9456bae558eb55a3bfb68771896aa52619c790d535f7
+t:1798494199
+Z:run=3030482 lib=1602307 dev=11387 doc=1092754
+H:run=cf180d69f40e5cac588af8fb4f035e84fc36564a873b83cac56fbf9337897c39 lib=5d5c4a4eed2bfb21c84b65bc4d801058bec4200e69be05cf7b183cdd1098961f dev=9998d356ec7bdc5ba14b4cc81f2cfced010d7bab472bc788f7bea6385d5c78ab doc=b070968a4cdc362a6472e235ad4e3534a064fdc30089766f3a142b2d6ddbcb7e
+provides:libasprintf.so.0 libgettextlib-1.0.so libgettextpo.so.0 libgettextsrc-1.0.so libgnuintl.so.8 libtextstyle.so.0
+needs:libgcc_s.so.1 libgomp.so.1 libstdc++.so.6
 
 P:ghostscript
 V:10.08.1-15
@@ -1247,17 +1249,18 @@ provides:libpcre2-16.so.0 libpcre2-32.so.0 libpcre2-8.so.0 libpcre2-posix.so.3
 needs:libbz2.so.1.0 libreadline.so.8 libz.so.1
 
 P:perl
-V:5.44.0-10
-U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-10
+V:5.44.0-11
+U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-11
 A:run lib doc
-D:bzip2/1.0.8-20 glibc/2.44-24 libxcrypt/4.5.2-1 zlib/1.4-26
-R:lib=bzip2/1.0.8-20:lib,glibc/2.44-24:lib,libxcrypt/4.5.2-1:run,zlib/1.4-26:lib run=glibc/2.44-24:lib,libxcrypt/4.5.2-1:run,perl/5.44.0-10:lib
-B:bzip2/1.0.8-20 gcc/16.2.0-13 glibc/2.44-24 less/714-7 libxcrypt/4.5.2-1 linux-api-headers/7.4-2 zlib/1.4-26
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:bzip2/1.0.8-21 libxcrypt/4.5.2-2 zlib/1.4-27
+R:lib=bzip2/1.0.8-21:lib,libxcrypt/4.5.2-2:lib,zlib/1.4-27:lib run=libxcrypt/4.5.2-2:lib,perl/5.44.0-11:lib
+B:bzip2/1.0.8-21 gcc/16.2.0-14 glibc/2.44-26 less/714-8 libxcrypt/4.5.2-2 linux-api-headers/7.4-3 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:51698a37efd1d012d1c148bc93adfda0147ae6e1
-t:1798299691
-Z:run=9351658 lib=4433793 doc=5075510
-H:run=4405c2a38424fef8d9902c652f09eec755aa4609fc15be5cef2ecdf6e24e1281 lib=9b5b00dd653a9ba5ecadfcfc81738532a249e6089ab71adc0803d0e27b797bcf doc=3affad69bc2803b6d124a1f3deb04d3587d91b21e9e0bf41aa3942089c5c014f
+t:1798494202
+Z:run=9350603 lib=4427456 doc=5075850
+H:run=e4636333fd7280449327090ce313b462e71a695870ad58efc0d810e66b64d1f6 lib=cc8f1bf013c49ab4eb591eb4ec710defe902a29622f267141de439ad170e79fc doc=2224e0465e069c6ce668891adfd6676c62488c837e80915d9b20f7fa7f7e15e1
+needs:libbz2.so.1.0 libcrypt.so.2 libperl.so libz.so.1
 
 P:php
 V:7.4.33.cve1-10
