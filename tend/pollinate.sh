@@ -1285,7 +1285,7 @@ function uny_pack_split_fruits {
             [[ "$_had_noglob" -eq 0 ]] && set +f
             if [[ "$matched" -eq 0 ]]; then
                 case "$rel" in
-                    lib/*.so | lib/*.so.*)
+                    lib/*.so | lib/*.so.* | lib/gconv | lib/gconv/*)
                         bucket="lib"
                         ;;
                 esac

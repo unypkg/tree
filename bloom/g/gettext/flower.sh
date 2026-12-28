@@ -19,5 +19,11 @@ pkg_build() {
     make install
     chmod -v 0755 /uny/pkg/"$pkgname"/"$pkgver"/lib/preloadable_libintl.so
 
+    # Fail loudly if configure silently disabled iconv() (e.g. missing glibc gconv-modules).
+    if grep -q '#undef HAVE_ICONV' gettext-tools/config.h 2>/dev/null; then
+        echo "ERROR: gettext built without HAVE_ICONV; check glibc lib/gconv." >&2
+        return 1
+    fi
+
     ####################################################
 }
