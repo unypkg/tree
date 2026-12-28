@@ -1632,17 +1632,17 @@ Z:run=3281748
 H:run=c9d986dc15013b18e92cefc29eb35c6b903f023ca473f65fe2914150d7098681
 
 P:xorg
-V:2.44-20
-U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-20
+V:2.44-21
+U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-21
 A:run lib dev doc
-D:glibc/2.44-24
-R:lib=glibc/2.44-24:lib run=xorg/2.44-20:lib
-B:glibc/2.44-24 libxml2/2.15.4-10 libxslt/1.1.45-6 linux-api-headers/7.4-2 ninja/1.13.2-8 python/3.15.3-12
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-8
+R:lib=- run=xorg/2.44-21:lib
+B:glibc/2.44-26 libxml2/2.15.4-11 libxslt/1.1.45-7 linux-api-headers/7.4-3 ninja/1.13.2-9 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:2.44
-t:1798310401
-Z:run=310430 lib=999614 dev=527243 doc=1391819
-H:run=6d5832496926b2a5b65b9d8d7d31a7df09cc9662a8f173b08d5517ec223d8dfe lib=777b4c1130b12bc89aed1f55ce64afe6e2294d9f315e865781464984e5a41733 dev=dd64bba5427528cd8bdca7774f2471ed5219511b42ee2e9e4f9f74ecff4309db doc=e1c23b14d3622a72f1191db42540d247838029d390bb7dcc67bc58a7e5d6a11c
+t:1798494532
+Z:run=310202 lib=1000734 dev=527232 doc=1391477
+H:run=7804e69f506c087cdc3331c60d44c4fd989b385631a91563fcb8d1b69303d53e lib=84f1755ef6834be20a7233009adb66119574cada69fc2bc1d1e223b52fe48ee2 dev=28b392d7eb840f4d409784c083ee329cf9717b6fa23e5aee6e14ff6d971deb3c doc=9d1c52e69322c7d9313510e2162196def8d69e7626d89763b98c5c50f73cd87b
+provides:libX11-xcb.so.1 libX11.so.6 libXau.so.6 libXdmcp.so.6 libxcb-composite.so.0 libxcb-damage.so.0 libxcb-dbe.so.0 libxcb-dpms.so.0 libxcb-dri2.so.0 libxcb-dri3.so.0 libxcb-glx.so.0 libxcb-present.so.0 libxcb-randr.so.0 libxcb-record.so.0 libxcb-render.so.0 libxcb-res.so.0 libxcb-screensaver.so.0 libxcb-shape.so.0 libxcb-shm.so.0 libxcb-sync.so.1 libxcb-xf86dri.so.0 libxcb-xfixes.so.0 libxcb-xinerama.so.0 libxcb-xinput.so.0 libxcb-xkb.so.1 libxcb-xtest.so.0 libxcb-xv.so.0 libxcb-xvmc.so.0 libxcb.so.1
 
 P:xz
 V:5.8.5-27
