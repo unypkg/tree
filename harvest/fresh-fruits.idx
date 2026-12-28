@@ -351,17 +351,19 @@ H:run=41fb24c892d76298569095ac283ee101e986b8fed6fde7c323428a851c3dd17a lib=9125b
 provides:libfreetype.so.6
 
 P:gcc
-V:16.2.0-13
-U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-13
+V:16.2.0-14
+U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-14
 A:run lib lib-atomic lib-gcc lib-gomp lib-stdcxx dev doc
-D:glibc/2.44-24 gmp/6.3.0-26 mpc/1.4.1-10 mpfr/4.2.2-18 zlib/1.4-26 zstd/1.6.0-20
-R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,glibc/2.44-24:lib lib-atomic=glibc/2.44-24:lib lib-gcc=glibc/2.44-24:lib lib-gomp=glibc/2.44-24:lib lib-stdcxx=gcc/16.2.0-13:lib-gcc,glibc/2.44-24:lib run=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-atomic,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-gomp,gcc/16.2.0-13:lib-stdcxx,glibc/2.44-24:dev,glibc/2.44-24:lib,gmp/6.3.0-26:lib,mpc/1.4.1-10:lib,mpfr/4.2.2-18:lib,zlib/1.4-26:lib,zstd/1.6.0-20:lib
-B:binutils/2.47-11 glibc/2.44-24 gmp/6.3.0-26 linux-api-headers/7.4-2 mpc/1.4.1-10 mpfr/4.2.2-18 zlib/1.4-26 zstd/1.6.0-20
-T:glibc/2.44-24 binutils/2.47-11 gcc/16.2.0-13 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:glibc/2.44-26 gmp/6.3.0-27 mpc/1.4.1-11 mpfr/4.2.2-19 zlib/1.4-27 zstd/1.6.0-21
+R:lib=gcc/16.2.0-14:lib-gcc,gcc/16.2.0-14:lib-stdcxx lib-atomic=- lib-gcc=- lib-gomp=- lib-stdcxx=gcc/16.2.0-14:lib-gcc run=gcc/16.2.0-14:lib,gcc/16.2.0-14:lib-atomic,gcc/16.2.0-14:lib-gcc,gcc/16.2.0-14:lib-gomp,gcc/16.2.0-14:lib-stdcxx,glibc/2.44-26:dev,gmp/6.3.0-27:lib,mpc/1.4.1-11:lib,mpfr/4.2.2-19:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
+B:binutils/2.47-12 glibc/2.44-26 gmp/6.3.0-27 linux-api-headers/7.4-3 mpc/1.4.1-11 mpfr/4.2.2-19 zlib/1.4-27 zstd/1.6.0-21
+T:glibc/2.44-26 binutils/2.47-12 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:1831ac03fd08e3400c16b29f21762e6b326a618d
-t:1798299152
-Z:run=76087210 lib=1773918 lib-atomic=12077 lib-gcc=90280 lib-gomp=176793 lib-stdcxx=1029897 dev=43323739 doc=2300364
-H:run=49609b1ca6fc69d2135a6c7a429aeb5d66d5e9463c7992f87d50223b2d212fbb lib=3584b09f098b815eb7ea5ef10eb2d2fea150e743f0e09a5997d04818eff396c1 lib-atomic=bd383d2eab94c6b780ad88eea902a625ccb883372d8129d44fa246c9e3d7bc78 lib-gcc=07917ee3a90bde1a855d12d36cf3af035e187f61fd677bd16e3faad0adc6dba3 lib-gomp=d9b14eed4f2ddfda913f520c6393d66134cfde318831fa9937681fbfcfef09f5 lib-stdcxx=56b95710e6998f5a3b61b78e11d2bf8dbfdcc111857f58111866d41c1178338d dev=e896339e5559dd41a7197d9de0a88086d1c8933221f44c341874dbc05ff94fc7 doc=c5389a9b01abc0b161d4663f087e2bfa4771e9ef340a8bb462fadcd7311575b4
+t:1798493720
+Z:run=76049252 lib=1764816 lib-atomic=11986 lib-gcc=90169 lib-gomp=176067 lib-stdcxx=1031623 dev=43337356 doc=2300373
+H:run=a3f63d8ff677744260026c869a4e250ed998897e3450f42b476b50e3c289cfaa lib=b68d13e5cdccc999bdfb8f10388ed862b599b778014e49fe4348a04dfc1d1c91 lib-atomic=b7c6c7e8295bb7f7ee5dba236b959b84e051abb09bde51dce116666045da02f3 lib-gcc=7e73601369c6d5157a4a873698471e247d3414b2ca438c50f334c98146e4e105 lib-gomp=ca1c63a3600f586591c92cfa25efc7fa0f4978a369b01ac54d850c72953d2070 lib-stdcxx=eaca7ca57d0b7b0ebe1f6d033305765d64bb910ebf912c42340a02283af09452 dev=97cb0a8ca1461f0d634a0a6258bdb4d50e84647a1b83748483726fb3787fddc2 doc=92e714777622f47b1d3dbd3d5f377ed18883d5f574fafcd2741eff98dea84b5c
+provides:libasan.so.8 libatomic.so.1 libcc1.so.0 libcc1plugin.so.0 libcp1plugin.so.0 libgcc_s.so.1 libgomp.so.1 libhwasan.so.0 libitm.so.1 liblsan.so.0 liblto_plugin.so libquadmath.so.0 libssp.so.0 libstdc++.so.6 libtsan.so.2 libubsan.so.1
+needs:libgmp.so.10 libmpc.so.3 libmpfr.so.6 libz.so.1 libzstd.so.1
 
 P:gdb
 V:18.1-6
@@ -781,17 +783,19 @@ provides:libpng16.so.16
 needs:libz.so.1
 
 P:libpsl
-V:0.23.3-11
-U:https://github.com/unypkg/fruits/releases/download/libpsl-0.23.3-11
+V:0.23.3-12
+U:https://github.com/unypkg/fruits/releases/download/libpsl-0.23.3-12
 A:run lib dev doc
-D:glibc/2.44-24 libidn2/2.3.8-12 libunistring/1.5-10
-R:lib=glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libunistring/1.5-10:lib run=glibc/2.44-24:lib,libidn2/2.3.8-12:lib,libpsl/0.23.3-11:lib,libunistring/1.5-10:lib
-B:glibc/2.44-24 libidn2/2.3.8-12 libunistring/1.5-10 linux-api-headers/7.4-2 python/3.15.3-12
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:libidn2/2.3.8-13 libunistring/1.5-11
+R:lib=libidn2/2.3.8-13:lib,libunistring/1.5-11:lib run=libidn2/2.3.8-13:lib,libpsl/0.23.3-12:lib,libunistring/1.5-11:lib
+B:glibc/2.44-26 libidn2/2.3.8-13 libunistring/1.5-11 linux-api-headers/7.4-3 python/3.15.3-13
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:26444a64593519a815a2bd94ae5486f8cebd084e
-t:1798299469
-Z:run=13656 lib=61058 dev=63084 doc=1979
-H:run=66a3b4cb91c115735e1268363313705ecb98f68e0805785d6f9631f5bda1a0d3 lib=1c94a52ab20fd6f54fc0640bf9661d8964c8ad097ddd01d8b9f1cb5c0655c836 dev=cd1552f4e514508209ec93d2127b168346b36660be6ad667246c10379b834a6e doc=3bbcdfcd1f51ac51123eefb0fa995487b47e20216f099b7010a8afa0055f4628
+t:1798493728
+Z:run=13719 lib=61036 dev=63084 doc=1979
+H:run=296614100df2c84bacc3e65a75e3e67c408dc06e0dd767b99a9810bc1e1b3349 lib=0f8a6cb37592e12511984828adaf5b03ac1ccef752f0a9347e86c4da3185a684 dev=2f5ba31c87d5df541df6aa8eeb04cedcc6dde070249a1e360163f0cf9813d363 doc=67bf03f0423e08cce48a33b054471b0dfcd57445c524c6ac4dde6102e922010a
+provides:libpsl.so.5
+needs:libidn2.so.0 libunistring.so.5
 
 P:libtiff
 V:4.7.2-14
@@ -898,17 +902,19 @@ H:run=3a7cc269a0a302a49883bfd7d8771515d8f1694ce02bae374f74ea4d03aa4812 lib=1b1ff
 provides:libcrypt.so.2
 
 P:libxml2
-V:2.15.4-10
-U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-10
+V:2.15.4-11
+U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-11
 A:run lib dev
-D:glibc/2.44-24 ncurses/6.6-1 readline/8.3-1
-R:lib=glibc/2.44-24:lib run=glibc/2.44-24:lib,libxml2/2.15.4-10:lib,ncurses/6.6-1:run,readline/8.3-1:run
-B:expat/2.11.0-23 glibc/2.44-24 linux-api-headers/7.4-2 openssl/4.1.1-17 python/3.15.3-12 readline/8.3-1
-T:glibc/2.44-24 binutils/2.47-1 gcc/16.2.0-12 linux-api-headers/7.4-2 pkgconf/3.0.11-7
+D:ncurses/6.6-2 readline/8.3-2
+R:lib=- run=libxml2/2.15.4-11:lib,ncurses/6.6-2:lib,readline/8.3-2:lib
+B:expat/2.11.0-24 glibc/2.44-26 linux-api-headers/7.4-3 openssl/4.1.1-18 python/3.15.3-13 readline/8.3-2
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
 C:9fac185ccc0b719eb647db902d5c13c3aaa96263
-t:1798299496
-Z:run=38433 lib=652288 dev=820598
-H:run=60e96c563eb9d74a0efe424da9f4dfbb91811f86455be7647118b2e533b9f782 lib=cd2a307bcb72ed8d0ee2ee7e7db0f9a639f6cdc12b30f50cf61bfa41424a6d1d dev=6d90167af883ecc6ba85a00d9a3230c2c95da617c5132620712e999b50324679
+t:1798493732
+Z:run=38459 lib=651741 dev=820596
+H:run=16536011c82dec75131f166e982f82c31376f32e52e208e0d6818f635ba9cd49 lib=b62ffe09501e137b766fd07fa9575ce7710fce4fbdc607eb09f6eac57ac91994 dev=d552f812c7b2e336d766b56c348236f719743a9e86611dd5f710cef5ebec8d18
+provides:libxml2.so.16
+needs:libhistory.so.8 libreadline.so.8
 
 P:libxslt
 V:1.1.45-6
