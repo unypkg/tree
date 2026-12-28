@@ -19729,6 +19729,21 @@ t:1798299077
 Z:run=13522984 lib=5021893 dev=320089 doc=10404
 H:run=6dcd21a91997fd14d9f99c148de7d810d5d0f15ab0bce66add2e10e1992b9788 lib=81e19ac51e30a356caa8ea9a9b40db9251aec400ea653a9b8818c0fbf55cd5be dev=b2f04ce48b882b36fbb9a839151d41edea588c4cdb5fb86107e3004bb7ec36c1 doc=db7ee03887e475c0234c1bbe7330a84d8b499606c133451b3517fa2a1a469bff
 
+P:ruby
+V:4.1.0-3
+U:https://github.com/unypkg/fruits/releases/download/ruby-4.1.0-3
+A:run lib dev doc
+D:gmp/6.3.0-27 libffi/3.8.3-23 libyaml/0.2.7-27 openssl/4.1.1-18 zlib/1.4-27
+R:lib=gmp/6.3.0-27:lib,libffi/3.8.3-23:lib,libyaml/0.2.7-27:lib,openssl/4.1.1-18:lib,zlib/1.4-27:lib run=gmp/6.3.0-27:lib,ruby/4.1.0-3:lib,zlib/1.4-27:lib
+B:glibc/2.44-26 gmp/6.3.0-27 libffi/3.8.3-23 libyaml/0.2.7-27 linux-api-headers/7.4-3 openssl/4.1.1-18 zlib/1.4-27
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:149c31e378308005379fb8ccaf649426ebb7a5e1
+t:1798493514
+Z:run=13511866 lib=4991872 dev=320473 doc=10405
+H:run=5d1fcfd6917ada3e604a8c6f0a291470ea2861879d5c2bf935ed72235f591998 lib=09a2c981bb61f0dfa292d20b6ef5bfb006cb6150e428090f9669e22dbe5df299 dev=dc6fc6115f1657e61d1c49742f2e52c8c6b650ac3142792652cd7711b6146ffe doc=0817b9049a3b86b6b5262c832c80a4b377fff45d56526dcddc1aa4cb6d62b771
+provides:libruby.so.4.1
+needs:libcrypto.so.4 libffi.so.8 libgmp.so.10 libssl.so.4 libyaml-0.so.2 libz.so.1
+
 P:rust
 V:1.100.1-1
 U:https://github.com/unypkg/fruits/releases/download/rust-1.100.1-1
