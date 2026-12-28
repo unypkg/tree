@@ -291,8 +291,8 @@ U:https://gitlab.freedesktop.org/fontconfig/fontconfig.git
 P:fontconfig
 V:2.19.0
 F:fontconfig-2.19.0-pollen.tar.zst
-H:ea42b21915db20a0513c90648f2661baa3c3240f1760e5bd3ef6601dc7c4f122
-Z:611967
+H:669fb5312f26c21d284764cd9788dc0f1dc24d4aabe9a1314eccda579d433f20
+Z:1737536
 C:c88dfceb88bee98c4825c488848a611e1d9c9819
 t:1798363236
 U:https://gitlab.freedesktop.org/fontconfig/fontconfig.git
