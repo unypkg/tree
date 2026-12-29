@@ -890,16 +890,16 @@ H:run=45dd79d1e7747de1858fbdbcb686149090e472f7c8c7ad5d615ee28b9c9d04f1 lib=7719e
 provides:libunistring.so.5
 
 P:liburing
-V:2.15-14
-U:https://github.com/unypkg/fruits/releases/download/liburing-2.15-14
+V:2.16-1
+U:https://github.com/unypkg/fruits/releases/download/liburing-2.16-1
 A:run lib dev
-R:lib=- run=liburing/2.15-14:lib
+R:lib=- run=liburing/2.16-1:lib
 B:glibc/2.44-26 linux-api-headers/7.4-3
 T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
-C:84bb497ca2f9d24ca0b9e5646fb6a05e72c0f04e
-t:1798492591
-Z:run=126861 lib=23979 dev=42938
-H:run=ab610186bb8b8070ee3c5084d30780aea5ecd405fdbda0b18fbc060fb03876be lib=508f08e1dc4cd2a6dd34466e497ade61a20ade1b96cba1f62ee0b563643c0f43 dev=c26e65eafc956637222934c59b9804b566057c7cb08800d5e657319f1292f2fc
+C:8e14dcc9d33360a635d94fd4e39d1a1a46c32c78
+t:1798575172
+Z:run=133997 lib=25341 dev=46300
+H:run=333c1b72b158def05a919a32bedf35b8fd73065c0f6580bc6913d84a6003c4ba lib=38a1a60036a1058b50f061fad7a0b7aca54e43b6b9020ddb512fc75f2cbb44b2 dev=94ee5cc9d3aca1158d72e3323a62a6f4de1ab5549b3e4e81078462ff5235d08c
 provides:liburing-ffi.so.2 liburing.so.2
 
 P:libuv
