@@ -4404,6 +4404,19 @@ Z:run=324504 lib=1731 dev=3383 doc=150058
 H:run=63166165ee1b3191cc076a73c508660ea2c46bdb335a0f8bc4a07c499c50c568 lib=8a81917f37bfa36a2ae98313d75e5380f6e2100edc2f264dd685720c5a755028 dev=dbb502a811df57fea039af5dd61bda42f762a87e31ae0abd476027da80c902f6 doc=cbde8c898455d968af787cfee4c86c3eeb624d69813873f044c94163f1a1b2e1
 provides:libfl.so.2
 
+P:flex
+V:2.7.28-1
+U:https://github.com/unypkg/fruits/releases/download/flex-2.7.28-1
+A:run lib dev doc
+R:lib=- run=flex/2.7.28-1:lib
+B:glibc/2.44-26 linux-api-headers/7.4-3 m4/1.4.21-26
+T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+C:7f9eb763f823075c9c277372a9fbd676a76631cf
+t:1798660069
+Z:run=325133 lib=1732 dev=3374 doc=150536
+H:run=31e31891e4ec05744fa461c072d325474b9e7696d50ca7ee34a0d9f65a2d7127 lib=69942574e716c456c536f9eba87547dd09712b1e58ff0aedf6edf04051180fb2 dev=29cdc7fedcf00531c9c45dcd9294893fe3d5844d83c12d4e9deafa494953c838 doc=40a0970f12848d2bd35871601d1faba1c61478b17ceb9a6d3c139261beac30b1
+provides:libfl.so.2
+
 P:fmt
 V:12.2.1-1
 U:https://github.com/unypkg/fruits/releases/download/fmt-12.2.1-1
