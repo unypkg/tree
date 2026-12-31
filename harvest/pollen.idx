@@ -98,6 +98,15 @@ C:f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
 t:1798235386
 U:https://github.com/google/boringssl.git
 
+P:boringssl
+V:10876.698c3e8
+F:boringssl-10876.698c3e8-pollen.tar.zst
+H:63470e4eb3be2c9fd4c36f63805978efe066395cd8b30a4a9bd16f3880bbf724
+Z:49223761
+C:698c3e8957d90731def1633e5ffe3445385e04d4
+t:1798681886
+U:https://github.com/google/boringssl.git
+
 P:brotli
 V:1.2.1
 F:brotli-1.2.1-pollen.tar.zst
