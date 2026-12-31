@@ -306,6 +306,15 @@ C:7f9eb763f823075c9c277372a9fbd676a76631cf
 t:1798657665
 U:https://github.com/westes/flex.git
 
+P:flex
+V:2.7.29
+F:flex-2.7.29-pollen.tar.zst
+H:97b904ac18d496e53ef496dd6e65ae1ce387434e904ba255cc59d5e480e218cc
+Z:1408838
+C:79c0fb57cb789c49b162c3d720b444ceb9ee3b62
+t:1798720717
+U:https://github.com/westes/flex.git
+
 P:fmt
 V:12.2.1
 F:fmt-12.2.1-pollen.tar.zst
@@ -966,6 +975,15 @@ Z:72085533
 C:7442a87c59402b9e919398717d1c92d0fb4f44f4
 t:1797360814
 U:https://github.com/litespeedtech/openlitespeed.git
+
+P:openresty
+V:1.31.11.1
+F:openresty-1.31.11.1-pollen.tar.zst
+H:3eb1f79938b5a40ab1abd809fd7ffc34b8636a3950461dd5ef5a0a8b2547eeb7
+Z:5704658
+C:a1ffaacc337e50b21c0fae6527c8717f699913e5
+t:1798747182
+U:https://github.com/openresty/openresty.git
 
 P:openresty
 V:1.31.9.1
