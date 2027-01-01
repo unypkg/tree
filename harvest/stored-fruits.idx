@@ -9286,6 +9286,21 @@ H:run=8d60de6267ae8b2699571140d37e10c9b15aa09c7780bc18b2c50b28839bf07f
 provides:libbpf.so.1
 needs:libelf.so.1 libz.so.1
 
+P:libbpf
+V:1.8.0-8
+U:https://github.com/unypkg/fruits/releases/download/libbpf-1.8.0-8
+A:run
+D:elfutils/0.197-14 zlib/1.4-28
+R:run=elfutils/0.197-14:lib,zlib/1.4-28:lib
+B:elfutils/0.197-14 glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:85c0d575a447651bbeb8e2376eacd64c30dce9a6
+t:1798820932
+Z:run=477523
+H:run=53132eace962f6f371a3b2f3e2efdc5e58f2577155650579f5797761fd4b5f8f
+provides:libbpf.so.1
+needs:libelf.so.1 libz.so.1
+
 P:libcap
 V:sig.libcap.2.78-1
 U:https://github.com/unypkg/fruits/releases/download/libcap-sig.libcap.2.78-1

@@ -625,17 +625,17 @@ Z:run=337 dev=16215
 H:run=e7b8d3b3f9a0651b2443c0457129e58e4c4d82e22c070faf75cae56a4756bcb2 dev=004b95d238160a47b93af944fe7ff2234f69f5c34100b43343f17d45239b7c5e
 
 P:libbpf
-V:1.8.0-7
-U:https://github.com/unypkg/fruits/releases/download/libbpf-1.8.0-7
+V:1.8.0-8
+U:https://github.com/unypkg/fruits/releases/download/libbpf-1.8.0-8
 A:run
-D:elfutils/0.197-13 zlib/1.4-27
-R:run=elfutils/0.197-13:lib,zlib/1.4-27:lib
-B:elfutils/0.197-13 glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:elfutils/0.197-14 zlib/1.4-28
+R:run=elfutils/0.197-14:lib,zlib/1.4-28:lib
+B:elfutils/0.197-14 glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:85c0d575a447651bbeb8e2376eacd64c30dce9a6
-t:1798494919
-Z:run=476892
-H:run=8d60de6267ae8b2699571140d37e10c9b15aa09c7780bc18b2c50b28839bf07f
+t:1798820932
+Z:run=477523
+H:run=53132eace962f6f371a3b2f3e2efdc5e58f2577155650579f5797761fd4b5f8f
 provides:libbpf.so.1
 needs:libelf.so.1 libz.so.1
 
