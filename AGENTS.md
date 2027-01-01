@@ -39,4 +39,4 @@ For full CI parity (schema checks for `bloom/`, `harvest/pollen.idx`, and `assor
 
 ## Documentation & Context Maintenance
 - Always read [docs/INDEX.md](docs/INDEX.md) first when touching a subsystem, then load only the specific `docs/*.md` file you need.
-- Whenever architecture, harvest schemas, workflows, or invariants change, **update `AGENTS.md`, the relevant `docs/*.md`, and `docs/INDEX.md` in the same commit**.
+- Whenever architecture, harvest schemas, workflows, or invariants change, **propose updates to `AGENTS.md`, the relevant `docs/*.md`, and `docs/INDEX.md` in your final message** (do not auto-update them unless explicitly asked).
