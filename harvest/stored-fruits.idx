@@ -5915,6 +5915,20 @@ Z:run=18978108
 H:run=370928d45ba57875ffb9dd279b18ff870a6d3beacdf5f9cac5b28b8c161901e2
 needs:libcrypto.so.4 libcurl.so.4 libexpat.so.1 libssl.so.4 libz.so.1
 
+P:git
+V:2.98.0-4
+U:https://github.com/unypkg/fruits/releases/download/git-2.98.0-4
+A:run
+D:curl/8.24.0-14 expat/2.11.0-25 libidn2/2.3.8-14 libpsl/0.23.3-13 libunistring/1.5-12 nghttp2/1.71.0-26 openssl/4.1.1-20 zlib/1.4-28 zstd/1.6.0-22
+R:run=curl/8.24.0-14:lib,expat/2.11.0-25:lib,libidn2/2.3.8-14:lib,libpsl/0.23.3-13:lib,libunistring/1.5-12:lib,nghttp2/1.71.0-26:lib,openssl/4.1.1-20:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib
+B:autoconf/2.73-9 curl/8.24.0-14 expat/2.11.0-25 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 pcre2/10.50-14 python/3.15.3-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:b60b2389f55791d8feaca2ecfc362d3a745eb110
+t:1798820876
+Z:run=18984283
+H:run=ad1218b8072da6d0798634a741e7363a5148ee4eff38124987856aadac96b718
+needs:libcrypto.so.4 libcurl.so.4 libexpat.so.1 libssl.so.4 libz.so.1
+
 P:glibc
 V:2.44-1
 U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-1
@@ -21221,6 +21235,21 @@ C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
 t:1798494137
 Z:run=1275195 lib=274317 dev=328332 doc=105165
 H:run=9b4bb27f1fb4ed7866900fc76b2077b9a07e7dd53f368c8d33ab5157f972b39a lib=c988fb5afcdd4f4af6f67a5e3ae9477e0a18c3e36c5fd31d6de383c822d79100 dev=5f9a128056d07de0597f93f7c3cabe228deaa5ec072a84503bf98b5f7be09af7 doc=9bd02bb52ed26fa490e0aa9eafc47e4cea02906e12ce9a1bb055bbe065494778
+provides:libre2c.so.0
+needs:libgcc_s.so.1 libstdc++.so.6
+
+P:re2c
+V:4.6-14
+U:https://github.com/unypkg/fruits/releases/download/re2c-4.6-14
+A:run lib dev doc
+D:gcc/16.2.0-13
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,re2c/4.6-14:lib
+B:expat/2.11.0-25 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:e485c5d572ab8a9f895b2a3c98e5239bf59254c8
+t:1798820876
+Z:run=1180510 lib=274209 dev=327534 doc=104944
+H:run=c308a09a741da843433b2d0987185dfe22ed2efe920b635c22370417b3c95bca lib=d3974eeea79f5480e96f0a7055a15c02e53c40a543b2652b3354031a014daa09 dev=8cd41a0619a8aa6e9ce019f77fd264abf8b0994e5d29795e3b6749fa2683913b doc=f1094283b604019bd6595d280f0afc0fbdcea566615d97fc120692a6c7786afe
 provides:libre2c.so.0
 needs:libgcc_s.so.1 libstdc++.so.6
 
