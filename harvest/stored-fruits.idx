@@ -5969,6 +5969,19 @@ Z:run=12408806 lib=4114662 dev=2808999 doc=951666
 H:run=80010bf75c278668a228acd9a988e8a102c9413be3ea66785a2397169fcde8b6 lib=bce4f145b3dae80f468525f39e53f1d5654ae7ee32351388e7330a306698c23d dev=a1fb85145bb7efdf833e738cf9b74be79c47271e4537f442d596447242a0d37c doc=1716d548cc05502df95466a1a37e0028f825fb6ee985277b48d691451c9eca5c
 provides:ld-linux-x86-64.so.2 libBrokenLocale.so.1 libCNS.so libGB.so libISOIR165.so libJIS.so libJISX0213.so libKSC.so libanl.so.1 libc.so.6 libc_malloc_debug.so.0 libdl.so.2 libm.so.6 libmemusage.so libmvec.so.1 libnsl.so.1 libnss_compat.so.2 libnss_db.so.2 libnss_dns.so.2 libnss_files.so.2 libnss_hesiod.so.2 libpcprofile.so libpthread.so.0 libresolv.so.2 librt.so.1 libthread_db.so.1 libutil.so.1
 
+P:glibc
+V:2.44-27
+U:https://github.com/unypkg/fruits/releases/download/glibc-2.44-27
+A:run lib dev doc
+R:lib=- run=glibc/2.44-27:lib
+B:linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:130a7a71ac164a3f1027acd4f0448eb77f903423
+t:1798817475
+Z:run=12449288 lib=4046516 dev=2844218 doc=955242
+H:run=6a1738bea71745e9d5bf72ac6a6915526460c16cf1313fad8416930984182749 lib=23dc1796080644512f19cc8a090835b865ecc715ec451591024054582e987852 dev=8f4c9926944088c310aeb4e072ed998a7e8c9577e2fd5393bedd41ea80f2075a doc=0788cacf81ef12116453473a6b0d6c7d8c6cea178006897c2b2bb507c6cff7af
+provides:ld-linux-x86-64.so.2 libBrokenLocale.so.1 libCNS.so libGB.so libISOIR165.so libJIS.so libJISX0213.so libKSC.so libanl.so.1 libc.so.6 libc_malloc_debug.so.0 libdl.so.2 libm.so.6 libmemusage.so libmvec.so.1 libnsl.so.1 libnss_compat.so.2 libnss_db.so.2 libnss_dns.so.2 libnss_files.so.2 libnss_hesiod.so.2 libpcprofile.so libpthread.so.0 libresolv.so.2 librt.so.1 libthread_db.so.1 libutil.so.1
+
 P:gmp
 V:6.3.0-1
 U:https://github.com/unypkg/fruits/releases/download/gmp-6.3.0-1
