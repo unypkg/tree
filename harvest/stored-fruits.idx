@@ -21242,6 +21242,20 @@ Z:run=388627
 H:run=2af256cf83697927c3e234cba496185370be92ce5afb286663b13025ecc60439
 needs:libcrypto.so.3 libz.so.1 libzstd.so.1
 
+P:rsync
+V:3.5.3-2
+U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.3-2
+A:run
+D:openssl/3.5.10-11 zlib/1.4-28 zstd/1.6.0-22
+R:run=openssl/3.5.10-11:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 openssl/3.5.10-11 zlib/1.4-28 zstd/1.6.0-22
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:e2c68fe34944409e1b79bbd7b7a9ef1f45604964
+t:1798819620
+Z:run=388638
+H:run=577c1e50c7d8a0645ead98c0deac4f14a3e8b092021f378af2224e4ec897725e
+needs:libcrypto.so.3 libz.so.1 libzstd.so.1
+
 P:ruby
 V:4.0.10-1
 U:https://github.com/unypkg/fruits/releases/download/ruby-4.0.10-1
