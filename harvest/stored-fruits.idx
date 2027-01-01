@@ -22829,6 +22829,18 @@ t:1798501746
 Z:run=900516
 H:run=05eb25e77eb10ae1a880ff7ed7f14112af9d25d0ed5b22506c2ab14a1872d9d2
 
+P:rsign2
+V:0.7.0-11
+U:https://github.com/unypkg/fruits/releases/download/rsign2-0.7.0-11
+A:run
+R:run=-
+B:glibc/2.44-27 linux-api-headers/7.4-4 rust/1.101.0-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:bcf93d6d1f3c8dead6c5f5e87cbb4ee137c452f5
+t:1798831498
+Z:run=900555
+H:run=3cce73d811c22cc0391cb4161d47f1d2a99f564ad91bb32f8c5256262297f9ce
+
 P:rsync
 V:3.5.2-1
 U:https://github.com/unypkg/fruits/releases/download/rsync-3.5.2-1
