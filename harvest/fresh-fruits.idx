@@ -1,14 +1,14 @@
 P:abseil-cpp
-V:20260817.0-5
-U:https://github.com/unypkg/fruits/releases/download/abseil-cpp-20260817.0-5
+V:20260817.0-6
+U:https://github.com/unypkg/fruits/releases/download/abseil-cpp-20260817.0-6
 A:run dev
 R:run=-
-B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:2065f4ded0558c6f89fee67c8e5228feb4eb960e
-t:1798496096
-Z:run=344 dev=1729500
-H:run=09026a0c70a7b687a43f76a30a46f6907494261d6e13b942d7c959abeafa0c17 dev=2f5be37f06f905e7cd47444ac10ebffcfd7fbc6f0b58f4f02ef50432112de4cd
+t:1798821625
+Z:run=358 dev=1733392
+H:run=8ba4db2cece43af789552d3f70f044b65de22fbb4cbd0a56cbf3c7e4a6f8116c dev=0a268090715505aa6ee70c8920b7304e577e691dc51cdb384ee2ec1eaccdbcff
 
 P:argon2
 V:20190702-26
@@ -122,16 +122,16 @@ provides:libcrypto.so libssl.so
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:brotli
-V:1.2.1-7
-U:https://github.com/unypkg/fruits/releases/download/brotli-1.2.1-7
+V:1.2.1-8
+U:https://github.com/unypkg/fruits/releases/download/brotli-1.2.1-8
 A:run lib dev doc
-R:lib=- run=brotli/1.2.1-7:lib
-B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=brotli/1.2.1-8:lib
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:db24a98aed38a16de78cc05ca15cdd8dc2a0d92d
-t:1798496064
-Z:run=13263 lib=427878 dev=456641 doc=12408
-H:run=576319d74d1a7d0efed277db3cb6e77e8fa239dd5c932448a8fb81a9f02f07ac lib=b9ada69c7fe5d780c2aa90578a64083b4fda68904846cbe760e9e82e4a72850e dev=2c4a709bb310de70fa7cf645c5759260fcea2086f61c1267993fee27377942d2 doc=70b2fc3e4d15308456dd9803258bf63622d718986a91f89b2eb73d775b316fdc
+t:1798821610
+Z:run=13261 lib=432643 dev=460914 doc=12394
+H:run=51aa36d9ad273b44e898f4abe7ff4b3bf653f63b37ffed043db1044500df82fe lib=2ed05fa6aa22cc45b592121015414ad8c1149cb8513aec25064e94485ef60216 dev=5d1b9852bad114f5ef65f18248167ff6f88b6e3cdd1bff66204fdacb884ce6c0 doc=8a10000f286562a710b56c5b0b80f0141f043b16dcaa416a5ed423c4a92dfa7b
 provides:libbrotlicommon.so.1 libbrotlidec.so.1 libbrotlienc.so.1
 
 P:bzip2
@@ -653,17 +653,17 @@ H:run=cc61dc47ef7dbedf32647dcbdab7391fab159868cddbd0ddad5a3214c21ab521 lib=1141b
 provides:libcap.so.2 libpsx.so.2
 
 P:libevent
-V:2.2.2.alpha-14
-U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-14
+V:2.2.2.alpha-15
+U:https://github.com/unypkg/fruits/releases/download/libevent-2.2.2.alpha-15
 A:run lib dev
-D:openssl/4.1.1-18
-R:lib=openssl/4.1.1-18:lib run=libevent/2.2.2.alpha-14:lib
-B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 openssl/4.1.1-18
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:openssl/4.1.1-20
+R:lib=openssl/4.1.1-20:lib run=libevent/2.2.2.alpha-15:lib
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:58bc9c771db13a518362ed5803739d7942ea7650
-t:1798496050
-Z:run=12415 lib=259684 dev=339759
-H:run=eb248c4345619005207095e8bdf8b2328972d6961ea1571346b723795b865627 lib=841807c60728e33becc7805528b9d6bb5c54efb3f732428e4ea17920495546a4 dev=fd423f212723e64ebb3106cd685c61d21a6f1e8d1b6c4221fd1c9a950d9690e3
+t:1798821612
+Z:run=12417 lib=259423 dev=341502
+H:run=2d1acaf51a351a27d152686b0e15a50f3799a56ce02dafa07c281dc271913075 lib=a872041430e9bea6c04711cc6d32df85573e98100790ea38b90192c98b26c173 dev=81f8f536e3e47ca95244ada5f3b51abcfa10af449f8ea9dd2ce8c01b67c8b5eb
 provides:libevent-2.2.so.1 libevent_core-2.2.so.1 libevent_extra-2.2.so.1 libevent_openssl-2.2.so.1 libevent_pthreads-2.2.so.1
 needs:libcrypto.so.4 libssl.so.4
 
@@ -1550,16 +1550,16 @@ provides:librustc_driver-a9a327f34c7276a0.so libstd-029e2ccf2c01e818.so
 needs:libcrypto.so.4 libgcc_s.so.1 libssl.so.4 libstdc++.so.6 libz.so.1
 
 P:snappy
-V:1.3.1-5
-U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-5
+V:1.3.1-6
+U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-6
 A:run dev doc
 R:run=-
-B:cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:9c28114a38866f6deeaa826db918293bc28ae410
-t:1798496091
-Z:run=336 dev=695206 doc=68595
-H:run=0b72094635a7d09100345b1b9e565e6146586d523cb7e7ba6d433743ce0c723e dev=f23d400acac3be85747601211006d032e7d4f9b747b3b498886d2f9a179e4dca doc=fc721bf5c5bdab7d9e938e12946cc41b1bcbaced423ea9db80503a4fbc638bdf
+t:1798821618
+Z:run=359 dev=699395 doc=69314
+H:run=410a82389dc7302c46de4a22feca802e59e215d28ce90d0d70a122168370be4e dev=093054f989f35c648ee41b2d93b764507a9f8bc91ad2d1fc824057bc9a6e9bc4 doc=bd9c0901ddb11ec54791a3ba37755b6129ca094c9ad5d9b22804f576b1cc5326
 
 P:sqlite
 V:3.55.0-19
