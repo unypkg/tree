@@ -1172,6 +1172,20 @@ Z:run=620688 dev=1991 doc=287392
 H:run=a635bf9cb0a203c5b68b132f73d113579c9db98ca3d48882223e4ebcd5e791d2 dev=0c1732a3d9a95cfd4e99e28c200f3f14b7c872982025afadeb8c2eaf01781d7c doc=2081e89dc509dd3ed4316ebba76c2e0791a8a6ecb454facf3d2e9f4cb2d7e5d6
 needs:libtextstyle.so.0
 
+P:bison
+V:3.8.2-10
+U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-10
+A:run dev doc
+D:gettext/1.0-13
+R:run=gettext/1.0-13:lib
+B:gcc/16.2.0-15 gettext/1.0-13 glibc/2.44-27 linux-api-headers/7.4-4 m4/1.4.21-27 ncurses/6.6-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:b52f86cba46eb6fe5f44ccea415f7a143811280b
+t:1798819710
+Z:run=621648 dev=1993 doc=288937
+H:run=12fa6c8badfa319ae0f7faaa1a8e5cea33c5ef08e368880c265cc680223bcac5 dev=83e93ce688adfed052213c05ca7175b6ffbef5076dd71d4cb95034ae2cade710 doc=2ef8905928d1258d6552b2dbddf086c549f19318d67a4ffe73720e5568aecafc
+needs:libtextstyle.so.0
+
 P:boost
 V:1.92.0-1
 U:https://github.com/unypkg/fruits/releases/download/boost-1.92.0-1
@@ -18934,6 +18948,20 @@ C:51698a37efd1d012d1c148bc93adfda0147ae6e1
 t:1798494202
 Z:run=9350603 lib=4427456 doc=5075850
 H:run=e4636333fd7280449327090ce313b462e71a695870ad58efc0d810e66b64d1f6 lib=cc8f1bf013c49ab4eb591eb4ec710defe902a29622f267141de439ad170e79fc doc=2224e0465e069c6ce668891adfd6676c62488c837e80915d9b20f7fa7f7e15e1
+needs:libbz2.so.1.0 libcrypt.so.2 libperl.so libz.so.1
+
+P:perl
+V:5.44.0-12
+U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-12
+A:run lib doc
+D:bzip2/1.0.8-22 libxcrypt/4.5.2-3 zlib/1.4-28
+R:lib=bzip2/1.0.8-22:lib,libxcrypt/4.5.2-3:lib,zlib/1.4-28:lib run=libxcrypt/4.5.2-3:lib,perl/5.44.0-12:lib
+B:bzip2/1.0.8-22 gcc/16.2.0-15 glibc/2.44-27 less/714-9 libxcrypt/4.5.2-3 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:51698a37efd1d012d1c148bc93adfda0147ae6e1
+t:1798819717
+Z:run=9318234 lib=4384505 doc=5057069
+H:run=3a2a501a3977406bdece307734e168c1c61350e2ba41d680849c9c81ddb40ca0 lib=f755f4d88cf6c4540f4e95c6bc88d745d3c4ad4e539552b6899f70a9c09a9dc3 doc=25126bc323a54ff3b4c0e08371d7cdcaf261feb99d5863af6a3436a858d91f5e
 needs:libbz2.so.1.0 libcrypt.so.2 libperl.so libz.so.1
 
 P:php
