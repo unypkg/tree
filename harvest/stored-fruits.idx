@@ -12228,6 +12228,21 @@ H:run=296614100df2c84bacc3e65a75e3e67c408dc06e0dd767b99a9810bc1e1b3349 lib=0f8a6
 provides:libpsl.so.5
 needs:libidn2.so.0 libunistring.so.5
 
+P:libpsl
+V:0.23.3-13
+U:https://github.com/unypkg/fruits/releases/download/libpsl-0.23.3-13
+A:run lib dev doc
+D:libidn2/2.3.8-14 libunistring/1.5-12
+R:lib=libidn2/2.3.8-14:lib,libunistring/1.5-12:lib run=libidn2/2.3.8-14:lib,libpsl/0.23.3-13:lib,libunistring/1.5-12:lib
+B:glibc/2.44-27 libidn2/2.3.8-14 libunistring/1.5-12 linux-api-headers/7.4-4 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:26444a64593519a815a2bd94ae5486f8cebd084e
+t:1798820500
+Z:run=13719 lib=61041 dev=63065 doc=1979
+H:run=3899d5f0f5f6b5d8884cbf2d12f2c8924e1ea546d5baae6a3c0baf629b7efdbd lib=e515a4d9769dc240bc48ce14e08cbf075363e53023f086b5de83a4d3d8653197 dev=fd177e1d6ebcdf81b2402294a7d23a41c7e3cbcf2d1126d3e83200d49bc35e9e doc=c0ef0d0a67d6b772555918d37d2be3eda81dcb58ee4d3c8fe59681cc4cc74eb2
+provides:libpsl.so.5
+needs:libidn2.so.0 libunistring.so.5
+
 P:libtiff
 V:4.7.2-1
 U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-1
