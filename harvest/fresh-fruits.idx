@@ -255,17 +255,17 @@ Z:run=116857 doc=380558
 H:run=38758ad73af9854bc99b0187e8da443f350830715c01cc7521b283427181988e doc=edf4cd0fcaf3005faf0029c23ecc1401136339806513e3734fe5f31b52ed8055
 
 P:dovecot
-V:2.4.5-8
-U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-8
+V:2.4.5-9
+U:https://github.com/unypkg/fruits/releases/download/dovecot-2.4.5-9
 A:run lib dev doc
-D:bzip2/1.0.8-21 gcc/16.2.0-13 icu/77.1-13 libxcrypt/4.5.2-2 lz4/1.12.0-3 openssl/4.1.1-18 zlib/1.4-27 zstd/1.6.0-21
-R:lib=bzip2/1.0.8-21:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,lz4/1.12.0-3:lib,openssl/4.1.1-18:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib run=bzip2/1.0.8-21:lib,dovecot/2.4.5-8:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-13:lib,libxcrypt/4.5.2-2:lib,lz4/1.12.0-3:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
-B:autoconf/2.73-8 automake/1.20-6 bzip2/1.0.8-21 curl/8.24.0-13 glibc/2.44-26 icu/77.1-13 libtool/2.6.2-8 libxcrypt/4.5.2-2 linux-api-headers/7.4-3 lz4/1.12.0-3 openssl/4.1.1-18 perl/5.44.0-11 pkgconf/3.0.11-9 python/3.15.3-13 sqlite/3.55.0-18 zlib/1.4-27 zstd/1.6.0-21
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-9
+D:bzip2/1.0.8-22 gcc/16.2.0-13 icu/77.1-14 libxcrypt/4.5.2-3 lz4/1.12.0-4 openssl/4.1.1-20 zlib/1.4-28 zstd/1.6.0-22
+R:lib=bzip2/1.0.8-22:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-14:lib,lz4/1.12.0-4:lib,openssl/4.1.1-20:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib run=bzip2/1.0.8-22:lib,dovecot/2.4.5-9:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-14:lib,libxcrypt/4.5.2-3:lib,lz4/1.12.0-4:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib
+B:autoconf/2.73-9 automake/1.20-7 bzip2/1.0.8-22 curl/8.24.0-14 glibc/2.44-27 icu/77.1-14 libtool/2.6.2-9 libxcrypt/4.5.2-3 linux-api-headers/7.4-4 lz4/1.12.0-4 openssl/4.1.1-20 perl/5.44.0-12 pkgconf/3.0.11-10 python/3.15.3-14 sqlite/3.55.0-19 zlib/1.4-28 zstd/1.6.0-22
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:0df514df79c52c4e03c557e4b0570213ad2ec344
-t:1798494942
-Z:run=1270592 lib=2669551 dev=3939067 doc=16920
-H:run=32b6954950433caee656dc80d05ca4f11268d086a2dc61875cf738621c1d998e lib=77572050b11cceec15bd86f6a2bd680c268f47246c6b6e7bf8452472eba8070a dev=73937efd679083e74e59f017583b8c821a9e32e8d88835f53b2850d6d9c22fd9 doc=194fbc91c811edfa190b1c3a0e7f80c02561a617eb6cf42b33f2637b69040c2a
+t:1798821091
+Z:run=1396170 lib=2676373 dev=3956017 doc=16896
+H:run=13d83862ad10434d8c4696fb894e1eee3ebab416e52c8e21311ec61ed7d63b93 lib=2bc3509e7c87200b40bcc2d9ee754e34ebbe14a68925661ed94e7f15e821940b dev=8c3a3cdb086bd7202dbffdb23f263918f7ab2e995bbcc5eb6e7b5edc1df0e51d doc=d8aff1e1f2d16f1b0eb8c7e06d9c7c10ffe407b629fd90d462348c4ceaa0d8dc
 provides:lib01_acl_plugin.so lib02_imap_acl_plugin.so lib02_lazy_expunge_plugin.so lib05_mail_crypt_acl_plugin.so lib05_pop3_migration_plugin.so lib10_doveadm_acl_plugin.so lib10_doveadm_quota_plugin.so lib10_last_login_plugin.so lib10_mail_crypt_plugin.so lib10_quota_plugin.so lib11_imap_quota_plugin.so lib11_trash_plugin.so lib15_notify_plugin.so lib20_charset_alias_plugin.so lib20_doveadm_fts_plugin.so lib20_fts_plugin.so lib20_mail_compress_plugin.so lib20_mail_log_plugin.so lib20_notify_status_plugin.so lib20_push_notification_plugin.so lib20_quota_clone_plugin.so lib20_virtual_plugin.so lib99_welcome_plugin.so libauthdb_imap.so libdcrypt_openssl.so libdoveadm_mail_crypt_plugin.so libdovecot-compression.so.0 libdovecot-dsync.so.0 libdovecot-language.so.0 libdovecot-lda.so.0 libdovecot-login.so.0 libdovecot-sql.so.0 libdovecot-storage.so.0 libdovecot.so.0 libfs_compress.so libfs_crypt.so libssl_iostream_openssl.so var_expand_crypt.so
 needs:libbz2.so.1.0 libcrypt.so.2 libcrypto.so.4 libicui18n.so.77 libicuuc.so.77 liblz4.so.1 libssl.so.4 libz.so.1 libzstd.so.1
 
@@ -340,17 +340,17 @@ provides:libfmt.so.12
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:fontconfig
-V:2.19.0-1
-U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.19.0-1
+V:2.19.0-2
+U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.19.0-2
 A:run lib dev
-D:expat/2.11.0-24 freetype/2.15.0-11
-R:lib=expat/2.11.0-24:lib,freetype/2.15.0-11:lib run=fontconfig/2.19.0-1:lib
-B:expat/2.11.0-24 freetype/2.15.0-11 gettext/1.0-12 glibc/2.44-26 gperf/3.3-21 linux-api-headers/7.4-3 ninja/1.13.2-9 pkgconf/3.0.11-9 python/3.15.3-13 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-9
+D:expat/2.11.0-25 freetype/2.15.0-12
+R:lib=expat/2.11.0-25:lib,freetype/2.15.0-12:lib run=fontconfig/2.19.0-2:lib
+B:expat/2.11.0-25 freetype/2.15.0-12 gettext/1.0-13 glibc/2.44-27 gperf/3.3-22 linux-api-headers/7.4-4 ninja/1.13.2-10 pkgconf/3.0.11-10 python/3.15.3-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:c88dfceb88bee98c4825c488848a611e1d9c9819
-t:1798497678
-Z:run=54808 lib=195334 dev=10487
-H:run=6c8560704b93eb659fd0fddb6a0ed9b45882096e75519513c590c225b15f2d01 lib=503327eff1a8823ca7a5d11b0a0c43db83a91d72fc63b0c76bb47fd19c46338f dev=2f8db2803dd2647e8bf5358082d7ba5e0f4c1072729de62f87f968a4932079a4
+t:1798821082
+Z:run=54267 lib=195616 dev=10482
+H:run=ced48344a8ecfadc318444c9ba4ea70466cf132b836df01f9647199b92069201 lib=4d4693913a94bf9ccf672081772479829e998cc56e00ad3830695beacd69818b dev=9ed6fdf7ad80d5c4f1a0314e25f2e56a0e990b70924f2021139e26c021ccad2d
 provides:libfontconfig.so.1
 needs:libexpat.so.1 libfreetype.so.6
 
