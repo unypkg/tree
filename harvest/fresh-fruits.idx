@@ -959,17 +959,17 @@ provides:libxml2.so.16
 needs:libhistory.so.8 libreadline.so.8
 
 P:libxslt
-V:1.1.45-7
-U:https://github.com/unypkg/fruits/releases/download/libxslt-1.1.45-7
+V:1.1.45-8
+U:https://github.com/unypkg/fruits/releases/download/libxslt-1.1.45-8
 A:run lib dev doc
-D:libxml2/2.15.4-11
-R:lib=libxml2/2.15.4-11:lib run=libxml2/2.15.4-11:lib,libxslt/1.1.45-7:lib
-B:expat/2.11.0-24 glibc/2.44-26 libxml2/2.15.4-11 linux-api-headers/7.4-3 python/3.15.3-13
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:libxml2/2.15.4-12
+R:lib=libxml2/2.15.4-12:lib run=libxml2/2.15.4-12:lib,libxslt/1.1.45-8:lib
+B:expat/2.11.0-25 glibc/2.44-27 libxml2/2.15.4-12 linux-api-headers/7.4-4 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:db97b93e62c6f29961b4989d3705d483bc147920
-t:1798493860
-Z:run=100943 lib=187184 dev=29486 doc=5883
-H:run=07198e804312384bd20b5a6e6b6614cedff0d04243deaa3a69d68cdc98f30bf4 lib=541ce583e3a35b209eed7cc6b5a27291ce51e5cc35b41be2175f9a42f5e69737 dev=66fbf27911045fe56b5005bdc9b79998c071a81688ab4c9dccd1a4303b7bb30f doc=83a6f1ae3f4830b280016e7d92425940baaa6a378c0eebdfcda690865229c4ad
+t:1798820590
+Z:run=101025 lib=187056 dev=29505 doc=5883
+H:run=721a43c534827029eec3761f6a689867ae7beb5d2b9ea323aaf6d3b5cacde305 lib=e92fb01326d720a808e78bf5773d5159ec728072d581a91f3809a1afa6662aa7 dev=39c1595ea5c2e4000909db9f9d35fa875bc43228a7e810d046a1fc69782a198d doc=66b016abb0a19636252304490d3117fd803fe37f632d23e20ea0cae6a87d0b29
 provides:libexslt.so.0 libxslt.so.1 libxsltmod.so
 needs:libxml2.so.16
 
