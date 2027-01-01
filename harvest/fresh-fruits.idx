@@ -1237,17 +1237,17 @@ provides:mod_acme.so
 needs:libaio.so.1 libcrypt.so.2 libcrypto.so libexpat.so.1 libgcc_s.so.1 libmaxminddb.so.0 libpcre2-8.so.0 libssl.so libstdc++.so.6 libz.so.1
 
 P:openresty
-V:1.31.11.1-55
-U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.11.1-55
+V:1.31.11.1-56
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.11.1-56
 A:run
 D:gcc/16.2.0-15 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
 R:run=gcc/16.2.0-15:lib-gcc,openssl/4.1.1-20:lib,pcre2/10.50-14:lib,zlib/1.4-28:lib
 B:dos2unix/7.5.7-27 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
 T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:a1ffaacc337e50b21c0fae6527c8717f699913e5
-t:1798829342
-Z:run=5164457
-H:run=79ed63e17f71ea98e6f41787914aed6af78bf8b378681beefc096e56d54d7709
+t:1798829479
+Z:run=5164450
+H:run=6acffed4e0567bf1fcc952a9d02a68495c2f3544e437486c76450855a1ebfcab
 provides:libluajit-5.1.so.2
 needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
 
