@@ -8384,6 +8384,20 @@ Z:run=153070 doc=41881
 H:run=f541d096bdd15418041e50c2dfd9893cda4a777c1bfb91ce8aa34d589d1995b7 doc=56058fb1b72859dffd3ac4a30777b2e010ebc0cefc04ef383324b94e03e552b2
 needs:libncursesw.so.6
 
+P:less
+V:714-9
+U:https://github.com/unypkg/fruits/releases/download/less-714-9
+A:run doc
+D:ncurses/6.6-3
+R:run=ncurses/6.6-3:lib
+B:gcc/16.2.0-15 glibc/2.44-27 linux-api-headers/7.4-4 ncurses/6.6-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:470c9667b39e03b7ccf6b70abe4c6b2ba3ac137a
+t:1798819334
+Z:run=153104 doc=41881
+H:run=525861ee7978e8fb7b96b7430416bba753061aa799fff0d7c556ef801727c339 doc=253ea6a32b4b72824c3cb14005d07e808870296b5cdcaffb21b499ea8c555d07
+needs:libncursesw.so.6
+
 P:libaio
 V:0.3.113-1
 U:https://github.com/unypkg/fruits/releases/download/libaio-0.3.113-1
