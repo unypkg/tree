@@ -24661,6 +24661,20 @@ Z:run=3282568
 H:run=9c66da140b28cdf06a9d5eb233ae05cd727657a437dcdd97864af92dee1c29af
 needs:libcrypto.so.4 libssl.so.4 libsystemd.so.0
 
+P:valkey
+V:9.2.2-15
+U:https://github.com/unypkg/fruits/releases/download/valkey-9.2.2-15
+A:run
+D:openssl/4.1.1-20 systemd/263-4
+R:run=openssl/4.1.1-20:lib,systemd/263-4:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 systemd/263-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:c949477343c6fcdd984530d905f8b73f35951da8
+t:1798822154
+Z:run=3283285
+H:run=51c554afffe2ae8007f54686f360d79c188e1a9d7f9a1750fa7d497a28c0e493
+needs:libcrypto.so.4 libssl.so.4 libsystemd.so.0
+
 P:xorg
 V:2.44-1
 U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-1
