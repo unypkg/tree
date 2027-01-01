@@ -24627,6 +24627,19 @@ Z:run=374 lib=60285 dev=35079 doc=2306
 H:run=13ec9fe85482500220d8cd2b39ff95fa33878b24b716872b22a36e439ce596b3 lib=8932d83ba32f35f2550bf328b142de8e20a898762056977df7c1c9e329c6837c dev=ac676ae18529f2bf680e3749c9bd9ff47540c446899dc283938d9bc2d4939de0 doc=f497c7b613040b5fdcc075cdff5bda440ee6daede72766fe6df55b041578df71
 provides:libz.so.1
 
+P:zlib
+V:1.4-28
+U:https://github.com/unypkg/fruits/releases/download/zlib-1.4-28
+A:run lib dev doc
+R:lib=- run=zlib/1.4-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:dd9d5c2d62b52e8acb0e678de5768087eedce914
+t:1798817563
+Z:run=387 lib=60296 dev=35053 doc=2307
+H:run=1abb1a185ba344ba4e1f5f6287efcc12cda288dc5a61e4509206c0b9cd8849f6 lib=25dfdfb0ed2c0ff20d03bce821e5c8e25c65d547d46f2c4b5228e8c120e573a7 dev=26705e58596e8750c7c1c7d3f65c78256cf304225d86018d44c0ed009a3d365f doc=c6ecd2ac8ad2759f562e91d0a2beaec9eb3def90ae11d35b4a13c1b8112d62f4
+provides:libz.so.1
+
 P:zstd
 V:1.6.0-1
 U:https://github.com/unypkg/fruits/releases/download/zstd-1.6.0-1
