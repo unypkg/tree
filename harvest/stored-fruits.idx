@@ -6771,6 +6771,21 @@ H:run=e2727d35992c04bce5ddda666731fba8a87c3fac2b173533c0ddc799f3010267
 provides:libtiffxx.so.6
 needs:libstdc++.so.6 libtiff.so.6
 
+P:go
+V:1.27.5-24
+U:https://github.com/unypkg/fruits/releases/download/go-1.27.5-24
+A:run
+D:gcc/16.2.0-13
+R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:f5502b774a978526436e7e00b1ddcdd37467d183
+t:1798818074
+Z:run=66545528
+H:run=32169decee6d20c9380a66426eccfe91841fbf5745e74e1124a9e70298faaf7c
+provides:libtiffxx.so.6
+needs:libstdc++.so.6 libtiff.so.6
+
 P:gperf
 V:3.3-1
 U:https://github.com/unypkg/fruits/releases/download/gperf-3.3-1
