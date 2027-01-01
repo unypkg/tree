@@ -8915,6 +8915,21 @@ H:run=296499377dcfaa91b5cbd71eb32ab93f576eb9849d783c2da5945b28ce2b1119 lib=812dc
 provides:libarchive.so.13
 needs:liblzma.so.5 libxml2.so.16 libz.so.1 libzstd.so.1
 
+P:libarchive
+V:3.8.11-10
+U:https://github.com/unypkg/fruits/releases/download/libarchive-3.8.11-10
+A:run lib dev doc
+D:libxml2/2.15.4-12 xz/5.8.5-28 zlib/1.4-28 zstd/1.6.0-22
+R:lib=libxml2/2.15.4-12:lib,xz/5.8.5-28:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib run=libarchive/3.8.11-10:lib,libxml2/2.15.4-12:lib,xz/5.8.5-28:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib
+B:glibc/2.44-27 libxml2/2.15.4-12 linux-api-headers/7.4-4 pcre2/10.50-14 xz/5.8.5-28 zlib/1.4-28 zstd/1.6.0-22
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:bb39e54db6cfa582c345535de7b3f3ee3b6e9cd1
+t:1798820580
+Z:run=59057 lib=414285 dev=22325 doc=85425
+H:run=c661e838a53db30956e9bb55bf6f91f56a8809ef05ea7c513233a60d3bdc908d lib=9bfdbb91b302a657fd92e789beb17c82458567263acd6790d0078debb71ddbcc dev=49b4e83fb9e5abf5ca43f65c62df6341a6b9b40c8132457dd0bee8ce80075636 doc=cf7f15607102ce1eec3de218b1070edb1b62296cccd6421c38a1a9efab32a578
+provides:libarchive.so.13
+needs:liblzma.so.5 libxml2.so.16 libz.so.1 libzstd.so.1
+
 P:libbcrypt
 V:39.55ff6434-1
 U:https://github.com/unypkg/fruits/releases/download/libbcrypt-39.55ff6434-1
@@ -18342,6 +18357,21 @@ C:a1ffaacc337e50b21c0fae6527c8717f699913e5
 t:1798820380
 Z:run=5164304
 H:run=d89172059dda75db57436a39ecad6fe6eaac6898ee787a21e3eca93ab4b83b26
+provides:libluajit-5.1.so.2
+needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
+
+P:openresty
+V:1.31.11.1-7
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.11.1-7
+A:run
+D:gcc/16.2.0-13 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+R:run=gcc/16.2.0-13:lib-gcc,openssl/4.1.1-20:lib,pcre2/10.50-14:lib,zlib/1.4-28:lib
+B:dos2unix/7.5.7-27 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:a1ffaacc337e50b21c0fae6527c8717f699913e5
+t:1798820581
+Z:run=5164252
+H:run=52517ff3f65f39bd4288c6e10a2475bd8ef4093a187086da27ea80dd516f8670
 provides:libluajit-5.1.so.2
 needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
 
