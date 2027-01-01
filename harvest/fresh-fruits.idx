@@ -1154,17 +1154,17 @@ provides:libnetpbm.so.11
 needs:libX11.so.6 libjpeg.so.62 libpng16.so.16 libtiff.so.6 libxml2.so.16 libz.so.1
 
 P:nftables
-V:1.1.7-12
-U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-12
+V:1.1.7-13
+U:https://github.com/unypkg/fruits/releases/download/nftables-1.1.7-13
 A:run lib dev doc
-D:gmp/6.3.0-27 libmnl/1.0.5-24 libnftnl/1.3.2-14 ncurses/6.6-2 readline/8.3-2
-R:lib=gmp/6.3.0-27:lib,libmnl/1.0.5-24:lib,libnftnl/1.3.2-14:lib,ncurses/6.6-2:lib,readline/8.3-2:lib run=gmp/6.3.0-27:lib,libmnl/1.0.5-24:lib,libnftnl/1.3.2-14:lib,ncurses/6.6-2:lib,nftables/1.1.7-12:lib,readline/8.3-2:lib
-B:glibc/2.44-26 gmp/6.3.0-27 libmnl/1.0.5-24 libnftnl/1.3.2-14 linux-api-headers/7.4-3 readline/8.3-2
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gmp/6.3.0-28 libmnl/1.0.5-25 libnftnl/1.3.2-15 ncurses/6.6-3 readline/8.3-3
+R:lib=gmp/6.3.0-28:lib,libmnl/1.0.5-25:lib,libnftnl/1.3.2-15:lib,ncurses/6.6-3:lib,readline/8.3-3:lib run=gmp/6.3.0-28:lib,libmnl/1.0.5-25:lib,libnftnl/1.3.2-15:lib,ncurses/6.6-3:lib,nftables/1.1.7-13:lib,readline/8.3-3:lib
+B:glibc/2.44-27 gmp/6.3.0-28 libmnl/1.0.5-25 libnftnl/1.3.2-15 linux-api-headers/7.4-4 readline/8.3-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:4af22fb3bef5f1672878fd7ee373947c36d33dbd
-t:1798492699
-Z:run=21072 lib=376135 dev=1536 doc=2332
-H:run=724e6ac1a9d0caa91e4ae4c42901571347d0041dbb78251253aa3fc29839d174 lib=9b78c96ca71d97c58e6b28cac2a985c5220e6cf63a790117a0163a588a96d213 dev=32fd81c9fecd6b1bc430fc1bf0a2528f104a9c28ec272628196bf529c5e04b04 doc=6229e74db21b326c4d6fbdc31868a7bf81a18fbb7db99ae148fd66061011be02
+t:1798818050
+Z:run=21088 lib=375772 dev=1536 doc=2354
+H:run=a3c872425eb7762e6acb742ead475a78235c167f48d2b63eb22316f13a1edc00 lib=a4514636ec3b78dd84959f01666e93b7968fee0da2cea18bd371d78eba5f1b66 dev=a36023230c0e40a63c210d278c18913bcc41166a0f9f7f6770ee018d6c4ee58a doc=37402b1c7d77f8679283e0b363ee5eaff760f58d0343168b8262dfbc70b0670b
 provides:libnftables.so.1
 needs:libgmp.so.10 libmnl.so.0 libnftnl.so.11 libreadline.so.8
 
