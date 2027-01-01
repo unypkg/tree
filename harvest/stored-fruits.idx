@@ -5322,6 +5322,21 @@ H:run=cf180d69f40e5cac588af8fb4f035e84fc36564a873b83cac56fbf9337897c39 lib=5d5c4
 provides:libasprintf.so.0 libgettextlib-1.0.so libgettextpo.so.0 libgettextsrc-1.0.so libgnuintl.so.8 libtextstyle.so.0
 needs:libgcc_s.so.1 libgomp.so.1 libstdc++.so.6
 
+P:gettext
+V:1.0-13
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-13
+A:run lib dev doc
+D:gcc/16.2.0-15
+R:lib=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx run=gcc/16.2.0-15:lib-gomp,gettext/1.0-13:lib
+B:gcc/16.2.0-15 glibc/2.44-27 linux-api-headers/7.4-4 ncurses/6.6-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
+t:1798819589
+Z:run=3038505 lib=1638856 dev=11415 doc=1044582
+H:run=7a92a6728fee254eb72d40f4bddee3390f4678d8304b11117d2bf8a680a01cce lib=60806b9fb792adf59e3760d5ae10a30ef4fcb634716af3d181fbd25ac89e7bf7 dev=888309d0c62ea981db312e86115e17ba90a9393aa7acdfb894d90ded1aa7b0ee doc=d7df35934df481686a786cf44d8436f4861f6124fab835b12ce37528ab7eb25f
+provides:libasprintf.so.0 libgettextlib-1.0.so libgettextpo.so.0 libgettextsrc-1.0.so libgnuintl.so.8 libtextstyle.so.0
+needs:libgcc_s.so.1 libgomp.so.1 libstdc++.so.6
+
 P:ghostscript
 V:10.08.0-1
 U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.0-1

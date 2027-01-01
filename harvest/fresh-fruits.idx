@@ -398,17 +398,17 @@ provides:libinproctrace.so
 needs:libatomic.so.1 libexpat.so.1 libgcc_s.so.1 libgmp.so.10 libmpfr.so.6 libncursesw.so.6 libpython3.15.so.1.0 libreadline.so.8 libstdc++.so.6
 
 P:gettext
-V:1.0-12
-U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-12
+V:1.0-13
+U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-13
 A:run lib dev doc
-D:gcc/16.2.0-14
-R:lib=gcc/16.2.0-14:lib-gcc,gcc/16.2.0-14:lib-stdcxx run=gcc/16.2.0-14:lib-gomp,gettext/1.0-12:lib
-B:gcc/16.2.0-14 glibc/2.44-26 linux-api-headers/7.4-3 ncurses/6.6-2
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-14 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gcc/16.2.0-15
+R:lib=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx run=gcc/16.2.0-15:lib-gomp,gettext/1.0-13:lib
+B:gcc/16.2.0-15 glibc/2.44-27 linux-api-headers/7.4-4 ncurses/6.6-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:6333e8cce785da1daad2227f0fc8ac18faa9f3a0
-t:1798494199
-Z:run=3030482 lib=1602307 dev=11387 doc=1092754
-H:run=cf180d69f40e5cac588af8fb4f035e84fc36564a873b83cac56fbf9337897c39 lib=5d5c4a4eed2bfb21c84b65bc4d801058bec4200e69be05cf7b183cdd1098961f dev=9998d356ec7bdc5ba14b4cc81f2cfced010d7bab472bc788f7bea6385d5c78ab doc=b070968a4cdc362a6472e235ad4e3534a064fdc30089766f3a142b2d6ddbcb7e
+t:1798819589
+Z:run=3038505 lib=1638856 dev=11415 doc=1044582
+H:run=7a92a6728fee254eb72d40f4bddee3390f4678d8304b11117d2bf8a680a01cce lib=60806b9fb792adf59e3760d5ae10a30ef4fcb634716af3d181fbd25ac89e7bf7 dev=888309d0c62ea981db312e86115e17ba90a9393aa7acdfb894d90ded1aa7b0ee doc=d7df35934df481686a786cf44d8436f4861f6124fab835b12ce37528ab7eb25f
 provides:libasprintf.so.0 libgettextlib-1.0.so libgettextpo.so.0 libgettextsrc-1.0.so libgnuintl.so.8 libtextstyle.so.0
 needs:libgcc_s.so.1 libgomp.so.1 libstdc++.so.6
 
