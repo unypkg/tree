@@ -1452,16 +1452,16 @@ Z:run=28337240
 H:run=f13fe46ddc96021f89ae57b1819dc61f32dbdcb76b685fbe99e5f2e6ccec0775
 
 P:re2
-V:2026.12.08-7
-U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-7
+V:2026.12.08-8
+U:https://github.com/unypkg/fruits/releases/download/re2-2026.12.08-8
 A:run dev
 R:run=-
-B:abseil-cpp/20260817.0-5 cmake/4.5.2-3 glibc/2.44-26 linux-api-headers/7.4-3 pcre2/10.50-13 python/3.15.3-13
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:abseil-cpp/20260817.0-6 cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4 pcre2/10.50-14 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:6f8bafe83cf30e708f93e3acb6517fc1818df15b
-t:1798496223
-Z:run=417 dev=353125
-H:run=d54963ddcda6dff404e7fece8d78fa9d21b876402882e20f4f364d2665a70f1b dev=5f0b6d1f3186ea7b4fbca8624c3cab785675748d6f93f5f532385510acd3b0d5
+t:1798821717
+Z:run=396 dev=355492
+H:run=4979dff82d2e819e34fd583c42aff390bdcdaffc0696251a2cba0dae15fc0821 dev=770ba88b42742dbc4373e432ed68f359690c7ec5f8be06d4c93a082447dc958a
 
 P:re2c
 V:4.6-14
