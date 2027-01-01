@@ -4763,6 +4763,21 @@ H:run=3d92ec34dd7d40b32839cf488cb3fae7b3751fe35ec79c5d98b1abb769126c94 lib=27e2f
 provides:libfmt.so.12
 needs:libgcc_s.so.1 libstdc++.so.6
 
+P:fmt
+V:12.2.1-8
+U:https://github.com/unypkg/fruits/releases/download/fmt-12.2.1-8
+A:run lib dev
+D:gcc/16.2.0-15
+R:lib=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx run=fmt/12.2.1-8:lib
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4 ninja/1.13.2-10 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:208219daff58f2a7438f6931cc2ddc358acf33ef
+t:1798821577
+Z:run=507 lib=88012 dev=154453
+H:run=6680dea46a3a9dd91d00802a210ae4d99da93e619463171080fc5cc51c42efc3 lib=f28b768ae2dad23e8863ca43e41e310498319dba96148f492189168cb96a264c dev=a573bd70f89d973569f609107d9bdf00d182ce24e05f10fe1047c06ffd7bfd84
+provides:libfmt.so.12
+needs:libgcc_s.so.1 libstdc++.so.6
+
 P:fontconfig
 V:2.18.4-1
 U:https://github.com/unypkg/fruits/releases/download/fontconfig-2.18.4-1
