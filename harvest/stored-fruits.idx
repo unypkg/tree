@@ -5224,6 +5224,21 @@ H:run=df5db4837b19f44524f3dbe146c2c7d84ae0aeadd8cefff04a54703eb9a7fad8 lib=17bae
 provides:libinproctrace.so
 needs:libatomic.so.1 libexpat.so.1 libgcc_s.so.1 libgmp.so.10 libmpfr.so.6 libncursesw.so.6 libpython3.15.so.1.0 libreadline.so.8 libstdc++.so.6
 
+P:gdb
+V:18.1-8
+U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-8
+A:run lib dev doc
+D:expat/2.11.0-25 gcc/16.2.0-13 gmp/6.3.0-28 mpfr/4.2.2-20 ncurses/6.6-3 python/3.15.3-14 readline/8.3-3
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=expat/2.11.0-25:lib,gcc/16.2.0-13:lib-atomic,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,gdb/18.1-8:lib,gmp/6.3.0-28:lib,mpfr/4.2.2-20:lib,ncurses/6.6-3:lib,python/3.15.3-14:lib,readline/8.3-3:lib
+B:expat/2.11.0-25 glibc/2.44-27 gmp/6.3.0-28 linux-api-headers/7.4-4 mpfr/4.2.2-20 ncurses/6.6-3 openssl/4.1.1-20 python/3.15.3-14 readline/8.3-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:674073c7ee16345fb9df431434cea7562648d639
+t:1798820763
+Z:run=5781685 lib=58893 dev=4204 doc=11767
+H:run=e26ac37a0855f264393ce123ca3bafc2e31ef96f5dbd875307286cc21a6dbaa5 lib=5f55d5b1458cb0fa094c8db7195062267562e096706f0b8ef8e239652e7970d2 dev=b0e718389dc863981817a9d13b6e762e9e535766ff3494cc58a7187a19fa4b1d doc=06536887489d5d95290212e49e4100acb0b5b160e944859fcf7864b68c497322
+provides:libinproctrace.so
+needs:libatomic.so.1 libexpat.so.1 libgcc_s.so.1 libgmp.so.10 libmpfr.so.6 libncursesw.so.6 libpython3.15.so.1.0 libreadline.so.8 libstdc++.so.6
+
 P:gettext
 V:1.0-1
 U:https://github.com/unypkg/fruits/releases/download/gettext-1.0-1
