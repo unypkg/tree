@@ -12746,6 +12746,19 @@ Z:run=337667 lib=18894 dev=92752 doc=107123
 H:run=a1503a16d3ed1f188204c357d5ef2a42d79a52e85ed101476902ea4ea7e21ca5 lib=e30330efd20ac8dcfbbff541f7745e08973d1d401951ca644752ba2ffd14125a dev=63923ec89716cf18bd24d88245bdf4b9162e99c9848751a69a078b2c2b89db85 doc=11a8dd0754990567c1f9553f14bc6c3b5495d6a697c721fdc7ec9b968a9bcd23
 provides:libltdl.so.7
 
+P:libtool
+V:2.6.2-9
+U:https://github.com/unypkg/fruits/releases/download/libtool-2.6.2-9
+A:run lib dev doc
+R:lib=- run=libtool/2.6.2-9:lib
+B:gcc/16.2.0-15 glibc/2.44-27 linux-api-headers/7.4-4 m4/1.4.21-27
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:88eac65736853fe5298cb8498ce8ee0857826960
+t:1798819288
+Z:run=338147 lib=18903 dev=92619 doc=107349
+H:run=33146fcd7dfa6e2ad63cecf9b22aff68a7d1e4ca84ede6caf840ce485e36b6d4 lib=ea5a43110b876f13d12d6c2bfe51ac9f36bad4a9fa7190b6aac2bb2f9726d6af dev=d032239c5903f6adb98337ec42d80c5fba5809189c47c7893530cd3c8992b54d doc=511c988314d657600bd9e1dfa1c6466c04cf90d9dab712dbb5a7a8e51ceebbc9
+provides:libltdl.so.7
+
 P:libunistring
 V:1.5-1
 U:https://github.com/unypkg/fruits/releases/download/libunistring-1.5-1
@@ -19729,6 +19742,19 @@ C:79557f836f62fb7814979b9bae4ec16b4bde0c2f
 t:1798493844
 Z:run=55569 lib=53840 dev=15123 doc=20666
 H:run=aa40bbe63d3558155e1a7fe15a6f1c68c609240c001ee134fadc8d621c3898b7 lib=7a90cabc8b5d075ed19e9bc2e489d871879f1a7aec3cb8e9da4408dd22489c34 dev=467a41d46986a4eedff35c0b43d463261bd122d3df8ad561d0954981eb84d360 doc=2c493df60da3445ec0a7cac2ae123fb2233fbba8555dde6f8749d6165055e0a5
+provides:libpkgconf.so.8
+
+P:pkgconf
+V:3.0.11-10
+U:https://github.com/unypkg/fruits/releases/download/pkgconf-3.0.11-10
+A:run lib dev doc
+R:lib=- run=pkgconf/3.0.11-10:lib
+B:gcc/16.2.0-15 glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:79557f836f62fb7814979b9bae4ec16b4bde0c2f
+t:1798819292
+Z:run=55530 lib=53844 dev=15156 doc=20671
+H:run=5d9a582d2e7fec5c99ce03475604fdd9d001f562c1fda4ac468efc94c116c028 lib=19e6ff8e0e9a9622ebd4e887c2e2a017bf4ee6698f870e2deced2b4029ad91b6 dev=1b06c8e470ed8eae58d27a77992ac6dc113510040f930d2de71e96fd3c3a3566 doc=4ac7b30b2f706da5e4123c5f9bb8d3eebdf5ca7a5a1b08066ad86a2b813ec98a
 provides:libpkgconf.so.8
 
 P:postfix
