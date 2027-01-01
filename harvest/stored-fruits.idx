@@ -24547,6 +24547,19 @@ Z:run=310202 lib=1000734 dev=527232 doc=1391477
 H:run=7804e69f506c087cdc3331c60d44c4fd989b385631a91563fcb8d1b69303d53e lib=84f1755ef6834be20a7233009adb66119574cada69fc2bc1d1e223b52fe48ee2 dev=28b392d7eb840f4d409784c083ee329cf9717b6fa23e5aee6e14ff6d971deb3c doc=9d1c52e69322c7d9313510e2162196def8d69e7626d89763b98c5c50f73cd87b
 provides:libX11-xcb.so.1 libX11.so.6 libXau.so.6 libXdmcp.so.6 libxcb-composite.so.0 libxcb-damage.so.0 libxcb-dbe.so.0 libxcb-dpms.so.0 libxcb-dri2.so.0 libxcb-dri3.so.0 libxcb-glx.so.0 libxcb-present.so.0 libxcb-randr.so.0 libxcb-record.so.0 libxcb-render.so.0 libxcb-res.so.0 libxcb-screensaver.so.0 libxcb-shape.so.0 libxcb-shm.so.0 libxcb-sync.so.1 libxcb-xf86dri.so.0 libxcb-xfixes.so.0 libxcb-xinerama.so.0 libxcb-xinput.so.0 libxcb-xkb.so.1 libxcb-xtest.so.0 libxcb-xv.so.0 libxcb-xvmc.so.0 libxcb.so.1
 
+P:xorg
+V:2.44-22
+U:https://github.com/unypkg/fruits/releases/download/xorg-2.44-22
+A:run lib dev doc
+R:lib=- run=xorg/2.44-22:lib
+B:glibc/2.44-27 libxml2/2.15.4-12 libxslt/1.1.45-8 linux-api-headers/7.4-4 ninja/1.13.2-10 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:2.44
+t:1798821304
+Z:run=311191 lib=998286 dev=528154 doc=1379979
+H:run=2c5102ba8062182b9a65a78e69d80ae59106a62e1616e366a44d96b11f135c52 lib=62f9276ea91b055db9640735c6c561102e3328414de3c10c12df736b6e5c0cfa dev=3babff932273ecaa4fc15bdecfb5e09d7b6125af36d3d8a0f493cde3d5e03102 doc=7ac5eb78caabde91c64fb825ae9838f9234f608ec668883f0eca1826e0e63f72
+provides:libX11-xcb.so.1 libX11.so.6 libXau.so.6 libXdmcp.so.6 libxcb-composite.so.0 libxcb-damage.so.0 libxcb-dbe.so.0 libxcb-dpms.so.0 libxcb-dri2.so.0 libxcb-dri3.so.0 libxcb-glx.so.0 libxcb-present.so.0 libxcb-randr.so.0 libxcb-record.so.0 libxcb-render.so.0 libxcb-res.so.0 libxcb-screensaver.so.0 libxcb-shape.so.0 libxcb-shm.so.0 libxcb-sync.so.1 libxcb-xf86dri.so.0 libxcb-xfixes.so.0 libxcb-xinerama.so.0 libxcb-xinput.so.0 libxcb-xkb.so.1 libxcb-xtest.so.0 libxcb-xv.so.0 libxcb-xvmc.so.0 libxcb.so.1
+
 P:xz
 V:5.8.5-1
 U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-1
