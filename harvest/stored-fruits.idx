@@ -881,6 +881,20 @@ Z:run=82917 doc=30370
 H:run=7d8bcc9c256788b6fea94d5a0180a9ec5a947b5b0fd1db6c548cc3ad3610389f doc=93c51dcd9b38ae3d02913f25446753352937540b3c08b010406d1f8d36a07f95
 needs:libreadline.so.8
 
+P:bc
+V:7.1.0-28
+U:https://github.com/unypkg/fruits/releases/download/bc-7.1.0-28
+A:run doc
+D:ncurses/6.6-3 readline/8.3-3
+R:run=ncurses/6.6-3:lib,readline/8.3-3:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 readline/8.3-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:6b7ff3149dfd35abaab77f167a1e4b2892ba045d
+t:1798817945
+Z:run=82923 doc=30370
+H:run=076fb6bcf6f96f6a092a2c82b2401864e2c30767a03776f84d7a0249fb9085a6 doc=bdeb1e70a1bb23842c4f72ed5851030ba113d3693a7a653b091dac9d879d91c1
+needs:libreadline.so.8
+
 P:binutils
 V:2.47-1
 U:https://github.com/unypkg/fruits/releases/download/binutils-2.47-1
@@ -11450,6 +11464,21 @@ H:run=7f143c64308c93957a6ea4aaf0851754b36073aef2dcea379dc961b49069b702 lib=046c7
 provides:libnftnl.so.11
 needs:libmnl.so.0
 
+P:libnftnl
+V:1.3.2-15
+U:https://github.com/unypkg/fruits/releases/download/libnftnl-1.3.2-15
+A:run lib dev
+D:libmnl/1.0.5-25
+R:lib=libmnl/1.0.5-25:lib run=libnftnl/1.3.2-15:lib
+B:glibc/2.44-27 libmnl/1.0.5-25 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:6a0ab51fc5be20bd7ae129d036be35f4f98e1787
+t:1798817922
+Z:run=417 lib=84396 dev=9597
+H:run=f4b1b95e5b7a753a84bf0ecf34c80ac4490d3384e88321217fd885e262e863f3 lib=1046aa1ad54695086722ea702cf8a647e40d7cc379ba09dfd412e25817836224 dev=552bda56c210d325a17f6984adfbdaa143e846994d552e85eb8ff8fce122e289
+provides:libnftnl.so.11
+needs:libmnl.so.0
+
 P:libnsl
 V:2.0.1-1
 U:https://github.com/unypkg/fruits/releases/download/libnsl-2.0.1-1
@@ -12964,6 +12993,19 @@ C:8e14dcc9d33360a635d94fd4e39d1a1a46c32c78
 t:1798575172
 Z:run=133997 lib=25341 dev=46300
 H:run=333c1b72b158def05a919a32bedf35b8fd73065c0f6580bc6913d84a6003c4ba lib=38a1a60036a1058b50f061fad7a0b7aca54e43b6b9020ddb512fc75f2cbb44b2 dev=94ee5cc9d3aca1158d72e3323a62a6f4de1ab5549b3e4e81078462ff5235d08c
+provides:liburing-ffi.so.2 liburing.so.2
+
+P:liburing
+V:2.16-2
+U:https://github.com/unypkg/fruits/releases/download/liburing-2.16-2
+A:run lib dev
+R:lib=- run=liburing/2.16-2:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:8e14dcc9d33360a635d94fd4e39d1a1a46c32c78
+t:1798817908
+Z:run=132672 lib=25321 dev=46462
+H:run=9181c364c51935556028e1c9727d13f0f1b33033708fa9c6a7a487027d77f15a lib=23f0071a4fcca5c023d9f4e5d22f5ce6a7bc51b26025b56642e857ee3e2b8b02 dev=6c376b20dd6c3ebf091bf9a247144e10d89b264f236dc9813fb2ddc2fff7c9b4
 provides:liburing-ffi.so.2 liburing.so.2
 
 P:libuv
@@ -18546,6 +18588,21 @@ H:run=f4f03741cbe728dd412d5bd342c35daff75de466500d85587cdf6e826efd5dbe lib=24812
 provides:libpcre2-16.so.0 libpcre2-32.so.0 libpcre2-8.so.0 libpcre2-posix.so.3
 needs:libbz2.so.1.0 libreadline.so.8 libz.so.1
 
+P:pcre2
+V:10.50-14
+U:https://github.com/unypkg/fruits/releases/download/pcre2-10.50-14
+A:run lib dev doc
+D:bzip2/1.0.8-22 ncurses/6.6-3 readline/8.3-3 zlib/1.4-28
+R:lib=- run=bzip2/1.0.8-22:lib,ncurses/6.6-3:lib,pcre2/10.50-14:lib,readline/8.3-3:lib,zlib/1.4-28:lib
+B:bzip2/1.0.8-22 glibc/2.44-27 linux-api-headers/7.4-4 readline/8.3-3 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:3ad38f96b143fb58311bd7cbf54b994a5bd23109
+t:1798817948
+Z:run=162871 lib=695883 dev=15855 doc=839989
+H:run=808ab260f340b66e8472ecf14af14c1373df29591d9e33841967910a6445d4ce lib=4d892b5b22428fa5193052dd69c2bdf6217a63934c72d91cffcd0226551872fb dev=29300d78c5f8cb9910af312b10bacf7f23b3d2f4a8b6f0e9c0c1ac4a51bb90b5 doc=72e4a71b614b8ff264c6d1b2d663f52a4333de0023d972f31b19b79e8804a5d8
+provides:libpcre2-16.so.0 libpcre2-32.so.0 libpcre2-8.so.0 libpcre2-posix.so.3
+needs:libbz2.so.1.0 libreadline.so.8 libz.so.1
+
 P:perl
 V:5.44.0-1
 U:https://github.com/unypkg/fruits/releases/download/perl-5.44.0-1
@@ -20069,6 +20126,21 @@ C:3a0c230c5f78af18ece8eaea404157660f0c8eff
 t:1798492593
 Z:run=504613 lib=70408 dev=10737 doc=78683
 H:run=6ae4f260d00e453b473a6516593202f7421802434991e415ccbdce1bca1a3236 lib=6180a0be7e5ef12fd6bed678d866c69ed9b956d0d6d9f9e560c1694a5ef45ed4 dev=75ecda12cdb74b6e054314478f85e0e93feea9abca0a3edee31de0ab8b80da54 doc=62b7e4f57d90fbb424e57eb9fa72c35882133d3308f9b2677e28a5ff6cf978d5
+provides:libproc2.so.1
+needs:libncursesw.so.6
+
+P:procps
+V:4.0.8-24
+U:https://github.com/unypkg/fruits/releases/download/procps-4.0.8-24
+A:run lib dev doc
+D:ncurses/6.6-3
+R:lib=- run=ncurses/6.6-3:lib,procps/4.0.8-24:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 ncurses/6.6-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:3a0c230c5f78af18ece8eaea404157660f0c8eff
+t:1798817938
+Z:run=503741 lib=70473 dev=10718 doc=78638
+H:run=ef1803ba881a059641f61743da5866897e34f827458ad0b187efeb0e391c44c9 lib=51b4fbf73f5b9dc0000b04f13834807f024b2ca779ce6ff511f1f5d72c000601 dev=9996b97be4d18daf4a04c8ec6021d9eb7e7e35fa330b8dec6879535c533a6dcf doc=627732ef87177f752d2dc86c063deee69d1530cca0ea46cf8d59954c7b4eac77
 provides:libproc2.so.1
 needs:libncursesw.so.6
 
@@ -22771,6 +22843,19 @@ C:ed204b9e56cdc33092d9e20ba2c26d8eaf8480b5
 t:1798492618
 Z:run=379 lib=25605 dev=38594
 H:run=42e70c72c35b574b27cc3fb7437e0090f6d4890f26069c33e539dde41d4be462 lib=8e280314eec88fc78f8bbedb094df90422ea4b0e4061e37accd0bebf2fb0a92f dev=567fc1026c12f4929f73a714e232febcabe52d89d0ad47af833c2d325859eb41
+provides:libudns.so.0
+
+P:udns
+V:0.4-28
+U:https://github.com/unypkg/fruits/releases/download/udns-0.4-28
+A:run lib dev
+R:lib=- run=udns/0.4-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:ed204b9e56cdc33092d9e20ba2c26d8eaf8480b5
+t:1798817935
+Z:run=383 lib=25601 dev=38655
+H:run=f09bc2af50b28034298acbd1fd383f7b71aaef643ae026f9be4c21aaf5f9266f lib=3a5e4219ed112828ebdeff19f3684a78797d65e94c6a8eb17020e0bc8b1df478 dev=1838d56c5695c6654d742cec87899a87fac271efbf63e6f4163de4a4905587cf
 provides:libudns.so.0
 
 P:unzip
