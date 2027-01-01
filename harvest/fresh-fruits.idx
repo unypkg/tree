@@ -724,16 +724,16 @@ provides:libidn2.so.0
 needs:libunistring.so.5
 
 P:libinjection
-V:4.0.3-12
-U:https://github.com/unypkg/fruits/releases/download/libinjection-4.0.3-12
+V:4.0.3-13
+U:https://github.com/unypkg/fruits/releases/download/libinjection-4.0.3-13
 A:run lib dev
-R:lib=- run=libinjection/4.0.3-12:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3 python/3.15.3-13
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=libinjection/4.0.3-13:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:40946c5c6a0800a6d6c77d829635e66a6353a934
-t:1798493772
-Z:run=384 lib=78917 dev=92159
-H:run=ef8287a38c59aabc888b805d5a2249dc9165f5799479d9f0890db746e2481531 lib=5839cd42c663d45c6bfa8b815041d03c25c7253d09cab3530811c6463e5de8b1 dev=dff9c8c060cfb5047eda3adfddda258b91003d69417b445df7e71b598a28d220
+t:1798820440
+Z:run=393 lib=78546 dev=93682
+H:run=8de226d2cf049b2e81daf9aabd22a1a4983c3d5dd9afc5d6609b1cf6ebc7c0fd lib=5b4a16a18fbd0341f6e6a882e1564010544ad3688657dfc803209ebb89724bea dev=275fcc751eceb2341a26806f8a0d8ac8137c3d88e03709b867e571cc63ff4a75
 provides:libinjection.so.4
 
 P:libjpeg-turbo
@@ -944,17 +944,17 @@ H:run=1e49e12194d3f35640af143445e87e579454d25c51e5d03c3e25e53d2395160d lib=4c0d6
 provides:libcrypt.so.2
 
 P:libxml2
-V:2.15.4-11
-U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-11
+V:2.15.4-12
+U:https://github.com/unypkg/fruits/releases/download/libxml2-2.15.4-12
 A:run lib dev
-D:ncurses/6.6-2 readline/8.3-2
-R:lib=- run=libxml2/2.15.4-11:lib,ncurses/6.6-2:lib,readline/8.3-2:lib
-B:expat/2.11.0-24 glibc/2.44-26 linux-api-headers/7.4-3 openssl/4.1.1-18 python/3.15.3-13 readline/8.3-2
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:ncurses/6.6-3 readline/8.3-3
+R:lib=- run=libxml2/2.15.4-12:lib,ncurses/6.6-3:lib,readline/8.3-3:lib
+B:expat/2.11.0-25 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 python/3.15.3-14 readline/8.3-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:9fac185ccc0b719eb647db902d5c13c3aaa96263
-t:1798493732
-Z:run=38459 lib=651741 dev=820596
-H:run=16536011c82dec75131f166e982f82c31376f32e52e208e0d6818f635ba9cd49 lib=b62ffe09501e137b766fd07fa9575ce7710fce4fbdc607eb09f6eac57ac91994 dev=d552f812c7b2e336d766b56c348236f719743a9e86611dd5f710cef5ebec8d18
+t:1798820465
+Z:run=38680 lib=650920 dev=818874
+H:run=e2e2b4e845ed9de0cc623a4000c4fabd7f941140b79433ac5ff721cfdd4aa8fa lib=be8e2c17163a46640be35b84f5364d5eda92cc9f944791269b70591983d63fff dev=e867615932a902a05dfa6c8aba1c597d53829bd8ce62137a22ff479d0ec53b9d
 provides:libxml2.so.16
 needs:libhistory.so.8 libreadline.so.8
 
@@ -1722,16 +1722,16 @@ H:run=1f852f62fbe80db16880cc4b418da8d7b63aca289dcaa60a88add7077947e949 lib=fdb9a
 provides:libyajl.so.2
 
 P:yasm
-V:1.3.0-13
-U:https://github.com/unypkg/fruits/releases/download/yasm-1.3.0-13
+V:1.3.0-14
+U:https://github.com/unypkg/fruits/releases/download/yasm-1.3.0-14
 A:run dev doc
 R:run=-
-B:glibc/2.44-26 linux-api-headers/7.4-3 python/3.15.3-13
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:glibc/2.44-27 linux-api-headers/7.4-4 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:4134125a43203fe2cd842d9e322116ce285258a7
-t:1798493757
-Z:run=365894 dev=500130 doc=11006
-H:run=3661cebf2775d23b9bf277c967d9efcc941e72eba0a55a94ff0fb547528e1d04 dev=ad57c77aee7d10fc51e5ed9a26bb11e20fe915687c746eb6eb23a882c6287c36 doc=3b732deaa899dd738749a5cf24e2119b88cc351fdb666f20f3900e4facd2128b
+t:1798820448
+Z:run=366572 dev=502583 doc=11024
+H:run=7b6250a89f2dd44f9b60324286a3bb4058c07e23bfeef201dce763711bcbe0a0 dev=4b098ba5494a0a2cbcca28eeaa076504554a005849cf572046f6c7b48c87429e doc=afe34c21ed1e6fddd29ce21899c4bb64f0679ea3d62631c44b9274739af9e11a
 
 P:yq
 V:4.55.1-14
