@@ -4821,6 +4821,19 @@ Z:run=2154 lib=455934 dev=188358 doc=1400
 H:run=41fb24c892d76298569095ac283ee101e986b8fed6fde7c323428a851c3dd17a lib=9125b0d85891ef6175a9549051a846e6ba52e5672f80e2cbbc37b85d3d869b0c dev=a9131e47ed9d94ccd49ea0f47b191b26bae37b5257d1c704d3afa27d2bf96c18 doc=e3bed52390ded346bc1b93b5876af3abf38c38b3c1f9712a89b295c6657f57e7
 provides:libfreetype.so.6
 
+P:freetype
+V:2.15.0-12
+U:https://github.com/unypkg/fruits/releases/download/freetype-2.15.0-12
+A:run lib dev doc
+R:lib=- run=freetype/2.15.0-12:lib
+B:glibc/2.44-27 libpng/1.6.59-20 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:631ee12ce7693c9ba9ea33f0235da99218045420
+t:1798817815
+Z:run=2151 lib=454361 dev=188116 doc=1401
+H:run=e6a644c76344ae62fccd971dcddc3b461c4af8460ba5f3d35902472bfa16fe84 lib=85b3bcc9d92c94b3195adab92573f2bd35e30f2c72748c0f819d9ce9f5532266 dev=15f1b98352a3a5aedd83db74abaa0ca5a69980990e2d1253758f200d8326d611 doc=be0cdcb17c3bc61d820434ab569ad9874ec62617188fba490a551bb4a7311702
+provides:libfreetype.so.6
+
 P:gcc
 V:16.2.0-1
 U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-1
@@ -20519,6 +20532,21 @@ H:run=a1dd9b2bcaf1f61e010463c607d3a81828b508771946604fbf95ae8bfcdec691 lib=74e00
 provides:libhistory.so.8 libreadline.so.8
 needs:libncursesw.so.6
 
+P:readline
+V:8.3-3
+U:https://github.com/unypkg/fruits/releases/download/readline-8.3-3
+A:run lib dev doc
+D:ncurses/6.6-3
+R:lib=ncurses/6.6-3:lib run=readline/8.3-3:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 ncurses/6.6-3
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:447b8290b3e2e2d117dc8e9cdb83b0dc6448a638
+t:1798817803
+Z:run=480 lib=181159 dev=19520 doc=202190
+H:run=98383296a5bc7156ece9d3772729f55d43c3e679d731d67bed27b7a9594ac3dd lib=663558fd719515a1fd8f39a7a2f48129088161c344dcf6d17c548e1af31e0b03 dev=6448df55bf2d0376c052b4e85ddcb29306f8e59e318dd27620eac5050009a5ac doc=01e0f4b9d79e264b45643ffa919b1381457bcb506adec92fa8c7165ae8b53700
+provides:libhistory.so.8 libreadline.so.8
+needs:libncursesw.so.6
+
 P:rsign2
 V:0.7.0-1
 U:https://github.com/unypkg/fruits/releases/download/rsign2-0.7.0-1
@@ -22154,6 +22182,20 @@ C:8cd214142108c3620d23a5bda1d928ddb0e4e7b8
 t:1798492459
 Z:run=107610 lib=1125968 dev=153222 doc=586211
 H:run=0612d5a70794eec37a2d78e7952dafca42bb7293d2c8ae9c20e69ca2bdc3d97b lib=8f1e77d522c7bf38d63052156db4ebc599eb2cfffe48917d02c305ff02ab2b09 dev=98b2aece44765030ccd8bb34bcc608fc47084a4fc0738653d66fb606d1da64b8 doc=4984e42506601a9f12f64bd58b73b832d7b1a3e2cb84639519e994777d82fac9
+needs:libtcl9.1.so libz.so.1
+
+P:tcl
+V:9.1.0-19
+U:https://github.com/unypkg/fruits/releases/download/tcl-9.1.0-19
+A:run lib dev doc
+D:zlib/1.4-28
+R:lib=zlib/1.4-28:lib run=tcl/9.1.0-19:lib,zlib/1.4-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:8cd214142108c3620d23a5bda1d928ddb0e4e7b8
+t:1798817810
+Z:run=104708 lib=1128110 dev=154605 doc=584809
+H:run=fc4d4dc3827997de0eb4352dfef61fc0b315937e8f3426931d974c5e05cf7c53 lib=5733bc0ba073181715d9a48119117d93c299b3df1d86921c654c92ac68a3ec78 dev=a083cd9b8ea77e937bd869992606d0dfc3a8bd65663373297f7073399e940a36 doc=ae07604b8089562653eb1a06f08b64f60f434541855d14800821558747f89827
 needs:libtcl9.1.so libz.so.1
 
 P:texinfo
