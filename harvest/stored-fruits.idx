@@ -1046,6 +1046,21 @@ H:run=e36e3e3ea06c46ee10c26566ef49b4c1d3c5650613a3ba32529dcaa013e95361 lib=65c9b
 provides:libbfd-2.47.0.20261215.so libctf-nobfd.so.0 libctf.so.0 libdep.so libgp-collector.so libgp-collectorAPI.so libgp-heap.so libgp-iotrace.so libgp-sync.so libgprofng.so.0 libopcodes-2.47.0.20261215.so libsframe.so.3
 needs:libgcc_s.so.1 libstdc++.so.6 libz.so.1 libzstd.so.1
 
+P:binutils
+V:2.47-13
+U:https://github.com/unypkg/fruits/releases/download/binutils-2.47-13
+A:run lib dev doc
+D:gcc/16.2.0-13 zlib/1.4-28 zstd/1.6.0-22
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,zlib/1.4-28:lib,zstd/1.6.0-22:lib run=binutils/2.47-13:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,zlib/1.4-28:lib,zstd/1.6.0-22:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28 zstd/1.6.0-22
+T:glibc/2.44-27 binutils/2.47-13 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:-
+t:1798818029
+Z:run=4549026 lib=1872464 dev=1251207 doc=163547
+H:run=4e8cd46585355b989cf60375309edf1861bccdbcbcad805a512a7688a02c59a7 lib=36548befc2230207ef93516bfd484397512435cc7ed4b52b4c35ece2ba373202 dev=9eee73bc289eb27ab87e3fa3688ea6462d0fbd018301a4a4ef9b22848bd15da6 doc=87ab4cbfe47f8ad3f8a19ec5af81c5330e1f03b4f4e302b599fb08889d14c158
+provides:libbfd-2.47.0.20261215.so libctf-nobfd.so.0 libctf.so.0 libdep.so libgp-collector.so libgp-collectorAPI.so libgp-heap.so libgp-iotrace.so libgp-sync.so libgprofng.so.0 libopcodes-2.47.0.20261215.so libsframe.so.3
+needs:libgcc_s.so.1 libstdc++.so.6 libz.so.1 libzstd.so.1
+
 P:bison
 V:3.8.2-1
 U:https://github.com/unypkg/fruits/releases/download/bison-3.8.2-1
@@ -24942,6 +24957,18 @@ C:no-commit
 t:1798492705
 Z:run=192575
 H:run=625e943894b549f4a914c441c9fb5a99efbcdf6a08ae3bab1dc8190d5833f72a
+
+P:zip
+V:3.0-25
+U:https://github.com/unypkg/fruits/releases/download/zip-3.0-25
+A:run
+R:run=-
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:no-commit
+t:1798818034
+Z:run=194266
+H:run=a20d524d58baf91dde50688cbae6981b01070a188b1b29d646ead18bff29a1ec
 
 P:zlib
 V:1.4-1
