@@ -585,16 +585,16 @@ H:run=f541d096bdd15418041e50c2dfd9893cda4a777c1bfb91ce8aa34d589d1995b7 doc=56058
 needs:libncursesw.so.6
 
 P:libaio
-V:0.3.113-27
-U:https://github.com/unypkg/fruits/releases/download/libaio-0.3.113-27
+V:0.3.113-28
+U:https://github.com/unypkg/fruits/releases/download/libaio-0.3.113-28
 A:run lib dev
-R:lib=- run=libaio/0.3.113-27:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=libaio/0.3.113-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:1b18bfafc6a2f7b9fa2c6be77a95afed8b7be448
-t:1798492445
-Z:run=380 lib=3185 dev=2702
-H:run=44088e8d55e69f9be169ccb89a34b9161d052ebb95db23590bee5591033e6198 lib=caae071784363a7cae2c5fadeb19aba4fa31a2f4d82129b703560f1260eb8b89 dev=8b2684ecbcfbc8e39bd58df187581061649a3981134da5e8c50b61c51bd28cdb
+t:1798817835
+Z:run=374 lib=3211 dev=2710
+H:run=a35701e133d4d8f122ac9474e1d78462132811548cc28db7018a1181986403ed lib=7da08b689702e87248749be44f1d6d5c2daab357339dce1116895fd5d7cbfd42 dev=13217914fb67e385dd083081aaf50357f634b0e771fa2498f500ec4f2d6a84d3
 provides:libaio.so.1
 
 P:libarchive
@@ -613,16 +613,16 @@ provides:libarchive.so.13
 needs:liblzma.so.5 libxml2.so.16 libz.so.1 libzstd.so.1
 
 P:libbcrypt
-V:39.55ff6434-14
-U:https://github.com/unypkg/fruits/releases/download/libbcrypt-39.55ff6434-14
+V:39.55ff6434-15
+U:https://github.com/unypkg/fruits/releases/download/libbcrypt-39.55ff6434-15
 A:run dev
 R:run=-
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:55ff64349dec3012cfbbb1c4f92d4dbd46920213
-t:1798492522
-Z:run=321 dev=16217
-H:run=b1f88f8820680ed1495915aeb0f05b6b67fa7dc5e372c3f4b49abe6e345de352 dev=453a0d641afa96466ee73aaa1f7a7ac33d7a0b546e85882b335551e43e08b3e5
+t:1798817838
+Z:run=337 dev=16215
+H:run=e7b8d3b3f9a0651b2443c0457129e58e4c4d82e22c070faf75cae56a4756bcb2 dev=004b95d238160a47b93af944fe7ff2234f69f5c34100b43343f17d45239b7c5e
 
 P:libbpf
 V:1.8.0-7
@@ -640,16 +640,16 @@ provides:libbpf.so.1
 needs:libelf.so.1 libz.so.1
 
 P:libcap
-V:sig.libcap.2.78-2
-U:https://github.com/unypkg/fruits/releases/download/libcap-sig.libcap.2.78-2
+V:sig.libcap.2.78-3
+U:https://github.com/unypkg/fruits/releases/download/libcap-sig.libcap.2.78-3
 A:run lib dev doc
-R:lib=- run=libcap/sig.libcap.2.78-2:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=libcap/sig.libcap.2.78-3:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:8547eb27aec3bd0c137c4c2cfa915b176d3f9f1a
-t:1798492505
-Z:run=26530 lib=27861 dev=5281 doc=29355
-H:run=6af0ff9d3541418007f772001ef61859ad27e90addce1c61ad736efe17eae952 lib=dafcd4c1347085a7ae6904525ccf9ff51c48d9b989c780d21170b7dec78d9e34 dev=fa18a9ff18753483b0639abea54a2d42eb7ca591e6d5b90f1b5d5188a9e557db doc=e09a33266f767998ebc594074efa92ca277eb0467e9d0c5dcf49c706c522b399
+t:1798817840
+Z:run=26690 lib=27812 dev=5269 doc=29467
+H:run=cc61dc47ef7dbedf32647dcbdab7391fab159868cddbd0ddad5a3214c21ab521 lib=1141b99809777684189cd950e1a87ce7dfac34deebafb83f122b37ab0105dcd2 dev=653ea7ce7d1a44020566253104925f79a725e72ddde303be2b50b3c784f3aea9 doc=9d0a901ca527951103846c7b079c6256507eb283952506be5e7fa122f17978b9
 provides:libcap.so.2 libpsx.so.2
 
 P:libevent
