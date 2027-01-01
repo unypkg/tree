@@ -176,16 +176,16 @@ H:run=ba238a7a010504a18dacd70101aa314e440adcfccc6f710839dc52adad255104
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:crowdsec-firewall-bouncer
-V:0.0.38-5
-U:https://github.com/unypkg/fruits/releases/download/crowdsec-firewall-bouncer-0.0.38-5
+V:0.0.38-6
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-firewall-bouncer-0.0.38-6
 A:run
 R:run=-
-B:git/2.98.0-3 glibc/2.44-26 go/1.27.5-23 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:git/2.98.0-4 glibc/2.44-27 go/1.27.5-24 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:20bd97a219259190229261b601e9f722178ac40d
-t:1798494986
-Z:run=6321367
-H:run=f3aa10b8713bc228e52ffc8cef1a58ee67d83127c0d84f711f8b54c911e01b15
+t:1798821069
+Z:run=6321128
+H:run=4e7a91fda9fa55b03cecec1d3bd883a57f3a949c77c4fa99e59236984082c796
 
 P:crowdsec-openresty-bouncer
 V:1.2.5-16
