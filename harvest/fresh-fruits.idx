@@ -270,17 +270,17 @@ provides:lib01_acl_plugin.so lib02_imap_acl_plugin.so lib02_lazy_expunge_plugin.
 needs:libbz2.so.1.0 libcrypt.so.2 libcrypto.so.4 libicui18n.so.77 libicuuc.so.77 liblz4.so.1 libssl.so.4 libz.so.1 libzstd.so.1
 
 P:elfutils
-V:0.197-13
-U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-13
+V:0.197-14
+U:https://github.com/unypkg/fruits/releases/download/elfutils-0.197-14
 A:run lib dev doc
-D:gcc/16.2.0-13 libarchive/3.8.11-9 libxml2/2.15.4-11 xz/5.8.5-27 zlib/1.4-27 zstd/1.6.0-21
-R:lib=zlib/1.4-27:lib run=elfutils/0.197-13:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libarchive/3.8.11-9:lib,libxml2/2.15.4-11:lib,xz/5.8.5-27:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib
-B:curl/8.24.0-13 glibc/2.44-26 libarchive/3.8.11-9 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gcc/16.2.0-13 libarchive/3.8.11-10 libxml2/2.15.4-12 xz/5.8.5-28 zlib/1.4-28 zstd/1.6.0-22
+R:lib=zlib/1.4-28:lib run=elfutils/0.197-14:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libarchive/3.8.11-10:lib,libxml2/2.15.4-12:lib,xz/5.8.5-28:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib
+B:curl/8.24.0-14 glibc/2.44-27 libarchive/3.8.11-10 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:9f0a0fd09d338436fb8e8ae243d71a438981104c
-t:1798494822
-Z:run=601251 lib=363898 dev=535684 doc=62395
-H:run=f1372946523f5f745681dabb7e3eb2cf6573edbf2b8107e3334980e0dd5d7434 lib=ab4e40300855c84670a814d0490aa46c57df99aa223643102617f4c620228899 dev=8ba0b43eaf31ace2866ba1d445aecfa7db09115d36dda89ff166ad6423f6b5d1 doc=b9501a0eac54114579a57b3c89815ae3598b2a4cae8134b60e1c3c40e2382d40
+t:1798820851
+Z:run=596299 lib=363298 dev=537865 doc=62012
+H:run=2d4ee23544d4a7e2c1541f1958ff6ee51d3ae3be4d6c889819eb34cb0bbf43cd lib=c9b4d085b948743cd5499399c4fd67562b8308e323b97f2127879b49e258f7a0 dev=20a38dc92ff9dfc1c1f07b55071eb8040b74508b2f05854f6baef2e5c4855726 doc=7c5c7b4d0b1191a9eabe5a71ad9bd0e9496898640e7aeca7c4df07e586fe09d7
 provides:libasm.so.1 libdw.so.1 libelf.so.1
 needs:libarchive.so.13 libgcc_s.so.1 libstdc++.so.6 libz.so.1
 
