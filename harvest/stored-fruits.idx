@@ -19123,6 +19123,21 @@ H:run=8ccdbc68e086168d0fd26be3e08344228100642926d71f18aaffca28a8c547a4
 provides:libluajit-5.1.so.2
 needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
 
+P:openresty
+V:1.31.11.1-28
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.11.1-28
+A:run
+D:gcc/16.2.0-15 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+R:run=gcc/16.2.0-15:lib-gcc,openssl/4.1.1-20:lib,pcre2/10.50-14:lib,zlib/1.4-28:lib
+B:dos2unix/7.5.7-27 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:a1ffaacc337e50b21c0fae6527c8717f699913e5
+t:1798825010
+Z:run=5164378
+H:run=a67fcec4bca82edfcbcda8edc2c807d39598f0cb21641a70b94a7fdf61853e14
+provides:libluajit-5.1.so.2
+needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
+
 P:openssl
 V:3.5.10-1
 U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-1
