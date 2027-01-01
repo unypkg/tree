@@ -5066,6 +5066,21 @@ H:run=a3f63d8ff677744260026c869a4e250ed998897e3450f42b476b50e3c289cfaa lib=b68d1
 provides:libasan.so.8 libatomic.so.1 libcc1.so.0 libcc1plugin.so.0 libcp1plugin.so.0 libgcc_s.so.1 libgomp.so.1 libhwasan.so.0 libitm.so.1 liblsan.so.0 liblto_plugin.so libquadmath.so.0 libssp.so.0 libstdc++.so.6 libtsan.so.2 libubsan.so.1
 needs:libgmp.so.10 libmpc.so.3 libmpfr.so.6 libz.so.1 libzstd.so.1
 
+P:gcc
+V:16.2.0-15
+U:https://github.com/unypkg/fruits/releases/download/gcc-16.2.0-15
+A:run lib lib-atomic lib-gcc lib-gomp lib-stdcxx dev doc
+D:glibc/2.44-27 gmp/6.3.0-28 mpc/1.4.1-12 mpfr/4.2.2-20 zlib/1.4-28 zstd/1.6.0-22
+R:lib=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx lib-atomic=- lib-gcc=- lib-gomp=- lib-stdcxx=gcc/16.2.0-15:lib-gcc run=gcc/16.2.0-15:lib,gcc/16.2.0-15:lib-atomic,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-gomp,gcc/16.2.0-15:lib-stdcxx,glibc/2.44-27:dev,gmp/6.3.0-28:lib,mpc/1.4.1-12:lib,mpfr/4.2.2-20:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib
+B:binutils/2.47-13 glibc/2.44-27 gmp/6.3.0-28 linux-api-headers/7.4-4 mpc/1.4.1-12 mpfr/4.2.2-20 zlib/1.4-28 zstd/1.6.0-22
+T:glibc/2.44-27 binutils/2.47-13 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:1831ac03fd08e3400c16b29f21762e6b326a618d
+t:1798819199
+Z:run=76816191 lib=1749840 lib-atomic=11981 lib-gcc=90159 lib-gomp=176065 lib-stdcxx=1031364 dev=43533710 doc=2278618
+H:run=260d2e59eeb6ce124056bf09701519ac0166ab81224677ffbc94ddd9a6706116 lib=4f1901ce733c00402b912169b3ca3ab63c1d9ec9b6f1c9ed3617d8173f4b3bb1 lib-atomic=cc03029c88a443a40bff63bd43ffbe1f9424f1f4f24926923a36da728a5108bc lib-gcc=44383e3de881b2e1fe1f1055f455b2b56756c63ed659efa9022c067186f2cfd1 lib-gomp=ff2181a801c6795790e50fc0dbdd42f19aaec18f6ce08cc4b719f9dc73e58915 lib-stdcxx=5e6beebb98973bbba1670af3fcaf05b4c0c1fd16f20d0086bc8080305c782e58 dev=fad4a38b5e6cb3b079fb6ae3415d201c927492774872a2009eb4ed3f97dc873f doc=89c0e2032704c325a18323385be9ec3553dc02e43b36be7dd3206f707d9bfa1e
+provides:libasan.so.8 libatomic.so.1 libcc1.so.0 libcc1plugin.so.0 libcp1plugin.so.0 libgcc_s.so.1 libgomp.so.1 libhwasan.so.0 libitm.so.1 liblsan.so.0 liblto_plugin.so libquadmath.so.0 libssp.so.0 libstdc++.so.6 libtsan.so.2 libubsan.so.1
+needs:libgmp.so.10 libmpc.so.3 libmpfr.so.6 libz.so.1 libzstd.so.1
+
 P:gdb
 V:18.1-1
 U:https://github.com/unypkg/fruits/releases/download/gdb-18.1-1
