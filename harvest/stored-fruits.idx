@@ -23063,6 +23063,19 @@ Z:run=6044481 lib=5111356 dev=58801 doc=474696
 H:run=3e60e3fef1252ce1200ee0b41eb8bcb7b78764330db9eed57a49a709d0a07f44 lib=ffa4a46ea374258c0f75d00d4ccd205da22cf96a3c7a3e246fe0806d0bea1e3d dev=ab7ff07a0eb573c584d2ec4c038964d99b011eceea9d79fe6648cdc5918d46e8 doc=f7eb242e229bae9b43600e11507e78bb436d006405f59a66c5eef9f10869cb57
 provides:libnss_myhostname.so.2 libnss_mymachines.so.2 libnss_resolve.so.2 libnss_systemd.so.2 libsystemd-core-263.so libsystemd-shared-263.so libsystemd.so.0 libudev.so.1
 
+P:systemd
+V:263-4
+U:https://github.com/unypkg/fruits/releases/download/systemd-263-4
+A:run lib dev doc
+R:lib=- run=systemd/263-4:lib
+B:cmake/4.5.2-4 curl/8.24.0-14 glibc/2.44-27 gperf/3.3-22 libarchive/3.8.11-10 libbpf/1.8.0-8 libidn2/2.3.8-14 linux-api-headers/7.4-4 ninja/1.13.2-10 openssl/4.1.1-20 pcre2/10.50-14 python/3.15.3-14 util-linux/2.42.4-18
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:c01fc432079fd11d80c7bc1f942dcb833db37fbb
+t:1798821886
+Z:run=6049447 lib=4944360 dev=58826 doc=474982
+H:run=ffb07372a93a37832318f2ae8ba99e7bf0fb61c6c28a7e93f8d5a28dfdfb938e lib=0ea2c47a7b22352f38d503564fafb58cbb62bff8057902f53d30499a87adb827 dev=5df18b164dea318bcec4d59a82cbaa322c787433cebb2a4e1b9680c41ad25178 doc=da7f95b6f6f726d4630ecd57f491f6a4024408d2a80bb74197e8e2347d108686
+provides:libnss_myhostname.so.2 libnss_mymachines.so.2 libnss_resolve.so.2 libnss_systemd.so.2 libsystemd-core-263.so libsystemd-shared-263.so libsystemd.so.0 libudev.so.1
+
 P:tcl
 V:9.1.0-1
 U:https://github.com/unypkg/fruits/releases/download/tcl-9.1.0-1
