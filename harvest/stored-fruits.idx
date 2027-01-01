@@ -14533,6 +14533,19 @@ Z:run=93874 lib=64850 dev=236945 doc=3710
 H:run=7313a6e867dd5df470c294ef48a2367a9f07bd4b6213269940ab5b3b067a2f1c lib=07563fd637eabfb6ef8df06be0ac57e7b21c1cbc78ad3910e228b1c415c06fce dev=3cd1b6b62538cbda135a7be7435fb1fe08bde285e597595daf193c0f61c2663f doc=2650340b190a831e0f5a89ab8e3a2a2705887c250a6315d3714dbe90b4e2822d
 provides:liblmdb.so.1
 
+P:lmdb
+V:1.0.4-24
+U:https://github.com/unypkg/fruits/releases/download/lmdb-1.0.4-24
+A:run lib dev doc
+R:lib=- run=lmdb/1.0.4-24:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:78c43e3680c19fd2d3096ca4d8a79a9788b162e5
+t:1798817686
+Z:run=94406 lib=64839 dev=239367 doc=3733
+H:run=324c59331984eeecce1b238395c042c288b35ad33d83d787abbbe59324df9a04 lib=0a0e43505025f503902a8e5a7face7276d1a5296629e4681c75d52dc4e64f8cc dev=7fe734bd7d3b65dbe254b495040622a332eb0b4aa3f87ba0cfb86b02f45c27aa doc=56e3b2c54a07975ab3bbd2e0a42166123a19771499dbf3c36a3c9bc064e62cf6
+provides:liblmdb.so.1
+
 P:luajit
 V:2.1.3093.b82d612f-1
 U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-1
