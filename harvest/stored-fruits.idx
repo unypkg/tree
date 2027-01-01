@@ -365,6 +365,19 @@ Z:run=23039 lib=18934 dev=113192
 H:run=089a3e98bd16d1f91a662ba65dc0b33bf76ccc420ced59608ae129cf90f8f022 lib=8bbfd2a422d3835137a2ec159ab958396c17ff3cefc94afa8895735c5a3b26b7 dev=6b238177f95196053f1d69767545bdb28067a10546c67262ce5b395e91642c9f
 provides:libargon2.so.1
 
+P:argon2
+V:20190702-26
+U:https://github.com/unypkg/fruits/releases/download/argon2-20190702-26
+A:run lib dev
+R:lib=- run=argon2/20190702-26:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:62358ba2123abd17fccf2a108a301d4b52c01a7c
+t:1798817593
+Z:run=23420 lib=19294 dev=113680
+H:run=ba8cc35d01fdae8d82e33f881331ab3d4c0968804a731f00a044ae718fb2cf53 lib=610a63c954785c6a6db5d62a16e2d8d765b6a617ab891f561c89351df6225661 dev=f71dc28c53e869bef44956dbfe98545abcceff697405a2ae2c775f15a92f510b
+provides:libargon2.so.1
+
 P:autoconf
 V:2.73-1
 U:https://github.com/unypkg/fruits/releases/download/autoconf-2.73-1
@@ -1888,6 +1901,19 @@ C:75a94bea3918e612b879d6a11ca64b8689526147
 t:1798492202
 Z:run=22348 lib=37434 dev=127920 doc=9466
 H:run=9932d809635abf41ee3a26ccc35143801a6068f0c8fca63eda5cf258231315ad lib=7f030d08d2d5dd2f73add7aaf33b5bfb157b2886cdf1e028b2afac26c52e1202 dev=799dc8138891f05190758d003bfc19f7e788fd6cdbf05ae9f5c5f90b79ff16cc doc=0266748f94e33eda50972ab4784d31eae5de9fc19e14fc26fbb1c900eaf7e6b3
+provides:libbz2.so.1.0
+
+P:bzip2
+V:1.0.8-22
+U:https://github.com/unypkg/fruits/releases/download/bzip2-1.0.8-22
+A:run lib dev doc
+R:lib=- run=bzip2/1.0.8-22:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:75a94bea3918e612b879d6a11ca64b8689526147
+t:1798817595
+Z:run=22217 lib=37441 dev=127588 doc=9501
+H:run=cd8fe4aadbfc1839f078d3ce31103823516387f4d97d751588897d95bae42205 lib=e94b1d38d30aec27c4928321b2286b5bb93a377b5655070002e12b3226cc5fe2 dev=37b06fb699c7afa8039e64ebc6e21ed379c15abeed567f00602f7720ee2330eb doc=30e4e04b9fed0752ab05864cbed7c2a28add9922bf96fdfdb4de685ccfe72444
 provides:libbz2.so.1.0
 
 P:cmake
@@ -9700,6 +9726,19 @@ Z:run=378 lib=32247 dev=7315 doc=2412
 H:run=04b9d32bf391140fcd6c009a8ef6bd576d6f994fad19fbd96bdff65b8455c7c7 lib=5834d343e133cc002592b1d746b256be6701ff72182c6c70589baf4566ce89cf dev=de404a43e24bbf3d14ca1eedd453bb7419d665f0661f98d9db8d1f91fb164e8e doc=76ce97924bdc4cced813024659a98f630b7aa5da351d3a397b9e93758c0c1ebc
 provides:libffi.so.8
 
+P:libffi
+V:3.8.3-24
+U:https://github.com/unypkg/fruits/releases/download/libffi-3.8.3-24
+A:run lib dev doc
+R:lib=- run=libffi/3.8.3-24:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:423365e0f7db3a8fc7477ab072ad4a1e89681db5
+t:1798817606
+Z:run=380 lib=32262 dev=7334 doc=2418
+H:run=fae47ce9fd2a3b8fafcdfde3a0c4fc17d7195edef63d4aa93eb9dee7bf40663d lib=5986f99726d450575a380f1f34935f00528626764eb8c1917f98dfe8cea13354 dev=bc19f1fe1bff273884a57b9dd32e8302fdd9643f0a7d72ef1422bbab02c2ea38 doc=81b4bc09e6383661e587509bc029bc7d88f2421d6ae1aa98f2734584f4eedc98
+provides:libffi.so.8
+
 P:libgd
 V:2.3.3-1
 U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-1
@@ -12955,6 +12994,19 @@ Z:run=378 lib=113504 dev=23676
 H:run=64b6c29d6effc8c9ee693723103799632b74cfb2b13096c1f43e746ff46f91f8 lib=93722a6d0684601cd55c3162c8bfd1baf03c44e639ace14354a86b23146919ec dev=88eff777ae3433f3e26308411b608a2cdb25055df29ab0b68031c55877ff499d
 provides:libuv.so.1
 
+P:libuv
+V:1.53.0-24
+U:https://github.com/unypkg/fruits/releases/download/libuv-1.53.0-24
+A:run lib dev
+R:lib=- run=libuv/1.53.0-24:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:b2f1760973bfaed11a0b8e76b321b9620f8e76f8
+t:1798817605
+Z:run=404 lib=113520 dev=23652
+H:run=f024a06277730c53128ac20fa3d87631a2e6c559352fca4814df3610b0a7224f lib=7414778ffa712536ae91af02931b550c39b028210923f18808f7d66f7335643d dev=b7a63e6951b368e0500c39bf06daaf22932519ea48518c24de8750ede8323a9f
+provides:libuv.so.1
+
 P:libwebp
 V:1.6.0-1
 U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-1
@@ -13171,6 +13223,19 @@ C:db70b42bd7b2a5b00a8580c8dec0aa66791c950a
 t:1798492219
 Z:run=376 lib=93592 dev=4403 doc=11569
 H:run=3a7cc269a0a302a49883bfd7d8771515d8f1694ce02bae374f74ea4d03aa4812 lib=1b1ffb8f310ae72928e149e8ad20e8a64c8ef07c7280285bd240312568fcbf3b dev=c9c8f38b6cb50b058de82694e2014a9bbad27f72f5d6e3487a895973ba28d260 doc=bfbd0e52b655dc107d05a81ddcbaffbef28921147c029250297fa84514af52e5
+provides:libcrypt.so.2
+
+P:libxcrypt
+V:4.5.2-3
+U:https://github.com/unypkg/fruits/releases/download/libxcrypt-4.5.2-3
+A:run lib dev doc
+R:lib=- run=libxcrypt/4.5.2-3:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:db70b42bd7b2a5b00a8580c8dec0aa66791c950a
+t:1798817610
+Z:run=384 lib=93585 dev=4379 doc=11623
+H:run=1e49e12194d3f35640af143445e87e579454d25c51e5d03c3e25e53d2395160d lib=4c0d6eee4c5dc6e5e9a60f08b3ffbc5035f18a942ce779b50f52d2fcb9bbccc0 dev=1c05510af783a11d6165c06fa87768639e2427c6a59c5bc85d97ba16b05ce0b6 doc=5fff25150962a5d35c384617acaac80252eb82c5290ee8d4518e61df3303f258
 provides:libcrypt.so.2
 
 P:libxml2
@@ -16757,6 +16822,19 @@ Z:run=383 lib=91043 dev=42354 doc=33251
 H:run=cff5f38475a32a9247c5c2dbc17ec6e8a4e7783e61318f810db7e88aad4b0506 lib=68954ac473a1963e828b80b1079a33b44fb93834cdfa797f561187a30b7d368d dev=d9896ca720930d1e9a8552ea818876ff9ddfac361f1f0adf6384e38c88348115 doc=c498ef7f9e3b07cd462752a85323b5febcbeea2e7c6d1efdd047f180340c3554
 provides:libnghttp2.so.14
 
+P:nghttp2
+V:1.71.0-26
+U:https://github.com/unypkg/fruits/releases/download/nghttp2-1.71.0-26
+A:run lib dev doc
+R:lib=- run=nghttp2/1.71.0-26:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:2f414c395d02b52042a9435687ae9132a04603a5
+t:1798817599
+Z:run=390 lib=91072 dev=42337 doc=33203
+H:run=2ff7353525b4b97964d4ff954b7e0245a400cd9d9a4db68c2cd5814f7304367f lib=bc81d657c8274b32e0f54cfab4a1dc95bfd178702ae2902a5ddfa109c1d275a4 dev=4012617a34a07aba7f8ff5959cb10910e6a150dc077abdffb6faa2e8202d0d53 doc=6409051c48f20018b264ca46fb012888ba9ff90d05e278f79030c4daa3dc579f
+provides:libnghttp2.so.14
+
 P:ninja
 V:1.13.2-1
 U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-1
@@ -17192,6 +17270,19 @@ C:4ef89209a239c1aea328cf13c05a2807e5c146d1
 t:1798492246
 Z:run=1021 lib=207879 dev=238121
 H:run=692f27fc08c96ad51d680a5b8f38138aa682e47a819425da955749fadf7a7552 lib=e99b10c1a71f8445d5cb2c483061f371281ed86e9db12b82a2a5fc08e96a3f6e dev=c59906ef4a6ccfd4af3526665ce526a054d068846fb1c4be01ec0dcdbca1b6f4
+provides:libonig.so.5
+
+P:oniguruma
+V:6.9.10-27
+U:https://github.com/unypkg/fruits/releases/download/oniguruma-6.9.10-27
+A:run lib dev
+R:lib=- run=oniguruma/6.9.10-27:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:4ef89209a239c1aea328cf13c05a2807e5c146d1
+t:1798817610
+Z:run=1030 lib=207998 dev=240056
+H:run=a210625a5229c667c0a29974f803fd09b42be7ec8f3888585621366f148a6e23 lib=305c7546a80d9b505d8670ca36303724815b5f2ced40f3294c1e60e1ebf12b5b dev=62e9317dd4c2845c15db7b4418dcc210cd7240bb4dd10740d656dba111b42d19
 provides:libonig.so.5
 
 P:openldap
@@ -23589,6 +23680,19 @@ C:80e7533bc96c65e7918d5ba09bb46c2d2d9e7c77
 t:1798492210
 Z:run=205204 lib=115268 dev=55089 doc=110228
 H:run=0cadac5f59b19cd99ab5c7b07ef399e364c6c2cd6b3aa5074a93d6c2bab4f8d9 lib=5f4aef60087ff9a351e857818326dead60e2ea34e8f7afaa00c256f3cd5018c2 dev=8d19fcbafca69b97af660b0ae43166411ef1b21ff6bd13c0a3432f3fe2d264e2 doc=9a7a5ed7f309b362780f6467a2d562515576ef9fa939c89a73a0c454ded2410a
+provides:liblzma.so.5
+
+P:xz
+V:5.8.5-28
+U:https://github.com/unypkg/fruits/releases/download/xz-5.8.5-28
+A:run lib dev doc
+R:lib=- run=xz/5.8.5-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:80e7533bc96c65e7918d5ba09bb46c2d2d9e7c77
+t:1798817599
+Z:run=205677 lib=115312 dev=54885 doc=109897
+H:run=36e232a17a14104b6eaafcd4acffe6b3cc9cde0b42bf4c53c6823cea29fcf75a lib=f3b6689efa1945306646c6b7cf16d990cbb3082cb43328b9c458fe0457149c43 dev=5f2f2ebc144f3550c1be8f1f26e2d42eed2f87cca040a2e6ef46529ba7aef78e doc=55e8c0f6fd15d0ebd15d6bb29edbc914f8dad89f2c5d5a188fbc41f30828be55
 provides:liblzma.so.5
 
 P:yajl
