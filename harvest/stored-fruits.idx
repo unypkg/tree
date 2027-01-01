@@ -7848,6 +7848,21 @@ H:run=e3d4a9ced2de95d8d7ef65aab323025855dfa602b7b51eb8e0c6ccf3c5d0580a lib=ed551
 provides:aai.so analyze.so art.so ase.so ashlar.so avs.so bayer.so bgr.so bmp.so braille.so c2pa.so cals.so caption.so cin.so cip.so clip.so cmyk.so cube.so cut.so dcm.so dds.so debug.so dib.so dng.so dot.so dpx.so ept.so farbfeld.so fax.so fits.so fl32.so ftxt.so gif.so gradient.so gray.so hald.so hdr.so histogram.so hrz.so html.so icon.so info.so inline.so ipl.so jnx.so jpeg.so json.so kernel.so label.so libMagick++-7.Q16HDRI.so.5 libMagickCore-7.Q16HDRI.so.10 libMagickWand-7.Q16HDRI.so.10 mac.so magick.so map.so mask.so mat.so matte.so meta.so miff.so mono.so mpc.so mpr.so msl.so mtv.so mvg.so null.so ora.so otb.so palm.so pango.so pattern.so pcd.so pcl.so pcx.so pdb.so pdf.so pes.so pgx.so pict.so pix.so plasma.so pnm.so ps.so ps2.so ps3.so psd.so pwp.so qoi.so raw.so rgb.so rgf.so rla.so rle.so scr.so sct.so sf3.so sfw.so sgi.so sixel.so stegano.so strimg.so sun.so svg.so tga.so thumbnail.so tiff.so tile.so tim.so tim2.so ttf.so txt.so uil.so url.so uyvy.so vicar.so vid.so video.so viff.so vips.so wbinfo.so wbmp.so webp.so wpg.so xbm.so xc.so xcf.so xpm.so xps.so yaml.so ycbcr.so yuv.so
 needs:libfreetype.so.6 libgcc_s.so.1 libgomp.so.1 libjpeg.so.62 libltdl.so.7 libstdc++.so.6 libtiff.so.6 libwebp.so.7 libwebpdemux.so.2 libwebpmux.so.3 libxml2.so.16
 
+P:imagemagick
+V:7.1.2.39-4
+U:https://github.com/unypkg/fruits/releases/download/imagemagick-7.1.2.39-4
+A:run lib dev doc
+D:freetype/2.15.0-12 gcc/16.2.0-15 libjpeg-turbo/3.2.2-4 libtiff/4.7.2-16 libtool/2.6.2-9 libwebp/1.6.0-16 libxml2/2.15.4-12
+R:lib=freetype/2.15.0-12:lib,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-gomp,gcc/16.2.0-15:lib-stdcxx,libjpeg-turbo/3.2.2-4:lib,libtiff/4.7.2-16:lib,libtool/2.6.2-9:lib,libwebp/1.6.0-16:lib,libxml2/2.15.4-12:lib run=freetype/2.15.0-12:lib,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-gomp,gcc/16.2.0-15:lib-stdcxx,imagemagick/7.1.2.39-4:lib,libtool/2.6.2-9:lib,libxml2/2.15.4-12:lib
+B:curl/8.24.0-14 freetype/2.15.0-12 glibc/2.44-27 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 libtool/2.6.2-9 libwebp/1.6.0-16 libxml2/2.15.4-12 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:894ef4e0d5697cb02a99f30c35a386359ae08ae1
+t:1798822031
+Z:run=24262 lib=2903976 dev=137614 doc=6225995
+H:run=59deb7ed48f2fa2cdee1d54246f1dd8a35d151dc72823427442bf483dd274146 lib=0576349add1b62b119149c1216347227fa6c5ed51b13ffb4cb994a4e24be0199 dev=9b00b57724745efd4ca0ddc16082f99cbdca9e703ad9cb87f2d42b5ea83a7084 doc=4b5e1189f419a6f7cbfb373afc99eed1f83534eda20bc3cab0a2cb09d353d555
+provides:aai.so analyze.so art.so ase.so ashlar.so avs.so bayer.so bgr.so bmp.so braille.so c2pa.so cals.so caption.so cin.so cip.so clip.so cmyk.so cube.so cut.so dcm.so dds.so debug.so dib.so dng.so dot.so dpx.so ept.so farbfeld.so fax.so fits.so fl32.so ftxt.so gif.so gradient.so gray.so hald.so hdr.so histogram.so hrz.so html.so icon.so info.so inline.so ipl.so jnx.so jpeg.so json.so kernel.so label.so libMagick++-7.Q16HDRI.so.5 libMagickCore-7.Q16HDRI.so.10 libMagickWand-7.Q16HDRI.so.10 mac.so magick.so map.so mask.so mat.so matte.so meta.so miff.so mono.so mpc.so mpr.so msl.so mtv.so mvg.so null.so ora.so otb.so palm.so pango.so pattern.so pcd.so pcl.so pcx.so pdb.so pdf.so pes.so pgx.so pict.so pix.so plasma.so pnm.so ps.so ps2.so ps3.so psd.so pwp.so qoi.so raw.so rgb.so rgf.so rla.so rle.so scr.so sct.so sf3.so sfw.so sgi.so sixel.so stegano.so strimg.so sun.so svg.so tga.so thumbnail.so tiff.so tile.so tim.so tim2.so ttf.so txt.so uil.so url.so uyvy.so vicar.so vid.so video.so viff.so vips.so wbinfo.so wbmp.so webp.so wpg.so xbm.so xc.so xcf.so xpm.so xps.so yaml.so ycbcr.so yuv.so
+needs:libfreetype.so.6 libgcc_s.so.1 libgomp.so.1 libjpeg.so.62 libltdl.so.7 libstdc++.so.6 libtiff.so.6 libwebp.so.7 libwebpdemux.so.2 libwebpmux.so.3 libxml2.so.16
+
 P:ip2location
 V:8.7.0-1
 U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.0-1
@@ -18777,6 +18792,21 @@ C:a1ffaacc337e50b21c0fae6527c8717f699913e5
 t:1798821904
 Z:run=5164298
 H:run=1cb796327fc8c5f776cd4d028b5ec21f2bc95f869169f7a7baebbe63167d4104
+provides:libluajit-5.1.so.2
+needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
+
+P:openresty
+V:1.31.11.1-10
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.11.1-10
+A:run
+D:gcc/16.2.0-15 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+R:run=gcc/16.2.0-15:lib-gcc,openssl/4.1.1-20:lib,pcre2/10.50-14:lib,zlib/1.4-28:lib
+B:dos2unix/7.5.7-27 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:a1ffaacc337e50b21c0fae6527c8717f699913e5
+t:1798822035
+Z:run=5164618
+H:run=4ba5ca286d5a424193ded1f327eb05eccc67e62843e1ba3ed05882a91617a660
 provides:libluajit-5.1.so.2
 needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
 
