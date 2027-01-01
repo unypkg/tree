@@ -18215,6 +18215,19 @@ H:run=e4aa1802c7a43c764c7c66aecbd8bbe1ad18579448ad09583f43bbb8e44cefbd lib=5d50d
 provides:libcrypto.so.3 libssl.so.3
 
 P:openssl
+V:3.5.10-10
+U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-10
+A:run lib dev doc
+R:lib=- run=openssl/3.5.10-10:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:777d7e2866af4d21e9b1080c696ba5422b953d4f
+t:1798818602
+Z:run=440331 lib=2919079 dev=369912 doc=3277716
+H:run=900362e3ab26ae28490d050d2b03aebc10f52429ad8320f92824f538400726b1 lib=4c65dca57f1fa2d40750e2eeb1c1afedde29f71000bf678d5dfae8938fe838f2 dev=a68e4403ef3f0ba251a608fa751cd322322b164fdedddff54b8eb5c286dbf85a doc=d7dee64ec8b1654d48e36dbd07cc11710354947fde28f92d0abb30eb70ae7012
+provides:libcrypto.so.3 libssl.so.3
+
+P:openssl
 V:4.1.1-1
 U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-1
 A:runtime dev doc src
