@@ -1608,6 +1608,21 @@ provides:libcrypto.so libssl.so
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:boringssl
+V:10876.698c3e8-2
+U:https://github.com/unypkg/fruits/releases/download/boringssl-10876.698c3e8-2
+A:run lib dev
+D:gcc/16.2.0-15
+R:lib=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx run=boringssl/10876.698c3e8-2:lib,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4 ninja/1.13.2-10
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:698c3e8957d90731def1633e5ffe3445385e04d4
+t:1798821743
+Z:run=87338 lib=1502316 dev=474842
+H:run=5a45f347aaf3e0943fe4f22a5a0972b135f8c3f6a7ba364221d6dead2c662e5b lib=4c52b9ba2be2ccfd6f100998c852972b8ca5392785108c4c6048c346d1e1d78e dev=350159d35bdc46fc02afcb05c204fe661002f09ef56e1b75fc1917d2274260a9
+provides:libcrypto.so libssl.so
+needs:libgcc_s.so.1 libstdc++.so.6
+
+P:boringssl
 V:22d5994-1
 U:https://github.com/unypkg/fruits/releases/download/boringssl-22d5994-1
 A:run dev src
