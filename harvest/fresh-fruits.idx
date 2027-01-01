@@ -1425,17 +1425,17 @@ provides:libproc2.so.1
 needs:libncursesw.so.6
 
 P:python
-V:3.15.3-13
-U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-13
+V:3.15.3-14
+U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-14
 A:run lib dev doc
-D:bzip2/1.0.8-21 expat/2.11.0-24 libffi/3.8.3-23 ncurses/6.6-2 openssl/4.1.1-18 readline/8.3-2 sqlite/3.55.0-18 xz/5.8.5-27 zlib/1.4-27 zstd/1.6.0-21
-R:lib=bzip2/1.0.8-21:lib,expat/2.11.0-24:lib,libffi/3.8.3-23:lib,ncurses/6.6-2:lib,openssl/4.1.1-18:lib,readline/8.3-2:lib,sqlite/3.55.0-18:lib,xz/5.8.5-27:lib,zlib/1.4-27:lib,zstd/1.6.0-21:lib run=python/3.15.3-13:lib
-B:bzip2/1.0.8-21 expat/2.11.0-24 glibc/2.44-26 libffi/3.8.3-23 linux-api-headers/7.4-3 ncurses/6.6-2 openssl/4.1.1-18 readline/8.3-2 sqlite/3.55.0-18 xz/5.8.5-27 zlib/1.4-27 zstd/1.6.0-21
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:bzip2/1.0.8-22 expat/2.11.0-25 libffi/3.8.3-24 ncurses/6.6-3 openssl/4.1.1-20 readline/8.3-3 sqlite/3.55.0-19 xz/5.8.5-28 zlib/1.4-28 zstd/1.6.0-22
+R:lib=bzip2/1.0.8-22:lib,expat/2.11.0-25:lib,libffi/3.8.3-24:lib,ncurses/6.6-3:lib,openssl/4.1.1-20:lib,readline/8.3-3:lib,sqlite/3.55.0-19:lib,xz/5.8.5-28:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib run=python/3.15.3-14:lib
+B:bzip2/1.0.8-22 expat/2.11.0-25 glibc/2.44-27 libffi/3.8.3-24 linux-api-headers/7.4-4 ncurses/6.6-3 openssl/4.1.1-20 readline/8.3-3 sqlite/3.55.0-19 xz/5.8.5-28 zlib/1.4-28 zstd/1.6.0-22
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:fc794b278040b2d6dc305aa53c4e02c6981017f0
-t:1798493613
-Z:run=53726856 lib=4573983 dev=21197799 doc=9403
-H:run=9a544824082cc5fc88805d63438230e9288b2642270802482ebb4a20722a7ca9 lib=4781ae566b82d080c0e8290944f634d1a632202f228740027c30187a10b1f738 dev=ae2a7f95d05a3258afc340f11224aa18acf49669a96d6cef301cf61095a7f0ad doc=6470e79eb2f7b881870e668b66929e628b3301e673743eaf254761d7b119a034
+t:1798820340
+Z:run=53635531 lib=4509739 dev=21212025 doc=9397
+H:run=098d636dd3f8a4a119f6150e1cbc0a53766b71629e2de7d2cb27abb67d847ab7 lib=5fc5c5ddc675e676297194662c449f21bd14b27e2b9caf4e74370bd9a898aec1 dev=7f9c6bd2647d77750c6e9d1de2b33af59d19caae2131e361e3f7704ce5a68b2f doc=ab5c6930e21d7866611440cccef0f2e5adbf9cb3583f6b260ec09a4f7f971699
 provides:libpython3.15.so.1.0 libpython3.so
 needs:libbz2.so.1.0 libcrypto.so.4 libexpat.so.1 libffi.so.8 liblzma.so.5 libncursesw.so.6 libpanelw.so.6 libreadline.so.8 libsqlite3.so libssl.so.4 libz.so.1 libzstd.so.1
 

@@ -20636,6 +20636,21 @@ H:run=9a544824082cc5fc88805d63438230e9288b2642270802482ebb4a20722a7ca9 lib=4781a
 provides:libpython3.15.so.1.0 libpython3.so
 needs:libbz2.so.1.0 libcrypto.so.4 libexpat.so.1 libffi.so.8 liblzma.so.5 libncursesw.so.6 libpanelw.so.6 libreadline.so.8 libsqlite3.so libssl.so.4 libz.so.1 libzstd.so.1
 
+P:python
+V:3.15.3-14
+U:https://github.com/unypkg/fruits/releases/download/python-3.15.3-14
+A:run lib dev doc
+D:bzip2/1.0.8-22 expat/2.11.0-25 libffi/3.8.3-24 ncurses/6.6-3 openssl/4.1.1-20 readline/8.3-3 sqlite/3.55.0-19 xz/5.8.5-28 zlib/1.4-28 zstd/1.6.0-22
+R:lib=bzip2/1.0.8-22:lib,expat/2.11.0-25:lib,libffi/3.8.3-24:lib,ncurses/6.6-3:lib,openssl/4.1.1-20:lib,readline/8.3-3:lib,sqlite/3.55.0-19:lib,xz/5.8.5-28:lib,zlib/1.4-28:lib,zstd/1.6.0-22:lib run=python/3.15.3-14:lib
+B:bzip2/1.0.8-22 expat/2.11.0-25 glibc/2.44-27 libffi/3.8.3-24 linux-api-headers/7.4-4 ncurses/6.6-3 openssl/4.1.1-20 readline/8.3-3 sqlite/3.55.0-19 xz/5.8.5-28 zlib/1.4-28 zstd/1.6.0-22
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:fc794b278040b2d6dc305aa53c4e02c6981017f0
+t:1798820340
+Z:run=53635531 lib=4509739 dev=21212025 doc=9397
+H:run=098d636dd3f8a4a119f6150e1cbc0a53766b71629e2de7d2cb27abb67d847ab7 lib=5fc5c5ddc675e676297194662c449f21bd14b27e2b9caf4e74370bd9a898aec1 dev=7f9c6bd2647d77750c6e9d1de2b33af59d19caae2131e361e3f7704ce5a68b2f doc=ab5c6930e21d7866611440cccef0f2e5adbf9cb3583f6b260ec09a4f7f971699
+provides:libpython3.15.so.1.0 libpython3.so
+needs:libbz2.so.1.0 libcrypto.so.4 libexpat.so.1 libffi.so.8 liblzma.so.5 libncursesw.so.6 libpanelw.so.6 libreadline.so.8 libsqlite3.so libssl.so.4 libz.so.1 libzstd.so.1
+
 P:rclone
 V:1.76.0-1
 U:https://github.com/unypkg/fruits/releases/download/rclone-1.76.0-1
