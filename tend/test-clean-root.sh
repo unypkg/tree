@@ -102,7 +102,7 @@ unshare -m sh -eu -c '
     " /uny/cache/fruits.idx)
     [ -n "$openssl4_ver" ] || { echo "ERROR: could not resolve openssl 4.x in fruits.idx" >&2; exit 1; }
 
-    /uny/pkg/unypkg/bin/unyp i curl/latest gcc:lib-stdcxx openssl/3.5 "openssl/${openssl4_ver}"
+    /uny/pkg/unypkg/bin/unyp i glibc:lib curl/latest gcc:lib-stdcxx openssl/3.5 "openssl/${openssl4_ver}"
 
     verify1=$(/uny/pkg/unypkg/bin/unyp verify || true)
     printf "verify1: %s\n" "$verify1"
