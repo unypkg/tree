@@ -188,16 +188,16 @@ Z:run=6321367
 H:run=f3aa10b8713bc228e52ffc8cef1a58ee67d83127c0d84f711f8b54c911e01b15
 
 P:crowdsec-openresty-bouncer
-V:1.2.5-15
-U:https://github.com/unypkg/fruits/releases/download/crowdsec-openresty-bouncer-1.2.5-15
+V:1.2.5-16
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-openresty-bouncer-1.2.5-16
 A:run
 R:run=-
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:09f6771bf861e40884ff66943c3d79dd21b8d2bd
-t:1798492623
-Z:run=51994
-H:run=e455b888ffe4235b97e08f2e320ea9c159b623947c99268df639912ed30710de
+t:1798817962
+Z:run=51890
+H:run=d08dfd62a16b312b9edab52b0a0ded84b58f4bf6b72011eb2d0ccad943412786
 
 P:curl
 V:8.24.0-13
@@ -1027,17 +1027,17 @@ H:run=324c59331984eeecce1b238395c042c288b35ad33d83d787abbbe59324df9a04 lib=0a0e4
 provides:liblmdb.so.1
 
 P:luajit
-V:2.1.3093.b82d612f-22
-U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-22
+V:2.1.3093.b82d612f-23
+U:https://github.com/unypkg/fruits/releases/download/luajit-2.1.3093.b82d612f-23
 A:run lib dev doc
 D:gcc/16.2.0-13
-R:lib=gcc/16.2.0-13:lib-gcc run=gcc/16.2.0-13:lib-gcc,luajit/2.1.3093.b82d612f-22:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=gcc/16.2.0-13:lib-gcc run=gcc/16.2.0-13:lib-gcc,luajit/2.1.3093.b82d612f-23:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:b82d612fe6d4d9901e63cb9fb9d7ddd201b03180
-t:1798492631
-Z:run=385666 lib=329481 dev=394577 doc=1418
-H:run=c400e636306a7c87e164b7a82b47357cd37fa6768cdf1316c2e5e7ded6c127d0 lib=4dc2b248d9fff23d7e5e601bd03a663d92bb763d895e42d315c435e6d64fc08c dev=0970725f479e5f554cf1e6aec897d781bcb3ca3e8aab1f2490e76a549f720a28 doc=435370a42eefb64b4d67276686a526786e669c8fbb5e43adfefb1986df05eae3
+t:1798817984
+Z:run=385404 lib=329311 dev=395122 doc=1419
+H:run=88a34c29c1e5f7aaa35f76fb3200956ac3c9e6fbb392088a332d03b2cb51cd87 lib=f415271fffedf4331cc0c4b091a5aa5981a7598af9f497f1f98d42a0524a4a4a dev=db5bc91105bc6f6b8b9cac6a045886d33b1cf1906a81c5b7616dceceafc0ac62 doc=9d2ed57f40397648b9d1d0c6412de831213049d294312c6c615726b49a93ce88
 provides:libluajit-5.1.so.2
 needs:libgcc_s.so.1
 
@@ -1642,16 +1642,16 @@ H:run=f09bc2af50b28034298acbd1fd383f7b71aaef643ae026f9be4c21aaf5f9266f lib=3a5e4
 provides:libudns.so.0
 
 P:unzip
-V:6.0-26
-U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-26
+V:6.0-27
+U:https://github.com/unypkg/fruits/releases/download/unzip-6.0-27
 A:run
 R:run=-
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:no-commit
-t:1798492687
-Z:run=169966
-H:run=010ff067d0398073bb597d9b1419cf2e212afd108935b9027e2ccef0109488e1
+t:1798817977
+Z:run=171012
+H:run=1db2be7807773b26ab22e9dcaefcba2411d9f874057f99d479084014aeb40775
 
 P:util-linux
 V:2.42.4-18
