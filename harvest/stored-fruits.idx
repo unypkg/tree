@@ -2429,6 +2429,20 @@ Z:run=117268681
 H:run=ba238a7a010504a18dacd70101aa314e440adcfccc6f710839dc52adad255104
 needs:libgcc_s.so.1 libstdc++.so.6
 
+P:crowdsec
+V:1.8.3-11
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-11
+A:run
+D:gcc/16.2.0-15
+R:run=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx
+B:abseil-cpp/20260817.0-6 git/2.98.0-4 glibc/2.44-27 go/1.27.5-24 linux-api-headers/7.4-4 re2/2026.12.08-8 sqlite/3.55.0-19
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:8a7a177463d6e2a4505eed6e83a624c68319edd7
+t:1798821987
+Z:run=117308882
+H:run=f01f37a9c095dfc2ddab936fa85d9ba5a24f7ad5a711fc16ac6192483e5d8bd2
+needs:libgcc_s.so.1 libstdc++.so.6
+
 P:crowdsec-firewall-bouncer
 V:0.0.38-1
 U:https://github.com/unypkg/fruits/releases/download/crowdsec-firewall-bouncer-0.0.38-1
@@ -7401,6 +7415,20 @@ C:5aa1e69248ba822ae285b3f3f3106ac331e7ddb0
 t:1798496557
 Z:run=2343645 doc=4121968
 H:run=1d0ea971ec3fa585d1f3e793ad6a974b48014b5fba41cc7cd62ab40d98ff9903 doc=93ce37c5e3cef2cc4d9f6a7f17394bac6b6eff1dd5e64772894007dfa0d60487
+needs:libgcc_s.so.1 libstdc++.so.6
+
+P:groff
+V:1.25.0-8
+U:https://github.com/unypkg/fruits/releases/download/groff-1.25.0-8
+A:run doc
+D:gcc/16.2.0-15
+R:run=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx
+B:glibc/2.44-27 linux-api-headers/7.4-4 netpbm/10.86.51-19 perl/5.44.0-12 texinfo/7.3-10
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:5aa1e69248ba822ae285b3f3f3106ac331e7ddb0
+t:1798821991
+Z:run=2363725 doc=4128782
+H:run=7185273268973299d383a6285c6757b1312a69c895cd3b2413401a5dade7db7a doc=86e7e085f2754df935be453e9f06de0273af09a15c058d0ae6ce2c8dc69b7501
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:icu

@@ -162,17 +162,17 @@ H:run=62fbabe19d275843cdc5472b4b2a3cc3a383c53c4a10fee664f45be5aaaf2379 dev=9524f
 needs:libarchive.so.13 libcurl.so.4 libexpat.so.1 libgcc_s.so.1 libstdc++.so.6 libuv.so.1 libz.so.1
 
 P:crowdsec
-V:1.8.3-10
-U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-10
+V:1.8.3-11
+U:https://github.com/unypkg/fruits/releases/download/crowdsec-1.8.3-11
 A:run
-D:gcc/16.2.0-13
-R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
-B:abseil-cpp/20260817.0-5 git/2.98.0-3 glibc/2.44-26 go/1.27.5-23 linux-api-headers/7.4-3 re2/2026.12.08-7 sqlite/3.55.0-18
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gcc/16.2.0-15
+R:run=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx
+B:abseil-cpp/20260817.0-6 git/2.98.0-4 glibc/2.44-27 go/1.27.5-24 linux-api-headers/7.4-4 re2/2026.12.08-8 sqlite/3.55.0-19
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:8a7a177463d6e2a4505eed6e83a624c68319edd7
-t:1798496529
-Z:run=117268681
-H:run=ba238a7a010504a18dacd70101aa314e440adcfccc6f710839dc52adad255104
+t:1798821987
+Z:run=117308882
+H:run=f01f37a9c095dfc2ddab936fa85d9ba5a24f7ad5a711fc16ac6192483e5d8bd2
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:crowdsec-firewall-bouncer
@@ -499,17 +499,17 @@ H:run=513ed7f7b44d70dae1bab34632d38abd55f59846ede4a66b0d1fea049cf6d8f1 doc=37c6e
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:groff
-V:1.25.0-7
-U:https://github.com/unypkg/fruits/releases/download/groff-1.25.0-7
+V:1.25.0-8
+U:https://github.com/unypkg/fruits/releases/download/groff-1.25.0-8
 A:run doc
-D:gcc/16.2.0-13
-R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
-B:glibc/2.44-26 linux-api-headers/7.4-3 netpbm/10.86.51-18 perl/5.44.0-11 texinfo/7.3-9
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gcc/16.2.0-15
+R:run=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx
+B:glibc/2.44-27 linux-api-headers/7.4-4 netpbm/10.86.51-19 perl/5.44.0-12 texinfo/7.3-10
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:5aa1e69248ba822ae285b3f3f3106ac331e7ddb0
-t:1798496557
-Z:run=2343645 doc=4121968
-H:run=1d0ea971ec3fa585d1f3e793ad6a974b48014b5fba41cc7cd62ab40d98ff9903 doc=93ce37c5e3cef2cc4d9f6a7f17394bac6b6eff1dd5e64772894007dfa0d60487
+t:1798821991
+Z:run=2363725 doc=4128782
+H:run=7185273268973299d383a6285c6757b1312a69c895cd3b2413401a5dade7db7a doc=86e7e085f2754df935be453e9f06de0273af09a15c058d0ae6ce2c8dc69b7501
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:icu
