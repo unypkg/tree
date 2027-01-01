@@ -14570,6 +14570,21 @@ H:run=2e64474e20724c54738aa9ad04ef489864c9dee9e2515841c0e9b89b622eddc0 lib=4c8dd
 provides:libzip.so.5
 needs:libcrypto.so.4 libz.so.1
 
+P:libzip
+V:1.12.1-8
+U:https://github.com/unypkg/fruits/releases/download/libzip-1.12.1-8
+A:run lib dev doc
+D:openssl/4.1.1-20 zlib/1.4-28
+R:lib=openssl/4.1.1-20:lib,zlib/1.4-28:lib run=libzip/1.12.1-8:lib,zlib/1.4-28:lib
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:8e037534ccd62f444abbe4ce265443ee74bbfeb3
+t:1798821561
+Z:run=28302 lib=72666 dev=13318 doc=2051
+H:run=b03e84ca85039ce70af6a810b20ff3dfc1cc573a063587391d6d9bad63c5bc95 lib=3bdecce2d747929cd637373946c30d4b7a3797665b6301b20c7505c1a8d6fb06 dev=40ecfb1acada021d5dac104dc9d41b50dd276248df48463cd68651d328f66893 doc=7320df369e1b3ee49377dba54241c8a887fa2f8d0f9353d7e1373aec6cccfaa8
+provides:libzip.so.5
+needs:libcrypto.so.4 libz.so.1
+
 P:linux-api-headers
 V:7.3.8-1
 U:https://github.com/unypkg/fruits/releases/download/linux-api-headers-7.3.8-1
@@ -25010,6 +25025,19 @@ C:a0ecdde0c042b9256170f2f8890dd9451a4240aa
 t:1798496036
 Z:run=386 lib=18380 dev=30676
 H:run=1f852f62fbe80db16880cc4b418da8d7b63aca289dcaa60a88add7077947e949 lib=fdb9a60cd0b748ae2f2dd83044a16832f4cbf7a4bed47aebecea472a86ef15c6 dev=14e69b6b0e6619086a14bd5bf09030724913a469e966ab9a7732d8b829774a25
+provides:libyajl.so.2
+
+P:yajl
+V:2.1.0-8
+U:https://github.com/unypkg/fruits/releases/download/yajl-2.1.0-8
+A:run lib dev
+R:lib=- run=yajl/2.1.0-8:lib
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:a0ecdde0c042b9256170f2f8890dd9451a4240aa
+t:1798821571
+Z:run=394 lib=18384 dev=30697
+H:run=32a1176349aaf4298fc6f5cdee116748d53b448cb152aeb69af620dedbcede8a lib=8719a3c50a96967019e1ddc97717d7fe839fa72df8ff23c0e145724dfae69237 dev=6c8aa92460f6f667186ce4a2414a09d27871959a92e06b3e591af4b388463497
 provides:libyajl.so.2
 
 P:yasm
