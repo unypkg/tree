@@ -413,17 +413,17 @@ provides:libasprintf.so.0 libgettextlib-1.0.so libgettextpo.so.0 libgettextsrc-1
 needs:libgcc_s.so.1 libgomp.so.1 libstdc++.so.6
 
 P:ghostscript
-V:10.08.1-16
-U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-16
+V:10.08.1-17
+U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-17
 A:run lib dev doc
-D:expat/2.11.0-24 fontconfig/2.19.0-1 freetype/2.15.0-11 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 zlib/1.4-27
-R:lib=expat/2.11.0-24:lib,fontconfig/2.19.0-1:lib,freetype/2.15.0-11:lib,libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,zlib/1.4-27:lib run=expat/2.11.0-24:lib,fontconfig/2.19.0-1:lib,freetype/2.15.0-11:lib,ghostscript/10.08.1-16:lib,libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,zlib/1.4-27:lib
-B:fontconfig/2.19.0-1 freetype/2.15.0-11 glibc/2.44-26 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libwebp/1.6.0-15 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:expat/2.11.0-25 fontconfig/2.19.0-2 freetype/2.15.0-12 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 zlib/1.4-28
+R:lib=expat/2.11.0-25:lib,fontconfig/2.19.0-2:lib,freetype/2.15.0-12:lib,libjpeg-turbo/3.2.2-4:lib,libpng/1.6.59-20:lib,libtiff/4.7.2-16:lib,zlib/1.4-28:lib run=expat/2.11.0-25:lib,fontconfig/2.19.0-2:lib,freetype/2.15.0-12:lib,ghostscript/10.08.1-17:lib,libjpeg-turbo/3.2.2-4:lib,libpng/1.6.59-20:lib,libtiff/4.7.2-16:lib,zlib/1.4-28:lib
+B:fontconfig/2.19.0-2 freetype/2.15.0-12 glibc/2.44-27 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 libwebp/1.6.0-16 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:ac1cf68d3272ab9355959f054668920ec89a3418
-t:1798498019
-Z:run=13184106 lib=4059218 dev=663984 doc=11158822
-H:run=f50f24282d02309602336fedc73a045c7e6502cc8a0bbf625ff1d40a63d5eb70 lib=12d5a6281c1b82beab179bbfef651b2940fc5ff0f456e044bed014bd18f7c9ef dev=3f2179f008e3c506f2b47383f0447b1f215f64408bf84f2fbc5a611995e52650 doc=5ddaf110d67223700761e391e3341b603e9ea5ab57e1a98ec719355fffab5448
+t:1798822075
+Z:run=13188216 lib=4059211 dev=664579 doc=11150312
+H:run=31994ade7a289b5b6f72085d85e2e7dd0edaf74aa707bbe1d87beb204a2095f7 lib=f4804fc36a1b5dd16a1a2498724afe8bb86045ee290f2d91dcbd3fdb29c98e2f dev=50171e88bae132b51e614c5312c01e248e08981949fdefa14be9dc39fb3ab5ba doc=ac9e5ae03aa404ea0eda404c9193af3e8882e26c48efd36f8bb9524b4b76cc58
 provides:libgs.so.10
 needs:libfontconfig.so.1 libfreetype.so.6 libjpeg.so.62 libpng16.so.16 libtiff.so.6 libz.so.1
 

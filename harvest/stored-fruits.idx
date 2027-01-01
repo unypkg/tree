@@ -5780,6 +5780,21 @@ H:run=f50f24282d02309602336fedc73a045c7e6502cc8a0bbf625ff1d40a63d5eb70 lib=12d5a
 provides:libgs.so.10
 needs:libfontconfig.so.1 libfreetype.so.6 libjpeg.so.62 libpng16.so.16 libtiff.so.6 libz.so.1
 
+P:ghostscript
+V:10.08.1-17
+U:https://github.com/unypkg/fruits/releases/download/ghostscript-10.08.1-17
+A:run lib dev doc
+D:expat/2.11.0-25 fontconfig/2.19.0-2 freetype/2.15.0-12 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 zlib/1.4-28
+R:lib=expat/2.11.0-25:lib,fontconfig/2.19.0-2:lib,freetype/2.15.0-12:lib,libjpeg-turbo/3.2.2-4:lib,libpng/1.6.59-20:lib,libtiff/4.7.2-16:lib,zlib/1.4-28:lib run=expat/2.11.0-25:lib,fontconfig/2.19.0-2:lib,freetype/2.15.0-12:lib,ghostscript/10.08.1-17:lib,libjpeg-turbo/3.2.2-4:lib,libpng/1.6.59-20:lib,libtiff/4.7.2-16:lib,zlib/1.4-28:lib
+B:fontconfig/2.19.0-2 freetype/2.15.0-12 glibc/2.44-27 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 libwebp/1.6.0-16 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:ac1cf68d3272ab9355959f054668920ec89a3418
+t:1798822075
+Z:run=13188216 lib=4059211 dev=664579 doc=11150312
+H:run=31994ade7a289b5b6f72085d85e2e7dd0edaf74aa707bbe1d87beb204a2095f7 lib=f4804fc36a1b5dd16a1a2498724afe8bb86045ee290f2d91dcbd3fdb29c98e2f dev=50171e88bae132b51e614c5312c01e248e08981949fdefa14be9dc39fb3ab5ba doc=ac9e5ae03aa404ea0eda404c9193af3e8882e26c48efd36f8bb9524b4b76cc58
+provides:libgs.so.10
+needs:libfontconfig.so.1 libfreetype.so.6 libjpeg.so.62 libpng16.so.16 libtiff.so.6 libz.so.1
+
 P:git
 V:2.56.1-1
 U:https://github.com/unypkg/fruits/releases/download/git-2.56.1-1
