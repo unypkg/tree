@@ -1252,29 +1252,29 @@ provides:libluajit-5.1.so.2
 needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
 
 P:openssl
-V:3.5.10-10
-U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-10
+V:3.5.10-11
+U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-11
 A:run lib dev doc
-R:lib=- run=openssl/3.5.10-10:lib
+R:lib=- run=openssl/3.5.10-11:lib
 B:glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
 T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:777d7e2866af4d21e9b1080c696ba5422b953d4f
-t:1798818602
-Z:run=440331 lib=2919079 dev=369912 doc=3277716
-H:run=900362e3ab26ae28490d050d2b03aebc10f52429ad8320f92824f538400726b1 lib=4c65dca57f1fa2d40750e2eeb1c1afedde29f71000bf678d5dfae8938fe838f2 dev=a68e4403ef3f0ba251a608fa751cd322322b164fdedddff54b8eb5c286dbf85a doc=d7dee64ec8b1654d48e36dbd07cc11710354947fde28f92d0abb30eb70ae7012
+t:1798819521
+Z:run=440329 lib=2919076 dev=369833 doc=3277022
+H:run=6fcec371b5654305542a53c19b903cfa0aed21c62561cc07b5563c07ef78ab1d lib=22dffc94c4cca66db29c363fae5acaa5c38cfcb3cf6e74928ba270d3475fadd8 dev=c10e005f4b8e90b335178c880d2d35a9501141f5f63f7c588c32c8c468832496 doc=64e7f7c9f4fc37060bc5e7b715661012816abb93f707edef64ab112982238ab6
 provides:libcrypto.so.3 libssl.so.3
 
 P:openssl
-V:4.1.1-18
-U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-18
+V:4.1.1-20
+U:https://github.com/unypkg/fruits/releases/download/openssl-4.1.1-20
 A:run lib dev doc
-R:lib=- run=openssl/4.1.1-18:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=openssl/4.1.1-20:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:084cfcafe95b030d95397788996ddcd5a2130e80
-t:1798492862
-Z:run=454618 lib=3035932 dev=383069 doc=3405503
-H:run=4ff48ea44f93259b794aa1a73c296a78c4696bd25de2c966f333c1b786127cff lib=d42516fa399f77497db5b24fb941fbb5a42e105ef918600604724ca61f660915 dev=52511ed16cec6786ca11cfc62530ca9b0976d4a676e6ef7b0379ee52de86fd0f doc=d842252dc82ef52a06066a13f718b3ea531fb8452f2dd762000b35fee9993729
+t:1798819285
+Z:run=454849 lib=3034247 dev=383099 doc=3403023
+H:run=794c0043a211973cec125f773b842404a9c3d1da3bd6324210759dfdc2447f1b lib=c17fcc9e021a35e9fb1b1ce3bc9c456e11f9fa27794140550758a75a07cf931c dev=f23716707a6b4f74fe1e84febfff613814b689105a07482cd8e278757f27baf1 doc=9e7e9e288cf39e1cb082074c305bc2979a1d128686063d1c52e5bfaba2f1dafc
 provides:libcrypto.so.4 libssl.so.4
 
 P:pcre2
