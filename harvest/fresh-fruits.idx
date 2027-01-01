@@ -836,17 +836,17 @@ provides:libpsl.so.5
 needs:libidn2.so.0 libunistring.so.5
 
 P:libtiff
-V:4.7.2-15
-U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-15
+V:4.7.2-16
+U:https://github.com/unypkg/fruits/releases/download/libtiff-4.7.2-16
 A:run lib dev
-D:gcc/16.2.0-13 libjpeg-turbo/3.2.2-3
-R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libjpeg-turbo/3.2.2-3:lib run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libtiff/4.7.2-15:lib
-B:cmake/4.5.2-3 glibc/2.44-26 libjpeg-turbo/3.2.2-3 linux-api-headers/7.4-3 ninja/1.13.2-9
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gcc/16.2.0-15 libjpeg-turbo/3.2.2-4
+R:lib=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,libjpeg-turbo/3.2.2-4:lib run=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,libtiff/4.7.2-16:lib
+B:cmake/4.5.2-4 glibc/2.44-27 libjpeg-turbo/3.2.2-4 linux-api-headers/7.4-4 ninja/1.13.2-10
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:f1cabd542a228e0e8a8ea1f92e825b0063de86fe
-t:1798496174
-Z:run=220163 lib=224098 dev=31352
-H:run=c4a0b9224a6413868164640a0b08df92a7d3edc9571fef0889612fc40153d191 lib=7bd9ceab36719c9dfa6be999fde76038d17a79ad9e067981913fe8cdc821fafd dev=75c35a44faad429b16733c77d769a4a6f442bd6e0f8397f9fdf9178505e26bb1
+t:1798821700
+Z:run=220132 lib=224012 dev=31313
+H:run=cebddb45c91602ada3be20d2e4f0ab66d3a712f7bb3634e4a335154267379437 lib=6356ebe5619424b6f85779b15d8b0a655cfac0336f8acb2a34bb2e6e711b95c7 dev=ce1a1e5e7265894974464471e4f0963982d1d0e93dc2fd3e8688a55ecb5f3108
 provides:libtiff.so.6 libtiffxx.so.6
 needs:libgcc_s.so.1 libjpeg.so.62 libstdc++.so.6
 
