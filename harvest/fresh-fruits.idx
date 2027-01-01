@@ -916,17 +916,17 @@ H:run=f024a06277730c53128ac20fa3d87631a2e6c559352fca4814df3610b0a7224f lib=74147
 provides:libuv.so.1
 
 P:libwebp
-V:1.6.0-15
-U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-15
+V:1.6.0-16
+U:https://github.com/unypkg/fruits/releases/download/libwebp-1.6.0-16
 A:run lib dev doc
-D:libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 zlib/1.4-27
-R:lib=- run=libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,libwebp/1.6.0-15:lib,zlib/1.4-27:lib
-B:glibc/2.44-26 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 zlib/1.4-28
+R:lib=- run=libjpeg-turbo/3.2.2-4:lib,libpng/1.6.59-20:lib,libtiff/4.7.2-16:lib,libwebp/1.6.0-16:lib,zlib/1.4-28:lib
+B:glibc/2.44-27 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:b7e29b9d75bd31422b00c2a446d49d7af06c328d
-t:1798496298
-Z:run=69922 lib=329505 dev=29955 doc=10428
-H:run=0089dc82f0cae4c2e1bb6dabdbbbef735f04223dd6a5757b86c5bfb179e66af0 lib=922637632dfd44e22b715a9c08348baece0e4433c075f2430843b4bcf8aa7082 dev=bac90b5bc5a42cccb86d0ee6284e7b73df491cf0cde639a7bd434fc7fc883144 doc=6e5d463daee6a36ad7ddaf25de49e30d819eae733741857819c40579770ede23
+t:1798821796
+Z:run=69983 lib=326222 dev=29863 doc=10405
+H:run=2c5580fd7868b659641ba16af42014e526f896f8510a538de40d2ed208af1556 lib=ee24899221a159881bc21fe3487bfe7780d35967410c617fe92fcb337b38929e dev=16ac307e99748db1665ef433c647e39adf0ead56ffd03bd18b4eb182889a8937 doc=f65e08e8a39f321e273a40fc182b93afa8b61d6af8018f4ce4f7eb1780d407de
 provides:libsharpyuv.so.0 libwebp.so.7 libwebpdecoder.so.3 libwebpdemux.so.2 libwebpmux.so.3
 needs:libjpeg.so.62 libpng16.so.16 libtiff.so.6
 
