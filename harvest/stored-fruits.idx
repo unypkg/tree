@@ -1334,6 +1334,21 @@ H:run=eae0611c7f9f17d8d5e79677d3e48b5d5671b9142b80246195b548a00a386f01 lib=4378d
 provides:libboost_atomic.so.1.93.0 libboost_charconv.so.1.93.0 libboost_chrono.so.1.93.0 libboost_cobalt.so.1.93.0 libboost_cobalt_io.so.1.93.0 libboost_cobalt_io_ssl.so.1.93.0 libboost_context.so.1.93.0 libboost_contract.so.1.93.0 libboost_coroutine.so.1.93.0 libboost_date_time.so.1.93.0 libboost_fiber.so.1.93.0 libboost_filesystem.so.1.93.0 libboost_graph.so.1.93.0 libboost_iostreams.so.1.93.0 libboost_json.so.1.93.0 libboost_locale.so.1.93.0 libboost_log.so.1.93.0 libboost_log_setup.so.1.93.0 libboost_math_c99.so.1.93.0 libboost_math_c99f.so.1.93.0 libboost_math_c99l.so.1.93.0 libboost_math_tr1.so.1.93.0 libboost_math_tr1f.so.1.93.0 libboost_math_tr1l.so.1.93.0 libboost_nowide.so.1.93.0 libboost_prg_exec_monitor.so.1.93.0 libboost_process.so.1.93.0 libboost_program_options.so.1.93.0 libboost_python315.so.1.93.0 libboost_random.so.1.93.0 libboost_regex.so.1.93.0 libboost_serialization.so.1.93.0 libboost_stacktrace_addr2line.so.1.93.0 libboost_stacktrace_basic.so.1.93.0 libboost_stacktrace_dump.so.1.93.0 libboost_stacktrace_from_exception.so.1.93.0 libboost_stacktrace_noop.so.1.93.0 libboost_thread.so.1.93.0 libboost_timer.so.1.93.0 libboost_type_erasure.so.1.93.0 libboost_unit_test_framework.so.1.93.0 libboost_url.so.1.93.0 libboost_wave.so.1.93.0 libboost_wserialization.so.1.93.0
 needs:libcrypto.so.4 libgcc_s.so.1 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 libquadmath.so.0 libssl.so.4 libstdc++.so.6
 
+P:boost
+V:1.93.0-9
+U:https://github.com/unypkg/fruits/releases/download/boost-1.93.0-9
+A:run lib dev
+D:gcc/16.2.0-13 icu/77.1-14 openssl/4.1.1-20
+R:lib=gcc/16.2.0-13:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-14:lib,openssl/4.1.1-20:lib run=boost/1.93.0-9:lib
+B:glibc/2.44-27 icu/77.1-14 linux-api-headers/7.4-4 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:7b29ce9925907d4aa7c464f17207b49dd1c02d76
+t:1798821765
+Z:run=41472 lib=3875027 dev=17652864
+H:run=5c80751908195433f10d79a57aba87ceeb6f975057bafeb4a513545f640e6ac1 lib=49e31ab69dbdc39628b2374b94cef443b77371459075580ff13926d0e8a22b3c dev=8311e3d83fdd788c968a3830e85dedf160244cf5edd2ac4ed19a44697ba59210
+provides:libboost_atomic.so.1.93.0 libboost_charconv.so.1.93.0 libboost_chrono.so.1.93.0 libboost_cobalt.so.1.93.0 libboost_cobalt_io.so.1.93.0 libboost_cobalt_io_ssl.so.1.93.0 libboost_context.so.1.93.0 libboost_contract.so.1.93.0 libboost_coroutine.so.1.93.0 libboost_date_time.so.1.93.0 libboost_fiber.so.1.93.0 libboost_filesystem.so.1.93.0 libboost_graph.so.1.93.0 libboost_iostreams.so.1.93.0 libboost_json.so.1.93.0 libboost_locale.so.1.93.0 libboost_log.so.1.93.0 libboost_log_setup.so.1.93.0 libboost_math_c99.so.1.93.0 libboost_math_c99f.so.1.93.0 libboost_math_c99l.so.1.93.0 libboost_math_tr1.so.1.93.0 libboost_math_tr1f.so.1.93.0 libboost_math_tr1l.so.1.93.0 libboost_nowide.so.1.93.0 libboost_prg_exec_monitor.so.1.93.0 libboost_process.so.1.93.0 libboost_program_options.so.1.93.0 libboost_python315.so.1.93.0 libboost_random.so.1.93.0 libboost_regex.so.1.93.0 libboost_serialization.so.1.93.0 libboost_stacktrace_addr2line.so.1.93.0 libboost_stacktrace_basic.so.1.93.0 libboost_stacktrace_dump.so.1.93.0 libboost_stacktrace_from_exception.so.1.93.0 libboost_stacktrace_noop.so.1.93.0 libboost_thread.so.1.93.0 libboost_timer.so.1.93.0 libboost_type_erasure.so.1.93.0 libboost_unit_test_framework.so.1.93.0 libboost_url.so.1.93.0 libboost_wave.so.1.93.0 libboost_wserialization.so.1.93.0
+needs:libcrypto.so.4 libgcc_s.so.1 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 libquadmath.so.0 libssl.so.4 libstdc++.so.6
+
 P:boringssl
 V:10817.d6467d0-1
 U:https://github.com/unypkg/fruits/releases/download/boringssl-10817.d6467d0-1
@@ -18662,6 +18677,21 @@ H:run=52517ff3f65f39bd4288c6e10a2475bd8ef4093a187086da27ea80dd516f8670
 provides:libluajit-5.1.so.2
 needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
 
+P:openresty
+V:1.31.11.1-8
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.11.1-8
+A:run
+D:gcc/16.2.0-15 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+R:run=gcc/16.2.0-15:lib-gcc,openssl/4.1.1-20:lib,pcre2/10.50-14:lib,zlib/1.4-28:lib
+B:dos2unix/7.5.7-27 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:a1ffaacc337e50b21c0fae6527c8717f699913e5
+t:1798821759
+Z:run=5164339
+H:run=e61987e02208a3e5db97c959d7b252f80b35f12f9fea51c11795b00d6ca35344
+provides:libluajit-5.1.so.2
+needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
+
 P:openssl
 V:3.5.10-1
 U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-1
@@ -20423,6 +20453,21 @@ C:40cb2c9e50b890ad05fe8f6f365d791e8165cec1
 t:1798494149
 Z:run=616043 lib=358813 dev=157772 doc=287998
 H:run=53c0dce85bdb77b0dc06f6b843a4d6abf9a8f27c4f683502e69b9d59215be65f lib=a632e150e2e52842c2ff731d866ceb058edcd7668a79821ae22eae593ed9e96f dev=29f597faa4b0cdb066e9da6c11fb6ed2fb93c006452a033124188050dd680174 doc=418be77357d23a282be40b37abe64c047dd164c83823cde39d174359e10cc65f
+provides:libpostfix-dns.so libpostfix-global.so libpostfix-master.so libpostfix-tls.so libpostfix-util.so
+needs:libcrypto.so.4 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 liblmdb.so.1 libpcre2-8.so.0 libsasl2.so.3 libssl.so.4
+
+P:postfix
+V:3.11.8-9
+U:https://github.com/unypkg/fruits/releases/download/postfix-3.11.8-9
+A:run lib dev doc
+D:cyrus-sasl/2.1.28-17 gcc/16.2.0-15 icu/77.1-14 lmdb/1.0.4-24 openssl/4.1.1-20 pcre2/10.50-14
+R:lib=cyrus-sasl/2.1.28-17:lib,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,icu/77.1-14:lib,lmdb/1.0.4-24:lib,openssl/4.1.1-20:lib,pcre2/10.50-14:lib run=cyrus-sasl/2.1.28-17:lib,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,icu/77.1-14:lib,lmdb/1.0.4-24:lib,openssl/4.1.1-20:lib,postfix/3.11.8-9:lib
+B:cyrus-sasl/2.1.28-17 glibc/2.44-27 icu/77.1-14 libnsl/2.0.1-16 linux-api-headers/7.4-4 lmdb/1.0.4-24 openssl/4.1.1-20 pcre2/10.50-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:40cb2c9e50b890ad05fe8f6f365d791e8165cec1
+t:1798821752
+Z:run=615660 lib=358866 dev=158431 doc=288077
+H:run=a6ba7c0d4da8f3d645ccf9e84c90a9e60d2b4276b2098d45b297ed9156362e57 lib=c0948fb47fb0444f9161c5cc44bab49f2cebc2e3f91f89e31d6692bd431da081 dev=4e74964c64cac280630428cc71dca2a2ea8044cc395b096450e42f5889e3913e doc=cc69253c400e2584427d3f5d8fd55c6c1a9e291e45a8bc896f192b14ea953ca0
 provides:libpostfix-dns.so libpostfix-global.so libpostfix-master.so libpostfix-tls.so libpostfix-util.so
 needs:libcrypto.so.4 libicudata.so.77 libicui18n.so.77 libicuuc.so.77 liblmdb.so.1 libpcre2-8.so.0 libsasl2.so.3 libssl.so.4
 
