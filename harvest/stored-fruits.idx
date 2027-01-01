@@ -18203,6 +18203,21 @@ H:run=0a4fa44d523083e87c7b18b88fce7f975bc28fbd69cdb57596c0622259a8e359
 provides:libluajit-5.1.so.2
 needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
 
+P:openresty
+V:1.31.11.1-2
+U:https://github.com/unypkg/fruits/releases/download/openresty-1.31.11.1-2
+A:run
+D:gcc/16.2.0-13 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+R:run=gcc/16.2.0-13:lib-gcc,openssl/4.1.1-20:lib,pcre2/10.50-14:lib,zlib/1.4-28:lib
+B:dos2unix/7.5.7-27 glibc/2.44-27 linux-api-headers/7.4-4 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:a1ffaacc337e50b21c0fae6527c8717f699913e5
+t:1798819831
+Z:run=5071775
+H:run=8171fa36e76813a9fa9550e2e41e75a8d90253d217ba85e00129172af5e2008a
+provides:libluajit-5.1.so.2
+needs:libcrypto.so.4 libgcc_s.so.1 libpcre2-8.so.0 libssl.so.4 libz.so.1
+
 P:openssl
 V:3.5.10-1
 U:https://github.com/unypkg/fruits/releases/download/openssl-3.5.10-1
@@ -22792,6 +22807,20 @@ C:3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
 t:1798494358
 Z:run=1873246 doc=470810
 H:run=4580e859367146b79dd6e37c86a4cc0605ee315ab1ab078805bf7f08e24608fe doc=462b2da25104aea94853393cf69a565c80ad544300347af7fec50f67e8cc1e5c
+needs:libncursesw.so.6
+
+P:texinfo
+V:7.3-10
+U:https://github.com/unypkg/fruits/releases/download/texinfo-7.3-10
+A:run doc
+D:ncurses/6.6-3
+R:run=ncurses/6.6-3:lib
+B:gcc/16.2.0-15 gettext/1.0-13 glibc/2.44-27 linux-api-headers/7.4-4 ncurses/6.6-3 perl/5.44.0-12
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:3fa5d8f7081ab2e38c5590ef852e0732a858bc3f
+t:1798819843
+Z:run=1868671 doc=472569
+H:run=df1144b6711ded2a8ae520c44ef79c668960a1ba17a245f85411b8b6ec95fcfd doc=59168f248c5afdd01eafca28b51e2f765e3c9466cec22a2788b027f8300615c5
 needs:libncursesw.so.6
 
 P:udns
