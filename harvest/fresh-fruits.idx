@@ -215,17 +215,17 @@ provides:libcurl.so.4
 needs:libcrypto.so.4 libidn2.so.0 libnghttp2.so.14 libpsl.so.5 libssl.so.4 libz.so.1 libzstd.so.1
 
 P:cyrus-sasl
-V:2.1.28-16
-U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-16
+V:2.1.28-17
+U:https://github.com/unypkg/fruits/releases/download/cyrus-sasl-2.1.28-17
 A:run lib dev doc
-D:libxcrypt/4.5.2-2 lmdb/1.0.4-23
-R:lib=libxcrypt/4.5.2-2:lib,lmdb/1.0.4-23:lib run=cyrus-sasl/2.1.28-16:lib,libxcrypt/4.5.2-2:lib,lmdb/1.0.4-23:lib
-B:glibc/2.44-26 libxcrypt/4.5.2-2 linux-api-headers/7.4-3 lmdb/1.0.4-23
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:libxcrypt/4.5.2-3 lmdb/1.0.4-24
+R:lib=libxcrypt/4.5.2-3:lib,lmdb/1.0.4-24:lib run=cyrus-sasl/2.1.28-17:lib,libxcrypt/4.5.2-3:lib,lmdb/1.0.4-24:lib
+B:glibc/2.44-27 libxcrypt/4.5.2-3 linux-api-headers/7.4-4 lmdb/1.0.4-24
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:7abb51ce7a3e22f97e05b89273c9afedfe75dfa9
-t:1798492472
-Z:run=47692 lib=107420 dev=28654 doc=7111
-H:run=fa1756b4727ff7f10e00406982d1154674decf56724049069f7a8371ca2082bd lib=f991f836317e6853d634f969bda7d559992a83f97aacde2c8961ae1417ac1502 dev=c292fd8e685e8f534686960ab2811abbcc575a9ea30fc553e04823ea627f6d47 doc=a9e4f6acc418088aeb22af17d2d04363332d5e9457ea9df92f26db8363aeac1a
+t:1798817776
+Z:run=47893 lib=106390 dev=28784 doc=7134
+H:run=5e42c673cafb09a0d62f0ccd2359b38a7e0bb66539741e3159945bc203513a6e lib=b0e60de9fc7deefed3f1d4ab279b12102af8b60a08d20d304e8084405cd2971c dev=3e13e661f4d354b8b199b254c2565db3486120c1455fbd35062cac7d6944a1dd doc=5984598533fec231489c7fa2f3c18ff36d029c0f89f6b5cc07d902d549bb0025
 provides:libanonymous.so.3 libcrammd5.so.3 libdigestmd5.so.3 libplain.so.3 libsasl2.so.3 libsasldb.so.3
 needs:libcrypt.so.2 liblmdb.so.1
 
@@ -877,16 +877,16 @@ H:run=a1503a16d3ed1f188204c357d5ef2a42d79a52e85ed101476902ea4ea7e21ca5 lib=e3033
 provides:libltdl.so.7
 
 P:libunistring
-V:1.5-11
-U:https://github.com/unypkg/fruits/releases/download/libunistring-1.5-11
+V:1.5-12
+U:https://github.com/unypkg/fruits/releases/download/libunistring-1.5-12
 A:run lib dev doc
-R:lib=- run=libunistring/1.5-11:lib
-B:glibc/2.44-26 gperf/3.3-21 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=libunistring/1.5-12:lib
+B:glibc/2.44-27 gperf/3.3-22 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:747de6e4cefa5facc929ca46f151d5e341207f9d
-t:1798492435
-Z:run=396 lib=740981 dev=31601 doc=81988
-H:run=45dd79d1e7747de1858fbdbcb686149090e472f7c8c7ad5d615ee28b9c9d04f1 lib=7719e124ecb894dfaa3310797892e7b4027f53aa5e3684936f7d42495495b377 dev=bc4f937681a1719c27a4ae99b587cb2229e787372d9c0c2de1b5a657c4a456c3 doc=82b25b32f2b6a28615f159bd0b0ac7eb320086c4778acf6596cde915157cd554
+t:1798817801
+Z:run=394 lib=739802 dev=31720 doc=82738
+H:run=5b40755cbf3da3e935fe452d41600c7bebf3c1c760e3feefd4de79139c91c931 lib=1ea0b6cda1e92d3b4e992ee10a1a90ea550ca35ac0b2c8f8c1596560573627c7 dev=5f26323a43ffda37ba310f8a5130bde6a9c805543c303e4a9251d6ffa1859511 doc=6452dc5a2a0561ee878e2034881e7b531a017cbf032ced591a829785e9ea320f
 provides:libunistring.so.5
 
 P:liburing
@@ -1042,16 +1042,16 @@ provides:libluajit-5.1.so.2
 needs:libgcc_s.so.1
 
 P:lz4
-V:1.12.0-3
-U:https://github.com/unypkg/fruits/releases/download/lz4-1.12.0-3
+V:1.12.0-4
+U:https://github.com/unypkg/fruits/releases/download/lz4-1.12.0-4
 A:run lib dev doc
-R:lib=- run=lz4/1.12.0-3:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=lz4/1.12.0-4:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:36f36d0f3e59668936da3d2b3a48e85cd1613062
-t:1798492418
-Z:run=196103 lib=125238 dev=34292 doc=5782
-H:run=c88d603c48de7b7072b78d9b6af8516a16312218fe6510efaa0803020cfd0e32 lib=467f746593ce00bbfde3dcbd1f66047a1b61d3752fc51a79d21e8d98f836097f dev=9265e3b13898cef02ccb0b2d7d0e59b013c822663c7fba3bd8304b67d751604c doc=2c97d1ddbda9570df86408205aad423a069c09bd80fc6f47a62058bf685ce064
+t:1798817786
+Z:run=196131 lib=125246 dev=34260 doc=5785
+H:run=e53908c9cb2c2f708a7090e66e9e2c2a3e98c2410d2dbe07fc2b96d572565f7c lib=fc46de9a5d2e954808176082d57de242403d74ea6e88deea41f611d1cf240f23 dev=f4e8ed25c0cf336152d6b13b3097bb3d8333a2094667acb09ffc381dc9914071 doc=b487ba2bb324dd88af5e0da2b9075ae7a1d70410e7cc0f29368658a31d02a662
 provides:liblz4.so.1
 
 P:m4
@@ -1654,17 +1654,17 @@ Z:run=169966
 H:run=010ff067d0398073bb597d9b1419cf2e212afd108935b9027e2ccef0109488e1
 
 P:util-linux
-V:2.42.4-17
-U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-17
+V:2.42.4-18
+U:https://github.com/unypkg/fruits/releases/download/util-linux-2.42.4-18
 A:run lib dev doc
-D:zlib/1.4-27
-R:lib=- run=util-linux/2.42.4-17:lib,zlib/1.4-27:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:zlib/1.4-28
+R:lib=- run=util-linux/2.42.4-18:lib,zlib/1.4-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:a1d2b6980b84f38b389a6d6dda4a9623f47d13be
-t:1798492461
-Z:run=1511169 lib=657746 dev=25434 doc=1771
-H:run=3eb52d33004ca1bb30b5f28f29945761bed3571cb7232a27c43e042df0f83a44 lib=3d3e74854cba684d68cf9c9ddda372214e90e64a83a22f640b252de068b7b452 dev=809f31b01949e2a7635cff7c08a77911e2b9ac870d8c44c9a9d6529bab97aa28 doc=c23a005d33241153dba0f1102b3ff3b2db84257c60b736e8c987c9f61c58fccc
+t:1798817781
+Z:run=1532679 lib=659519 dev=25399 doc=1773
+H:run=b30e04294d47e253136e8ab4dc942cf130368549ad14cdff8d4987a95c5e5fab lib=2ede6d70e1d41144e38eb218dbc2c92821b2e8b3c9b745fb91c10f7b6b07b6a5 dev=d0fd9725014cf51ad89f3c668ce4c9a213cf82a49003ad84247ce6315c26f533 doc=4b82e243eff5ee1c5174a88a9ff5c273ca82d8a276309580fa7dea3ab251e76c
 provides:libblkid.so.1 libfdisk.so.1 libmount.so.1 libsmartcols.so.1 libuuid.so.1
 needs:libz.so.1
 
