@@ -285,16 +285,16 @@ provides:libasm.so.1 libdw.so.1 libelf.so.1
 needs:libarchive.so.13 libgcc_s.so.1 libstdc++.so.6 libz.so.1
 
 P:expat
-V:2.11.0-24
-U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-24
+V:2.11.0-25
+U:https://github.com/unypkg/fruits/releases/download/expat-2.11.0-25
 A:run lib dev doc
-R:lib=- run=expat/2.11.0-24:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=expat/2.11.0-25:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:7fcb907a10f5adb983ea07bf4329f3e2e4d0bd98
-t:1798492246
-Z:run=16064 lib=93602 dev=128799 doc=41392
-H:run=b52749f8677ee8912e4363631735ca040b87c93c066ce07cd5b2031611bac26d lib=f0fdd2502ded99617b083e8152a971aefe9c5d2e825e274d7647ccff7db1ad76 dev=b18aeec7b54c5670146b7a6631517fcf95bac91224d1ce53854703bb44ebf189 doc=bc6736b1fb561ece45a975603ab5ff71482fd1480f280c680c7abd39f5459f9b
+t:1798817615
+Z:run=16072 lib=93591 dev=130260 doc=41393
+H:run=62546ec16af56e40d465274061aa21e8d5476a4067b057171444c4cf05dca01f lib=ee106a0c0df9a39d5637bc6eb894b12f030254b52e8acff6ece1d66721f5d3cb dev=e062708d8c80bc408dcaed2e0868c9df831e1277bbd7ff351c76f605e33f002a doc=a86743c4dfc7f07781d67e83543ab57cb6bf481a172a8d461a5c25082ed9867f
 provides:libexpat.so.1
 
 P:expect
@@ -455,17 +455,17 @@ H:run=6a1738bea71745e9d5bf72ac6a6915526460c16cf1313fad8416930984182749 lib=23dc1
 provides:ld-linux-x86-64.so.2 libBrokenLocale.so.1 libCNS.so libGB.so libISOIR165.so libJIS.so libJISX0213.so libKSC.so libanl.so.1 libc.so.6 libc_malloc_debug.so.0 libdl.so.2 libm.so.6 libmemusage.so libmvec.so.1 libnsl.so.1 libnss_compat.so.2 libnss_db.so.2 libnss_dns.so.2 libnss_files.so.2 libnss_hesiod.so.2 libpcprofile.so libpthread.so.0 libresolv.so.2 librt.so.1 libthread_db.so.1 libutil.so.1
 
 P:gmp
-V:6.3.0-27
-U:https://github.com/unypkg/fruits/releases/download/gmp-6.3.0-27
+V:6.3.0-28
+U:https://github.com/unypkg/fruits/releases/download/gmp-6.3.0-28
 A:run lib dev doc
 D:gcc/16.2.0-13
-R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=gmp/6.3.0-27:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=gmp/6.3.0-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:6.3.0
-t:1798492352
-Z:run=404 lib=286955 dev=35836 doc=138449
-H:run=774556b40686b88ebb42b70c03e163771f88c428fda763382b4488ae29ac16c5 lib=7f4bbce63ab11833b8593dc7838af454357649b2951c440e70d5e8b5ff7bf7bf dev=2189d4be933ef7140e9ba22d1b2b908835d9ed0a50461d701e1db2e89439966a doc=12b4eea93c2d207faa320313bf294262a824d9a704b49d5fddaa766b073ea113
+t:1798817617
+Z:run=440 lib=286847 dev=35789 doc=138354
+H:run=ec2940d3930a5b04717dc30d3af4905e6be979d437b572cc3fda970d3b00240e lib=92907e1b6a8c4f47919ccf8e0f7ff3c5e0d8a018481a15bb97d5bf2659d00454 dev=51f3689b3ad2ba803e3fd8635a818acdcbf48d5e1269b29953b55b743995068d doc=41af5495722c3f8c2b49a64f3dc5bde444631685e245b075a2235d5c278696cd
 provides:libgmp.so.10 libgmpxx.so.4
 needs:libgcc_s.so.1 libstdc++.so.6
 
@@ -485,17 +485,17 @@ provides:libtiffxx.so.6
 needs:libstdc++.so.6 libtiff.so.6
 
 P:gperf
-V:3.3-21
-U:https://github.com/unypkg/fruits/releases/download/gperf-3.3-21
+V:3.3-22
+U:https://github.com/unypkg/fruits/releases/download/gperf-3.3-22
 A:run doc
 D:gcc/16.2.0-13
 R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:f5d13cc695d28e362ed100b586f6e7ad31e2821d
-t:1798492226
-Z:run=55209 doc=32824
-H:run=2e60ad6237151cbb2e8ed702d57db7a8811abb858352ce7761c9b98c1bd71648 doc=751cbd8116f27a71698e1af26db31ca7a4d319cd55408bdc2d1a0856f8d3e3f3
+t:1798817643
+Z:run=55202 doc=32915
+H:run=513ed7f7b44d70dae1bab34632d38abd55f59846ede4a66b0d1fea049cf6d8f1 doc=37c6e5dddcc150ef73aef11f0e4417269e55f2d1b7d261fb86b6643be4a7da6c
 needs:libgcc_s.so.1 libstdc++.so.6
 
 P:groff
@@ -668,16 +668,16 @@ provides:libevent-2.2.so.1 libevent_core-2.2.so.1 libevent_extra-2.2.so.1 libeve
 needs:libcrypto.so.4 libssl.so.4
 
 P:libexif
-V:0.6.26-25
-U:https://github.com/unypkg/fruits/releases/download/libexif-0.6.26-25
+V:0.6.26-26
+U:https://github.com/unypkg/fruits/releases/download/libexif-0.6.26-26
 A:run lib dev doc
-R:lib=- run=libexif/0.6.26-25:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=libexif/0.6.26-26:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:b2edc5a8adf4d1b79ce9413a9c9d8f3ab871c082
-t:1798492254
-Z:run=554633 lib=93731 dev=13807 doc=48022
-H:run=c1b9fc6061dd3caace0812537aec24f7fd4b9d00c6aa1050a3ea337312387cac lib=dfa207918ba3569bd7f89d17807b132ba740da817f6aaa2441b7e5932972d492 dev=2bb20b7e342483794283fe7124e486167fdad48dc67bbf4c9b856bae531be128 doc=921009a4f4b74c1bc2e84597f40237caece794162cdbc5a490dce49e0164d538
+t:1798817613
+Z:run=553951 lib=94082 dev=13726 doc=48193
+H:run=09370e78d49d6180f76cd1df7a43e5695eb2560d089a7b728ef143cee6b3260e lib=cb94ff512d015cf8ec5f79cb57946c65080a23f4c7e546a3f592a83a5868a4c6 dev=f287eabd96bc17e9cdf97613adef44e8dbc988ec6eda43f60913ad69a265a5f7 doc=28ac711babcd089a6f3f825994e4b0310a19845eeef5817fd6e56ef2adaf9ac8
 provides:libexif.so.12
 
 P:libffi
@@ -1055,16 +1055,16 @@ H:run=c88d603c48de7b7072b78d9b6af8516a16312218fe6510efaa0803020cfd0e32 lib=467f7
 provides:liblz4.so.1
 
 P:m4
-V:1.4.21-26
-U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-26
+V:1.4.21-27
+U:https://github.com/unypkg/fruits/releases/download/m4-1.4.21-27
 A:run doc
 R:run=-
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:d192fbeeae14a5f75cb1a3e76a3ff78f67e39d40
-t:1798492249
-Z:run=220958 doc=109568
-H:run=f9f0828a6ef62566fca1f2299e54aa366e887541e1e11789234576e9263d0107 doc=84f014a0c25a728e0cef590b4c5371a95c0530c5b5b6d18b946b761f865e8a82
+t:1798817636
+Z:run=221688 doc=109395
+H:run=1deecbcb4c3de403175440d5308798b74c3d3e215eddfccc24a827ba6ef21391 doc=90b2dc106c30d0628017cd560a98692dcf594c2c728ec5828c9d24be5eecb317
 
 P:mariadb
 V:12.3.4-17
