@@ -18434,6 +18434,19 @@ Z:run=119563 lib=169289 dev=225078 doc=204273
 H:run=dfee702a4001010ae9550123273ffc89bcf34c2804728a885d66e4624ec949ed lib=735d84fa37c011c21fb7c32a158e3bfdff2a8738a31908809ff072b05efb6a0f dev=077a5dacbb164f3450238c013939a3dcf9859d54124eca79cdc801a9924f488e doc=c4558b21b487000d11ffa909f19e482030115084662849fd5bf2e02b005b9564
 provides:liblber.so.2 libldap.so.2
 
+P:openldap
+V:2.7.2-9
+U:https://github.com/unypkg/fruits/releases/download/openldap-2.7.2-9
+A:run lib dev doc
+R:lib=- run=openldap/2.7.2-9:lib
+B:glibc/2.44-27 groff/1.25.0-8 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:b8288bcce61f1a8ea803ee29fe42cf464c0aedbd
+t:1798822099
+Z:run=118978 lib=169797 dev=226301 doc=203694
+H:run=93cb6dfe03d1636e8dbcf720f1ef73ecf8bd3acfea93676603dce6acdd609b14 lib=bc019bf3c0158cbcd714dfc34fbcf44bd8af994cc22d335ce8cbf3482d6ee934 dev=6d3a7888c9175d3b318fbac0ac1b9be33a8b98f9fa017cdf471065775d216fd3 doc=750f33a539ebee3631fb8ded3c5de1743af029f67d75e2757a019b73d3022cd3
+provides:liblber.so.2 libldap.so.2
+
 P:openlitespeed
 V:1.9.5-1
 U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.5-1
@@ -18540,6 +18553,21 @@ C:7442a87c59402b9e919398717d1c92d0fb4f44f4
 t:1798500844
 Z:run=13737685
 H:run=f7b930d1909c300967be718ef65845508e550b70d2152504263382f2e7780fd8
+provides:mod_acme.so
+needs:libaio.so.1 libcrypt.so.2 libcrypto.so libexpat.so.1 libgcc_s.so.1 libmaxminddb.so.0 libpcre2-8.so.0 libssl.so libstdc++.so.6 libz.so.1
+
+P:openlitespeed
+V:1.9.6-9
+U:https://github.com/unypkg/fruits/releases/download/openlitespeed-1.9.6-9
+A:run
+D:expat/2.11.0-25 gcc/16.2.0-15 libaio/0.3.113-28 libmaxminddb/1.14.1-24 libxcrypt/4.5.2-3 openssl/4.1.1-20 pcre2/10.50-14 zlib/1.4-28
+R:run=expat/2.11.0-25:lib,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,libaio/0.3.113-28:lib,libmaxminddb/1.14.1-24:lib,libxcrypt/4.5.2-3:lib,openssl/4.1.1-20:lib,pcre2/10.50-14:lib,zlib/1.4-28:lib
+B:boringssl/10876.698c3e8-2 brotli/1.2.1-8 cmake/4.5.2-4 curl/8.24.0-14 expat/2.11.0-25 glibc/2.44-27 go/1.27.5-24 ip2location/8.7.1-4 libaio/0.3.113-28 libbcrypt/39.55ff6434-15 libcap/sig.libcap.2.78-3 libevent/2.2.2.alpha-15 libinjection/4.0.3-13 libmaxminddb/1.14.1-24 libxcrypt/4.5.2-3 libxml2/2.15.4-12 linux-api-headers/7.4-4 lmdb/1.0.4-24 pcre2/10.50-14 re2c/4.6-14 udns/0.4-28 yajl/2.1.0-8 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:7442a87c59402b9e919398717d1c92d0fb4f44f4
+t:1798822104
+Z:run=13716419
+H:run=f32ad0a3440b3691340b76e4e200c7e6178c170262496d7ed51d977ab3abd7cb
 provides:mod_acme.so
 needs:libaio.so.1 libcrypt.so.2 libcrypto.so libexpat.so.1 libgcc_s.so.1 libmaxminddb.so.0 libpcre2-8.so.0 libssl.so libstdc++.so.6 libz.so.1
 
