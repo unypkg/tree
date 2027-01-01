@@ -11002,6 +11002,19 @@ Z:run=225144 lib=486079 dev=52087 doc=124127
 H:run=78d9f9e9ab6467fbd981529a5dc633adc5ccf461c94d96cead68a78afab39cc5 lib=2a88d56c75a5213a6dd6fc8ab838a5bc997be176fd65ef242e5ad911d90bda1b dev=f5fac3d9cb66abbf7e2d365cdc0c52fa48a7292e2c350c692ae59b80df35f5e1 doc=630ca506d40f3e435c5e66689ea8419076537f28d57ca29f4b6b5055a72ba8c1
 provides:libjpeg.so.62 libturbojpeg.so.0
 
+P:libjpeg-turbo
+V:3.2.2-4
+U:https://github.com/unypkg/fruits/releases/download/libjpeg-turbo-3.2.2-4
+A:run lib dev doc
+R:lib=- run=libjpeg-turbo/3.2.2-4:lib
+B:cmake/4.5.2-4 glibc/2.44-27 linux-api-headers/7.4-4 yasm/1.3.0-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:1c00544ba99ec151c3f4aa3c93c099f9079950cc
+t:1798821607
+Z:run=224490 lib=489437 dev=52257 doc=123089
+H:run=7a2ee37cc0d9d12e467b28245d8d2cc594ed32e44f1f47b016b0403f5117b79f lib=609d8332b20dffda43c411c8e11580c0af2bd6e86b5fe2fc9dd226b07ce056bb dev=20fc2c444a7991227646c91ecd25ae362a5acc536bf3794fe6fc1452bf5601e0 doc=06e5d78cef8112e1e5ab4d04c16b4485a0d3c7daed8ad6bba657d0bca3a82358
+provides:libjpeg.so.62 libturbojpeg.so.0
+
 P:libmaxminddb
 V:1.14.1-1
 U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-1
