@@ -315,6 +315,15 @@ C:79c0fb57cb789c49b162c3d720b444ceb9ee3b62
 t:1798720717
 U:https://github.com/westes/flex.git
 
+P:flex
+V:2.7.31
+F:flex-2.7.31-pollen.tar.zst
+H:1529fe909c03dd3f0a67e3c20584db5aafe9c15c6cd14804cedfb3acf751745f
+Z:1413285
+C:cd6c1c3e16948b2e1ea901f41c2e950e9bea07e3
+t:1798806502
+U:https://github.com/westes/flex.git
+
 P:fmt
 V:12.2.1
 F:fmt-12.2.1-pollen.tar.zst
