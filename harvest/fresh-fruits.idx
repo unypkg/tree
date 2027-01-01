@@ -1082,16 +1082,16 @@ provides:libmariadb.so.3 libmariadbd.so.19
 needs:libcrypto.so.4 libcurl.so.4 libgcc_s.so.1 liblz4.so.1 libncursesw.so.6 libpcre2-8.so.0 libpcre2-posix.so.3 libssl.so.4 libstdc++.so.6 libsystemd.so.0 liburing.so.2 libxml2.so.16
 
 P:mercurial
-V:7.2.6-7
-U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-7
+V:7.2.6-8
+U:https://github.com/unypkg/fruits/releases/download/mercurial-7.2.6-8
 A:run lib
-R:lib=- run=mercurial/7.2.6-7:lib
-B:glibc/2.44-26 libffi/3.8.3-23 linux-api-headers/7.4-3 openssl/4.1.1-18 python/3.15.3-13
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=mercurial/7.2.6-8:lib
+B:glibc/2.44-27 libffi/3.8.3-24 linux-api-headers/7.4-4 openssl/4.1.1-20 python/3.15.3-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:7.2.6
-t:1798493780
-Z:run=8028771 lib=564096
-H:run=64bca1a0b59b1c4fda19a44a9d0bdafc08677192851ff21d07ef10f885cd3844 lib=3b80147e55179af187e395d034e6390698fca2c7e960ead7400f748d56552d2d
+t:1798820537
+Z:run=8080980 lib=566247
+H:run=a701391038caadea4c312f30a4fd4875fb60b8b810abbe4bea74df46f91d18f7 lib=3b16b185f47e3ec88b3c9beefa0d4f69daa46d4542fc15ceac52ef4e24e6c54e
 
 P:mpc
 V:1.4.1-12
