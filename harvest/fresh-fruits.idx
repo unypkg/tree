@@ -556,17 +556,17 @@ H:run=799ab5e733c57779bda97e485723a1aee6a0ef486dd3b6abd394f258b5dde5d6 lib=205a0
 provides:libIP2Location.so.3
 
 P:jemalloc
-V:5.4.0-27
-U:https://github.com/unypkg/fruits/releases/download/jemalloc-5.4.0-27
+V:5.4.0-28
+U:https://github.com/unypkg/fruits/releases/download/jemalloc-5.4.0-28
 A:run lib dev doc
 D:gcc/16.2.0-13
-R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=jemalloc/5.4.0-27:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx run=jemalloc/5.4.0-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:aad5190028cc9a1a391e2ea821032646a5970e70
-t:1798492541
-Z:run=55171 lib=272706 dev=21312759 doc=246
-H:run=3ee2a0dee8671cd7596374780c664bc8bee4dc87e5f26c90ea2471f1eb790016 lib=39af57f6047c486cb593e3a9b35e946a58ccfe972f0fea4c391df9321274a5ca dev=55bbaca1578fbc9bd142ebf394acbb504fdeac301012ab27f6299db3b4fd55fb doc=7037b6b21525b5f2a550cbc5995d4d59e905908713c57a2b3da39f114d242a5e
+t:1798817881
+Z:run=55147 lib=272800 dev=21372789 doc=250
+H:run=6f62537bf72dfdde281062a9c5c2e692a25d1e35f1efe681981ccddb71ac7de2 lib=ed8bc00423b8f1da665a956755b2b0e19547599eb0503a271865a10214d5b8e9 dev=1890cb47060938d1b3781b37c33b9b63ed56fb35ad5e3c0f9103b195cf7b1ce9 doc=9379a5cdb87c4190a9c5ac4e098c73e199095c5200dfef7dbcac6f0e2e4c7e27
 provides:libjemalloc.so.2
 needs:libgcc_s.so.1 libstdc++.so.6
 
@@ -709,17 +709,17 @@ provides:libgd.so.3
 needs:libfreetype.so.6 libgcc_s.so.1 libjpeg.so.62 libpng16.so.16 libstdc++.so.6 libtiff.so.6 libwebp.so.7 libz.so.1
 
 P:libidn2
-V:2.3.8-13
-U:https://github.com/unypkg/fruits/releases/download/libidn2-2.3.8-13
+V:2.3.8-14
+U:https://github.com/unypkg/fruits/releases/download/libidn2-2.3.8-14
 A:run lib dev doc
-D:libunistring/1.5-11
-R:lib=libunistring/1.5-11:lib run=libidn2/2.3.8-13:lib,libunistring/1.5-11:lib
-B:glibc/2.44-26 gperf/3.3-21 libunistring/1.5-11 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:libunistring/1.5-12
+R:lib=libunistring/1.5-12:lib run=libidn2/2.3.8-14:lib,libunistring/1.5-12:lib
+B:glibc/2.44-27 gperf/3.3-22 libunistring/1.5-12 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:7ad6bb7b463e540ee98e6ce570018e536d746db5
-t:1798492562
-Z:run=52425 lib=112002 dev=4727 doc=16215
-H:run=07fb9257f4e5a02e772bb9343507c13a7da6b89ffb5c5d68736b22ee6d95818d lib=071af00fb2c629971619c9db957302234dbb76eb55ce8ff526d4ed12076f9dbc dev=1ec9090289c18b226aa67b5956c86f7f27567c9ca70dd0c065561f41fbc90c4c doc=9781ba25a97766d8faf363d03d66481f0af6d6ae1b734a2d7a4b012bb91a9e83
+t:1798817901
+Z:run=52411 lib=111980 dev=4710 doc=16052
+H:run=8db6b6b11dc0b592d7dddf118aede91f86d6a622ed967dfb1e3f33622c1d0136 lib=08d56bf3b95019670d5c61ad2412638995eb6b452e5d2d90aee68d038aa18854 dev=122fae35ede808008adb33c3b416b8456a0ca1d683f75ac16aa97ff06738fc59 doc=8c1a3313cfa8326def7584ebcd3ebc801c77bfbc3f186f1650f6bb49da5fb99e
 provides:libidn2.so.0
 needs:libunistring.so.5
 
@@ -750,16 +750,16 @@ H:run=78d9f9e9ab6467fbd981529a5dc633adc5ccf461c94d96cead68a78afab39cc5 lib=2a88d
 provides:libjpeg.so.62 libturbojpeg.so.0
 
 P:libmaxminddb
-V:1.14.1-23
-U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-23
+V:1.14.1-24
+U:https://github.com/unypkg/fruits/releases/download/libmaxminddb-1.14.1-24
 A:run lib dev doc
-R:lib=- run=libmaxminddb/1.14.1-23:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=libmaxminddb/1.14.1-24:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:4a3d17a621c0ebcb81498fd34d313f67fd940ab5
-t:1798492526
-Z:run=7756 lib=12508 dev=54938 doc=186
-H:run=c375b310067bf00ae6c8de19b826b8e90873b81cb9f1eb4ab38582e92efef45c lib=8820eb7755a9e5adf8c1e559999edae89edb4a773ffa9b3f81702a16caf0bc7d dev=3d70dbcb9ad2b891e45c0033638dcca9c1225e4bd6296a233d0722bf088c13f5 doc=3868866e3da4ab482db7ca131b0c7c340b42ffeae9b7000d8a2566db886c134b
+t:1798817863
+Z:run=7760 lib=12513 dev=54991 doc=180
+H:run=140b0f53fbbd54254a499a616b6b27ca6c5bd6c09afb0ba85a4fcaede6b9c0c6 lib=ca3443b4c9742968407e498b5b4e4f734a072fda841a53d5c4942800ee2b74b1 dev=7235e24d05b56bbadeed43e3f0a4758c4c0c236c2297566ec1f00fc7ccf1d8f0 doc=cf4746ee6c6dca2c82f2da2d39fe7235513e1752838e693095ad3191574ccab4
 provides:libmaxminddb.so.0
 
 P:libmnl
@@ -791,17 +791,17 @@ provides:libnftnl.so.11
 needs:libmnl.so.0
 
 P:libnsl
-V:2.0.1-15
-U:https://github.com/unypkg/fruits/releases/download/libnsl-2.0.1-15
+V:2.0.1-16
+U:https://github.com/unypkg/fruits/releases/download/libnsl-2.0.1-16
 A:run lib dev
-D:libtirpc/1.3.8-24
-R:lib=libtirpc/1.3.8-24:lib run=libnsl/2.0.1-15:lib
-B:glibc/2.44-26 libtirpc/1.3.8-24 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:libtirpc/1.3.8-25
+R:lib=libtirpc/1.3.8-25:lib run=libnsl/2.0.1-16:lib
+B:glibc/2.44-27 libtirpc/1.3.8-25 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:d4b22e54b5e6637a69b26eab5faad2a326c9b182
-t:1798492546
-Z:run=420 lib=12126 dev=10378
-H:run=101b9c1e7c7847ee84c11b69f43275e345bf34142765d1ab07e95c034759ddfd lib=90350f4f8bb0bc396ee739d7dbc68d7c32f0b8826b725ff5670eb6430d3e714f dev=5abffe4ba3986447c28f78719a2cc723d0ec3ce41167f36fc2a9479675c15db3
+t:1798817880
+Z:run=451 lib=12129 dev=10345
+H:run=a67261151df79b82735ff391e4d5506c542dc5d0e3f0927bdb134a8aefc8a8a6 lib=bcdc6eda58424839c08cf3f4875067882a78053015ec538287b8e8c06301cbac dev=17ad99c45b4c7ee96981fbb01665b209689ce12fd8639607c33a821688c243d3
 provides:libnsl.so.3
 needs:libtirpc.so.3
 
@@ -974,16 +974,16 @@ provides:libexslt.so.0 libxslt.so.1 libxsltmod.so
 needs:libxml2.so.16
 
 P:libyaml
-V:0.2.7-27
-U:https://github.com/unypkg/fruits/releases/download/libyaml-0.2.7-27
+V:0.2.7-28
+U:https://github.com/unypkg/fruits/releases/download/libyaml-0.2.7-28
 A:run lib dev
-R:lib=- run=libyaml/0.2.7-27:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=libyaml/0.2.7-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:1ebd83d894d4fc476a23977e85a2164c28aadf6b
-t:1798492573
-Z:run=375 lib=60873 dev=10805
-H:run=a3cb91d3cf975d4fea655f366675a667724a3732600aa0f48edd1e524b6e7108 lib=57f4aedd8c44e049c745b9939fed24ce3aacccb155984fb71dc3343760d3f8b5 dev=11eeff1bb3ee422b78fdbcebf9da438199e834131bfb65ae7d2682911c8fb167
+t:1798817902
+Z:run=389 lib=60768 dev=10782
+H:run=235b3f04233462622ec8cfbfeb28972f861452e3a9509fa949c5a43b69433eed lib=3b8285908a0c6d281e3881a9e7615d2a0f6ccf7ba7991db895a9aac1b90bd7bb dev=c7be2274a4f6fe0aa788d151f6d09b0c5f84360825198f6804914d6b9d27ddf8
 provides:libyaml-0.so.2
 
 P:libzip
@@ -1094,17 +1094,17 @@ Z:run=8028771 lib=564096
 H:run=64bca1a0b59b1c4fda19a44a9d0bdafc08677192851ff21d07ef10f885cd3844 lib=3b80147e55179af187e395d034e6390698fca2c7e960ead7400f748d56552d2d
 
 P:mpc
-V:1.4.1-11
-U:https://github.com/unypkg/fruits/releases/download/mpc-1.4.1-11
+V:1.4.1-12
+U:https://github.com/unypkg/fruits/releases/download/mpc-1.4.1-12
 A:run lib dev doc
-D:gmp/6.3.0-27 mpfr/4.2.2-19
-R:lib=gmp/6.3.0-27:lib,mpfr/4.2.2-19:lib run=mpc/1.4.1-11:lib
-B:glibc/2.44-26 gmp/6.3.0-27 linux-api-headers/7.4-3 mpfr/4.2.2-19
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gmp/6.3.0-28 mpfr/4.2.2-20
+R:lib=gmp/6.3.0-28:lib,mpfr/4.2.2-20:lib run=mpc/1.4.1-12:lib
+B:glibc/2.44-27 gmp/6.3.0-28 linux-api-headers/7.4-4 mpfr/4.2.2-20
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:532a18ae8222f928c58f7ffd1b4f0122062172bd
-t:1798492567
-Z:run=465 lib=68239 dev=4429 doc=35495
-H:run=87e9c9b1a5abd64ab0b320ad5a14fec537f948fd76519ecff50d388110a9a52e lib=75e6c11061142f7fe3d580ba0a3d90212610df60cfe9be4132da96030ee2fdef dev=a8b6e7bed4e5510b64d66e911341f0cd7cd8af168ad963071877a00baae1c824 doc=8d0439e3b296a6985b3394e9e86d9575fcf733aa2aa1161cd22cfc0c00eca0a5
+t:1798817885
+Z:run=465 lib=68260 dev=4401 doc=35494
+H:run=b62d94693f212081cef280fb5b93f6cf04d0528a28e35d6face45165c81c2e29 lib=7aa23ce2be5200c1d01efe252e04e13eb9c85145654b52114b6714b3fd823f48 dev=3d773b34eb3cc93c9ab23947f267e1e9aff3babadfdc5cccb245bfeb13c44470 doc=c84cf1ec8dd1f06ba03dc06b1e49d21369d395fbca69b37d05a1bd11364158da
 provides:libmpc.so.3
 needs:libgmp.so.10 libmpfr.so.6
 
