@@ -243,16 +243,16 @@ Z:run=122993 dev=1875 doc=140587
 H:run=39842c7d5b6a66ded0559bdce129a61ee57cc4eddd5d4eb45c7620048e3e2c63 dev=4dfe0ba0c2f61145ce3ac8146d406eeacafd6b1495e4eb5a9cb755f21cbe3a30 doc=0154de8361518cc522b3ae5d01ba325835d10aa58705082ab51d2f2a4515f0b2
 
 P:dos2unix
-V:7.5.7-26
-U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-26
+V:7.5.7-27
+U:https://github.com/unypkg/fruits/releases/download/dos2unix-7.5.7-27
 A:run doc
 R:run=-
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:0cd12b4461631c5c6a5dfde42ba8eb222c821021
-t:1798492360
-Z:run=116516 doc=384419
-H:run=4a56bcaea63149a9470007137195d8557fb37185eaa57fe0d9243690a080725b doc=d028171ad1a7dc051d51722d19e1cb7a89832befe6c86a35509baf056897bfd9
+t:1798817751
+Z:run=116857 doc=380558
+H:run=38758ad73af9854bc99b0187e8da443f350830715c01cc7521b283427181988e doc=edf4cd0fcaf3005faf0029c23ecc1401136339806513e3734fe5f31b52ed8055
 
 P:dovecot
 V:2.4.5-8
@@ -543,16 +543,16 @@ provides:aai.so analyze.so art.so ase.so ashlar.so avs.so bayer.so bgr.so bmp.so
 needs:libfreetype.so.6 libgcc_s.so.1 libgomp.so.1 libjpeg.so.62 libltdl.so.7 libstdc++.so.6 libtiff.so.6 libwebp.so.7 libwebpdemux.so.2 libwebpmux.so.3 libxml2.so.16
 
 P:ip2location
-V:8.7.1-3
-U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.1-3
+V:8.7.1-4
+U:https://github.com/unypkg/fruits/releases/download/ip2location-8.7.1-4
 A:run lib dev doc
-R:lib=- run=ip2location/8.7.1-3:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+R:lib=- run=ip2location/8.7.1-4:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:3ad5935abd6b48d2e74f851ebba90585cb348b25
-t:1798492373
-Z:run=21223 lib=13471 dev=15407 doc=1227
-H:run=6eb53367b88fdfdfb974056b6887c3b733b018196d4d1566a994efee5c99ecd5 lib=cf81f99b4672b1e6c745b146ef6e3067212cbb95203b9646f076389e08ca1a7c dev=af1117389f84367dbdf63e2e7326ece490ed2055ad77b034a7e6e7820088a2d6 doc=7f2be83ec589e88ae51941f001f58381996ba25a22d13eebbb44d474c3a4652c
+t:1798817738
+Z:run=21233 lib=13484 dev=15482 doc=1228
+H:run=799ab5e733c57779bda97e485723a1aee6a0ef486dd3b6abd394f258b5dde5d6 lib=205a02ed8199ae6b9746d31cf26aab5f1d8a81905eb9f9543e12ce283c6180b2 dev=892db2302f4d59970e53c1b360341808ef6b180244b7c5105f12aa53b0ca2d7f doc=49352e849bb7097a1cb093614928d66e0b3f56759f86a24478fcca82f7bc1b5d
 provides:libIP2Location.so.3
 
 P:jemalloc
@@ -1109,17 +1109,17 @@ provides:libmpc.so.3
 needs:libgmp.so.10 libmpfr.so.6
 
 P:mpfr
-V:4.2.2-19
-U:https://github.com/unypkg/fruits/releases/download/mpfr-4.2.2-19
+V:4.2.2-20
+U:https://github.com/unypkg/fruits/releases/download/mpfr-4.2.2-20
 A:run lib dev doc
-D:gmp/6.3.0-27
-R:lib=gmp/6.3.0-27:lib run=mpfr/4.2.2-19:lib
-B:glibc/2.44-26 gmp/6.3.0-27 linux-api-headers/7.4-3
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:gmp/6.3.0-28
+R:lib=gmp/6.3.0-28:lib run=mpfr/4.2.2-20:lib
+B:glibc/2.44-27 gmp/6.3.0-28 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:736ef3903ce50fc592268f69b6895c73da6adfb4
-t:1798492452
-Z:run=424 lib=376577 dev=15611 doc=51942
-H:run=b21c35f5a0839e05a2cdb4322671f3dac39764dfa1ae778ef26f6d432d9010be lib=1dd2bfd5b6f79e716b2844b878745522e15979af82fc03a663bebf853a0ef975 dev=5ba531cde2baf005c38eb48278755c80affd133364831bc0477098d2423e0aa4 doc=cc060950dce595ff2c2691adbf9ae7793ecbbe2be4199848317d2fe87f80670d
+t:1798817755
+Z:run=461 lib=377326 dev=15577 doc=51972
+H:run=91ecb14758c4f943d920d0290728f90e61f0cabe27048fe62fcfaf3b09061df4 lib=c6044af7dccc0afab41ed912fbce0091febc785b841b65f43fe2828a511d08bd dev=d90b3d5fd2efbf1a4f81f9a113963817535387c2dd7f30d05b4cd57803925c7e doc=032469c93ea9275943252ab0a971bb0c228e087c599888807b5b2793825b337e
 provides:libmpfr.so.6
 needs:libgmp.so.10
 
@@ -1562,17 +1562,17 @@ Z:run=336 dev=695206 doc=68595
 H:run=0b72094635a7d09100345b1b9e565e6146586d523cb7e7ba6d433743ce0c723e dev=f23d400acac3be85747601211006d032e7d4f9b747b3b498886d2f9a179e4dca doc=fc721bf5c5bdab7d9e938e12946cc41b1bcbaced423ea9db80503a4fbc638bdf
 
 P:sqlite
-V:3.55.0-18
-U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-18
+V:3.55.0-19
+U:https://github.com/unypkg/fruits/releases/download/sqlite-3.55.0-19
 A:run lib dev doc
-D:zlib/1.4-27
-R:lib=zlib/1.4-27:lib run=sqlite/3.55.0-18:lib,zlib/1.4-27:lib
-B:glibc/2.44-26 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:zlib/1.4-28
+R:lib=zlib/1.4-28:lib run=sqlite/3.55.0-19:lib,zlib/1.4-28:lib
+B:glibc/2.44-27 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
 C:65ceee7c97b1ec3db2c2e76a78f3c254abc1d473
-t:1798492429
-Z:run=1213644 lib=983043 dev=190016 doc=2609
-H:run=12b7f75d567ab28782f2e0fe92406b8fa0569e3d1f002848925ca3eb12c3918b lib=435b4fb8a0e5c4fdaf1f86951bd2c7a9cba5c8f6b0fc3f9389f0dc1c238c5b87 dev=454b00f4dd66785893870ce8600614b5d2c5f2d1f95bff88ccd1bffb66586bf8 doc=a8cdf06c56a0a7f384cd4f254021c15461971f6c2e2031567ddbaa8bae3b376a
+t:1798817760
+Z:run=1213620 lib=982706 dev=189839 doc=2610
+H:run=ed676d635171d54fef77613333418db93ce68d8faf07e35ddc4df8a52255c104 lib=f824f581d4a27da8e255de602222feba8b27c6391b11875e87ad32aae1001f64 dev=9dd81644e5b0201f352ab19516f10c3162d3351c6904f6325b4fe055e7587d6f doc=50f319669c1bd48abe79e42b266fb31634a4ace055178f360a011ed0c4148723
 needs:libz.so.1
 
 P:strace
