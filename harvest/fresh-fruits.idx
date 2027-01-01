@@ -694,17 +694,17 @@ H:run=fae47ce9fd2a3b8fafcdfde3a0c4fc17d7195edef63d4aa93eb9dee7bf40663d lib=5986f
 provides:libffi.so.8
 
 P:libgd
-V:2.3.3-17
-U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-17
+V:2.3.3-18
+U:https://github.com/unypkg/fruits/releases/download/libgd-2.3.3-18
 A:run lib dev doc
-D:freetype/2.15.0-11 gcc/16.2.0-13 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libwebp/1.6.0-15 zlib/1.4-27
-R:lib=freetype/2.15.0-11:lib,gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,libwebp/1.6.0-15:lib,zlib/1.4-27:lib run=freetype/2.15.0-11:lib,libgd/2.3.3-17:lib,libjpeg-turbo/3.2.2-3:lib,libpng/1.6.59-19:lib,libtiff/4.7.2-15:lib,libwebp/1.6.0-15:lib,zlib/1.4-27:lib
-B:cmake/4.5.2-3 freetype/2.15.0-11 glibc/2.44-26 libjpeg-turbo/3.2.2-3 libpng/1.6.59-19 libtiff/4.7.2-15 libwebp/1.6.0-15 linux-api-headers/7.4-3 zlib/1.4-27
-T:glibc/2.44-26 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-3 pkgconf/3.0.11-8
+D:freetype/2.15.0-12 gcc/16.2.0-15 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 libwebp/1.6.0-16 zlib/1.4-28
+R:lib=freetype/2.15.0-12:lib,gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,libjpeg-turbo/3.2.2-4:lib,libpng/1.6.59-20:lib,libtiff/4.7.2-16:lib,libwebp/1.6.0-16:lib,zlib/1.4-28:lib run=freetype/2.15.0-12:lib,libgd/2.3.3-18:lib,libjpeg-turbo/3.2.2-4:lib,libpng/1.6.59-20:lib,libtiff/4.7.2-16:lib,libwebp/1.6.0-16:lib,zlib/1.4-28:lib
+B:cmake/4.5.2-4 freetype/2.15.0-12 glibc/2.44-27 libjpeg-turbo/3.2.2-4 libpng/1.6.59-20 libtiff/4.7.2-16 libwebp/1.6.0-16 linux-api-headers/7.4-4 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
 C:f0ccdacb5ad234654887b24f1d55e2ba2ade40ed
-t:1798496506
-Z:run=15471 lib=156729 dev=29331 doc=60777
-H:run=843f62637239a0ce4c7aec83cf5ec468c0c72afa1e2b3198292bea30593cf358 lib=4955e8d7211b3e7ac762e59a676dbc3dc39fb43c7876adb00c5a79bb26f7e2f2 dev=31aa23c99c28c98a5331c2ebcc14ae739f48f450d5a3323c6877848d4c0f5bc5 doc=6642f10afeced9fb1fafa8f9fa4f2e0c55048d299f5ab030c4594ac43003c6d9
+t:1798821925
+Z:run=15345 lib=156611 dev=29321 doc=59807
+H:run=ff484a4755f5ab2823a15c31d53748576d3a1f92b92c1f673f4e893a58126089 lib=59bace0409ce995f6d0bd5278400801165b9d225bc804e2057825729120c7b57 dev=a8af0b81e29afde95357dc917c225c1d45f14b0f1c5523d2b42749030e28e059 doc=c7bd4d089f8de7231b314cc6d7d8456ae060912a1afdee2f91b56c7d17ab346d
 provides:libgd.so.3
 needs:libfreetype.so.6 libgcc_s.so.1 libjpeg.so.62 libpng16.so.16 libstdc++.so.6 libtiff.so.6 libwebp.so.7 libz.so.1
 
