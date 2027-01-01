@@ -475,6 +475,19 @@ t:1798494310
 Z:run=407610 doc=392567
 H:run=2b5090ed35d623ca0113d9ba1b88662a07544df0d05b1b75a4fae5de6c17f72e doc=9d5d9cd9099cd3f9666a3788a6ee1ee2e1e8f17b16548e0e1509b214a45afbb6
 
+P:autoconf
+V:2.73-9
+U:https://github.com/unypkg/fruits/releases/download/autoconf-2.73-9
+A:run doc
+D:perl/5.44.0-12
+R:run=perl/5.44.0-12:run
+B:gcc/16.2.0-15 glibc/2.44-27 linux-api-headers/7.4-4 m4/1.4.21-27 perl/5.44.0-12
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:032659f79e9ceff197036185f4662bd8811839bb
+t:1798819785
+Z:run=404714 doc=394164
+H:run=b9b528b7b1518bd3a0c3a812f630d02da4c4de991f5aa642951b0022d06c4b44 doc=68e230c73cb070b47bcb147ce87fff4e41e5e8e502d586395aeed1b12a163205
+
 P:automake
 V:1.20-1
 U:https://github.com/unypkg/fruits/releases/download/automake-1.20-1
