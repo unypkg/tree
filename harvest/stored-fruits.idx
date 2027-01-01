@@ -17698,6 +17698,20 @@ Z:run=176585
 H:run=48529395e8d43e42a0c93b244df6184f1e170a9a354266f489a67888bd867742
 needs:libgcc_s.so.1 libstdc++.so.6
 
+P:ninja
+V:1.13.2-10
+U:https://github.com/unypkg/fruits/releases/download/ninja-1.13.2-10
+A:run
+D:gcc/16.2.0-13
+R:run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx
+B:glibc/2.44-27 linux-api-headers/7.4-4 python/3.15.3-14 re2c/4.6-14
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:3441b633c2fe2c494e958780ba0f4227b1327634
+t:1798820974
+Z:run=176579
+H:run=27cd1beb1f8dd9e7277360af021fc8e9f89a1a5f4acccf20c57ff39460d87848
+needs:libgcc_s.so.1 libstdc++.so.6
+
 P:oniguruma
 V:6.9.10-1
 U:https://github.com/unypkg/fruits/releases/download/oniguruma-6.9.10-1
@@ -20341,6 +20355,21 @@ C:5c839a2a08b9b87a349be97371fac6c5a2873b10
 t:1798494234
 Z:run=6812365 lib=1360326 dev=2062290
 H:run=4f1816ef08931109d7ad463ea4e3cf13641e75ee57933683c19ac57cd60cff7d lib=ed6b289ef08c7173b164e2ec3622d33b33a109901fb620de7fcbeb5e490e99b2 dev=70e0a40c58a3f36f43972f7a2ce2697bc208fd92fb16928ec9fd9dc550bd284c
+provides:libecpg.so.6 libecpg_compat.so.3 libpgtypes.so.3 libpq.so.5
+needs:libcrypto.so.4 libicui18n.so.77 libicuuc.so.77 libreadline.so.8 libssl.so.4 libz.so.1
+
+P:postgresql
+V:19.0-9
+U:https://github.com/unypkg/fruits/releases/download/postgresql-19.0-9
+A:run lib dev
+D:gcc/16.2.0-13 icu/77.1-14 ncurses/6.6-3 openssl/4.1.1-20 readline/8.3-3 zlib/1.4-28
+R:lib=openssl/4.1.1-20:lib run=gcc/16.2.0-13:lib-gcc,gcc/16.2.0-13:lib-stdcxx,icu/77.1-14:lib,ncurses/6.6-3:lib,openssl/4.1.1-20:lib,postgresql/19.0-9:lib,readline/8.3-3:lib,zlib/1.4-28:lib
+B:glibc/2.44-27 icu/77.1-14 linux-api-headers/7.4-4 openssl/4.1.1-20 pkgconf/3.0.11-10 readline/8.3-3 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:5c839a2a08b9b87a349be97371fac6c5a2873b10
+t:1798820969
+Z:run=6776237 lib=1358945 dev=2018913
+H:run=409318e725c6de8b91d9a8d3317cbf1014b221f54bfac432334bacfbc4adfe18 lib=762a26e53ef61a89fd6448ffe86dd206bc636ec3867948ad73be070329a6c310 dev=2cc0119db30b5984dea7c3f3ff77840bba80ba6c3ec6b3921fd38f524537766b
 provides:libecpg.so.6 libecpg_compat.so.3 libpgtypes.so.3 libpq.so.5
 needs:libcrypto.so.4 libicui18n.so.77 libicuuc.so.77 libreadline.so.8 libssl.so.4 libz.so.1
 
