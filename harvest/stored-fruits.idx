@@ -24702,6 +24702,18 @@ t:1798493011
 Z:run=6237792
 H:run=e824bdbbcfea1e8b477a7baa1c2ef8531fe66b6729fc16b8abdd17e02c01fcca
 
+P:yq
+V:4.55.1-14
+U:https://github.com/unypkg/fruits/releases/download/yq-4.55.1-14
+A:run
+R:run=-
+B:glibc/2.44-27 go/1.27.5-24 linux-api-headers/7.4-4
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-13 linux-api-headers/7.4-4 pkgconf/3.0.11-8
+C:237d96737517a569fbf834bb4a6b2328c7731d17
+t:1798818184
+Z:run=6237800
+H:run=c4c577bc4587b72064a751e060b8d6ed1431a595ebeb79be2e45f763cc8d788f
+
 P:zip
 V:3.0-1
 U:https://github.com/unypkg/fruits/releases/download/zip-3.0-1
