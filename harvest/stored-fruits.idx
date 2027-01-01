@@ -23327,6 +23327,21 @@ H:run=842e94b65e853d9fc62157a14f4350997c1bf4299d1c10e1dc7533903de12941 lib=ab175
 provides:librustc_driver-a9a327f34c7276a0.so libstd-029e2ccf2c01e818.so
 needs:libcrypto.so.4 libgcc_s.so.1 libssl.so.4 libstdc++.so.6 libz.so.1
 
+P:rust
+V:1.101.0-4
+U:https://github.com/unypkg/fruits/releases/download/rust-1.101.0-4
+A:run lib doc
+D:gcc/16.2.0-15 openssl/4.1.1-20 zlib/1.4-28
+R:lib=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,zlib/1.4-28:lib run=gcc/16.2.0-15:lib-gcc,gcc/16.2.0-15:lib-stdcxx,openssl/4.1.1-20:lib,rust/1.101.0-4:lib,zlib/1.4-28:lib
+B:cmake/4.5.2-4 curl/8.24.0-14 glibc/2.44-27 linux-api-headers/7.4-4 ninja/1.13.2-10 openssl/4.1.1-20 python/3.15.3-14 zlib/1.4-28
+T:glibc/2.44-27 binutils/2.47-1 gcc/16.2.0-15 linux-api-headers/7.4-4 pkgconf/3.0.11-10
+C:cfbec056cdf4b17b769577b37d38d1d6be234a55
+t:1798831360
+Z:run=278133921 lib=82337405 doc=101593
+H:run=7bab3585655f79bc02f5cd94659dc02c7eb219088dd0b6136877e141ad6260b2 lib=f2471db02406021cfd421fde12d566992ca94159e16cb842f50d21963f978eeb doc=a47938b73da37ab5035b078aae6d438d871a59d42379cd57b0894dfc8ce406af
+provides:librustc_driver-a9a327f34c7276a0.so libstd-029e2ccf2c01e818.so
+needs:libcrypto.so.4 libgcc_s.so.1 libssl.so.4 libstdc++.so.6 libz.so.1
+
 P:snappy
 V:1.3.1-1
 U:https://github.com/unypkg/fruits/releases/download/snappy-1.3.1-1
